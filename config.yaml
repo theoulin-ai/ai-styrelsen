@@ -6,7 +6,7 @@
 notify: changes                   # changes = notis bara när något händer i portföljen · daily = varje möte
 
 portfolio:
-  start_capital_sek: 100000      # fiktiva pengar
+  start_capital_sek: 60000       # fiktiva pengar
   base_currency: SEK
 
 # Styrelsen bestämmer själv sin strategi och skriver sin egen placeringspolicy.

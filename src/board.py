@@ -15,7 +15,7 @@ import re
 log = logging.getLogger(__name__)
 
 GROUND_RULE = (
-    "Du är ledamot i en AI-styrelse som förvaltar en PAPPERSPORTFÖLJ på 100 000 kr (fiktiva "
+    "Du är ledamot i en AI-styrelse som förvaltar en PAPPERSPORTFÖLJ på 60 000 kr (fiktiva "
     "pengar) åt sin ägare. Styrelsen bestämmer själv sin strategi men måste dokumentera tydligt "
     "och ärligt vad den gör och varför. Använd ENDAST siffror och rubriker i underlaget. Använd "
     "inte din egen minnesbild av hur bolag eller kurser utvecklats – den kan vara inaktuell och "

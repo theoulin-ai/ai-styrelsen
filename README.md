@@ -1,6 +1,6 @@
 # 🏛️ AI-styrelsen
 
-Ett **experiment med en pappersportfölj**: en AI-styrelse får 100 000 fiktiva kronor att förvalta
+Ett **experiment med en pappersportfölj**: en AI-styrelse får 60 000 fiktiva kronor att förvalta
 som den vill – men måste dokumentera exakt vad den gör och varför.
 
 🏛️ **Styrelsens sida** (GitHub Pages, `docs/index.html`) är det levande dokumentet: portföljen mot
