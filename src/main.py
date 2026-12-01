@@ -9,9 +9,10 @@ import json
 import logging
 import math
 import os
-from datetime import date as Date
+from datetime import date as Date, datetime, timezone
 from pathlib import Path
 
+import pandas as pd
 import yaml
 
 from . import board, data, document, report, screen, site
@@ -58,12 +59,25 @@ def main() -> None:
              + [o["ticker"] for o in pf.pending_orders] + [w["ticker"] for w in pf.watch])
     all_t = sorted(set(regions) | set(extra))
     md = data.synthetic(all_t, end=a.date) if a.offline else data.download(all_t)
+    if not a.offline:
+        # Körs mötet medan börserna är öppna (t.ex. manuellt på dagen) är dagens "kurs" inte en
+        # stängningskurs. Då används bara hela börsdagar – annars blandas halva dagar in.
+        now = datetime.now(timezone.utc)
+        if now.hour < 22 and str(md.last_date().date()) >= str(now.date()):
+            cut = md.close.index < pd.Timestamp(now.date())
+            md = data.MarketData(close=md.close[cut], volume=md.volume[cut])
+            log.info("Börserna är inte stängda än – använder stängningskurser t.o.m. %s", md.last_date().date())
     data_date = str(md.last_date().date())
 
     history = list(csv.DictReader(hist_p.open())) if hist_p.exists() else []
     if history and history[-1]["data_date"] >= data_date:
-        log.info("Ingen ny börsdata sedan %s – inget möte idag.", history[-1]["data_date"])
-        return
+        # Undantag: ett möte som hölls samma dag som sin börsdata (manuell körning på dagen,
+        # innan stängning) räknas inte som att den dagen är avklarad.
+        same_day = history[-1]["date"] == history[-1]["data_date"] == data_date and a.date > history[-1]["date"]
+        if not same_day:
+            log.info("Ingen ny börsdata sedan %s – inget möte idag.", history[-1]["data_date"])
+            return
+        log.info("Förra mötet hölls under börsdagen %s – nu finns stängningskurser, mötet hålls.", data_date)
 
     # ---------- 2. Genomför förra mötets beslut ----------
     fills = pf.fill_pending(md, cfg["rules"], cfg["costs"], data_date) if pf.pending_orders else []
@@ -75,12 +89,32 @@ def main() -> None:
                                    exclude=set(pf.positions) | {w["ticker"] for w in pf.watch})
     log.info("%d instrument granskade, %d kandidater", len(m), len(cands))
 
+    # Nyheter och bolagsdata för alla som styrelsen granskar (kandidater, bevakning, innehav)
+    review = list(dict.fromkeys(list(cands.index) + [w["ticker"] for w in pf.watch] + list(pf.positions)))
+    if a.offline:
+        extra_data = {t: {"nyheter": [], "bolagsdata": {"saknas": ["all bolagsdata (testläge utan internet)"]}}
+                      for t in review}
+    else:
+        from concurrent.futures import ThreadPoolExecutor
+
+        def fetch(t: str) -> tuple[str, dict]:
+            try:
+                fd = data.fundamentals(t, data_date)
+            except Exception as e:  # noqa: BLE001
+                log.warning("Bolagsdata för %s gick inte att hämta: %s", t, e)
+                fd = {"saknas": ["all bolagsdata (hämtningen misslyckades)"]}
+            return t, {"nyheter": data.headlines(t), "bolagsdata": fd}
+
+        with ThreadPoolExecutor(max_workers=4) as ex:
+            extra_data = dict(ex.map(fetch, review))
+        n_ok = sum(1 for v in extra_data.values() if "all bolagsdata" not in " ".join(v["bolagsdata"].get("saknas", [])))
+        log.info("Bolagsdata hämtad för %d av %d instrument", n_ok, len(review))
+
     def row(t: str, extra_fields: dict) -> dict:
         d = {"ticker": t, "region": regions.get(t, "?"), "valuta": currency_of(t), **extra_fields}
         for k in METRIC_KEYS:
             d[k] = r(m.loc[t, k]) if t in m.index else None
-        if not a.offline:
-            d["nyheter"] = data.headlines(t)
+        d.update(extra_data.get(t, {}))
         return d
 
     cand_table = [row(t, {"varför_vald": cands.loc[t, "why"]}) for t in cands.index]
@@ -201,7 +235,7 @@ def main() -> None:
     (base / "logs" / f"{a.date}.json").write_text(json.dumps(
         {"date": a.date, "data_date": data_date, "candidates": cand_table, "holdings": holdings,
          "market": market, "memory_before": memory, "minutes": minutes, "approved": approved,
-         "rejected": rejected, "fills": fills, "usage": llm.usage}, ensure_ascii=False, indent=2, default=str))
+         "rejected": rejected, "fills": fills, "usage": llm.usage, "calls": llm.calls}, ensure_ascii=False, indent=2, default=str))
 
     hold_rep = [{"ticker": t, "value_sek": pf.value_of(t, md), "weight": pf.value_of(t, md) / nav,
                  "pnl": pf.value_of(t, md) / p["cost_sek"] - 1} for t, p in pf.positions.items()]

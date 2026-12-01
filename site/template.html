@@ -232,7 +232,7 @@ const roEq=new ResizeObserver(drawEq);roEq.observe(eq);
 
 /* boardroom */
 const ROLES=[
- {k:'analyst',n:'Analytikern',c:'#cfdcd5',a:150,d:'Granskar varje kandidat och innehav: siffror och nyheter blir en signal.'},
+ {k:'analyst',n:'Analytikern',c:'#cfdcd5',a:150,d:'Granskar varje kandidat och innehav: kurs, bolagsdata, rapporter och nyheter blir en signal.'},
  {k:'sentiment',n:'Sentiment',c:'var(--sky)',a:90,d:'Läser av stämningen: nyheter, rädsloindex, räntor och olja.'},
  {k:'bull',n:'Bull',c:'var(--up)',a:330,d:'Argumenterar för köp och för att behålla.'},
  {k:'bear',n:'Bear',c:'var(--down)',a:210,d:'Angriper argumenten och prövar varje investeringstes.'},
@@ -298,7 +298,7 @@ $('cards').innerHTML=Hd.sort((a,b)=>b.v-a.v).map(h=>{const t=h.thesis||{},s=t.st
  <div class="bar" title="Vikt"><i style="width:${Math.min(100,h.w*100/(D.rules.max_position_weight||1)).toFixed(1)}%"></i></div>
  <div class="small mute">${pct(h.w,1).replace('+','')} av portföljen · tak ${pct(D.rules.max_position_weight,0).replace('+','')} · idag ${sg(h.d1)} · 1 mån ${sg(h.m1)}</div>
  ${sparkSvg(h.spark,(h.spark[h.spark.length-1]||0)>=(h.spark[0]||0))}
- <dl><dt>Varför vi äger den</dt><dd>${esc(t['tes']||'–')}</dd><dt>Säljs om</dt><dd>${esc(t['sälj_om']||'–')}</dd>
+ <dl><dt>Varför vi äger den</dt><dd>${esc(t['tes']||'–')}</dd><dt>Säljs om</dt><dd>${esc(t['sälj_om']||'–')}</dd>${t['nästa_rapport']?`<dt>Nästa rapport</dt><dd class="num">${esc(t['nästa_rapport'])}</dd>`:''}
  ${h.note?`<dt>Analytikern idag</dt><dd><span class="${(SIG[h.signal]||['mute'])[0]}">${esc((SIG[h.signal]||['',''])[1])}</span> ${esc(h.note)}</dd>`:''}</dl>
  <div class="small mute">Ägs sedan ${esc(t.sedan||'–')} · ${esc(RN[h.region]||h.region)}</div></article>`}).join('')||'';
 $('pending').innerHTML=D.pending.map(o=>`<li><b>${ACT[o.action]} ${esc(o.ticker)}</b> → målvikt <span class="num">${pct(o.target_weight,0).replace('+','')}</span><br><span class="mute">${esc(o.reason)}</span></li>`).join('')||'<li class="mute">Inget väntar.</li>';

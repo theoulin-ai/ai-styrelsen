@@ -17,16 +17,28 @@ log = logging.getLogger(__name__)
 GROUND_RULE = (
     "Du är ledamot i en AI-styrelse som förvaltar en PAPPERSPORTFÖLJ på 60 000 kr (fiktiva "
     "pengar) åt sin ägare. Styrelsen bestämmer själv sin strategi men måste dokumentera tydligt "
-    "och ärligt vad den gör och varför. Använd ENDAST siffror och rubriker i underlaget. Använd "
+    "och ärligt vad den gör och varför. Använd ENDAST siffror, bolagsdata och nyheter i underlaget. Använd "
     "inte din egen minnesbild av hur bolag eller kurser utvecklats – den kan vara inaktuell och "
     "är inte tillåten här. Hitta aldrig på siffror. Saknas data, säg det. "
-    "Skriv på svenska, kort och konkret. Nyckeltal i underlaget är decimaltal (0.05 = 5 %)."
+    "Skriv på svenska, kort och konkret. Nyckeltal i underlaget är decimaltal (0.05 = 5 %).\n"
+    "UNDERLAGET per instrument: kursdata (avkastning, trend, volatilitet, avstånd till årshögsta, "
+    "volym), 'bolagsdata' (typ, verksamhet, sektor, värdering som P/E, P/B och EV/EBITDA, tillväxt, "
+    "marginaler, avkastning på eget kapital, skuld/eget kapital, fritt kassaflöde, utdelning, "
+    "analytikernas riktkurs, de senaste rapporterna med vinst per aktie mot förväntan, senaste "
+    "kvartalet mot samma kvartal i fjol, nästa rapportdatum och börsdagar dit) samt 'nyheter' (datum, "
+    "rubrik, sammanfattning, källa). Gå igenom ALLT som finns innan du drar slutsatser – kurs, "
+    "bolagsdata, rapporter och nyheter. Står något under 'saknas' ska du säga det och väga in "
+    "osäkerheten. Bedöm själv om en nyhet faktiskt handlar om bolaget. Analytikernas riktkurs är "
+    "andras åsikt, inte ett faktum."
 )
 
 ROLES = {
     "analyst": (
-        "Du är aktieanalytiker. För VARJE instrument i underlaget: skriv 2–3 meningar om vad "
-        "siffrorna och rubrikerna visar, och ge en signal: positiv, neutral eller negativ. "
+        "Du är aktieanalytiker. För VARJE instrument i underlaget: skriv 3–5 meningar som täcker "
+        "(1) vad bolaget gör, (2) värdering mot tillväxt och lönsamhet, (3) senaste rapporten – slog "
+        "den förväntan, växer omsättning och resultat mot i fjol, (4) nästa rapport om den är nära, "
+        "(5) vad kursen och de relevanta nyheterna säger. Säg vad som saknas. Ge en signal: positiv, "
+        "neutral eller negativ. "
         'Svara ENDAST med JSON: {"TICKER": {"text": "...", "signal": "positiv|neutral|negativ"}, ...}'
     ),
     "sentiment": (
@@ -40,17 +52,20 @@ ROLES = {
     "bull": (
         "Du är styrelsens optimist (bull). Argumentera för de bästa köpen bland kandidaterna och "
         "bevakningslistan, och för vilka innehav som bör behållas eller ökas. Var specifik och "
-        "hänvisa till siffrorna. Ta hänsyn till styrelsens placeringspolicy. Max 220 ord."
+        "hänvisa till både kursdata och bolagsdata (värdering, tillväxt, rapporter). Ta hänsyn till "
+        "styrelsens placeringspolicy. Max 300 ord."
     ),
     "bear": (
         "Du är styrelsens skeptiker (bear). Angrip bull-argumenten: vad kan gå fel, vilka siffror "
         "talar emot? Granska varje innehav: håller investeringstesen fortfarande, har något "
-        "säljkriterium uppfyllts? Var specifik. Max 220 ord."
+        "säljkriterium uppfyllts? Pröva värderingen, skuldsättningen och rapporttrenden, och varna "
+        "om en rapport kommer inom några dagar (då är kursen ett lotteri). Var specifik. Max 300 ord."
     ),
     "risk": (
         "Du är riskansvarig. Granska bull och bear mot policyn och portföljen: koncentration, "
         "korrelation (för mycket av samma sektor/marknad/valuta), volatilitet, kontantnivå och "
-        "kostnader (varje affär kostar courtage, utländska även valutaväxling). Säg tydligt vad du "
+        "kostnader (varje affär kostar courtage, utländska även valutaväxling), skuldsättning och "
+        "rapporter inom kort. Säg tydligt vad du "
         "INTE godkänner och varför. Max 160 ord."
     ),
     "chair": (
@@ -58,15 +73,17 @@ ROLES = {
         "när argumenten är tydligt starka – att avvakta är också ett beslut. Du får bara handla "
         "instrument som finns bland kandidater, bevakningslista eller innehav i underlaget. "
         "Du ansvarar för dokumentationen: ägaren ska kunna förstå EXAKT vad styrelsen gör.\n"
+        "- En tes ska bygga på bolagsdata och rapporter när de finns, inte bara på kursrörelser. "
+        "Följ upp nästa rapportdatum för varje innehav.\n"
         "- target_weight = önskad andel av hela portföljen efter affären (0 = sälj allt).\n"
         "- theses: för VARJE innehav och varje nytt köp: varför vi äger det, konkreta "
-        "säljkriterier, och status (intakt|försvagad|bruten).\n"
+        "säljkriterier, status (intakt|försvagad|bruten) och nästa rapportdatum om det finns.\n"
         "- policy: skriv bara ny text om policyn ska ändras (eller om ingen finns), annars null.\n"
         "Svara ENDAST med JSON:\n"
         '{"decisions": [{"ticker": "...", "action": "buy|sell", "target_weight": 0.10, '
         '"reason": "1–2 meningar"}], '
         '"summary": "3–5 meningar: läget och varför ni gjorde/inte gjorde något", '
-        '"theses": {"TICKER": {"tes": "...", "sälj_om": "...", "status": "intakt"}}, '
+        '"theses": {"TICKER": {"tes": "...", "sälj_om": "...", "status": "intakt", "nästa_rapport": "ÅÅÅÅ-MM-DD eller null"}}, '
         '"watch": [{"ticker": "...", "varför": "..."}], '
         '"policy": null, "policy_motivering": null, '
         '"lesson": "en lärdom från dagens möte eller null", '
@@ -90,6 +107,7 @@ class LLM:
         self.fake = fake
         self.prices = prices
         self.usage: dict[str, dict[str, int]] = {}
+        self.calls: list[dict] = []   # per anrop: roll, stoppskäl, längd – för felsökning i loggen
         if not fake:
             import anthropic
 
@@ -99,14 +117,27 @@ class LLM:
         system = GROUND_RULE + "\n\n" + ROLES[role]
         if self.fake:
             return _fake_answer(role, user)
-        resp = self.client.messages.create(
-            model=model, max_tokens=max_tokens, system=system,
-            messages=[{"role": "user", "content": user}],
-        )
-        u = self.usage.setdefault(model, {"in": 0, "out": 0})
-        u["in"] += resp.usage.input_tokens
-        u["out"] += resp.usage.output_tokens
-        return "".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
+        text = ""
+        for attempt in range(2):
+            resp = self.client.messages.create(
+                model=model, max_tokens=max_tokens, system=system,
+                messages=[{"role": "user", "content": user}],
+            )
+            u = self.usage.setdefault(model, {"in": 0, "out": 0})
+            u["in"] += resp.usage.input_tokens
+            u["out"] += resp.usage.output_tokens
+            text = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
+            stop = getattr(resp, "stop_reason", None)
+            self.calls.append({"roll": role, "modell": model, "stopp": stop, "max_tokens": max_tokens,
+                               "ut_tokens": resp.usage.output_tokens, "tecken": len(text),
+                               "block": [getattr(b, "type", "?") for b in resp.content]})
+            if stop != "max_tokens":
+                return text
+            log.warning("%s avbröts vid max_tokens=%d (%d tecken text) – försöker igen med dubbelt utrymme",
+                        role, max_tokens, len(text))
+            max_tokens *= 2
+        log.error("%s blev avkortat även andra gången", role)
+        return text + "\n\n[OBS: svaret blev avkortat – läs med försiktighet.]"
 
     def cost_usd(self) -> float:
         total = 0.0
@@ -136,7 +167,7 @@ def run_board(llm: LLM, models: dict, cand_table: list[dict], holdings: list[dic
     bs = models.get("analyst_batch_size", 5)
     for i in range(0, len(items), bs):
         batch = items[i : i + bs]
-        txt = llm.ask(models["analyst"], "analyst", json.dumps(batch, ensure_ascii=False), 3500)
+        txt = llm.ask(models["analyst"], "analyst", json.dumps(batch, ensure_ascii=False), 8000)
         try:
             briefs.update(parse_json(txt))
         except Exception as e:  # noqa: BLE001
@@ -153,7 +184,7 @@ def run_board(llm: LLM, models: dict, cand_table: list[dict], holdings: list[dic
     }
 
     # 2) Sentiment
-    s_txt = llm.ask(models["board"], "sentiment", json.dumps(base, ensure_ascii=False), 2500)
+    s_txt = llm.ask(models["board"], "sentiment", json.dumps(base, ensure_ascii=False), 6000)
     try:
         minutes["sentiment"] = parse_json(s_txt)
     except Exception:  # noqa: BLE001
@@ -162,15 +193,15 @@ def run_board(llm: LLM, models: dict, cand_table: list[dict], holdings: list[dic
     ctx = json.dumps(base, ensure_ascii=False)
 
     # 3) Bull, bear, risk
-    minutes["bull"] = llm.ask(models["board"], "bull", ctx, 1600)
-    minutes["bear"] = llm.ask(models["board"], "bear", ctx + "\n\nBULL SA:\n" + minutes["bull"], 1600)
+    minutes["bull"] = llm.ask(models["board"], "bull", ctx, 6000)
+    minutes["bear"] = llm.ask(models["board"], "bear", ctx + "\n\nBULL SA:\n" + minutes["bull"], 6000)
     debate = "\n\nBULL:\n" + minutes["bull"] + "\n\nBEAR:\n" + minutes["bear"]
-    minutes["risk"] = llm.ask(models["board"], "risk", ctx + debate, 1300)
+    minutes["risk"] = llm.ask(models["board"], "risk", ctx + debate, 5000)
 
     # 4) Ordförande
     first = FIRST_MEETING if not memory.get("placeringspolicy") else ""
     chair_txt = llm.ask(models["chair"], "chair",
-                        ctx + debate + "\n\nRISK:\n" + minutes["risk"] + first, 5000)
+                        ctx + debate + "\n\nRISK:\n" + minutes["risk"] + first, 16000)
     try:
         minutes["chair"] = parse_json(chair_txt)
     except Exception as e:  # noqa: BLE001
