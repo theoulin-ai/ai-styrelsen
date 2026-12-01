@@ -1,0 +1,58 @@
+# ============================================================
+#  AI-styrelsen – inställningar
+#  Ändra här, inte i koden.
+# ============================================================
+
+notify: changes                   # changes = notis bara när något händer i portföljen · daily = varje möte
+
+portfolio:
+  start_capital_sek: 100000      # fiktiva pengar
+  base_currency: SEK
+
+# Styrelsen bestämmer själv sin strategi och skriver sin egen placeringspolicy.
+# Koden spärrar bara det omöjliga: lån (belåning), blankning, påhittade instrument
+# och instrument styrelsen inte har data på. Gränserna nedan är ägarens (dina) ramar –
+# höj max_position_weight till 1.0 om styrelsen ska få satsa allt på ett kort.
+rules:
+  max_position_weight: 0.25       # max 25 % av portföljen i ett innehav
+  min_cash_weight: 0.0            # styrelsen väljer själv kontantnivå
+  max_orders_per_day: 5           # max antal köp/sälj-beslut per möte
+  max_positions: 20
+  min_trade_sek: 1000             # ignorera pyttesmå justeringar
+
+costs:                            # antagna kostnader per affär (andel av affärsvärdet)
+  commission: 0.0010              # courtage 0,10 %
+  fx_fee: 0.0025                  # valutaväxling 0,25 % på icke-SEK
+
+screening:
+  candidates: 18                  # hur många kandidater styrelsen får granska per dag
+  min_history_days: 220
+  min_swedish: 3                  # se till att Stockholm alltid är representerat
+
+benchmarks:                       # styrelsen tävlar mot den första
+  - {ticker: ACWI, name: "MSCI ACWI (global)", currency: USD}
+  - {ticker: "^OMX", name: "OMXS30", currency: SEK}
+  - {ticker: "^GSPC", name: "S&P 500", currency: USD}
+
+market_overview:                  # visas för styrelsen som sammanhang, handlas inte
+  "^OMX": OMXS30
+  "^GSPC": "S&P 500"
+  "^IXIC": Nasdaq Composite
+  "^VIX": "VIX (rädsloindex)"
+  "^TNX": "US 10-årsränta"
+  "USDSEK=X": USD/SEK
+  "CL=F": "Olja WTI (terminskontrakt)"
+  "BZ=F": "Olja Brent (terminskontrakt)"
+  "NG=F": "Naturgas (terminskontrakt)"
+  "GC=F": "Guld (terminskontrakt)"
+
+models:
+  analyst: claude-haiku-5-5       # billig, granskar varje kandidat
+  board: claude-sonnet-5-5        # sentiment, bull, bear, risk
+  chair: claude-sonnet-5-5        # byt till claude-opus-5-5 för en "tyngre" ordförande
+  analyst_batch_size: 5
+
+prices_usd_per_mtok:              # för kostnadsloggen – kolla platform.claude.com/docs/en/about-claude/pricing
+  claude-haiku-5-5: {in: 0.10, out: 0.50}
+  claude-sonnet-5-5: {in: 2.0, out: 10.0}
+  claude-opus-5-5: {in: 4.0, out: 20.0}

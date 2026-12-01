@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI-styrelsen</title>
+<meta name="theme-color" content="#0c1512">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Styrelsen"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a trading terminal crossed with a board's minute book – exact, calm, alive.
+   IDEA: the boardroom on the trading floor; every number has a minute behind it.
+   PICTURE: the boardroom table with six seats, the speaker lit, beside the equity curve.
+   COLOUR and TYPE: evergreen night ground, mint for growth, coral for loss; Sora + Inter, mono numerals.
+   LAYOUT: ticker strip, finding + figures + curve + boardroom, then holdings, decisions, radar, policy, minutes. */
+:root{color-scheme:dark;--bg:#0c1512;--bg2:#111d19;--panel:#15231f;--line:#24382f;--ink:#e8f1ec;--mute:#93aa9f;--dim:#5f766c;
+--up:#45d99c;--down:#ff7b67;--sand:#d9bf7f;--sky:#6fc6ea;--gold:#e9c96b;--r:14px;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;font-weight:600;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,4.4vw,48px);line-height:1.05}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin-bottom:6px}
+h3{font-size:17px}
+p{margin:.4em 0}
+a{color:var(--sky)}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);max-width:70ch}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.up{color:var(--up)}.down{color:var(--down)}.mute{color:var(--mute)}.small{font-size:13px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+/* ticker strip */
+.top{background:var(--bg2);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;padding-top:env(safe-area-inset-top)}
+.tick{display:flex;gap:22px;overflow-x:auto;padding:9px max(5vw,16px);font-size:13px;scrollbar-width:none}
+.tick::-webkit-scrollbar{display:none}
+.tick span{flex:none;white-space:nowrap}.tick b{font-weight:500;color:var(--mute);margin-right:6px}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:0 max(5vw,16px) 8px;scrollbar-width:none}
+.nav a{flex:none;color:var(--mute);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px;min-height:36px}
+.nav a:hover,.nav a:focus-visible{background:var(--panel);color:var(--ink);outline:none}
+/* hero */
+.status{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--mute);font-size:14px;margin:10px 0 18px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--up);margin-right:6px;box-shadow:0 0 0 3px #45d99c33}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;margin-top:18px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi .l{font-size:13px;color:var(--mute)}.kpi .v{font-family:var(--mono);font-size:clamp(18px,2.2vw,24px);margin-top:2px;white-space:nowrap}
+.kpi .s{font-size:13px;font-family:var(--mono)}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.empty{display:grid;place-items:center;text-align:center;color:var(--mute);height:100%;padding:20px}
+/* boardroom */
+.room{display:flex;flex-direction:column}
+.room svg{width:100%;height:auto;display:block}
+.seat{cursor:pointer}.seat .halo{opacity:0;transition:opacity .3s}
+.seat.on .halo{opacity:1;animation:pulse 1.8s ease-in-out infinite}
+.seat:focus-visible{outline:none}.seat:focus-visible .ring{stroke-width:4}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.18);opacity:.35}}
+.halo{transform-box:fill-box;transform-origin:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{font:inherit;font-size:14px;color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 12px;min-height:40px;cursor:pointer}
+.chip[aria-pressed=true]{color:var(--bg);background:var(--ink);border-color:var(--ink)}
+.chip:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.speech{border-left:3px solid var(--c,var(--ink));padding:4px 0 4px 14px;white-space:pre-wrap;max-height:260px;overflow:auto;color:#d3e0d9;font-size:15px}
+.speech h3{white-space:normal;margin-bottom:2px}
+/* holdings */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:8px}
+.card .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.card .tk{font-family:Sora,sans-serif;font-weight:600;font-size:19px}
+.pill{font-size:13px;border-radius:999px;padding:2px 10px;border:1px solid currentColor;white-space:nowrap}
+.bar{height:6px;background:var(--line);border-radius:4px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--up)}
+.spark{width:100%;height:44px;display:block}
+dl{margin:0;display:grid;gap:4px}dt{font-size:13px;color:var(--mute)}dd{margin:0 0 6px}
+.alloc{display:flex;height:14px;border-radius:7px;overflow:hidden;margin-top:14px;background:var(--line)}
+.alloc i{display:block;height:100%}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+ul.clean{list-style:none;margin:0;padding:0}ul.clean li{padding:10px 0;border-bottom:1px solid var(--line)}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:500;color:var(--mute);font-size:13px;border-bottom:1px solid var(--line);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--line);padding:9px 10px 9px 0;vertical-align:top}
+td.n,th.n{text-align:right}
+pre,.scroll{overflow-x:auto}
+.mins{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.mins .chip{flex:none;scroll-snap-align:start}
+.minute{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:12px}
+.minute .panel{white-space:pre-wrap}
+.policy{font-size:17px;white-space:pre-wrap;max-width:75ch}
+.info{min-height:24px;font-size:14px;color:var(--mute);margin-top:6px}
+footer{color:var(--dim);font-size:13px}
+.sample{font-size:13px;color:var(--sand)}
+html{scroll-padding-top:96px}
+@media(max-width:900px){.hero,.two,.minute{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.fig{min-height:240px}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}
+.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);white-space:normal}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.seat.on .halo{animation:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <div class="tick" id="tick" aria-label="Marknaden"></div>
+  <nav class="nav" aria-label="Avsnitt">
+    <a href="#laget">Läget</a><a href="#styrelserummet">Styrelserummet</a><a href="#innehav">Innehav</a>
+    <a href="#beslut">Beslut</a><a href="#radar">Radar</a><a href="#policy">Policy</a><a href="#fragor">Frågor</a><a href="#protokoll">Protokoll</a>
+  </nav>
+</header>
+
+<main>
+<section class="band" id="laget"><div class="wrap">
+  <!--__SAMPLE__-->
+  <h1 id="finding">AI-styrelsen</h1>
+  <div class="status" id="status"></div>
+  <div class="hero">
+    <div>
+      <div class="kpis" id="kpis"></div>
+      <div class="panel"><div class="fig" id="eq"></div><div class="legend" id="eqleg"></div></div>
+    </div>
+    <div class="panel room" id="styrelserummet">
+      <h2>Styrelserummet</h2>
+      <p class="mute small" id="roomsub">Klicka på en ledamot för att se vad den sa vid senaste mötet.</p>
+      <svg id="board" viewBox="0 0 600 430" role="img" aria-label="Styrelsebordet med sex ledamöter"></svg>
+      <div class="chips" id="rolechips" role="group" aria-label="Välj ledamot"></div>
+      <div class="speech" id="speech"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="innehav" style="background:var(--bg2)"><div class="wrap">
+  <h2 id="hold-title">Innehav</h2>
+  <p class="lead" id="hold-lead"></p>
+  <div class="alloc" id="alloc" aria-label="Fördelning"></div>
+  <div class="legend" id="allocleg"></div>
+  <div class="grid" id="cards"></div>
+  <div class="two" style="margin-top:28px">
+    <div><h3>Beslutat, väntar på att genomföras</h3><ul class="clean" id="pending"></ul></div>
+    <div><h3>Bevakningslista</h3><ul class="clean" id="watch"></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="beslut"><div class="wrap">
+  <h2>Beslutslogg</h2>
+  <p class="lead" id="next"></p>
+  <div class="scroll"><table class="stack" id="dlog"><thead><tr><th>Datum</th><th>Beslut</th><th class="n">Målvikt</th><th>Motivering</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+  <h3 style="margin-top:28px">Genomförda affärer</h3>
+  <div class="scroll"><table class="stack" id="trades"><thead><tr><th>Datum</th><th>Affär</th><th class="n">Kurs</th><th class="n">Belopp</th><th class="n">Avgift</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" id="radar" style="background:var(--bg2)"><div class="wrap">
+  <h2 id="radar-title">Radarn</h2>
+  <p class="lead">Hela universumet efter 12 månaders avkastning (vågrätt) och volatilitet (lodrätt). Ringar = dagens kandidater, fyllda = innehav. Tryck på en punkt.</p>
+  <div class="panel"><div class="fig" id="scatter" style="min-height:380px"></div><div class="info" id="pinfo"></div>
+  <div class="legend"><span><i style="background:var(--sky)"></i>Stockholm</span><span><i style="background:var(--mute)"></i>USA</span><span><i style="background:var(--sand)"></i>ETF, energi, råvaror</span></div></div>
+  <h3 style="margin-top:28px">Dagens kandidater</h3>
+  <div class="scroll"><table class="stack" id="cands"><thead><tr><th>Ticker</th><th>Varför vald</th><th class="n">1 dag</th><th class="n">1 mån</th><th class="n">12 mån</th><th class="n">vs 200d</th><th>Analytikern</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" id="policy"><div class="wrap two">
+  <div><h2>Placeringspolicy</h2><p class="mute small" id="pol-meta"></p><div class="policy" id="pol"></div>
+    <h3 style="margin-top:22px">Ägarens ramar</h3><p class="mute" id="rules"></p></div>
+  <div><h2>Lärdomar</h2><ul class="clean" id="lessons"></ul></div>
+</div></section>
+
+<section class="band" id="fragor"><div class="wrap">
+  <h2>Frågor till styrelsen</h2>
+  <p class="lead" id="qa-lead"></p>
+  <div id="qa"></div>
+</div></section>
+
+<section class="band" id="protokoll" style="background:var(--bg2)"><div class="wrap">
+  <h2>Mötesprotokoll</h2>
+  <p class="lead">Varje möte i sin helhet: ordförandens beslut och hela diskussionen.</p>
+  <div class="mins" id="mins" role="group" aria-label="Välj möte"></div>
+  <div id="minute"></div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap" id="foot"></div></footer>
+
+<script>
+{
+const D=/*__DATA__*/null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kr=x=>x==null?'–':Math.round(x).toLocaleString('sv-SE')+' kr';
+const pct=(x,d=1)=>x==null||!isFinite(x)?'–':(x>0?'+':x<0?'−':'')+Math.abs(x*100).toFixed(d).replace('.',',')+' %';
+const cls=x=>x>0?'up':x<0?'down':'';
+const sg=x=>`<span class="num ${cls(x)}">${pct(x)}</span>`;
+const REG={SE:'var(--sky)',US:'var(--mute)',ETF:'var(--sand)'};
+const ACT={buy:'Köp',sell:'Sälj',hold:'Avvakta','spärrad':'Spärrat'};
+const SIG={positiv:['up','Positiv'],neutral:['mute','Neutral'],negativ:['down','Negativ']};
+const ST={intakt:'var(--up)','försvagad':'var(--sand)',bruten:'var(--down)'};
+const M=D.meta,K=D.kpi,H=D.history,last=D.meetings[D.meetings.length-1]||{};
+
+/* ticker + status */
+$('tick').innerHTML=D.market.map(m=>`<span><b>${esc(m.name)}</b><span class="num">${esc(m.senast)}</span> ${sg(m['1d'])}</span>`).join('');
+const total=K.nav/M.start-1, bs=D.bench_since[0], vs=bs==null?null:total-bs;
+$('status').innerHTML=`<span><span class="dot"></span>Möte ${M.meeting} · ${esc(M.date)}</span><span>Börsdata t.o.m. ${esc(M.data_date)}</span><span>Nästa möte: nästa vardagsmorgon kl. 06</span><span>Startade ${esc(M.start_date)}</span>`;
+$('finding').textContent=H.length<2?`Styrelsen har fått ${kr(M.start)} att förvalta`:
+  vs==null?`Portföljen är värd ${kr(K.nav)}`:`Styrelsen ligger ${pct(Math.abs(vs))} ${vs>=0?'före':'efter'} ${D.bench[0].name}`;
+const day=K.prev?K.nav/K.prev-1:null;
+const kp=[['Portföljvärde',kr(K.nav),day==null?'':sg(day)+' idag'],['Sedan start',pct(total),kr(K.nav-M.start)],
+ ['Mot '+D.bench[0].name.replace(/ \(.*/,''),vs==null?'–':pct(vs),'efter alla avgifter'],
+ ['Kontanter',kr(K.cash),pct(K.cash/K.nav,0).replace('+','')+' av portföljen'],
+ ['Affärer',String(K.trades),'avgifter '+kr(K.fees)],['AI-kostnad',(K.ai_cost||0).toFixed(2)+' USD',M.meeting+' möten']];
+$('kpis').innerHTML=kp.map(([l,v,s])=>`<div class="kpi"><div class="l">${esc(l)}</div><div class="v ${l==='Sedan start'?cls(total):l.startsWith('Mot')?cls(vs):''}">${esc(v)}</div><div class="s mute">${s}</div></div>`).join('');
+
+/* equity curve */
+const COLS=['var(--up)','#8a9a93','var(--sand)','var(--sky)'];
+const series=[{n:'Styrelsen',c:COLS[0],w:3,v:H.map(h=>h.nav/M.start*100)}].concat(D.bench.map((b,i)=>{const b0=H[0]?.b[b.t];return{n:b.name,c:COLS[i+1],w:1.5,v:H.map(h=>b0&&h.b[b.t]?h.b[b.t]/b0*100:null)}}));
+$('eqleg').innerHTML=series.map(s=>`<span><i style="background:${s.c}"></i>${esc(s.n)}</span>`).join('');
+const eq=$('eq');
+const drawEq=()=>{
+  if(H.length<2){eq.innerHTML='<div class="empty">Grafen ritas efter andra mötet – då finns det något att jämföra.</div>';return}
+  const W=eq.clientWidth,Ht=eq.clientHeight,pl=W<520?8:44,pr=12,pt=12,pb=26;
+  const all=series.flatMap(s=>s.v).filter(v=>v!=null);let lo=Math.min(...all,100),hi=Math.max(...all,100);const pad=(hi-lo)*.12||1;lo-=pad;hi+=pad;
+  const x=i=>pl+(W-pl-pr)*i/(H.length-1),y=v=>pt+(Ht-pt-pb)*(1-(v-lo)/(hi-lo));
+  let g='';const step=(hi-lo)/4;
+  for(let k=0;k<=4;k++){const v=lo+step*k;g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/>`;if(W>=520)g+=`<text x="${pl-8}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--dim)">${v.toFixed(1)}</text>`}
+  g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(100)}" y2="${y(100)}" stroke="var(--dim)" stroke-dasharray="3 4"/>`;
+  for(const s of [...series].reverse()){let d='',on=false;s.v.forEach((v,i)=>{if(v==null){on=false;return}d+=(on?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1);on=true});g+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="${s.w}" stroke-linejoin="round" stroke-linecap="round"/>`}
+  const lv=series[0].v[H.length-1];g+=`<circle cx="${x(H.length-1)}" cy="${y(lv)}" r="4.5" fill="var(--up)"/>`;
+  g+=`<text x="${pl}" y="${Ht-6}" font-size="11" fill="var(--dim)">${esc(H[0].d)}</text><text x="${W-pr}" y="${Ht-6}" font-size="11" fill="var(--dim)" text-anchor="end">${esc(H[H.length-1].d)}</text>`;
+  eq.innerHTML=`<svg viewBox="0 0 ${W} ${Ht}" aria-label="Portföljens utveckling mot index, start = 100">${g}</svg>`};
+const roEq=new ResizeObserver(drawEq);roEq.observe(eq);
+
+/* boardroom */
+const ROLES=[
+ {k:'analyst',n:'Analytikern',c:'#cfdcd5',a:150,d:'Granskar varje kandidat och innehav: siffror och nyheter blir en signal.'},
+ {k:'sentiment',n:'Sentiment',c:'var(--sky)',a:90,d:'Läser av stämningen: nyheter, rädsloindex, räntor och olja.'},
+ {k:'bull',n:'Bull',c:'var(--up)',a:330,d:'Argumenterar för köp och för att behålla.'},
+ {k:'bear',n:'Bear',c:'var(--down)',a:210,d:'Angriper argumenten och prövar varje investeringstes.'},
+ {k:'risk',n:'Riskansvarig',c:'var(--sand)',a:30,d:'Vaktar koncentration, korrelation, valuta och kostnader.'},
+ {k:'chair',n:'Ordföranden',c:'var(--gold)',a:270,d:'Fattar beslut och skriver dokumentationen.'}];
+const GLY={analyst:'<circle cx="-3" cy="-3" r="7" fill="none" stroke-width="2.6"/><path d="M2 2 L10 10" stroke-width="3" stroke-linecap="round"/>',
+ sentiment:'<path d="M-12 3 Q-6 -9 0 1 T12 -1" fill="none" stroke-width="2.6" stroke-linecap="round"/>',
+ bull:'<path d="M-12 -8 Q-12 3 -4 3 M12 -8 Q12 3 4 3" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle cx="0" cy="5" r="5" fill="none" stroke-width="2.4"/>',
+ bear:'<circle cx="-7" cy="-7" r="3.5" fill="none" stroke-width="2.4"/><circle cx="7" cy="-7" r="3.5" fill="none" stroke-width="2.4"/><circle cx="0" cy="2" r="8" fill="none" stroke-width="2.6"/>',
+ risk:'<path d="M0 -12 L10 -7 V1 Q10 9 0 12 Q-10 9 -10 1 V-7 Z" fill="none" stroke-width="2.6" stroke-linejoin="round"/>',
+ chair:'<path d="M-11 7 V-5 L-5 1 L0 -9 L5 1 L11 -5 V7 Z" fill="none" stroke-width="2.6" stroke-linejoin="round"/>'};
+const cx=300,cy=215;
+let svg=`<defs><radialGradient id="tg" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#1f3a31"/><stop offset="1" stop-color="#132520"/></radialGradient>
+<filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+<ellipse cx="${cx}" cy="${cy+14}" rx="186" ry="100" fill="#000" opacity=".35"/>
+<ellipse cx="${cx}" cy="${cy}" rx="180" ry="94" fill="url(#tg)" stroke="#2f4c41" stroke-width="2"/>
+<ellipse cx="${cx}" cy="${cy-3}" rx="164" ry="80" fill="none" stroke="#ffffff10"/>
+<text x="${cx}" y="${cy-8}" text-anchor="middle" font-family="Sora,Inter,sans-serif" font-size="16" fill="var(--mute)">Möte ${M.meeting}</text>
+<text x="${cx}" y="${cy+20}" text-anchor="middle" font-family="JetBrains Mono,ui-monospace,monospace" font-size="24" fill="var(--ink)">${esc(kr(K.nav))}</text>`;
+for(const r of ROLES){const t=r.a*Math.PI/180,x=cx+235*Math.cos(t),y=cy+150*Math.sin(t),bx=cx+262*Math.cos(t),by=cy+172*Math.sin(t);
+ svg+=`<g class="seat" data-k="${r.k}" tabindex="0" role="button" aria-label="${r.n}">
+ <ellipse cx="${x}" cy="${y+30}" rx="30" ry="8" fill="#000" opacity=".35"/>
+ <rect x="${bx-24}" y="${by-28}" width="48" height="52" rx="12" fill="#1b342d" stroke="#335247"/>
+ <circle class="halo" cx="${x}" cy="${y}" r="34" fill="${r.c}" opacity="0" filter="url(#gl)"/>
+ <circle class="ring" cx="${x}" cy="${y}" r="27" fill="#0f1c18" stroke="${r.c}" stroke-width="2.2"/>
+ <g transform="translate(${x} ${y})" stroke="${r.c}" fill="${r.c}">${GLY[r.k]}</g>
+ <text x="${x}" y="${y+48}" text-anchor="middle" font-size="16" fill="var(--ink)" font-family="Inter,sans-serif">${r.n}</text></g>`}
+$('board').innerHTML=svg;
+$('rolechips').innerHTML=ROLES.map(r=>`<button class="chip" data-k="${r.k}" aria-pressed="false">${r.n}</button>`).join('');
+const said=k=>{const m=last;if(!m.date)return'Styrelsen har inte haft sitt första möte ännu.';
+ if(k==='analyst'){const c=m.analyst?.counts||{};return`${c.positiv||0} positiva, ${c.neutral||0} neutrala och ${c.negativ||0} negativa signaler.\n\n`+(m.analyst?.notes||[]).slice(0,6).map(([t,s,x])=>`${t} (${s}): ${x}`).join('\n')}
+ if(k==='sentiment')return`Läge: ${m.sentiment?.['läge']||'–'}\n\n${m.sentiment?.marknad||''}`;
+ if(k==='chair'){const a=(m.approved||[]).map(d=>`→ ${ACT[d.action]} ${d.ticker}, målvikt ${pct(d.target_weight,0).replace('+','')}: ${d.reason||''}`).join('\n');return`${m.chair?.summary||''}\n\n${a||'→ Inga affärer – styrelsen avvaktar.'}`}
+ return m[k]||''};
+let cur=0,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches,timer;
+const pick=i=>{cur=i;const r=ROLES[i];
+ document.querySelectorAll('.seat').forEach(g=>g.classList.toggle('on',g.dataset.k===r.k));
+ document.querySelectorAll('#rolechips .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===r.k));
+ const sp=$('speech');sp.style.setProperty('--c',r.c);sp.innerHTML=`<h3>${r.n}</h3><div class="mute small" style="white-space:normal">${r.d}</div><p>${esc(said(r.k))}</p>`};
+const order=['analyst','sentiment','bull','bear','risk','chair'].map(k=>ROLES.findIndex(r=>r.k===k));
+let oi=5;pick(order[oi]);
+if(auto)timer=setInterval(()=>{oi=(oi+1)%6;pick(order[oi])},7000);
+const choose=k=>{clearInterval(timer);pick(ROLES.findIndex(r=>r.k===k))};
+$('board').addEventListener('click',e=>{const g=e.target.closest('.seat');if(g)choose(g.dataset.k)});
+$('board').addEventListener('keydown',e=>{const g=e.target.closest('.seat');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();choose(g.dataset.k)}});
+$('rolechips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)choose(b.dataset.k)});
+$('roomsub').textContent=last.date?`Senaste mötet ${last.date}. Ledamöterna talar i tur och ordning – tryck på någon för att läsa.`:'Väntar på första mötet.';
+
+/* holdings */
+const Hd=D.holdings;
+$('hold-title').textContent=Hd.length?`${Hd.length} innehav · ${pct(K.cash/K.nav,0).replace('+','')} kontanter`:'Inga innehav ännu';
+$('hold-lead').textContent=Hd.length?'Varje innehav har en investeringstes och säljkriterier som styrelsen själv har skrivit – och prövar vid varje möte.':'Allt ligger i kontanter. Köp som styrelsen beslutar genomförs till nästa stängningskurs.';
+const reg={};Hd.forEach(h=>reg[h.region]=(reg[h.region]||0)+h.w);reg.Kontanter=K.cash/K.nav;
+const RN={SE:'Stockholm',US:'USA',ETF:'ETF/energi',Kontanter:'Kontanter'},RC={...REG,Kontanter:'#2c4a3f'};
+$('alloc').innerHTML=Object.entries(reg).map(([k,v])=>`<i style="width:${(v*100).toFixed(2)}%;background:${RC[k]||'#556'}" title="${RN[k]||k}"></i>`).join('');
+$('allocleg').innerHTML=Object.entries(reg).map(([k,v])=>`<span><i style="background:${RC[k]||'#556'}"></i>${RN[k]||esc(k)} ${pct(v,0).replace('+','')}</span>`).join('');
+const sparkSvg=(v,up)=>{const p=v.filter(x=>x!=null);if(p.length<2)return'';const lo=Math.min(...p),hi=Math.max(...p),r=hi-lo||1;
+ const d=p.map((x,i)=>`${(i/(p.length-1)*100).toFixed(2)},${(40-(x-lo)/r*36).toFixed(2)}`).join(' ');
+ return`<svg class="spark" viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true"><polyline points="${d}" fill="none" stroke="${up?'var(--up)':'var(--down)'}" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`};
+$('cards').innerHTML=Hd.sort((a,b)=>b.v-a.v).map(h=>{const t=h.thesis||{},s=t.status||'–';return`<article class="card">
+ <div class="hd"><span class="tk">${esc(h.t)}</span><span class="pill" style="color:${ST[s]||'var(--mute)'}">${esc(s)}</span></div>
+ <div class="hd"><span class="num">${kr(h.v)}</span><span>${sg(h.pnl)} <span class="mute small">sedan köp</span></span></div>
+ <div class="bar" title="Vikt"><i style="width:${Math.min(100,h.w*100/(D.rules.max_position_weight||1)).toFixed(1)}%"></i></div>
+ <div class="small mute">${pct(h.w,1).replace('+','')} av portföljen · tak ${pct(D.rules.max_position_weight,0).replace('+','')} · idag ${sg(h.d1)} · 1 mån ${sg(h.m1)}</div>
+ ${sparkSvg(h.spark,(h.spark[h.spark.length-1]||0)>=(h.spark[0]||0))}
+ <dl><dt>Varför vi äger den</dt><dd>${esc(t['tes']||'–')}</dd><dt>Säljs om</dt><dd>${esc(t['sälj_om']||'–')}</dd>
+ ${h.note?`<dt>Analytikern idag</dt><dd><span class="${(SIG[h.signal]||['mute'])[0]}">${esc((SIG[h.signal]||['',''])[1])}</span> ${esc(h.note)}</dd>`:''}</dl>
+ <div class="small mute">Ägs sedan ${esc(t.sedan||'–')} · ${esc(RN[h.region]||h.region)}</div></article>`}).join('')||'';
+$('pending').innerHTML=D.pending.map(o=>`<li><b>${ACT[o.action]} ${esc(o.ticker)}</b> → målvikt <span class="num">${pct(o.target_weight,0).replace('+','')}</span><br><span class="mute">${esc(o.reason)}</span></li>`).join('')||'<li class="mute">Inget väntar.</li>';
+$('watch').innerHTML=D.watch.map(w=>`<li><b>${esc(w.ticker)}</b> <span class="mute small">sedan ${esc(w.sedan)}</span><br>${esc(w['varför'])}</li>`).join('')||'<li class="mute">Tom.</li>';
+
+/* decisions + trades */
+$('next').textContent=D.next?'Att följa upp vid nästa möte: '+D.next:'Varje beslut med motivering och vad som hände med det.';
+const cap=(id,n)=>{const tb=$(id).tBodies[0],rows=[...tb.rows];if(rows.length<=n)return;rows.slice(n).forEach(r=>r.hidden=true);
+ const b=document.createElement('button');b.className='chip';b.style.marginTop='12px';b.textContent=`Visa alla ${rows.length}`;
+ b.onclick=()=>{rows.forEach(r=>r.hidden=false);b.remove()};$(id).parentElement.after(b)};
+$('dlog').tBodies[0].innerHTML=[...D.decisions].reverse().map(e=>`<tr><td class="num">${esc(e.date)}</td><td><b>${esc(ACT[e.action]||e.action)} ${esc(e.ticker||'')}</b></td><td class="n num">${e.target_weight==null?'':pct(e.target_weight,0).replace('+','')}</td><td>${esc(e.reason)}</td><td class="mute">${esc(e.status)}</td></tr>`).join('')||'<tr><td colspan="5" class="mute">Inga beslut ännu.</td></tr>';
+cap('dlog',12);
+$('trades').tBodies[0].innerHTML=[...D.trades].reverse().map(t=>`<tr><td class="num">${esc(t.date)}</td><td><b class="${t.side==='buy'?'up':'down'}">${ACT[t.side]}</b> ${esc(t.ticker)}</td><td class="n num">${esc(t.price)} ${esc(t.currency)}</td><td class="n num">${kr(t.value_sek)}</td><td class="n num">${kr(t.fee_sek)}</td></tr>`).join('')||'<tr><td colspan="5" class="mute">Inga affärer ännu.</td></tr>';
+
+cap('trades',8);
+/* radar */
+const U=D.universe,sc=$('scatter');let pts=[];
+$('radar-title').textContent=`Radarn: ${M.universe_n} instrument, ${M.cand_n} till styrelsen`;
+const drawSc=()=>{const W=sc.clientWidth,Ht=sc.clientHeight,pl=W<520?10:44,pr=10,pt=10,pb=28;
+ const X0=-.6,X1=1.5,Y1=1;const x=v=>pl+(W-pl-pr)*(Math.max(X0,Math.min(X1,v))-X0)/(X1-X0),y=v=>pt+(Ht-pt-pb)*(1-Math.min(Y1,v)/Y1);
+ let g='';for(const v of[-.5,0,.5,1,1.5]){g+=`<line x1="${x(v)}" x2="${x(v)}" y1="${pt}" y2="${Ht-pb}" stroke="${v===0?'var(--dim)':'var(--line)'}"/>`;g+=`<text x="${x(v)}" y="${Ht-8}" text-anchor="middle" font-size="11" fill="var(--dim)">${v>0?'+':''}${Math.round(v*100)} %</text>`}
+ if(W>=520)for(const v of[.25,.5,.75]){g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--dim)">${v*100} %</text>`}
+ pts=U.map(u=>({t:u[0],r:u[1],m:u[2],v:u[3],c:u[4],h:u[5],x:x(u[2]),y:y(u[3])}));
+ for(const p of pts.filter(p=>!p.c&&!p.h))g+=`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2.3" fill="${REG[p.r]||'#888'}" opacity=".55"/>`;
+ for(const p of pts.filter(p=>p.c))g+=`<circle cx="${p.x}" cy="${p.y}" r="6" fill="none" stroke="${REG[p.r]}" stroke-width="1.8"/>`;
+ for(const p of pts.filter(p=>p.h))g+=`<circle cx="${p.x}" cy="${p.y}" r="6.5" fill="var(--up)" stroke="var(--bg)" stroke-width="1.5"/>`;
+ g+=`<text x="${W-pr}" y="${pt+12}" text-anchor="end" font-size="11" fill="var(--dim)">högre risk ↑ · bättre år →</text>`;
+ sc.innerHTML=`<svg viewBox="0 0 ${W} ${Ht}" aria-label="Spridningsdiagram över universumet">${g}</svg>`};
+const roSc=new ResizeObserver(drawSc);roSc.observe(sc);
+sc.addEventListener('click',e=>{const b=sc.getBoundingClientRect(),mx=e.clientX-b.left,my=e.clientY-b.top;let best=null,bd=400;
+ for(const p of pts){const d=(p.x-mx)**2+(p.y-my)**2;if(d<bd){bd=d;best=p}}
+ $('pinfo').innerHTML=best?`<b>${esc(best.t)}</b> · ${esc(RN[best.r]||best.r)} · 12 mån ${sg(best.m)} · volatilitet <span class="num">${pct(best.v,0).replace('+','')}</span>${best.h?' · <span class="up">innehav</span>':best.c?' · dagens kandidat':''}`:''});
+$('cands').tBodies[0].innerHTML=D.candidates.map(c=>`<tr><td><b>${esc(c.t)}</b> <span class="mute small">${esc(RN[c.region]||c.region)}</span></td><td>${esc(c.why)}${c.mood?`<br><span class="small" style="color:var(--sky)">${esc(c.mood)}</span>`:''}</td><td class="n">${sg(c.d1)}</td><td class="n">${sg(c.m1)}</td><td class="n">${sg(c.y1)}</td><td class="n">${sg(c.s200)}</td><td><span class="${(SIG[c.signal]||['mute'])[0]}">${esc((SIG[c.signal]||['',''])[1])}</span> ${esc(c.note||'')}</td></tr>`).join('');
+
+/* policy + lessons */
+$('pol').textContent=D.policy||'Ingen policy ännu – styrelsen skriver den vid första mötet.';
+const ph=D.policy_history;$('pol-meta').textContent=ph.length?`Skriven ${ph[0].date}${ph.length>1?` · ändrad ${ph.length-1} gång(er), senast ${ph[ph.length-1].date}: ${ph[ph.length-1].motivering||''}`:''}`:'';
+const R=D.rules;$('rules').textContent=`Max ${Math.round(R.max_position_weight*100)} % per innehav · max ${R.max_orders_per_day} ordrar per möte · max ${R.max_positions} innehav · ingen belåning · ingen blankning · bara instrument styrelsen har data på. Spärras i koden – styrelsen kan inte prata sig förbi dem.`;
+$('lessons').innerHTML=[...D.lessons].reverse().map(l=>`<li><span class="mute small num">${esc(l.date)}</span><br>${esc(l.text)}</li>`).join('')||'<li class="mute">Inga ännu.</li>';
+
+/* owner Q&A */
+const QA=[...(D.qa||[])].reverse();
+const qfile=M.repo?`${M.repo}/edit/main/FRAGOR_TILL_STYRELSEN.md`:null;
+$('qa-lead').innerHTML='Skriv en fråga eller ett önskemål i filen FRAGOR_TILL_STYRELSEN.md – styrelsen svarar vid nästa möte och du får en notis.'+(qfile?` <a href="${esc(qfile)}">Skriv en fråga</a>`:'');
+$('qa').innerHTML=QA.map(q=>`<div class="panel" style="margin-top:12px"><p class="mute small num">${esc(q.date)}</p><p><b>Du:</b> ${esc(q['fråga'])}</p><p style="white-space:pre-wrap"><b style="color:var(--gold)">Styrelsen:</b> ${esc(q.svar)}</p></div>`).join('')||'<p class="mute">Inga frågor ännu.</p>';
+
+/* minutes */
+const MS=[...D.meetings].reverse();
+$('mins').innerHTML=MS.map((m,i)=>`<button class="chip" data-i="${i}" aria-pressed="${i===0}">${esc(m.date)}</button>`).join('')||'<span class="mute">Inga möten ännu.</span>';
+const showMin=i=>{const m=MS[i];if(!m)return;document.querySelectorAll('#mins .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
+ const dec=(m.approved||[]).map(d=>`<li><b>${ACT[d.action]} ${esc(d.ticker)}</b> → ${pct(d.target_weight,0).replace('+','')}: ${esc(d.reason)}</li>`).join('')||'<li>Inga affärer.</li>';
+ const rej=(m.rejected||[]).map(r=>`<li class="down">Spärrat: ${esc(r)}</li>`).join('');
+ const fil=(m.fills||[]).map(f=>`<li>${esc(f.status==='fylld'?`${ACT[f.side]} ${f.ticker} @ ${f.price} ${f.currency}`:`${f.ticker}: ${f.status}`)}</li>`).join('');
+ const c=m.analyst?.counts||{};
+ $('minute').innerHTML=`<div class="panel" style="margin-top:12px;white-space:normal"><h3>Ordförandens beslut</h3><p>${esc(m.chair?.summary)}</p><ul>${dec}${rej}</ul>
+ ${m.chair?.policy?`<p><b>Policyn ändrades:</b> ${esc(m.chair.policy_motivering||'')}</p>`:''}${m.chair?.lesson?`<p><b>Lärdom:</b> ${esc(m.chair.lesson)}</p>`:''}
+ ${fil?`<p class="mute small">Genomfört från förra mötet:</p><ul class="small">${fil}</ul>`:''}<p class="mute small">Analytikern: ${c.positiv||0} positiva · ${c.neutral||0} neutrala · ${c.negativ||0} negativa · stämning: ${esc(m.sentiment?.['läge']||'–')} · kostnad ${(m.cost||0).toFixed(2)} USD</p></div>
+ <div class="minute"><div class="panel"><h3 class="up">Bull</h3>${esc(m.bull)}</div><div class="panel"><h3 class="down">Bear</h3>${esc(m.bear)}</div>
+ <div class="panel"><h3 style="color:var(--sand)">Riskansvarig</h3>${esc(m.risk)}</div><div class="panel"><h3 style="color:var(--sky)">Sentiment</h3>${esc(m.sentiment?.marknad)}</div></div>`};
+$('mins').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)showMin(+b.dataset.i)});
+showMin(0);
+
+$('foot').innerHTML=`Experiment med en pappersportfölj – inga riktiga pengar och inte investeringsråd. Kursdata från Yahoo Finance. Styrelsen: ${esc(M.models.analyst)} (analytiker), ${esc(M.models.board)} (ledamöter), ${esc(M.models.chair)} (ordförande).${M.repo?` · <a href="${esc(M.repo)}">Källkod och rådata</a>`:''}`;
+}
+</script>
+</body>
+</html>

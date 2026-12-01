@@ -1,0 +1,178 @@
+"""Dagsrapporten (fullständig, sparas i reports/) och en kort version till mobilen."""
+from __future__ import annotations
+
+import logging
+import os
+import smtplib
+from email.message import EmailMessage
+
+import requests
+
+log = logging.getLogger(__name__)
+ACTION = {"buy": "KÖP", "sell": "SÄLJ"}
+SIGNAL = {"positiv": "🟢", "neutral": "⚪", "negativ": "🔴"}
+
+
+def pct(x) -> str:
+    try:
+        return f"{float(x):+.1%}".replace(".", ",")
+    except (TypeError, ValueError):
+        return "–"
+
+
+def kr(x: float) -> str:
+    return f"{x:,.0f} kr".replace(",", " ")
+
+
+def _c(s) -> str:
+    return str(s if s is not None else "–").replace("|", "/").replace("\n", " ")
+
+
+def build_full(*, date, data_date, nav, start, prev_nav, bench, market, minutes, fills, approved,
+               rejected, holdings, cand_table, pf, cost_usd, n_universe) -> str:
+    chair, sent, briefs = minutes.get("chair", {}), minutes.get("sentiment", {}), minutes.get("analyst", {})
+    L = [f"# Styrelsemöte {date}", f"_Börsdata t.o.m. {data_date} · möte nr {pf.meetings}_", ""]
+
+    L += ["## 1. Läget", "", "| | |", "|---|---|",
+          f"| Portföljvärde | **{kr(nav)}** |",
+          f"| Idag | {pct(nav / prev_nav - 1 if prev_nav else None)} |",
+          f"| Sedan start | {pct(nav / start - 1)} |"]
+    for b in bench:
+        L.append(f"| {b['name']} sedan start | {pct(b['since_start'])} |")
+    L += [f"| Kontanter | {kr(pf.cash_sek)} ({pf.cash_sek / nav:.0%}) |", ""]
+
+    L += ["## 2. Marknaden", "", "| | Senast | 1 dag | 1 mån |", "|---|---|---|---|"]
+    for name, v in market.items():
+        L.append(f"| {name} | {v['senast']} | {pct(v['1d'])} | {pct(v['1m'])} |")
+    L += ["", f"**Stämning (sentiment): {sent.get('läge', '–')}.** {sent.get('marknad', '')}", ""]
+
+    L += ["## 3. Ordförandens sammanfattning", "", chair.get("summary", ""), ""]
+    if chair.get("svar_till_ägaren") and pf.owner_qa:
+        L += ["## Svar till ägaren", "", f"**Fråga:** {pf.owner_qa[-1]['fråga']}", "",
+              f"**Styrelsen:** {chair['svar_till_ägaren']}", ""]
+    L += ["## 4. Beslut", ""]
+    if approved:
+        for d in approved:
+            L.append(f"- **{ACTION[d['action']]} {d['ticker']}** → målvikt {d['target_weight']:.0%}. {d.get('reason', '')}")
+        L.append("- _Genomförs till nästa stängningskurs._")
+    else:
+        L.append("- Inga affärer – styrelsen avvaktar.")
+    for r in rejected:
+        L.append(f"- ⛔ Spärrat av ägarens ramar: {r}")
+    if chair.get("policy"):
+        L += ["", f"**Ny/ändrad placeringspolicy:** {chair['policy']}",
+              f"_Motivering:_ {chair.get('policy_motivering') or '–'}"]
+    if chair.get("lesson"):
+        L += ["", f"**Lärdom:** {chair['lesson']}"]
+    if chair.get("next"):
+        L += [f"**Följs upp nästa möte:** {chair['next']}"]
+    L.append("")
+
+    if fills:
+        L += ["## 5. Genomförda affärer (från förra mötets beslut)", "",
+              "| Affär | Antal | Kurs | Belopp | Avgift |", "|---|---|---|---|---|"]
+        for f in fills:
+            if f.get("status") == "fylld":
+                L.append(f"| {ACTION[f['side']]} {f['ticker']} | {f['shares']} | {f['price']} {f['currency']} | "
+                         f"{kr(f['value_sek'])} | {kr(f['fee_sek'])} |")
+            else:
+                L.append(f"| {ACTION.get(f['action'], '')} {f['ticker']} | – | – | {f['status']} | – |")
+        L.append("")
+
+    L += ["## 6. Innehav", ""]
+    if holdings:
+        L += ["| Innehav | Vikt | Värde | Resultat | 1 dag | 1 mån | Analytiker | Tes-status |",
+              "|---|---|---|---|---|---|---|---|"]
+        for h in sorted(holdings, key=lambda x: -x["värde_sek"]):
+            b, th = briefs.get(h["ticker"], {}), pf.theses.get(h["ticker"], {})
+            L.append(f"| **{h['ticker']}** | {h['vikt']:.0%} | {kr(h['värde_sek'])} | {pct(h['resultat'])} | "
+                     f"{pct(h['ret_1d'])} | {pct(h['ret_1m'])} | {SIGNAL.get(b.get('signal'), '')} {_c(b.get('text'))} | "
+                     f"{_c(th.get('status'))} |")
+    else:
+        L.append("_Inga innehav._")
+    L.append("")
+
+    L += [f"## 7. Kandidater ({len(cand_table)} av {n_universe} granskade)", "",
+          "| Ticker | Region | Varför vald | 1 dag | 1 mån | 12 mån | vs 200d | Volatilitet | Analytiker |",
+          "|---|---|---|---|---|---|---|---|---|"]
+    for c in cand_table:
+        b = briefs.get(c["ticker"], {})
+        L.append(f"| **{c['ticker']}** | {c['region']} | {c['varför_vald']} | {pct(c['ret_1d'])} | {pct(c['ret_1m'])} | "
+                 f"{pct(c['ret_12m'])} | {pct(c['vs_sma200'])} | {pct(c['vol_ann'])} | "
+                 f"{SIGNAL.get(b.get('signal'), '')} {_c(b.get('text'))} |")
+    L.append("")
+
+    inst = sent.get("instrument") or {}
+    if inst:
+        L += ["### Stämning per instrument", ""] + [f"- **{k}:** {v}" for k, v in inst.items()] + [""]
+
+    L += ["## 8. Styrelsediskussionen", ""]
+    for role, label in (("bull", "🐂 Bull"), ("bear", "🐻 Bear"), ("risk", "🛡️ Riskansvarig")):
+        L += [f"### {label}", "", str(minutes.get(role, "")), ""]
+    L += ["---", f"_Kostnad för mötet: ca {cost_usd:.2f} USD. Fullständigt protokoll i JSON: logs/{date}.json_"]
+    return "\n".join(L)
+
+
+def build_short(*, date, nav, start, prev_nav, bench, approved, fills, chair, repo_url, site_url=None) -> str:
+    L = [f"🏛️ AI-styrelsen {date}",
+         f"Portfölj: {kr(nav)} ({pct(nav / prev_nav - 1 if prev_nav else None)} idag, {pct(nav / start - 1)} totalt)"]
+    if bench and bench[0]["since_start"] is not None:
+        L.append(f"Mot {bench[0]['name']}: {pct((nav / start - 1) - bench[0]['since_start'])}")
+    done = [f for f in fills if f.get("status") == "fylld"]
+    if done:
+        L.append("Genomfört: " + ", ".join(f"{ACTION[f['side']]} {f['ticker']}" for f in done))
+    L.append("")
+    L.append(chair.get("summary", ""))
+    if chair.get("svar_till_ägaren"):
+        L += ["", "💬 Svar till dig: " + chair["svar_till_ägaren"]]
+    L.append("")
+    L += [f"➡️ {ACTION[d['action']]} {d['ticker']} → {d['target_weight']:.0%}: {d.get('reason', '')}" for d in approved] \
+        or ["➡️ Inga affärer idag."]
+    if site_url:
+        L += ["", f"🏛️ Styrelsens sida: {site_url}"]
+    if repo_url:
+        L += ([] if site_url else [""]) + [f"📘 Levande dokument (text): {repo_url}/blob/main/STYRELSEN.md",
+              f"📄 Hela rapporten: {repo_url}/blob/main/reports/{date}.md"]
+    return "\n".join(L)
+
+
+def push(title: str, text: str, click_url: str | None = None, important: bool = False) -> None:
+    """Pushnotis via ntfy (ingen inloggning, inget konto – ämnesnamnet fungerar som lösenord)."""
+    topic = os.getenv("NTFY_TOPIC")
+    if not topic:
+        return
+    body = {"topic": topic, "title": title, "message": text[:3800], "tags": ["chart_with_upwards_trend"],
+            "priority": 4 if important else 3}
+    if click_url:
+        body["click"] = click_url
+    try:
+        requests.post("https://ntfy.sh/", json=body, timeout=30).raise_for_status()
+        log.info("Pushnotis skickad (ntfy)")
+    except Exception as e:  # noqa: BLE001
+        log.error("ntfy misslyckades: %s", e)
+
+
+def send(short: str, full: str, subject: str) -> None:
+    tok, chat = os.getenv("TELEGRAM_BOT_TOKEN"), os.getenv("TELEGRAM_CHAT_ID")
+    if tok and chat:
+        try:
+            for i in range(0, len(short), 3900):  # Telegram tar max 4096 tecken
+                requests.post(f"https://api.telegram.org/bot{tok}/sendMessage",
+                              json={"chat_id": chat, "text": short[i : i + 3900],
+                                    "disable_web_page_preview": True}, timeout=30).raise_for_status()
+            log.info("Skickat via Telegram")
+        except Exception as e:  # noqa: BLE001
+            log.error("Telegram misslyckades: %s", e)
+
+    host, user, pw, to = (os.getenv(k) for k in ("SMTP_HOST", "SMTP_USER", "SMTP_PASSWORD", "REPORT_EMAIL_TO"))
+    if host and user and pw and to:
+        try:
+            msg = EmailMessage()
+            msg["Subject"], msg["From"], msg["To"] = subject, user, to
+            msg.set_content(short + "\n\n" + "=" * 40 + "\n\n" + full)
+            with smtplib.SMTP_SSL(host, int(os.getenv("SMTP_PORT") or 465)) as s:
+                s.login(user, pw)
+                s.send_message(msg)
+            log.info("Skickat via e-post")
+        except Exception as e:  # noqa: BLE001
+            log.error("E-post misslyckades: %s", e)

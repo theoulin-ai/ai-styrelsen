@@ -1,0 +1,261 @@
+"""Styrelsen: analytiker → sentiment → bull → bear → riskansvarig → ordförande.
+
+Varje "ledamot" är ett AI-anrop med en egen roll. Alla får samma grundregel:
+använd ENDAST underlaget – modellen vet inte hur det går framåt och ska inte gissa.
+Ordföranden måste dokumentera allt: beslut, investeringstes, säljkriterier,
+bevakningslista, policy och lärdomar. Det hamnar i det levande dokumentet STYRELSEN.md.
+"""
+from __future__ import annotations
+
+import json
+import logging
+import os
+import re
+
+log = logging.getLogger(__name__)
+
+GROUND_RULE = (
+    "Du är ledamot i en AI-styrelse som förvaltar en PAPPERSPORTFÖLJ på 100 000 kr (fiktiva "
+    "pengar) åt sin ägare. Styrelsen bestämmer själv sin strategi men måste dokumentera tydligt "
+    "och ärligt vad den gör och varför. Använd ENDAST siffror och rubriker i underlaget. Använd "
+    "inte din egen minnesbild av hur bolag eller kurser utvecklats – den kan vara inaktuell och "
+    "är inte tillåten här. Hitta aldrig på siffror. Saknas data, säg det. "
+    "Skriv på svenska, kort och konkret. Nyckeltal i underlaget är decimaltal (0.05 = 5 %)."
+)
+
+ROLES = {
+    "analyst": (
+        "Du är aktieanalytiker. För VARJE instrument i underlaget: skriv 2–3 meningar om vad "
+        "siffrorna och rubrikerna visar, och ge en signal: positiv, neutral eller negativ. "
+        'Svara ENDAST med JSON: {"TICKER": {"text": "...", "signal": "positiv|neutral|negativ"}, ...}'
+    ),
+    "sentiment": (
+        "Du är styrelsens sentimentanalytiker. Bedöm STÄMNINGEN – inte fundamenta: vad säger "
+        "nyhetsrubrikerna, rädsloindex (VIX), räntor, olja och de senaste rörelserna om hur "
+        "marknaden mår just nu? Finns det tecken på panik, eufori eller flockbeteende i någon "
+        "kandidat eller något innehav? "
+        'Svara ENDAST med JSON: {"marknad": "2–3 meningar", "läge": "rädsla|försiktig|neutral|'
+        'optimistisk|eufori", "instrument": {"TICKER": "en mening om stämningen"}}'
+    ),
+    "bull": (
+        "Du är styrelsens optimist (bull). Argumentera för de bästa köpen bland kandidaterna och "
+        "bevakningslistan, och för vilka innehav som bör behållas eller ökas. Var specifik och "
+        "hänvisa till siffrorna. Ta hänsyn till styrelsens placeringspolicy. Max 220 ord."
+    ),
+    "bear": (
+        "Du är styrelsens skeptiker (bear). Angrip bull-argumenten: vad kan gå fel, vilka siffror "
+        "talar emot? Granska varje innehav: håller investeringstesen fortfarande, har något "
+        "säljkriterium uppfyllts? Var specifik. Max 220 ord."
+    ),
+    "risk": (
+        "Du är riskansvarig. Granska bull och bear mot policyn och portföljen: koncentration, "
+        "korrelation (för mycket av samma sektor/marknad/valuta), volatilitet, kontantnivå och "
+        "kostnader (varje affär kostar courtage, utländska även valutaväxling). Säg tydligt vad du "
+        "INTE godkänner och varför. Max 160 ord."
+    ),
+    "chair": (
+        "Du är ordförande och fattar dagens beslut efter att ha hört alla ledamöter. Handla bara "
+        "när argumenten är tydligt starka – att avvakta är också ett beslut. Du får bara handla "
+        "instrument som finns bland kandidater, bevakningslista eller innehav i underlaget. "
+        "Du ansvarar för dokumentationen: ägaren ska kunna förstå EXAKT vad styrelsen gör.\n"
+        "- target_weight = önskad andel av hela portföljen efter affären (0 = sälj allt).\n"
+        "- theses: för VARJE innehav och varje nytt köp: varför vi äger det, konkreta "
+        "säljkriterier, och status (intakt|försvagad|bruten).\n"
+        "- policy: skriv bara ny text om policyn ska ändras (eller om ingen finns), annars null.\n"
+        "Svara ENDAST med JSON:\n"
+        '{"decisions": [{"ticker": "...", "action": "buy|sell", "target_weight": 0.10, '
+        '"reason": "1–2 meningar"}], '
+        '"summary": "3–5 meningar: läget och varför ni gjorde/inte gjorde något", '
+        '"theses": {"TICKER": {"tes": "...", "sälj_om": "...", "status": "intakt"}}, '
+        '"watch": [{"ticker": "...", "varför": "..."}], '
+        '"policy": null, "policy_motivering": null, '
+        '"lesson": "en lärdom från dagens möte eller null", '
+        '"next": "vad styrelsen vill följa upp vid nästa möte", '
+        '"svar_till_ägaren": null}\n'
+        "Om ägaren har skickat frågor eller önskemål (fältet ägarens_frågor): svara på svenska i "
+        "svar_till_ägaren – direkt, ärligt och konkret, med hänvisning till siffrorna. Styrelsen "
+        "bestämmer själv, men om ni inte följer ett önskemål ska ni förklara varför."
+    ),
+}
+
+FIRST_MEETING = (
+    "\n\nDETTA ÄR STYRELSENS FÖRSTA MÖTE. Innan ni handlar: skriv styrelsens placeringspolicy i "
+    "fältet policy – mål, tidshorisont, risknivå, hur ni väljer och säljer, hur stora innehav ni "
+    "själva tänker tillåta och hur mycket kontanter ni vill ha. Policyn ska vara tydlig för ägaren."
+)
+
+
+class LLM:
+    def __init__(self, prices: dict, fake: bool = False):
+        self.fake = fake
+        self.prices = prices
+        self.usage: dict[str, dict[str, int]] = {}
+        if not fake:
+            import anthropic
+
+            self.client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
+
+    def ask(self, model: str, role: str, user: str, max_tokens: int = 1500) -> str:
+        system = GROUND_RULE + "\n\n" + ROLES[role]
+        if self.fake:
+            return _fake_answer(role, user)
+        resp = self.client.messages.create(
+            model=model, max_tokens=max_tokens, system=system,
+            messages=[{"role": "user", "content": user}],
+        )
+        u = self.usage.setdefault(model, {"in": 0, "out": 0})
+        u["in"] += resp.usage.input_tokens
+        u["out"] += resp.usage.output_tokens
+        return "".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
+
+    def cost_usd(self) -> float:
+        total = 0.0
+        for m, u in self.usage.items():
+            p = self.prices.get(m, {"in": 0, "out": 0})
+            total += u["in"] / 1e6 * p["in"] + u["out"] / 1e6 * p["out"]
+        return total
+
+
+def parse_json(text: str) -> dict:
+    m = re.search(r"\{.*\}", text, re.S)
+    if not m:
+        raise ValueError("inget JSON i svaret")
+    return json.loads(m.group(0))
+
+
+def run_board(llm: LLM, models: dict, cand_table: list[dict], holdings: list[dict],
+              memory: dict, market: dict, rules: dict) -> dict:
+    """memory = styrelsens eget arbetsminne: portföljläge, policy, teser, bevakning,
+    senaste beslut, lärdomar, väntande ordrar."""
+    minutes: dict = {}
+
+    # 1) Analytiker – i omgångar om N instrument
+    items = holdings + cand_table
+    briefs: dict = {}
+    bs = models.get("analyst_batch_size", 5)
+    for i in range(0, len(items), bs):
+        batch = items[i : i + bs]
+        txt = llm.ask(models["analyst"], "analyst", json.dumps(batch, ensure_ascii=False), 1400)
+        try:
+            briefs.update(parse_json(txt))
+        except Exception as e:  # noqa: BLE001
+            log.warning("Analytikersvar gick inte att läsa (%s)", e)
+    minutes["analyst"] = briefs
+
+    base = {
+        "marknadsläge": market,
+        "styrelsens_minne": memory,
+        "ägarens_ramar": rules,
+        "kandidater_nyckeltal": cand_table,
+        "innehav_nyckeltal": holdings,
+        "analytikerns_genomgång": briefs,
+    }
+
+    # 2) Sentiment
+    s_txt = llm.ask(models["board"], "sentiment", json.dumps(base, ensure_ascii=False), 900)
+    try:
+        minutes["sentiment"] = parse_json(s_txt)
+    except Exception:  # noqa: BLE001
+        minutes["sentiment"] = {"marknad": s_txt, "läge": "okänt", "instrument": {}}
+    base["sentiment"] = minutes["sentiment"]
+    ctx = json.dumps(base, ensure_ascii=False)
+
+    # 3) Bull, bear, risk
+    minutes["bull"] = llm.ask(models["board"], "bull", ctx, 800)
+    minutes["bear"] = llm.ask(models["board"], "bear", ctx + "\n\nBULL SA:\n" + minutes["bull"], 800)
+    debate = "\n\nBULL:\n" + minutes["bull"] + "\n\nBEAR:\n" + minutes["bear"]
+    minutes["risk"] = llm.ask(models["board"], "risk", ctx + debate, 600)
+
+    # 4) Ordförande
+    first = FIRST_MEETING if not memory.get("placeringspolicy") else ""
+    chair_txt = llm.ask(models["chair"], "chair",
+                        ctx + debate + "\n\nRISK:\n" + minutes["risk"] + first, 3000)
+    try:
+        minutes["chair"] = parse_json(chair_txt)
+    except Exception as e:  # noqa: BLE001
+        log.error("Ordförandens svar gick inte att läsa – inga beslut idag (%s)", e)
+        minutes["chair"] = {"decisions": [], "summary": "Beslutet kunde inte tolkas – ingen åtgärd.",
+                            "theses": {}, "watch": [], "raw": chair_txt}
+    return minutes
+
+
+# ---------- fejkad styrelse för test/demo utan API-nyckel ----------
+# Regelbaserad och avsiktligt enkel – den riktiga styrelsen är Claude. Används av --fake-llm.
+def _p(x):
+    return "–" if x is None else f"{x * 100:+.1f} %".replace(".", ",")
+
+
+def _sig(c):
+    if c.get("vs_sma200") is None:
+        return "neutral"
+    if c["vs_sma200"] > 0.03 and (c.get("ret_1m") or 0) > 0:
+        return "positiv"
+    if c["vs_sma200"] < -0.03:
+        return "negativ"
+    return "neutral"
+
+
+def _fake_answer(role: str, user: str) -> str:
+    if role == "analyst":
+        out = {}
+        for c in json.loads(user):
+            sig = _sig(c)
+            txt = (f"{_p(c.get('ret_12m'))} på ett år och {_p(c.get('ret_1m'))} senaste månaden. "
+                   f"Kursen ligger {_p(c.get('vs_sma200'))} mot 200-dagars snitt med en årlig volatilitet på "
+                   f"{_p(c.get('vol_ann')).lstrip('+')}. "
+                   + {"positiv": "Trenden är intakt.", "negativ": "Trenden pekar nedåt.",
+                      "neutral": "Ingen tydlig riktning."}[sig])
+            out[c["ticker"]] = {"text": txt, "signal": sig}
+        return json.dumps(out, ensure_ascii=False)
+    data = json.loads(user.split("\n\nBULL")[0].split("\n\nDETTA ÄR")[0])
+    cands, held = data["kandidater_nyckeltal"], data["innehav_nyckeltal"]
+    vix = (data["marknadsläge"].get("VIX (rädsloindex)") or {}).get("1d") or 0
+    pos = sorted([c for c in cands if _sig(c) == "positiv"], key=lambda c: -(c.get("ret_3m") or 0))
+    weak = [h for h in held if _sig(h) == "negativ"]
+    if role == "sentiment":
+        lage = "försiktig" if vix > 0.03 else "optimistisk" if vix < -0.03 else "neutral"
+        return json.dumps({"marknad": f"Rädsloindex rörde sig {_p(vix)} under dagen. {len(pos)} av {len(cands)} "
+                           "kandidater har stigande trend, vilket tyder på att köpintresset finns kvar men är selektivt.",
+                           "läge": lage, "instrument": {c["ticker"]: "Stigande intresse." for c in pos[:3]}},
+                          ensure_ascii=False)
+    if role == "bull":
+        return ("Starkast just nu: " + ", ".join(f"{c['ticker']} ({_p(c.get('ret_3m'))} på tre månader)" for c in pos[:3])
+                + ". Alla handlas över sitt 200-dagars snitt och senaste månaden är positiv. "
+                "Behåll innehaven där trenden håller." if pos else "Inga övertygande köp idag.")
+    if role == "bear":
+        return ("Momentum kan vända snabbt, och flera kandidater har hög volatilitet. "
+                + (f"Sälj eller minska {', '.join(h['ticker'] for h in weak)} – under 200-dagars snitt, testen är bruten. "
+                   if weak else "Inga innehav har brutit sina säljkriterier. ")
+                + "Var försiktig med att jaga det som redan stigit mest.")
+    if role == "risk":
+        return ("Håll varje nytt innehav kring 10–12 % så att inget enskilt bolag avgör utfallet. "
+                "Undvik att lägga allt i samma marknad och valuta – blanda Stockholm och USA.")
+    # ordförande
+    held_t = {h["ticker"] for h in held}
+    room = max(0, 8 - len(held_t))
+    buys = [c for c in pos if c["ticker"] not in held_t][: min(2, room)]
+    dec = [{"ticker": c["ticker"], "action": "buy", "target_weight": 0.12,
+            "reason": f"Stark trend: {_p(c.get('ret_3m'))} på tre månader och över 200-dagars snitt."} for c in buys]
+    dec += [{"ticker": h["ticker"], "action": "sell", "target_weight": 0,
+             "reason": "Säljkriteriet uppfyllt: kursen har fallit under 200-dagars snitt."} for h in weak]
+    theses = {c["ticker"]: {"tes": f"Följer en stark trend ({_p(c.get('ret_12m'))} på ett år) med stöd av stigande kurs senaste månaden.",
+                            "sälj_om": "Kursen stänger under 200-dagars snitt eller faller 15 % från köpkurs.",
+                            "status": "intakt"} for c in buys}
+    for h in held:
+        theses[h["ticker"]] = {"status": "bruten" if h in weak else "intakt" if _sig(h) == "positiv" else "försvagad"}
+    first = not data["styrelsens_minne"].get("placeringspolicy")
+    summary = (f"Styrelsen {'köper ' + ' och '.join(c['ticker'] for c in buys) if buys else 'gör inga nya köp'}"
+               f"{' och säljer ' + ', '.join(h['ticker'] for h in weak) if weak else ''}. "
+               f"{len(pos)} av {len(cands)} kandidater har positiv trend. Övriga innehav behålls.")
+    return json.dumps({
+        "decisions": dec, "summary": summary, "theses": theses,
+        "watch": [{"ticker": c["ticker"], "varför": "Positiv trend men vill se att den håller en vecka till."} for c in pos[2:5]],
+        "policy": ("Mål: slå ett globalt index över 6 månader efter avgifter. Vi följer trender: köper instrument som "
+                   "handlas över sitt 200-dagars snitt med stigande kurs, och säljer när trenden bryts. 8–10 innehav "
+                   "på cirka 10–12 % vardera, blandat Stockholm, USA och råvaror. Kontanter när det saknas bra köp.") if first else None,
+        "policy_motivering": "Styrelsens första policy." if first else None,
+        "lesson": "Trendföljning ger få men tydliga beslut – vi handlar bara när siffrorna talar samma språk." if buys else None,
+        "next": "Kontrollera att nya innehav håller sin trend och om bevakade kandidater bekräftar.",
+        "svar_till_ägaren": ("Tack för frågan. (Testskript-styrelse – den riktiga styrelsen svarar utförligt.)"
+                             if data["styrelsens_minne"].get("ägarens_frågor") else None),
+    }, ensure_ascii=False)
