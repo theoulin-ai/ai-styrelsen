@@ -64,6 +64,11 @@ ENERGY_AND_BROAD = [
     "XACT-OMXS30.ST",
 ]
 
+# Nasdaq-100-bolag som inte ingår i S&P 500 (mest utländska). Wikipedias Nasdaq-100-tabell
+# går inte att läsa automatiskt, och resten av Nasdaq-100 finns redan i S&P 500.
+NASDAQ_EXTRA = ["ASML", "ARM", "AZN", "PDD", "MELI", "CCEP", "TEAM", "MRVL", "SHOP", "TRI", "GFS", "ZS",
+                "MSTR", "ALAB", "BIDU", "JD", "NTES"]
+
 US_FALLBACK = [
     "AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "TSLA", "AVGO", "BRK-B", "JPM",
     "V", "MA", "UNH", "XOM", "CVX", "LLY", "JNJ", "PG", "HD", "COST", "NFLX", "AMD",
@@ -92,7 +97,6 @@ def us_tickers() -> list[str]:
     out: list[str] = []
     for url in (
         "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies",
-        "https://en.wikipedia.org/wiki/Nasdaq-100",
         # mellanstora och små bolag – där nästa generations vinnare brukar finnas
         "https://en.wikipedia.org/wiki/List_of_S%26P_400_companies",
         "https://en.wikipedia.org/wiki/List_of_S%26P_600_companies",
@@ -103,7 +107,7 @@ def us_tickers() -> list[str]:
             log.warning("Kunde inte hämta %s (%s) – använder reservlista", url, e)
     if not out:
         out = US_FALLBACK
-    return sorted(set(out))
+    return sorted(set(out) | set(NASDAQ_EXTRA))
 
 
 def build_universe() -> dict[str, str]:
