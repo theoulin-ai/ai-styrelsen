@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       args:
-        description: "Tickers (tomt = standardlista) eller --universe"
+        description: "Tickers (tomt = standardlista), --universe, --torrmote eller --minutdata"
         required: false
         default: ""
 

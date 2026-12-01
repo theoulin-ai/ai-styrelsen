@@ -54,7 +54,7 @@ def build_full(*, date, data_date, nav, start, prev_nav, bench, market, minutes,
     if approved:
         for d in approved:
             L.append(f"- **{ACTION[d['action']]} {d['ticker']}** → målvikt {d['target_weight']:.0%}. {d.get('reason', '')}")
-        L.append("- _Genomförs till nästa stängningskurs._")
+        L.append("- _Genomförs idag en timme efter börsens öppning (Stockholm 10:00, USA 16:30 svensk tid) till verklig kurs. Bokförs ikväll._")
     else:
         L.append("- Inga affärer – styrelsen avvaktar.")
     for r in rejected:
@@ -69,14 +69,15 @@ def build_full(*, date, data_date, nav, start, prev_nav, bench, market, minutes,
     L.append("")
 
     if fills:
-        L += ["## 5. Genomförda affärer (från förra mötets beslut)", "",
-              "| Affär | Antal | Kurs | Belopp | Avgift |", "|---|---|---|---|---|"]
+        L += ["## 5. Genomförda affärer sedan förra mötet", "",
+              "| Affär | När | Antal | Kurs | Belopp | Avgift |", "|---|---|---|---|---|---|"]
         for f in fills:
             if f.get("status") == "fylld":
-                L.append(f"| {ACTION[f['side']]} {f['ticker']} | {f['shares']} | {f['price']} {f['currency']} | "
+                L.append(f"| {ACTION[f['side']]} {f['ticker']} | {f['date']} {f.get('time', '')} | {f['shares']} | "
+                         f"{f['price']} {f['currency']}{'' if f.get('price_source', 'minutdata') == 'minutdata' else ' (' + f['price_source'] + ')'} | "
                          f"{kr(f['value_sek'])} | {kr(f['fee_sek'])} |")
             else:
-                L.append(f"| {ACTION.get(f['action'], '')} {f['ticker']} | – | – | {f['status']} | – |")
+                L.append(f"| {ACTION.get(f['action'], '')} {f['ticker']} | – | – | – | {f['status']} | – |")
         L.append("")
 
     L += ["## 6. Innehav", ""]

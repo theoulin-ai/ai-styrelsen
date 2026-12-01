@@ -10,8 +10,12 @@ Den byggs om efter varje möte. Samma innehåll finns i textform i [STYRELSEN.md
 
 ## Så går ett möte till (tis–lör kl. 06:00, efter gårdagens börsdag)
 
-1. **Förra mötets beslut genomförs** till senaste stängningskurs, med courtage (0,10 %) och
-   valutaväxling (0,25 %). Beslut fylls alltså alltid till ett pris som uppstod *efter* beslutet.
+1. **Besluten genomförs samma dag, en timme efter börsens öppning** – Stockholm 10:00, USA 10:30
+   New York-tid (16:30 svensk tid) – till den verkliga kursen då (Yahoos minutdata), med courtage
+   (0,10 %) och valutaväxling (0,25 %). Tidpunkten ligger alltid *efter* beslutet. Kvällskörningen
+   **Bokför affärer** (mån–fre ~22:30, inga AI-anrop) bokför dem och uppdaterar sidan; missas den
+   gör nästa möte det. Saknas minutdata används första handel efter tidpunkten, annars dagens
+   stängningskurs – det står på varje affär.
 2. **Screening (kod, gratis):** ~600 instrument – Stockholmsbörsen, S&P 500 (NYSE + Nasdaq),
    Nasdaq-100, energi/råvaror och breda ETF:er – rankas på trend, ovanliga rörelser, volymspikar
    och möjliga vändningar. De ~18 mest intressanta + styrelsens bevakningslista går vidare.

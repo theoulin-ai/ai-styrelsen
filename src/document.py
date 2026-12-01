@@ -109,7 +109,7 @@ def build(pf, *, date: str, data_date: str, nav: float, prev_nav: float | None, 
     # ---------- Väntande ----------
     L += ["## ⏳ Beslutat, väntar på att genomföras", ""]
     if pf.pending_orders:
-        L.append("_Fylls till nästa stängningskurs (vid nästa möte)._")
+        L.append("_Genomförs en timme efter börsens öppning – Stockholm 10:00, USA 16:30 svensk tid – till verklig kurs då. Bokförs samma kväll._")
         L.append("")
         for o in pf.pending_orders:
             th = pf.theses.get(o["ticker"], {})

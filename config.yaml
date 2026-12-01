@@ -20,6 +20,10 @@ rules:
   max_positions: 20
   min_trade_sek: 1000             # ignorera pyttesmå justeringar
 
+execution:                        # när besluten genomförs (verklig kurs, Yahoos minutdata)
+  delay_minutes: 60               # minuter efter börsens öppning: Stockholm 09:00 → 10:00, New York 09:30 → 10:30 (16:30 svensk tid)
+  window_minutes: 30              # finns ingen handel inom så här lång tid efter utsatt tid märks affären
+
 costs:                            # antagna kostnader per affär (andel av affärsvärdet)
   commission: 0.0010              # courtage 0,10 %
   fx_fee: 0.0025                  # valutaväxling 0,25 % på icke-SEK

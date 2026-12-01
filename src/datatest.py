@@ -48,6 +48,34 @@ def main() -> None:
               "| index:", lg["memory_before"].get("sedan_start_i_sek"))
         print("Underlagets storlek (tecken):", len(json.dumps(lg["candidates"], ensure_ascii=False)))
         return
+    if sys.argv[1:2] == ["--minutdata"]:
+        # Vilket pris hade en order fått? Beslut 06:00 för 1–5 dagar sedan → kurs 1 h efter öppning.
+        import pandas as pd
+
+        from . import execution
+
+        tickers = sys.argv[2:] or ["VOLV-B.ST", "ERIC-B.ST", "XACT-OMXS30.ST", "AAPL", "SPY", "XLE"]
+        md = data.download(tickers + ["USDSEK=X"], period="1mo")
+        now = pd.Timestamp.now(tz="UTC")
+        q = execution.Quoter(md, now, 60, 30)
+        for back in range(5, 0, -1):
+            day = (now - pd.Timedelta(days=back)).tz_convert(execution.STHLM).date()
+            if day.weekday() >= 5:
+                continue
+            dec = pd.Timestamp(f"{day} 06:00", tz=execution.STHLM)
+            print(f"Beslut {dec:%Y-%m-%d %H:%M}:")
+            for t in tickers:
+                r = q.quote(t, dec)
+                if isinstance(r, execution.Quote):
+                    close = md.close[t].dropna()
+                    c = close[close.index.date == r.time.date()]
+                    print(f"  {t:16} {r.time.tz_convert(execution.STHLM):%Y-%m-%d %H:%M} svensk tid  "
+                          f"{r.price:10.3f}  ({r.source}"
+                          + (f", USD/SEK {r.fx:.4f} {r.fx_source}" if r.fx != 1 else "")
+                          + (f"; stängning samma dag {float(c.iloc[-1]):.3f}" if len(c) else "") + ")")
+                else:
+                    print(f"  {t:16} {r}")
+        return
     if sys.argv[1:2] == ["--wiki"]:
         import io
 

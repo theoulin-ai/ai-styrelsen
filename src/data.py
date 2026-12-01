@@ -259,12 +259,15 @@ def fundamentals(ticker: str, today: str, light: bool = False) -> dict:
 # ---------- syntetisk data för test utan internet ----------
 def synthetic(tickers: list[str], end: str, days: int = 300, seed: int = 1) -> MarketData:
     # samma "historia" varje gång, avskuren vid end – så att flera testdagar hänger ihop
-    rng = np.random.default_rng(seed)
+    import zlib
+
     full = pd.bdate_range(end="2027-12-31", periods=days + 600)
     days = len(full)
     idx = full
     close, vol = {}, {}
     for t in tickers:
+        # egen slump per ticker – samma kurser oavsett vilka andra instrument som hämtas
+        rng = np.random.default_rng(seed * 1_000_003 + zlib.crc32(t.encode()))
         drift = rng.normal(0.0003, 0.0008)
         sigma = rng.uniform(0.008, 0.03)
         start = 10.0 if t == "USDSEK=X" else rng.uniform(20, 400)

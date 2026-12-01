@@ -201,7 +201,7 @@ const M=D.meta,K=D.kpi,H=D.history,last=D.meetings[D.meetings.length-1]||{};
 /* ticker + status */
 $('tick').innerHTML=D.market.map(m=>`<span><b>${esc(m.name)}</b><span class="num">${esc(m.senast)}</span> ${sg(m['1d'])}</span>`).join('');
 const total=K.nav/M.start-1, bs=D.bench_since[0], vs=bs==null?null:total-bs;
-$('status').innerHTML=`<span><span class="dot"></span>Möte ${M.meeting} · ${esc(M.date)}</span><span>Börsdata t.o.m. ${esc(M.data_date)}</span><span>Nästa möte: nästa vardagsmorgon kl. 06</span><span>Startade ${esc(M.start_date)}</span>`;
+$('status').innerHTML=`<span><span class="dot"></span>Möte ${M.meeting} · ${esc(M.date)}</span><span>Börsdata t.o.m. ${esc(M.data_date)}</span><span>Nästa möte: nästa vardagsmorgon kl. 06</span><span>Startade ${esc(M.start_date)}</span>${M.updated?`<span>Uppdaterad ${esc(M.updated)}</span>`:''}`;
 $('finding').textContent=H.length<2?`Styrelsen har fått ${kr(M.start)} att förvalta`:
   vs==null?`Portföljen är värd ${kr(K.nav)}`:`Styrelsen ligger ${pct(Math.abs(vs))} ${vs>=0?'före':'efter'} ${D.bench[0].name}`;
 const day=K.prev?K.nav/K.prev-1:null;
@@ -301,7 +301,7 @@ $('cards').innerHTML=Hd.sort((a,b)=>b.v-a.v).map(h=>{const t=h.thesis||{},s=t.st
  <dl><dt>Varför vi äger den</dt><dd>${esc(t['tes']||'–')}</dd><dt>Säljs om</dt><dd>${esc(t['sälj_om']||'–')}</dd>${t['nästa_rapport']?`<dt>Nästa rapport</dt><dd class="num">${esc(t['nästa_rapport'])}</dd>`:''}
  ${h.note?`<dt>Analytikern idag</dt><dd><span class="${(SIG[h.signal]||['mute'])[0]}">${esc((SIG[h.signal]||['',''])[1])}</span> ${esc(h.note)}</dd>`:''}</dl>
  <div class="small mute">Ägs sedan ${esc(t.sedan||'–')} · ${esc(RN[h.region]||h.region)}</div></article>`}).join('')||'';
-$('pending').innerHTML=D.pending.map(o=>`<li><b>${ACT[o.action]} ${esc(o.ticker)}</b> → målvikt <span class="num">${pct(o.target_weight,0).replace('+','')}</span><br><span class="mute">${esc(o.reason)}</span></li>`).join('')||'<li class="mute">Inget väntar.</li>';
+$('pending').innerHTML=D.pending.map(o=>`<li><b>${ACT[o.action]} ${esc(o.ticker)}</b> → målvikt <span class="num">${pct(o.target_weight,0).replace('+','')}</span>${o.plan?`<br><span class="small num">⏱ ${esc(o.plan)}</span>`:''}<br><span class="mute">${esc(o.reason)}</span></li>`).join('')||'<li class="mute">Inget väntar.</li>';
 $('watch').innerHTML=D.watch.map(w=>`<li><b>${esc(w.ticker)}</b> <span class="mute small">sedan ${esc(w.sedan)}</span><br>${esc(w['varför'])}</li>`).join('')||'<li class="mute">Tom.</li>';
 
 /* decisions + trades */
@@ -311,7 +311,7 @@ const cap=(id,n)=>{const tb=$(id).tBodies[0],rows=[...tb.rows];if(rows.length<=n
  b.onclick=()=>{rows.forEach(r=>r.hidden=false);b.remove()};$(id).parentElement.after(b)};
 $('dlog').tBodies[0].innerHTML=[...D.decisions].reverse().map(e=>`<tr><td class="num">${esc(e.date)}</td><td><b>${esc(ACT[e.action]||e.action)} ${esc(e.ticker||'')}</b></td><td class="n num">${e.target_weight==null?'':pct(e.target_weight,0).replace('+','')}</td><td>${esc(e.reason)}</td><td class="mute">${esc(e.status)}</td></tr>`).join('')||'<tr><td colspan="5" class="mute">Inga beslut ännu.</td></tr>';
 cap('dlog',12);
-$('trades').tBodies[0].innerHTML=[...D.trades].reverse().map(t=>`<tr><td class="num">${esc(t.date)}</td><td><b class="${t.side==='buy'?'up':'down'}">${ACT[t.side]}</b> ${esc(t.ticker)}</td><td class="n num">${esc(t.price)} ${esc(t.currency)}</td><td class="n num">${kr(t.value_sek)}</td><td class="n num">${kr(t.fee_sek)}</td></tr>`).join('')||'<tr><td colspan="5" class="mute">Inga affärer ännu.</td></tr>';
+$('trades').tBodies[0].innerHTML=[...D.trades].reverse().map(t=>`<tr><td class="num">${esc(t.date)}${t.time?`<br><span class="mute small">kl ${esc(t.time)}</span>`:''}</td><td><b class="${t.side==='buy'?'up':'down'}">${ACT[t.side]}</b> ${esc(t.ticker)}</td><td class="n num">${esc(t.price)} ${esc(t.currency)}${t.price_source&&t.price_source!=='minutdata'?`<br><span class="mute small" title="${esc(t.price_source)}">≈ ${esc(t.price_source.split(' (')[0])}</span>`:''}</td><td class="n num">${kr(t.value_sek)}</td><td class="n num">${kr(t.fee_sek)}</td></tr>`).join('')||'<tr><td colspan="5" class="mute">Inga affärer ännu.</td></tr>';
 
 cap('trades',8);
 /* radar */
