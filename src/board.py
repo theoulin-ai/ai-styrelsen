@@ -117,6 +117,7 @@ class LLM:
 
 
 def parse_json(text: str) -> dict:
+    text = re.sub(r"```(?:json)?", "", text)
     m = re.search(r"\{.*\}", text, re.S)
     if not m:
         raise ValueError("inget JSON i svaret")
@@ -135,11 +136,11 @@ def run_board(llm: LLM, models: dict, cand_table: list[dict], holdings: list[dic
     bs = models.get("analyst_batch_size", 5)
     for i in range(0, len(items), bs):
         batch = items[i : i + bs]
-        txt = llm.ask(models["analyst"], "analyst", json.dumps(batch, ensure_ascii=False), 1400)
+        txt = llm.ask(models["analyst"], "analyst", json.dumps(batch, ensure_ascii=False), 3500)
         try:
             briefs.update(parse_json(txt))
         except Exception as e:  # noqa: BLE001
-            log.warning("Analytikersvar gick inte att läsa (%s)", e)
+            log.warning("Analytikersvar gick inte att läsa (%s): %s", e, txt[:300])
     minutes["analyst"] = briefs
 
     base = {
@@ -152,7 +153,7 @@ def run_board(llm: LLM, models: dict, cand_table: list[dict], holdings: list[dic
     }
 
     # 2) Sentiment
-    s_txt = llm.ask(models["board"], "sentiment", json.dumps(base, ensure_ascii=False), 900)
+    s_txt = llm.ask(models["board"], "sentiment", json.dumps(base, ensure_ascii=False), 2500)
     try:
         minutes["sentiment"] = parse_json(s_txt)
     except Exception:  # noqa: BLE001
@@ -161,15 +162,15 @@ def run_board(llm: LLM, models: dict, cand_table: list[dict], holdings: list[dic
     ctx = json.dumps(base, ensure_ascii=False)
 
     # 3) Bull, bear, risk
-    minutes["bull"] = llm.ask(models["board"], "bull", ctx, 800)
-    minutes["bear"] = llm.ask(models["board"], "bear", ctx + "\n\nBULL SA:\n" + minutes["bull"], 800)
+    minutes["bull"] = llm.ask(models["board"], "bull", ctx, 1600)
+    minutes["bear"] = llm.ask(models["board"], "bear", ctx + "\n\nBULL SA:\n" + minutes["bull"], 1600)
     debate = "\n\nBULL:\n" + minutes["bull"] + "\n\nBEAR:\n" + minutes["bear"]
-    minutes["risk"] = llm.ask(models["board"], "risk", ctx + debate, 600)
+    minutes["risk"] = llm.ask(models["board"], "risk", ctx + debate, 1300)
 
     # 4) Ordförande
     first = FIRST_MEETING if not memory.get("placeringspolicy") else ""
     chair_txt = llm.ask(models["chair"], "chair",
-                        ctx + debate + "\n\nRISK:\n" + minutes["risk"] + first, 3000)
+                        ctx + debate + "\n\nRISK:\n" + minutes["risk"] + first, 5000)
     try:
         minutes["chair"] = parse_json(chair_txt)
     except Exception as e:  # noqa: BLE001

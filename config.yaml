@@ -50,7 +50,7 @@ models:
   analyst: claude-haiku-5-5       # billig, granskar varje kandidat
   board: claude-sonnet-5-5        # sentiment, bull, bear, risk
   chair: claude-sonnet-5-5        # byt till claude-opus-5-5 för en "tyngre" ordförande
-  analyst_batch_size: 5
+  analyst_batch_size: 4
 
 prices_usd_per_mtok:              # för kostnadsloggen – kolla platform.claude.com/docs/en/about-claude/pricing
   claude-haiku-5-5: {in: 0.10, out: 0.50}
