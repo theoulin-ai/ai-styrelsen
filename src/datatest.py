@@ -30,6 +30,17 @@ def main() -> None:
     if sys.argv[1:2] == ["--universe"]:
         check_universe()
         return
+    if sys.argv[1:2] == ["--wiki"]:
+        import io
+
+        import pandas as pd
+        import requests
+
+        from .universe import _UA
+        html = requests.get(sys.argv[2], headers=_UA, timeout=30).text
+        for i, tb in enumerate(pd.read_html(io.StringIO(html))):
+            print(i, tb.shape, list(tb.columns)[:6], tb.iloc[:3, :2].values.tolist())
+        return
     if sys.argv[1:2] == ["--refresh"]:
         # Hur snabbt och stabilt går det att hämta bolagsdata för N aktier i universumet?
         import random
