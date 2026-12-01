@@ -93,7 +93,7 @@ class LLM:
         if not fake:
             import anthropic
 
-            self.client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
+            self.client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"].strip())
 
     def ask(self, model: str, role: str, user: str, max_tokens: int = 1500) -> str:
         system = GROUND_RULE + "\n\n" + ROLES[role]

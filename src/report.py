@@ -138,7 +138,7 @@ def build_short(*, date, nav, start, prev_nav, bench, approved, fills, chair, re
 
 def push(title: str, text: str, click_url: str | None = None, important: bool = False) -> None:
     """Pushnotis via ntfy (ingen inloggning, inget konto – ämnesnamnet fungerar som lösenord)."""
-    topic = os.getenv("NTFY_TOPIC")
+    topic = (os.getenv("NTFY_TOPIC") or "").strip()
     if not topic:
         return
     body = {"topic": topic, "title": title, "message": text[:3800], "tags": ["chart_with_upwards_trend"],
