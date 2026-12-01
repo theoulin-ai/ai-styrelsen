@@ -1,0 +1,35 @@
+name: Uppdatera bolagsdata
+
+# Fyller på sparad bolagsdata (state/bolagsdata.json) för hela universumet i omgångar
+# med paus, så att Yahoo inte spärrar. Inga AI-anrop, inga hemligheter. Gratis.
+# Behövs normalt inte – varje möte uppdaterar själv en del i taget.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: styrelsen
+  cancel-in-progress: false
+
+jobs:
+  fyll:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m src.fundcache
+      - name: Spara
+        run: |
+          git config user.name "ai-styrelsen"
+          git config user.email "actions@users.noreply.github.com"
+          git add state/bolagsdata.json
+          git diff --cached --quiet || git commit -m "Bolagsdata uppdaterad $(date -u +%F)"
+          git pull --rebase -q
+          git push

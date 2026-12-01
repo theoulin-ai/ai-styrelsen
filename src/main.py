@@ -9,6 +9,7 @@ import json
 import logging
 import math
 import os
+import time
 from datetime import date as Date, datetime, timezone
 from pathlib import Path
 
@@ -93,7 +94,8 @@ def main() -> None:
         fcfg = cfg.get("fundamentals", {})
         stocks = [t for t in m.index if regions.get(t) in ("SE", "US")]
         fstats = fundcache.refresh(fcache, stocks, data_date, fcfg.get("max_age_days", 7),
-                                   time_budget_s=fcfg.get("time_budget_s", 540))
+                                   max_n=fcfg.get("max_per_meeting", 400),
+                                   time_budget_s=fcfg.get("time_budget_s", 300))
         fundcache.save(fc_path, fcache)
     usdsek = md.last_price("USDSEK=X")
     fund = screen.fundamentals_frame(fcache, m.index, usdsek, data_date)
@@ -113,14 +115,23 @@ def main() -> None:
         from concurrent.futures import ThreadPoolExecutor
 
         def fetch(t: str) -> tuple[str, dict]:
-            try:
-                fd = data.fundamentals(t, data_date)
-            except Exception as e:  # noqa: BLE001
-                log.warning("Bolagsdata för %s gick inte att hämta: %s", t, e)
-                fd = {"saknas": ["all bolagsdata (hämtningen misslyckades)"]}
+            fd: dict = {}
+            for attempt in range(2):
+                try:
+                    fd = data.fundamentals(t, data_date)
+                except Exception as e:  # noqa: BLE001
+                    log.warning("Bolagsdata för %s gick inte att hämta: %s", t, e)
+                    fd = {"saknas": ["all bolagsdata"]}
+                if "all bolagsdata" not in " ".join(fd.get("saknas", [])) or attempt:
+                    break
+                time.sleep(20)                    # Yahoo kan spärra en stund – försök igen
+            if "all bolagsdata" in " ".join(fd.get("saknas", [])) and t in fcache:
+                # Hellre de sparade nyckeltalen än inget alls – med datum så att styrelsen vet
+                fd = {"obs": f"Färsk hämtning misslyckades – sparade nyckeltal från {fcache[t].get('hämtad')}",
+                      "sparade_nyckeltal": {fundcache.NAMES.get(k, k): v for k, v in fcache[t].items() if k != "hämtad"}}
             return t, {"nyheter": data.headlines(t), "bolagsdata": fd}
 
-        with ThreadPoolExecutor(max_workers=4) as ex:
+        with ThreadPoolExecutor(max_workers=3) as ex:
             extra_data = dict(ex.map(fetch, review))
         n_ok = sum(1 for v in extra_data.values() if "all bolagsdata" not in " ".join(v["bolagsdata"].get("saknas", [])))
         log.info("Bolagsdata hämtad för %d av %d instrument", n_ok, len(review))

@@ -50,7 +50,8 @@ screening:
 
 fundamentals:                     # bolagsdata för hela universumet (gratis, Yahoo)
   max_age_days: 7                 # hämta om när datan är äldre än så
-  time_budget_s: 540              # max tid per möte – resten tas nästa möte
+  max_per_meeting: 400            # Yahoo spärrar efter ~1 000 snabba anrop – resten tas nästa möte
+  time_budget_s: 300              # max tid per möte
 
 benchmarks:                       # styrelsen tävlar mot den första
   - {ticker: ACWI, name: "MSCI ACWI (global)", currency: USD}
