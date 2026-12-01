@@ -44,39 +44,102 @@ def metrics(md: MarketData, tickers: list[str], min_days: int) -> pd.DataFrame:
     return pd.DataFrame(rows).set_index("ticker")
 
 
+DEFAULT_LENSES = {"trend": 0.45, "stor rörelse": 0.25, "volymspik": 0.15, "möjlig vändning": 0.15}
+
+
+def fundamentals_frame(cache: dict, tickers, usdsek: float | None, today: str) -> pd.DataFrame:
+    """Bolagsdata (från fundcache) som tabell, bara aktier. Börsvärde räknas om till USD."""
+    rows = {}
+    for t in tickers:
+        f = cache.get(t)
+        if not f or f.get("typ") != "aktie":
+            continue
+        mcap = f.get("mcap")
+        if mcap is not None and f.get("valuta") == "SEK" and usdsek:
+            mcap = mcap / usdsek
+        elif f.get("valuta") not in (None, "USD", "SEK"):
+            mcap = None
+        rows[t] = {**{k: f.get(k) for k in ("pe", "pe_f", "rev_g", "earn_g", "gm", "om", "pm", "roe",
+                                            "de", "surp", "surp_avg")},
+                   "mcap_usd_mdr": mcap,
+                   "kvartal_dagar": (pd.Timestamp(today) - pd.Timestamp(f["kvartal"])).days if f.get("kvartal") else None}
+    return pd.DataFrame.from_dict(rows, orient="index").apply(pd.to_numeric, errors="coerce")
+
+
 def pick_candidates(m: pd.DataFrame, regions: dict[str, str], n: int, min_se: int,
-                    exclude: set[str]) -> pd.DataFrame:
-    """Väljer kandidater ur fyra linser och märker varför de valdes."""
+                    exclude: set[str], fund: pd.DataFrame | None = None,
+                    lenses: dict[str, float] | None = None) -> pd.DataFrame:
+    """Väljer kandidater ur flera "linser" och märker varför de valdes.
+    Kurslinser: trend, stor rörelse, volymspik, möjlig vändning.
+    Bolagslinser (kräver bolagsdata): lönsam tillväxt, kvalitet till rimligt pris,
+    slog förväntan, snabbväxare (mindre bolag med hög tillväxt – framtidens vinnare)."""
     pool = m.drop(index=[t for t in exclude if t in m.index])
+    fund = fund if fund is not None else pd.DataFrame()
+    f = fund.reindex(pool.index.intersection(fund.index)) if len(fund) else pd.DataFrame()
+    lenses = lenses or DEFAULT_LENSES
+    total = sum(lenses.values()) or 1
+    quota = {k: int(round(n * v / total)) for k, v in lenses.items()}
     chosen: dict[str, str] = {}
 
-    def take(df: pd.DataFrame, k: int, why: str) -> None:
-        for t in df.index:
-            if len([x for x in chosen if chosen[x] == why]) >= k:
+    def take(index, k: int, why: str) -> None:
+        got = 0
+        for t in index:
+            if got >= k or len(chosen) >= n:
                 break
-            chosen.setdefault(t, why)
+            if t not in chosen:
+                chosen[t] = why
+                got += 1
 
-    # 1. Trend: stark 12-1-månadersmomentum per risk, över 200-dagars snitt
+    def col(name: str) -> pd.Series:
+        return f[name] if name in f else pd.Series(np.nan, index=f.index)
+
+    rank = {}
+    # --- kurslinser ---
     trend = pool[pool.vs_sma200 > 0].assign(s=lambda d: d.mom_12_1 / d.vol_ann.clip(lower=0.1))
-    take(trend.sort_values("s", ascending=False), round(n * 0.45), "trend")
-    # 2. Ovanliga rörelser senaste veckan (upp eller ner, justerat för volatilitet)
-    take(pool.reindex(pool.move_z5.abs().sort_values(ascending=False).index), round(n * 0.25), "stor rörelse")
-    # 3. Volymspik – något händer
-    take(pool.sort_values("volume_ratio", ascending=False), round(n * 0.15), "volymspik")
-    # 4. Fallna som vänder: långt under toppen men stigit senaste veckan
+    rank["trend"] = trend.sort_values("s", ascending=False).index
+    rank["stor rörelse"] = pool.move_z5.abs().sort_values(ascending=False).index
+    rank["volymspik"] = pool.sort_values("volume_ratio", ascending=False).index
     rev = pool[(pool.from_52w_high < -0.3) & (pool.ret_5d > 0)]
-    take(rev.sort_values("ret_5d", ascending=False), max(1, n - len(chosen)), "möjlig vändning")
+    rank["möjlig vändning"] = rev.sort_values("ret_5d", ascending=False).index
+    # --- bolagslinser ---
+    if len(f):
+        pe = col("pe_f").where(col("pe_f") > 0, col("pe"))
+        g = f[(col("rev_g") >= 0.15) & (col("om") > 0) & ((col("earn_g") > 0) | (col("pm") > 0))
+              & (pe.isna() | ((pe > 0) & (pe < 80)))]
+        if len(g):
+            sc = (col("rev_g").clip(upper=1) + 0.5 * col("earn_g").clip(0, 1).fillna(0) + col("om").clip(upper=0.6))
+            rank["lönsam tillväxt"] = sc.reindex(g.index).sort_values(ascending=False).index
+        q = f[(col("roe") >= 0.15) & (col("om") >= 0.10) & (col("de").isna() | (col("de") < 1.5))
+              & (pe > 0) & (pe <= 25) & (col("rev_g").fillna(0) >= 0)]
+        if len(q):
+            sc = (col("roe").rank(pct=True) + (1 / pe).rank(pct=True) + col("om").rank(pct=True))
+            rank["kvalitet till rimligt pris"] = sc.reindex(q.index).sort_values(ascending=False).index
+        b = f[(col("surp") >= 0.05) & (col("surp_avg") >= 0) & (col("kvartal_dagar") <= 150)]
+        if len(b):
+            sc = col("surp").clip(upper=1) + 0.5 * col("surp_avg").clip(-1, 1)
+            rank["slog förväntan"] = sc.reindex(b.index).sort_values(ascending=False).index
+        u = f[(col("mcap_usd_mdr") < 15) & (col("rev_g") >= 0.25) & (col("gm").isna() | (col("gm") >= 0.35))
+              & (col("om").isna() | (col("om") > -0.3))]
+        if len(u):
+            above = pool.reindex(u.index).vs_sma200.gt(0).astype(float)
+            sc = col("rev_g").clip(upper=2) + 0.5 * col("gm").fillna(0.35) + 0.2 * above.reindex(col("rev_g").index).fillna(0)
+            rank["snabbväxare"] = sc.reindex(u.index).sort_values(ascending=False).index
+
+    # Bolagslinser först (de är få och träffsäkra), sedan kurslinserna; tomma platser → trend
+    order = [k for k in lenses if k not in DEFAULT_LENSES] + [k for k in lenses if k in DEFAULT_LENSES]
+    for k in order:
+        take(rank.get(k, []), quota.get(k, 0), k)
+    take(rank["trend"], n - len(chosen), "trend")
 
     # Se till att Stockholm finns med
     se_have = sum(1 for t in chosen if regions.get(t) == "SE")
     if se_have < min_se:
-        se = trend[[regions.get(t) == "SE" for t in trend.index]].sort_values("s", ascending=False)
-        for t in se.index:
-            if se_have >= min_se:
-                break
-            if t not in chosen:
-                chosen[t] = "trend (Stockholm)"
-                se_have += 1
+        se = [t for t in rank["trend"] if regions.get(t) == "SE" and t not in chosen]
+        drop = [t for t in reversed(list(chosen)) if regions.get(t) != "SE" and chosen[t] == "trend"]
+        for t in se[: min_se - se_have]:
+            if drop and len(chosen) >= n:
+                chosen.pop(drop.pop(0))
+            chosen[t] = "trend (Stockholm)"
 
     out = pool.loc[list(chosen)].copy()
     out["why"] = [chosen[t] for t in out.index]

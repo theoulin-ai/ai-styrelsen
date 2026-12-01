@@ -15,7 +15,7 @@ from pathlib import Path
 import pandas as pd
 import yaml
 
-from . import board, data, document, report, screen, site
+from . import board, data, document, fundcache, report, screen, site
 from .portfolio import Portfolio
 from .universe import build_universe, currency_of, SWEDEN, ENERGY_AND_BROAD, US_FALLBACK
 
@@ -83,14 +83,29 @@ def main() -> None:
     fills = pf.fill_pending(md, cfg["rules"], cfg["costs"], data_date) if pf.pending_orders else []
     nav = pf.nav(md)
 
-    # ---------- 3. Screening ----------
-    m = screen.metrics(md, list(regions), cfg["screening"]["min_history_days"])
-    cands = screen.pick_candidates(m, regions, cfg["screening"]["candidates"], cfg["screening"]["min_swedish"],
-                                   exclude=set(pf.positions) | {w["ticker"] for w in pf.watch})
-    log.info("%d instrument granskade, %d kandidater", len(m), len(cands))
+    # ---------- 3. Screening (kurs + bolagsdata för hela universumet) ----------
+    sc = cfg["screening"]
+    m = screen.metrics(md, list(regions), sc["min_history_days"])
+    fc_path = base / "state/bolagsdata.json"
+    fcache = fundcache.load(fc_path)
+    fstats = {}
+    if not a.offline:
+        fcfg = cfg.get("fundamentals", {})
+        stocks = [t for t in m.index if regions.get(t) in ("SE", "US")]
+        fstats = fundcache.refresh(fcache, stocks, data_date, fcfg.get("max_age_days", 7),
+                                   time_budget_s=fcfg.get("time_budget_s", 540))
+        fundcache.save(fc_path, fcache)
+    usdsek = md.last_price("USDSEK=X")
+    fund = screen.fundamentals_frame(fcache, m.index, usdsek, data_date)
+    core = [t for t in sc.get("core_funds", []) if t in m.index]
+    cands = screen.pick_candidates(m, regions, sc["candidates"], sc["min_swedish"],
+                                   exclude=set(pf.positions) | {w["ticker"] for w in pf.watch} | set(core),
+                                   fund=fund, lenses=sc.get("lenses"))
+    log.info("%d instrument granskade (%d med bolagsdata), %d kandidater: %s", len(m), len(fund), len(cands),
+             {k: int(v) for k, v in cands.why.value_counts().items()})
 
     # Nyheter och bolagsdata för alla som styrelsen granskar (kandidater, bevakning, innehav)
-    review = list(dict.fromkeys(list(cands.index) + [w["ticker"] for w in pf.watch] + list(pf.positions)))
+    review = list(dict.fromkeys(list(cands.index) + [w["ticker"] for w in pf.watch] + list(pf.positions) + core))
     if a.offline:
         extra_data = {t: {"nyheter": [], "bolagsdata": {"saknas": ["all bolagsdata (testläge utan internet)"]}}
                       for t in review}
@@ -120,6 +135,8 @@ def main() -> None:
     cand_table = [row(t, {"varför_vald": cands.loc[t, "why"]}) for t in cands.index]
     cand_table += [row(w["ticker"], {"varför_vald": f"bevakningslistan: {w.get('varför', '')}"})
                    for w in pf.watch if w["ticker"] in m.index and w["ticker"] not in pf.positions]
+    have = {c["ticker"] for c in cand_table} | set(pf.positions)
+    cand_table += [row(t, {"varför_vald": "indexfond – alltid valbar"}) for t in core if t not in have]
     weights = pf.weights(md) if pf.positions else {}
     holdings = []
     for t, p in pf.positions.items():
@@ -142,7 +159,19 @@ def main() -> None:
         parts = q_path.read_text().split("\n---", 1)
         owner_q = parts[1].strip() if len(parts) > 1 else ""
 
+    # Hur går det mot index? (samma beräkning som i rapporten, men före mötet)
+    fx_now = pf.fx(md, "USD")
+    first_row = history[0] if history else None
+    vs_index = {"portföljen": r(nav / pf.start_capital_sek - 1)}
+    for b in cfg["benchmarks"]:
+        p_now = md.last_price(b["ticker"])
+        p_now = p_now * (fx_now if b["currency"] == "USD" else 1) if p_now else None
+        p0 = float(first_row[b["ticker"]]) if first_row and first_row.get(b["ticker"]) not in (None, "") else None
+        vs_index[b["name"]] = r(p_now / p0 - 1) if p_now and p0 else None
+
     memory = {
+        "ägarens_mål": cfg.get("goal"),
+        "sedan_start_i_sek": vs_index,
         "ägarens_frågor": owner_q or None,
         "tidigare_frågor_och_svar": pf.owner_qa[-5:],
         "portfölj": {"värde_sek": round(nav), "kontanter_sek": round(pf.cash_sek),
@@ -235,7 +264,8 @@ def main() -> None:
     (base / "logs" / f"{a.date}.json").write_text(json.dumps(
         {"date": a.date, "data_date": data_date, "candidates": cand_table, "holdings": holdings,
          "market": market, "memory_before": memory, "minutes": minutes, "approved": approved,
-         "rejected": rejected, "fills": fills, "usage": llm.usage, "calls": llm.calls}, ensure_ascii=False, indent=2, default=str))
+         "rejected": rejected, "fills": fills, "usage": llm.usage, "calls": llm.calls,
+         "bolagsdata_uppdatering": fstats, "kandidater_per_lins": {k: int(v) for k, v in cands.why.value_counts().items()}}, ensure_ascii=False, indent=2, default=str))
 
     hold_rep = [{"ticker": t, "value_sek": pf.value_of(t, md), "weight": pf.value_of(t, md) / nav,
                  "pnl": pf.value_of(t, md) / p["cost_sek"] - 1} for t, p in pf.positions.items()]

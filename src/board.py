@@ -16,7 +16,8 @@ log = logging.getLogger(__name__)
 
 GROUND_RULE = (
     "Du är ledamot i en AI-styrelse som förvaltar en PAPPERSPORTFÖLJ på 60 000 kr (fiktiva "
-    "pengar) åt sin ägare. Styrelsen bestämmer själv sin strategi men måste dokumentera tydligt "
+    "pengar) åt sin ägare. Ägarens mål står i underlaget (ägarens_mål) och hur det går mot index "
+    "i sedan_start_i_sek – allt ni gör ska tjäna det målet. Styrelsen bestämmer själv sin strategi men måste dokumentera tydligt "
     "och ärligt vad den gör och varför. Använd ENDAST siffror, bolagsdata och nyheter i underlaget. Använd "
     "inte din egen minnesbild av hur bolag eller kurser utvecklats – den kan vara inaktuell och "
     "är inte tillåten här. Hitta aldrig på siffror. Saknas data, säg det. "
@@ -26,7 +27,10 @@ GROUND_RULE = (
     "marginaler, avkastning på eget kapital, skuld/eget kapital, fritt kassaflöde, utdelning, "
     "analytikernas riktkurs, de senaste rapporterna med vinst per aktie mot förväntan, senaste "
     "kvartalet mot samma kvartal i fjol, nästa rapportdatum och börsdagar dit) samt 'nyheter' (datum, "
-    "rubrik, sammanfattning, källa). Gå igenom ALLT som finns innan du drar slutsatser – kurs, "
+    "rubrik, sammanfattning, källa). 'varför_vald' visar vilken urvalsväg som tog fram kandidaten: "
+    "kursbaserade (trend, stor rörelse, volymspik, möjlig vändning) eller bolagsbaserade (lönsam "
+    "tillväxt, kvalitet till rimligt pris, slog förväntan, snabbväxare = mindre bolag med hög "
+    "tillväxt). Indexfonderna är alltid valbara. Gå igenom ALLT som finns innan du drar slutsatser – kurs, "
     "bolagsdata, rapporter och nyheter. Står något under 'saknas' ska du säga det och väga in "
     "osäkerheten. Bedöm själv om en nyhet faktiskt handlar om bolaget. Analytikernas riktkurs är "
     "andras åsikt, inte ett faktum."
@@ -78,7 +82,8 @@ ROLES = {
         "- target_weight = önskad andel av hela portföljen efter affären (0 = sälj allt).\n"
         "- theses: för VARJE innehav och varje nytt köp: varför vi äger det, konkreta "
         "säljkriterier, status (intakt|försvagad|bruten) och nästa rapportdatum om det finns.\n"
-        "- policy: skriv bara ny text om policyn ska ändras (eller om ingen finns), annars null.\n"
+        "- policy: skriv bara ny text om policyn ska ändras (eller om ingen finns), annars null. Är "
+        "nuvarande policy inte förenlig med ägarens mål ska ni skriva om den och motivera.\n"
         "Svara ENDAST med JSON:\n"
         '{"decisions": [{"ticker": "...", "action": "buy|sell", "target_weight": 0.10, '
         '"reason": "1–2 meningar"}], '
@@ -113,19 +118,26 @@ class LLM:
 
             self.client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"].strip())
 
-    def ask(self, model: str, role: str, user: str, max_tokens: int = 1500) -> str:
-        system = GROUND_RULE + "\n\n" + ROLES[role]
+    def ask(self, model: str, role: str, user: str, max_tokens: int = 1500, shared: str | None = None) -> str:
+        """shared = underlaget som alla ledamöter läser. Det skickas först och cachas hos
+        Anthropic, så att nästa ledamot läser det för en tiondel av priset. Rollen läggs sist."""
         if self.fake:
-            return _fake_answer(role, user)
+            return _fake_answer(role, shared if shared is not None else user)
+        content = []
+        if shared is not None:
+            content.append({"type": "text", "text": "UNDERLAG:\n" + shared, "cache_control": {"type": "ephemeral"}})
+        content.append({"type": "text", "text": (user + "\n\n" if user else "") + "DIN ROLL OCH UPPGIFT:\n" + ROLES[role]})
         text = ""
         for attempt in range(2):
             resp = self.client.messages.create(
-                model=model, max_tokens=max_tokens, system=system,
-                messages=[{"role": "user", "content": user}],
+                model=model, max_tokens=max_tokens, system=GROUND_RULE,
+                messages=[{"role": "user", "content": content}],
             )
-            u = self.usage.setdefault(model, {"in": 0, "out": 0})
+            u = self.usage.setdefault(model, {"in": 0, "out": 0, "cache_write": 0, "cache_read": 0})
             u["in"] += resp.usage.input_tokens
             u["out"] += resp.usage.output_tokens
+            u["cache_write"] += getattr(resp.usage, "cache_creation_input_tokens", 0) or 0
+            u["cache_read"] += getattr(resp.usage, "cache_read_input_tokens", 0) or 0
             text = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
             stop = getattr(resp, "stop_reason", None)
             self.calls.append({"roll": role, "modell": model, "stopp": stop, "max_tokens": max_tokens,
@@ -143,7 +155,9 @@ class LLM:
         total = 0.0
         for m, u in self.usage.items():
             p = self.prices.get(m, {"in": 0, "out": 0})
-            total += u["in"] / 1e6 * p["in"] + u["out"] / 1e6 * p["out"]
+            # cache: skrivning kostar 1,25 × vanligt pris, läsning 0,1 ×
+            total += (u["in"] + 1.25 * u.get("cache_write", 0) + 0.1 * u.get("cache_read", 0)) / 1e6 * p["in"] \
+                + u["out"] / 1e6 * p["out"]
         return total
 
 
@@ -183,25 +197,26 @@ def run_board(llm: LLM, models: dict, cand_table: list[dict], holdings: list[dic
         "analytikerns_genomgång": briefs,
     }
 
+    shared = json.dumps(base, ensure_ascii=False)   # samma underlag för alla – cachas
+
     # 2) Sentiment
-    s_txt = llm.ask(models["board"], "sentiment", json.dumps(base, ensure_ascii=False), 6000)
+    s_txt = llm.ask(models["board"], "sentiment", "", 6000, shared=shared)
     try:
         minutes["sentiment"] = parse_json(s_txt)
     except Exception:  # noqa: BLE001
         minutes["sentiment"] = {"marknad": s_txt, "läge": "okänt", "instrument": {}}
-    base["sentiment"] = minutes["sentiment"]
-    ctx = json.dumps(base, ensure_ascii=False)
+    sent = "SENTIMENT:\n" + json.dumps(minutes["sentiment"], ensure_ascii=False)
 
     # 3) Bull, bear, risk
-    minutes["bull"] = llm.ask(models["board"], "bull", ctx, 6000)
-    minutes["bear"] = llm.ask(models["board"], "bear", ctx + "\n\nBULL SA:\n" + minutes["bull"], 6000)
+    minutes["bull"] = llm.ask(models["board"], "bull", sent, 6000, shared=shared)
+    minutes["bear"] = llm.ask(models["board"], "bear", sent + "\n\nBULL SA:\n" + minutes["bull"], 6000, shared=shared)
     debate = "\n\nBULL:\n" + minutes["bull"] + "\n\nBEAR:\n" + minutes["bear"]
-    minutes["risk"] = llm.ask(models["board"], "risk", ctx + debate, 5000)
+    minutes["risk"] = llm.ask(models["board"], "risk", sent + debate, 5000, shared=shared)
 
     # 4) Ordförande
     first = FIRST_MEETING if not memory.get("placeringspolicy") else ""
     chair_txt = llm.ask(models["chair"], "chair",
-                        ctx + debate + "\n\nRISK:\n" + minutes["risk"] + first, 16000)
+                        sent + debate + "\n\nRISK:\n" + minutes["risk"] + first, 16000, shared=shared)
     try:
         minutes["chair"] = parse_json(chair_txt)
     except Exception as e:  # noqa: BLE001

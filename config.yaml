@@ -24,10 +24,33 @@ costs:                            # antagna kostnader per affär (andel av affä
   commission: 0.0010              # courtage 0,10 %
   fx_fee: 0.0025                  # valutaväxling 0,25 % på icke-SEK
 
+# Ägarens mål – styrelsen får det vid varje möte
+goal: >-
+  Slå MSCI ACWI (globalt index, räknat i SEK) efter alla avgifter, över 3–6 månader och längre.
+  Maximera avkastningen i förhållande till risken: ta risk där ni har en tydlig tes, undvik onödig
+  risk – men var inte så försiktiga att ni halkar efter index. Avfärda inte mindre, snabbväxande
+  bolag (framtidens vinnare) bara för att de är små eller okända: bedöm dem på tillväxt,
+  lönsamhetstrend och rapporter, och anpassa positionsstorleken efter risken. Indexfonder är
+  alltid valbara – att äga index är ett fullgott val när ni inte tror att ni kan göra bättre.
+
 screening:
-  candidates: 18                  # hur många kandidater styrelsen får granska per dag
+  candidates: 24                  # hur många kandidater styrelsen får granska per möte
   min_history_days: 220
   min_swedish: 3                  # se till att Stockholm alltid är representerat
+  lenses:                         # andel av kandidaterna per "lins" (urvalsväg)
+    trend: 0.30                   # stark trend justerad för risk
+    stor rörelse: 0.12            # ovanligt stor rörelse senaste veckan
+    volymspik: 0.08               # ovanligt hög handel – något händer
+    möjlig vändning: 0.08         # långt under toppen men på väg upp
+    lönsam tillväxt: 0.14         # omsättning +15 % eller mer, lönsamt, inte orimligt dyrt
+    kvalitet till rimligt pris: 0.12  # hög avkastning på eget kapital, bra marginal, P/E ≤ 25
+    slog förväntan: 0.08          # senaste rapporten slog förväntan tydligt
+    snabbväxare: 0.08             # mindre bolag (< 15 mdr USD) med omsättning +25 % eller mer
+  core_funds: [ACWI, VT, SPY, QQQ, XACT-OMXS30.ST]   # visas alltid för styrelsen
+
+fundamentals:                     # bolagsdata för hela universumet (gratis, Yahoo)
+  max_age_days: 7                 # hämta om när datan är äldre än så
+  time_budget_s: 540              # max tid per möte – resten tas nästa möte
 
 benchmarks:                       # styrelsen tävlar mot den första
   - {ticker: ACWI, name: "MSCI ACWI (global)", currency: USD}

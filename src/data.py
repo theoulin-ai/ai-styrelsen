@@ -107,11 +107,12 @@ def _row(df: pd.DataFrame, names: tuple[str, ...]) -> pd.Series | None:
     return None
 
 
-def fundamentals(ticker: str, today: str) -> dict:
+def fundamentals(ticker: str, today: str, light: bool = False) -> dict:
     """Bolagsdata från Yahoo (gratis): värdering, tillväxt, lönsamhet, skuld, utdelning,
     analytikernas riktkurs, senaste rapporten (utfall mot förväntan) och nästa rapportdatum.
     Varje del hämtas för sig – saknas något står det i "saknas" så att styrelsen vet det.
-    Alla andelar är decimaltal (0.12 = 12 %)."""
+    Alla andelar är decimaltal (0.12 = 12 %).
+    light=True: bara nyckeltal och rapportutfall (för screening av hela universumet)."""
     import yfinance as yf
 
     out: dict = {}
@@ -200,6 +201,9 @@ def fundamentals(ticker: str, today: str) -> dict:
         if "senaste_rapporter" not in out:
             missing.append("rapportutfall mot förväntan")
 
+        if light:
+            return {k: v for k, v in out.items() if v not in (None, {}, [])} | (
+                {"saknas": ["all bolagsdata"]} if not info else {})
         # 3) Senaste kvartalet mot samma kvartal i fjol (omsättning och resultat)
         try:
             q = tk.quarterly_income_stmt

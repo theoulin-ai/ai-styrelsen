@@ -32,20 +32,20 @@ SWEDEN = [
 # Stockholmsbörsen Mid Cap och växande bolag – här finns morgondagens större bolag.
 # Felaktiga tickers hoppas över automatiskt (de får ingen kursdata).
 SWEDEN_MID = [
-    "AAK.ST", "ACAD.ST", "ADDV-B.ST", "ALIF-B.ST", "ALLEI.ST", "AMBEA.ST", "AQ.ST", "ARJO-B.ST",
+    "AAK.ST", "ACAD.ST", "ALIF-B.ST", "ALLEI.ST", "AMBEA.ST", "AQ.ST", "ARJO-B.ST",
     "ATRLJ-B.ST", "ATT.ST", "AZA.ST", "BEIA-B.ST", "BETS-B.ST", "BHG.ST", "BICO.ST", "BIOA-B.ST",
     "BIOG-B.ST", "BONAV-B.ST", "BOOZT.ST", "BRAV.ST", "BUFAB.ST", "BURE.ST", "CAMX.ST", "CATE.ST",
-    "CIBUS.ST", "CINT.ST", "CLAS-B.ST", "COOR.ST", "CORE-B.ST", "DIOS.ST", "DOM.ST", "DUNI.ST",
+    "CIBUS.ST", "CLAS-B.ST", "COOR.ST", "CORE-B.ST", "DIOS.ST", "DOM.ST", "DUNI.ST",
     "ELAN-B.ST", "EMBRAC-B.ST", "ENEA.ST", "EPRO-B.ST", "GRNG.ST", "HEBA-B.ST", "HMS.ST",
-    "HPOL-B.ST", "HTRO.ST", "HUM.ST", "INSTAL.ST", "INWI.ST", "ITAB.ST", "JM.ST", "KAR.ST",
+    "HPOL-B.ST", "HTRO.ST", "INSTAL.ST", "INWI.ST", "ITAB.ST", "JM.ST", "KAR.ST",
     "KFAST-B.ST", "KNOW.ST", "LAGR-B.ST", "LIAB.ST", "LIME.ST", "LOOMIS.ST", "MCOV-B.ST",
-    "MEDCAP.ST", "MEKO.ST", "MIPS.ST", "MTG-B.ST", "MUNTERS.ST", "NCAB.ST", "NETI-B.ST",
-    "NOBI.ST", "NOTE.ST", "NP3.ST", "NYF.ST", "OEM-B.ST", "PDX.ST", "PLAZ-B.ST", "PNDX-B.ST",
-    "PRIC-B.ST", "RATO-B.ST", "RESURS.ST", "SAVE.ST", "SBB-B.ST", "SDIP-B.ST", "SIVE.ST",
+    "MEKO.ST", "MIPS.ST", "MTG-B.ST", "NCAB.ST", "NETI-B.ST",
+    "NOBI.ST", "NOTE.ST", "NP3.ST", "OEM-B.ST", "PDX.ST", "PLAZ-B.ST", "PNDX-B.ST",
+    "PRIC-B.ST", "RATO-B.ST", "SAVE.ST", "SBB-B.ST", "SDIP-B.ST", "SIVE.ST",
     "SKIS-B.ST", "SLP-B.ST", "STOR-B.ST", "SYNSAM.ST", "SYSR.ST", "TOBII.ST", "TROAX.ST",
-    "VBG-B.ST", "VIMIAN.ST", "VNV.ST", "VPLAY-B.ST", "WIHL.ST", "XVIVO.ST", "CALTX.ST",
-    "ASMDEE-B.ST", "BIOT.ST", "CTM.ST", "FNOX.ST", "HANZA.ST", "IMMNOV.ST", "KAMBI.ST",
-    "LINC.ST", "MYCR.ST", "NEWA-B.ST", "OX2.ST", "PACT.ST", "SANION.ST", "SEZI.ST", "VOLO.ST",
+    "VBG-B.ST", "VIMIAN.ST", "VNV.ST", "VPLAY-B.ST", "WIHL.ST", "XVIVO.ST", 
+    "ASMDEE-B.ST", "CTM.ST", "HANZA.ST", "IMMNOV.ST", "KAMBI.ST",
+    "LINC.ST", "MYCR.ST", "NEWA-B.ST", "PACT.ST", "SANION.ST", "SEZI.ST", "VOLO.ST",
 ]
 
 # Breda indexfonder som ALLTID visas för styrelsen – så att den själv kan välja index
@@ -77,9 +77,11 @@ _UA = {"User-Agent": "Mozilla/5.0 (ai-styrelsen research bot)"}
 def _wiki_tickers(url: str, column_candidates: tuple[str, ...]) -> list[str]:
     html = requests.get(url, headers=_UA, timeout=30).text
     for table in pd.read_html(io.StringIO(html)):
-        for col in column_candidates:
-            if col in table.columns:
-                vals = table[col].dropna().astype(str).str.strip()
+        for c in table.columns:
+            # kolumnnamn kan ha fotnoter ("Ticker[12]") eller vara i flera nivåer
+            name = " ".join(map(str, c)) if isinstance(c, tuple) else str(c)
+            if any(name.strip().startswith(cand) for cand in column_candidates):
+                vals = table[c].dropna().astype(str).str.strip()
                 vals = vals[vals.str.fullmatch(r"[A-Z][A-Z.\-]{0,6}")]
                 if len(vals) > 50:
                     return [v.replace(".", "-") for v in vals]  # BRK.B -> BRK-B (Yahoo)

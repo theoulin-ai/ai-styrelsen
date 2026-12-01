@@ -30,6 +30,23 @@ def main() -> None:
     if sys.argv[1:2] == ["--universe"]:
         check_universe()
         return
+    if sys.argv[1:2] == ["--refresh"]:
+        # Hur snabbt och stabilt går det att hämta bolagsdata för N aktier i universumet?
+        import random
+
+        from . import fundcache
+        from .universe import build_universe
+
+        n = int(sys.argv[2]) if len(sys.argv) > 2 else 200
+        stocks = [t for t, rg in build_universe().items() if rg in ("SE", "US")]
+        random.seed(1)
+        cache: dict = {}
+        stats = fundcache.refresh(cache, random.sample(stocks, min(n, len(stocks))), str(date.today()))
+        print("Resultat:", stats)
+        filled = {k: sum(1 for v in cache.values() if k in v) for k in ("pe_f", "rev_g", "om", "roe", "surp", "mcap")}
+        print("Antal med fält:", filled, "av", len(cache))
+        print("Exempel:", json.dumps(dict(list(cache.items())[:3]), ensure_ascii=False))
+        return
     tickers = sys.argv[1:] or DEFAULT
     today = str(date.today())
     total_chars = 0
