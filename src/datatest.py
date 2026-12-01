@@ -11,7 +11,25 @@ from . import data
 DEFAULT = ["VOLV-B.ST", "ERIC-B.ST", "TELIA.ST", "AAPL", "MRNA", "VTRS", "SPY", "XLE", "CL=F"]
 
 
+def check_universe() -> None:
+    """Hur många instrument finns i universumet, och vilka tickers saknar kursdata?"""
+    from collections import Counter
+
+    from .universe import build_universe
+
+    uni = build_universe()
+    print("Universum:", len(uni), dict(Counter(uni.values())))
+    md = data.download(sorted(uni))
+    ok = {t for t in md.close if md.close[t].dropna().shape[0] >= 220}
+    bad = sorted(t for t in uni if t not in ok)
+    print(f"Med minst 220 dagars kurshistorik: {len(ok)}. Utan: {len(bad)}")
+    print("Utan (Stockholm/ETF):", [t for t in bad if uni[t] != "US"])
+
+
 def main() -> None:
+    if sys.argv[1:2] == ["--universe"]:
+        check_universe()
+        return
     tickers = sys.argv[1:] or DEFAULT
     today = str(date.today())
     total_chars = 0

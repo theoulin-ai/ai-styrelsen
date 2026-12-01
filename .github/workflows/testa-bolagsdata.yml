@@ -3,7 +3,12 @@ name: Testa bolagsdata
 # Hämtar nyheter och bolagsdata för några instrument och skriver ut dem.
 # Ingen styrelse, inga API-anrop, inga hemligheter, ändrar inget i repot. Gratis.
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      args:
+        description: "Tickers (tomt = standardlista) eller --universe"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -19,4 +24,4 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - run: python -m src.datatest
+      - run: python -m src.datatest ${{ inputs.args }}

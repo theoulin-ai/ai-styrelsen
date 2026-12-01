@@ -29,6 +29,29 @@ SWEDEN = [
     "TREL-B.ST", "VITR.ST", "VOLCAR-B.ST", "VOLV-B.ST", "WALL-B.ST",
 ]
 
+# Stockholmsbörsen Mid Cap och växande bolag – här finns morgondagens större bolag.
+# Felaktiga tickers hoppas över automatiskt (de får ingen kursdata).
+SWEDEN_MID = [
+    "AAK.ST", "ACAD.ST", "ADDV-B.ST", "ALIF-B.ST", "ALLEI.ST", "AMBEA.ST", "AQ.ST", "ARJO-B.ST",
+    "ATRLJ-B.ST", "ATT.ST", "AZA.ST", "BEIA-B.ST", "BETS-B.ST", "BHG.ST", "BICO.ST", "BIOA-B.ST",
+    "BIOG-B.ST", "BONAV-B.ST", "BOOZT.ST", "BRAV.ST", "BUFAB.ST", "BURE.ST", "CAMX.ST", "CATE.ST",
+    "CIBUS.ST", "CINT.ST", "CLAS-B.ST", "COOR.ST", "CORE-B.ST", "DIOS.ST", "DOM.ST", "DUNI.ST",
+    "ELAN-B.ST", "EMBRAC-B.ST", "ENEA.ST", "EPRO-B.ST", "GRNG.ST", "HEBA-B.ST", "HMS.ST",
+    "HPOL-B.ST", "HTRO.ST", "HUM.ST", "INSTAL.ST", "INWI.ST", "ITAB.ST", "JM.ST", "KAR.ST",
+    "KFAST-B.ST", "KNOW.ST", "LAGR-B.ST", "LIAB.ST", "LIME.ST", "LOOMIS.ST", "MCOV-B.ST",
+    "MEDCAP.ST", "MEKO.ST", "MIPS.ST", "MTG-B.ST", "MUNTERS.ST", "NCAB.ST", "NETI-B.ST",
+    "NOBI.ST", "NOTE.ST", "NP3.ST", "NYF.ST", "OEM-B.ST", "PDX.ST", "PLAZ-B.ST", "PNDX-B.ST",
+    "PRIC-B.ST", "RATO-B.ST", "RESURS.ST", "SAVE.ST", "SBB-B.ST", "SDIP-B.ST", "SIVE.ST",
+    "SKIS-B.ST", "SLP-B.ST", "STOR-B.ST", "SYNSAM.ST", "SYSR.ST", "TOBII.ST", "TROAX.ST",
+    "VBG-B.ST", "VIMIAN.ST", "VNV.ST", "VPLAY-B.ST", "WIHL.ST", "XVIVO.ST", "CALTX.ST",
+    "ASMDEE-B.ST", "BIOT.ST", "CTM.ST", "FNOX.ST", "HANZA.ST", "IMMNOV.ST", "KAMBI.ST",
+    "LINC.ST", "MYCR.ST", "NEWA-B.ST", "OX2.ST", "PACT.ST", "SANION.ST", "SEZI.ST", "VOLO.ST",
+]
+
+# Breda indexfonder som ALLTID visas för styrelsen – så att den själv kan välja index
+# (det den jämförs med) i stället för enskilda bolag, eller som en kärna i portföljen.
+CORE_FUNDS = ["ACWI", "VT", "SPY", "QQQ", "XACT-OMXS30.ST"]
+
 # Energi, råvaror och breda fonder (ETF:er handlas som vanliga aktier).
 ENERGY_AND_BROAD = [
     # energi & råvaror
@@ -37,6 +60,8 @@ ENERGY_AND_BROAD = [
     "SPY", "QQQ", "VT", "ACWI", "EFA", "EEM", "VGK", "TLT", "IEF",
     # sektorer
     "XLK", "XLF", "XLV", "XLI", "XLU", "SMH",
+    # svensk indexfond
+    "XACT-OMXS30.ST",
 ]
 
 US_FALLBACK = [
@@ -66,6 +91,9 @@ def us_tickers() -> list[str]:
     for url in (
         "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies",
         "https://en.wikipedia.org/wiki/Nasdaq-100",
+        # mellanstora och små bolag – där nästa generations vinnare brukar finnas
+        "https://en.wikipedia.org/wiki/List_of_S%26P_400_companies",
+        "https://en.wikipedia.org/wiki/List_of_S%26P_600_companies",
     ):
         try:
             out += _wiki_tickers(url, ("Symbol", "Ticker"))
@@ -83,8 +111,10 @@ def build_universe() -> dict[str, str]:
         uni[t] = "US"
     for t in ENERGY_AND_BROAD:
         uni[t] = "ETF"
-    for t in SWEDEN:
+    for t in SWEDEN + SWEDEN_MID:
         uni[t] = "SE"
+    for t in ENERGY_AND_BROAD:   # svensk indexfond ska räknas som fond, inte Stockholmsaktie
+        uni[t] = "ETF"
     return uni
 
 
