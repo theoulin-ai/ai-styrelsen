@@ -30,6 +30,24 @@ def main() -> None:
     if sys.argv[1:2] == ["--universe"]:
         check_universe()
         return
+    if sys.argv[1:2] == ["--torrmote"]:
+        # Hela mötet med riktiga data men fejkad styrelse, i en tom mapp. Inga AI-anrop,
+        # ingen notis (testjobbet har inga hemligheter), inget sparas i repot.
+        import subprocess
+
+        subprocess.run([sys.executable, "-m", "src.main", "--fake-llm", "--root", "/tmp/torrmote"], check=True)
+        lg = json.loads(next(__import__("pathlib").Path("/tmp/torrmote/logs").glob("*.json")).read_text())
+        print("Bolagsdata:", lg.get("bolagsdata_uppdatering"))
+        print("Kandidater per lins:", lg.get("kandidater_per_lins"))
+        for c in lg["candidates"]:
+            b = c.get("bolagsdata", {})
+            print(f"  {c['ticker']:16} {c['varför_vald'][:28]:28} {b.get('typ', '?'):10} "
+                  f"nyckeltal={len(b.get('nyckeltal', {}))} rapport={b.get('nästa_rapport', '–')} "
+                  f"nyheter={len(c.get('nyheter', []))} saknas={b.get('saknas', [])}")
+        print("Mål i underlaget:", bool(lg["memory_before"].get("ägarens_mål")),
+              "| index:", lg["memory_before"].get("sedan_start_i_sek"))
+        print("Underlagets storlek (tecken):", len(json.dumps(lg["candidates"], ensure_ascii=False)))
+        return
     if sys.argv[1:2] == ["--wiki"]:
         import io
 
