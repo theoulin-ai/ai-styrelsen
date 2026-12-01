@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI-styrelsen</title>
+<meta name="theme-color" content="#0c1512">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Styrelsen"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a trading terminal crossed with a board's minute book – exact, calm, alive.
+   IDEA: the boardroom on the trading floor; every number has a minute behind it.
+   PICTURE: the boardroom table with six seats, the speaker lit, beside the equity curve.
+   COLOUR and TYPE: evergreen night ground, mint for growth, coral for loss; Sora + Inter, mono numerals.
+   LAYOUT: ticker strip, finding + figures + curve + boardroom, then holdings, decisions, radar, policy, minutes. */
+:root{color-scheme:dark;--bg:#0c1512;--bg2:#111d19;--panel:#15231f;--line:#24382f;--ink:#e8f1ec;--mute:#93aa9f;--dim:#5f766c;
+--up:#45d99c;--down:#ff7b67;--sand:#d9bf7f;--sky:#6fc6ea;--gold:#e9c96b;--r:14px;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;font-weight:600;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,4.4vw,48px);line-height:1.05}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin-bottom:6px}
+h3{font-size:17px}
+p{margin:.4em 0}
+a{color:var(--sky)}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);max-width:70ch}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.up{color:var(--up)}.down{color:var(--down)}.mute{color:var(--mute)}.small{font-size:13px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+/* ticker strip */
+.top{background:var(--bg2);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;padding-top:env(safe-area-inset-top)}
+.tick{display:flex;gap:22px;overflow-x:auto;padding:9px max(5vw,16px);font-size:13px;scrollbar-width:none}
+.tick::-webkit-scrollbar{display:none}
+.tick span{flex:none;white-space:nowrap}.tick b{font-weight:500;color:var(--mute);margin-right:6px}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:0 max(5vw,16px) 8px;scrollbar-width:none}
+.nav a{flex:none;color:var(--mute);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px;min-height:36px}
+.nav a:hover,.nav a:focus-visible{background:var(--panel);color:var(--ink);outline:none}
+/* hero */
+.status{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--mute);font-size:14px;margin:10px 0 18px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--up);margin-right:6px;box-shadow:0 0 0 3px #45d99c33}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;margin-top:18px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi .l{font-size:13px;color:var(--mute)}.kpi .v{font-family:var(--mono);font-size:clamp(18px,2.2vw,24px);margin-top:2px;white-space:nowrap}
+.kpi .s{font-size:13px;font-family:var(--mono)}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.empty{display:grid;place-items:center;text-align:center;color:var(--mute);height:100%;padding:20px}
+/* boardroom */
+.room{display:flex;flex-direction:column}
+.room svg{width:100%;height:auto;display:block}
+.seat{cursor:pointer}.seat .halo{opacity:0;transition:opacity .3s}
+.seat.on .halo{opacity:1;animation:pulse 1.8s ease-in-out infinite}
+.seat:focus-visible{outline:none}.seat:focus-visible .ring{stroke-width:4}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.18);opacity:.35}}
+.halo{transform-box:fill-box;transform-origin:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{font:inherit;font-size:14px;color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 12px;min-height:40px;cursor:pointer}
+.chip[aria-pressed=true]{color:var(--bg);background:var(--ink);border-color:var(--ink)}
+.chip:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.speech{border-left:3px solid var(--c,var(--ink));padding:4px 0 4px 14px;white-space:pre-wrap;max-height:260px;overflow:auto;color:#d3e0d9;font-size:15px}
+.speech h3{white-space:normal;margin-bottom:2px}
+/* holdings */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:8px}
+.card .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.card .tk{font-family:Sora,sans-serif;font-weight:600;font-size:19px}
+.pill{font-size:13px;border-radius:999px;padding:2px 10px;border:1px solid currentColor;white-space:nowrap}
+.bar{height:6px;background:var(--line);border-radius:4px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--up)}
+.spark{width:100%;height:44px;display:block}
+dl{margin:0;display:grid;gap:4px}dt{font-size:13px;color:var(--mute)}dd{margin:0 0 6px}
+.alloc{display:flex;height:14px;border-radius:7px;overflow:hidden;margin-top:14px;background:var(--line)}
+.alloc i{display:block;height:100%}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+ul.clean{list-style:none;margin:0;padding:0}ul.clean li{padding:10px 0;border-bottom:1px solid var(--line)}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:500;color:var(--mute);font-size:13px;border-bottom:1px solid var(--line);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--line);padding:9px 10px 9px 0;vertical-align:top}
+td.n,th.n{text-align:right}
+pre,.scroll{overflow-x:auto}
+.mins{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.mins .chip{flex:none;scroll-snap-align:start}
+.minute{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:12px}
+.minute .panel{white-space:pre-wrap}
+.policy{font-size:17px;white-space:pre-wrap;max-width:75ch}
+.info{min-height:24px;font-size:14px;color:var(--mute);margin-top:6px}
+footer{color:var(--dim);font-size:13px}
+.sample{font-size:13px;color:var(--sand)}
+html{scroll-padding-top:96px}
+@media(max-width:900px){.hero,.two,.minute{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.fig{min-height:240px}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}
+.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);white-space:normal}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.seat.on .halo{animation:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <div class="tick" id="tick" aria-label="Marknaden"></div>
+  <nav class="nav" aria-label="Avsnitt">
+    <a href="#laget">Läget</a><a href="#styrelserummet">Styrelserummet</a><a href="#innehav">Innehav</a>
+    <a href="#beslut">Beslut</a><a href="#radar">Radar</a><a href="#policy">Policy</a><a href="#fragor">Frågor</a><a href="#protokoll">Protokoll</a>
+  </nav>
+</header>
+
+<main>
+<section class="band" id="laget"><div class="wrap">
+  
+  <h1 id="finding">AI-styrelsen</h1>
+  <div class="status" id="status"></div>
+  <div class="hero">
+    <div>
+      <div class="kpis" id="kpis"></div>
+      <div class="panel"><div class="fig" id="eq"></div><div class="legend" id="eqleg"></div></div>
+    </div>
+    <div class="panel room" id="styrelserummet">
+      <h2>Styrelserummet</h2>
+      <p class="mute small" id="roomsub">Klicka på en ledamot för att se vad den sa vid senaste mötet.</p>
+      <svg id="board" viewBox="0 0 600 430" role="img" aria-label="Styrelsebordet med sex ledamöter"></svg>
+      <div class="chips" id="rolechips" role="group" aria-label="Välj ledamot"></div>
+      <div class="speech" id="speech"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="innehav" style="background:var(--bg2)"><div class="wrap">
+  <h2 id="hold-title">Innehav</h2>
+  <p class="lead" id="hold-lead"></p>
+  <div class="alloc" id="alloc" aria-label="Fördelning"></div>
+  <div class="legend" id="allocleg"></div>
+  <div class="grid" id="cards"></div>
+  <div class="two" style="margin-top:28px">
+    <div><h3>Beslutat, väntar på att genomföras</h3><ul class="clean" id="pending"></ul></div>
+    <div><h3>Bevakningslista</h3><ul class="clean" id="watch"></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="beslut"><div class="wrap">
+  <h2>Beslutslogg</h2>
+  <p class="lead" id="next"></p>
+  <div class="scroll"><table class="stack" id="dlog"><thead><tr><th>Datum</th><th>Beslut</th><th class="n">Målvikt</th><th>Motivering</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+  <h3 style="margin-top:28px">Genomförda affärer</h3>
+  <div class="scroll"><table class="stack" id="trades"><thead><tr><th>Datum</th><th>Affär</th><th class="n">Kurs</th><th class="n">Belopp</th><th class="n">Avgift</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" id="radar" style="background:var(--bg2)"><div class="wrap">
+  <h2 id="radar-title">Radarn</h2>
+  <p class="lead">Hela universumet efter 12 månaders avkastning (vågrätt) och volatilitet (lodrätt). Ringar = dagens kandidater, fyllda = innehav. Tryck på en punkt.</p>
+  <div class="panel"><div class="fig" id="scatter" style="min-height:380px"></div><div class="info" id="pinfo"></div>
+  <div class="legend"><span><i style="background:var(--sky)"></i>Stockholm</span><span><i style="background:var(--mute)"></i>USA</span><span><i style="background:var(--sand)"></i>ETF, energi, råvaror</span></div></div>
+  <h3 style="margin-top:28px">Dagens kandidater</h3>
+  <div class="scroll"><table class="stack" id="cands"><thead><tr><th>Ticker</th><th>Varför vald</th><th class="n">1 dag</th><th class="n">1 mån</th><th class="n">12 mån</th><th class="n">vs 200d</th><th>Analytikern</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" id="policy"><div class="wrap two">
+  <div><h2>Placeringspolicy</h2><p class="mute small" id="pol-meta"></p><div class="policy" id="pol"></div>
+    <h3 style="margin-top:22px">Ägarens ramar</h3><p class="mute" id="rules"></p></div>
+  <div><h2>Lärdomar</h2><ul class="clean" id="lessons"></ul></div>
+</div></section>
+
+<section class="band" id="fragor"><div class="wrap">
+  <h2>Frågor till styrelsen</h2>
+  <p class="lead" id="qa-lead"></p>
+  <div id="qa"></div>
+</div></section>
+
+<section class="band" id="protokoll" style="background:var(--bg2)"><div class="wrap">
+  <h2>Mötesprotokoll</h2>
+  <p class="lead">Varje möte i sin helhet: ordförandens beslut och hela diskussionen.</p>
+  <div class="mins" id="mins" role="group" aria-label="Välj möte"></div>
+  <div id="minute"></div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap" id="foot"></div></footer>
+
+<script>
+{
+const D={"meta": {"date": "2026-12-01", "data_date": "2026-12-01", "meeting": 1, "start_date": "2026-12-01", "start": 60000, "universe_n": 593, "cand_n": 18, "repo": "https://github.com/theoulin-ai/ai-styrelsen", "models": {"analyst": "claude-haiku-5-5", "board": "claude-sonnet-5-5", "chair": "claude-sonnet-5-5", "analyst_batch_size": 5}}, "kpi": {"nav": 60000, "prev": null, "cash": 60000, "fees": 0, "trades": 0, "ai_cost": 0.1477, "positions": 0}, "bench": [{"t": "ACWI", "name": "MSCI ACWI (global)"}, {"t": "^OMX", "name": "OMXS30"}, {"t": "^GSPC", "name": "S&P 500"}], "bench_since": [0.0, 0.0, 0.0], "history": [{"d": "2026-12-01", "nav": 60000.0, "b": {"ACWI": 1575.3935, "^OMX": 3312.2141, "^GSPC": 76285.6381}}], "market": [{"name": "OMXS30", "senast": 3312.214, "1d": 0.0012, "1m": 0.0077}, {"name": "S&P 500", "senast": 7400.28, "1d": 0.0076, "1m": -0.0237}, {"name": "Nasdaq Composite", "senast": 24748.766, "1d": 0.011, "1m": -0.0271}, {"name": "VIX (rädsloindex)", "senast": 19.57, "1d": -0.1088, "1m": -0.0747}, {"name": "US 10-årsränta", "senast": 5.052, "1d": 0.0262, "1m": 0.025}, {"name": "USD/SEK", "senast": 10.308, "1d": 0.0044, "1m": 0.0498}, {"name": "Olja WTI (terminskontrakt)", "senast": 85.98, "1d": 0.0434, "1m": -0.1742}, {"name": "Olja Brent (terminskontrakt)", "senast": 91.76, "1d": -0.0408, "1m": -0.22}, {"name": "Naturgas (terminskontrakt)", "senast": 3.508, "1d": 0.0369, "1m": 0.2105}, {"name": "Guld (terminskontrakt)", "senast": 3625.6, "1d": -0.011, "1m": -0.0701}], "sentiment": {"mood": "okänt", "text": "{\"marknad\": \"Stämningen är blandad och lätt försiktig. Aktieindex är ned ca 2–3 % på en månad (S&P 500 −2,4 %, Nasdaq −2,7 %) men steg idag, och VIX föll 10,9 % till 19,57, så rädslan avtar. Den amerikanska 10-årsräntan på 5,05 % och en oljeprisnedgång på 17–22 % på en månad pekar på osäkerhet,"}, "holdings": [], "pending": [], "watch": [{"ticker": "TELIA.ST", "varför": "Låg volatilitet (0,14), +40 % på 12 m, nära 52-veckorshögsta. Vi saknar dock en tes utöver momentum och värdering. Följ upp om fundamenta finns.", "sedan": "2026-12-01"}, {"ticker": "SECT-B.ST", "varför": "Stark trend (+22 % på 5 d, 52-veckorshögsta, volym 2,0×). Vi väntar på en lugnare nivå i stället för att jaga uppgången.", "sedan": "2026-12-01"}, {"ticker": "DIS", "varför": "Nytt 52-veckorshögsta, +18 % på 1 m, volym 1,39×. Kräver tydligare tes än momentum.", "sedan": "2026-12-01"}, {"ticker": "VTRS", "varför": "Måttlig volatilitet (0,29), +91 % på 12 m, 5 % under högsta. Möjlig kandidat om vi får fundamenta.", "sedan": "2026-12-01"}], "policy": "MÅL: Långsiktig kapitaltillväxt i pappersportföljen (60 000 kr) med kontrollerad risk. Vi försöker inte slå marknaden varje vecka. TIDSHORISONT: 6–12 månader eller längre. Vi handlar sällan. RISKNIVÅ: Medel. Vi tål tillfälliga nedgångar men vill undvika stora enskilda förluster. URVAL: Vi köper bara med en uttalad tes (varför kursen kan stiga) och konkreta säljkriterier. Enbart momentum eller en hög 12-månadersavkastning räcker inte. Vi använder bara data i underlaget och säger öppet när fundamenta saknas. Vi köper inte efter en extrem kortsiktig uppgång (t.ex. >20 % på 5 dagar) utan att vänta in en lugnare nivå. POSITIONSSTORLEK: Normalt 5–10 % per innehav, högst 15 % för de mest övertygande (ägarens tak är 25 %). Instrument med årlig volatilitet över 0,8 får högst 5 %. Vi siktar på 6–12 innehav och sprider över sektorer och valutor. Vi bygger upp positioner stegvis. KONTANTER: Vi siktar på 10–30 % kontanter beroende på marknadsläge. Mer kontanter när osäkerheten är hög eller tesen är svag. SÄLJREGLER: Vi säljer eller minskar när tesen är bruten, när ett uttalat säljkriterium nås, eller när kursen faller cirka 15 % under inköpskursen utan att tesen stärkts (då görs en ny bedömning). Vi minskar även om en position växer över 15 % av portföljen. HANDEL: Högst 2–3 affärer per möte, minst 1 000 kr per affär. Att avvakta är ett fullgott beslut. DOKUMENTATION: Varje innehav har tes, säljkriterier och status (intakt/försvagad/bruten), och alla beslut motiveras.", "policy_history": [{"date": "2026-12-01", "text": "MÅL: Långsiktig kapitaltillväxt i pappersportföljen (60 000 kr) med kontrollerad risk. Vi försöker inte slå marknaden varje vecka. TIDSHORISONT: 6–12 månader eller längre. Vi handlar sällan. RISKNIVÅ: Medel. Vi tål tillfälliga nedgångar men vill undvika stora enskilda förluster. URVAL: Vi köper bara med en uttalad tes (varför kursen kan stiga) och konkreta säljkriterier. Enbart momentum eller en hög 12-månadersavkastning räcker inte. Vi använder bara data i underlaget och säger öppet när fundamenta saknas. Vi köper inte efter en extrem kortsiktig uppgång (t.ex. >20 % på 5 dagar) utan att vänta in en lugnare nivå. POSITIONSSTORLEK: Normalt 5–10 % per innehav, högst 15 % för de mest övertygande (ägarens tak är 25 %). Instrument med årlig volatilitet över 0,8 får högst 5 %. Vi siktar på 6–12 innehav och sprider över sektorer och valutor. Vi bygger upp positioner stegvis. KONTANTER: Vi siktar på 10–30 % kontanter beroende på marknadsläge. Mer kontanter när osäkerheten är hög eller tesen är svag. SÄLJREGLER: Vi säljer eller minskar när tesen är bruten, när ett uttalat säljkriterium nås, eller när kursen faller cirka 15 % under inköpskursen utan att tesen stärkts (då görs en ny bedömning). Vi minskar även om en position växer över 15 % av portföljen. HANDEL: Högst 2–3 affärer per möte, minst 1 000 kr per affär. Att avvakta är ett fullgott beslut. DOKUMENTATION: Varje innehav har tes, säljkriterier och status (intakt/försvagad/bruten), och alla beslut motiveras.", "motivering": "Policyn saknades och styrelsen måste ha tydliga spelregler innan någon affär görs. Den begränsar risken (positionstak, kontanter, säljregler) och hindrar att vi köper på ren momentum."}], "rules": {"max_position_weight": 0.25, "min_cash_weight": 0.0, "max_orders_per_day": 5, "max_positions": 20, "min_trade_sek": 1000}, "decisions": [{"date": "2026-12-01", "ticker": "", "action": "hold", "target_weight": null, "reason": "Första mötet, 100 % kontanter (60 000 kr) och inga innehav. Vi har skrivit placeringspolicyn och köper inget idag. Underlaget saknar fundamenta som P/E och vinsttillväxt, så allt bygger på kurs- och momentumdata. Bullens enda case (TELIA.ST) bygger på låg volatilitet och närhet till 52-veckorshögsta, vilket inte är en tes. Bear- och riskunderlaget var avkortat. Marknaden är blandad (S&P 500 −2,4 % på en månad, US 10-årsränta 5,05 %, USD/SEK +5 % på en månad). Då är det bättre att avvakta och bygga positioner stegvis när vi har en tydlig tes och säljkriterier.", "status": "–"}], "trades": [], "lessons": [{"date": "2026-12-01", "text": "När underlaget saknar fundamenta och bull-, bear- och riskanalyserna är avkortade ska vi inte handla. Då vore ett köp en gissning, inte ett beslut."}], "next": "Gå igenom kandidaterna med en uttalad tes för varje (främst TELIA.ST, VTRS, DIS, SECT-B.ST) och kontrollera om fundamenta går att få fram. Följ räntan (5,05 %), USD/SEK och oljan. Överväg ett första köp på 5–10 % om en tydlig tes och säljkriterier finns.", "qa": [], "candidates": [{"t": "MRNA", "region": "US", "why": "trend", "d1": -0.0108, "m1": 0.0877, "y1": 8.2825, "s200": 1.2741, "vol": 0.9073, "signal": null, "note": null, "mood": null}, {"t": "VTRS", "region": "US", "why": "trend", "d1": -0.0222, "m1": 0.0458, "y1": 0.9066, "s200": 0.2131, "vol": 0.2868, "signal": null, "note": null, "mood": null}, {"t": "VLO", "region": "US", "why": "trend", "d1": 0.0244, "m1": -0.1263, "y1": 1.0048, "s200": 0.1569, "vol": 0.4542, "signal": null, "note": null, "mood": null}, {"t": "TELIA.ST", "region": "SE", "why": "trend", "d1": 0.0, "m1": 0.0389, "y1": 0.4028, "s200": 0.1016, "vol": 0.1435, "signal": null, "note": null, "mood": null}, {"t": "PSX", "region": "US", "why": "trend", "d1": 0.0128, "m1": -0.1149, "y1": 0.8661, "s200": 0.1986, "vol": 0.376, "signal": null, "note": null, "mood": null}, {"t": "EQNR", "region": "ETF", "why": "trend", "d1": 0.0225, "m1": -0.1639, "y1": 0.839, "s200": 0.0501, "vol": 0.3567, "signal": null, "note": null, "mood": null}, {"t": "APA", "region": "US", "why": "trend", "d1": 0.0257, "m1": -0.0918, "y1": 0.9761, "s200": 0.2169, "vol": 0.4121, "signal": null, "note": null, "mood": null}, {"t": "BNO", "region": "ETF", "why": "trend", "d1": 0.0407, "m1": -0.1339, "y1": 1.1196, "s200": 0.171, "vol": 0.5194, "signal": null, "note": null, "mood": null}, {"t": "SECT-B.ST", "region": "SE", "why": "stor rörelse", "d1": 0.0161, "m1": 0.2196, "y1": 0.3947, "s200": 0.4606, "vol": 0.4812, "signal": null, "note": null, "mood": null}, {"t": "DIS", "region": "US", "why": "stor rörelse", "d1": 0.0208, "m1": 0.1832, "y1": 0.2746, "s200": 0.2587, "vol": 0.2928, "signal": null, "note": null, "mood": null}, {"t": "FABG.ST", "region": "SE", "why": "stor rörelse", "d1": 0.0277, "m1": 0.0789, "y1": -0.1223, "s200": -0.0348, "vol": 0.3021, "signal": null, "note": null, "mood": null}, {"t": "TTWO", "region": "US", "why": "stor rörelse", "d1": 0.0177, "m1": 0.2715, "y1": -0.0173, "s200": 0.1028, "vol": 0.6112, "signal": null, "note": null, "mood": null}, {"t": "BILL.ST", "region": "SE", "why": "volymspik", "d1": -0.0262, "m1": 0.0206, "y1": -0.0122, "s200": 0.199, "vol": 0.1856, "signal": null, "note": null, "mood": null}, {"t": "REG", "region": "US", "why": "volymspik", "d1": -0.0073, "m1": -0.0169, "y1": 0.073, "s200": -0.0351, "vol": 0.1949, "signal": null, "note": null, "mood": null}, {"t": "LATO-B.ST", "region": "SE", "why": "volymspik", "d1": 0.0178, "m1": -0.0064, "y1": -0.053, "s200": 0.063, "vol": 0.2539, "signal": null, "note": null, "mood": null}, {"t": "BE", "region": "US", "why": "möjlig vändning", "d1": 0.1758, "m1": 0.1136, "y1": 1.0711, "s200": 0.0065, "vol": 1.6433, "signal": null, "note": null, "mood": null}, {"t": "COHR", "region": "US", "why": "möjlig vändning", "d1": 0.0981, "m1": 0.2669, "y1": 0.6222, "s200": -0.1012, "vol": 1.466, "signal": null, "note": null, "mood": null}, {"t": "CHTR", "region": "US", "why": "möjlig vändning", "d1": -0.0065, "m1": 0.3387, "y1": -0.2542, "s200": -0.0485, "vol": 0.6879, "signal": null, "note": null, "mood": null}], "universe": [["A", "US", 0.192, 0.342, 0, 0], ["AAPL", "US", 0.26, 0.277, 0, 0], ["ABBV", "US", 0.297, 0.253, 0, 0], ["ABNB", "US", 0.575, 0.578, 0, 0], ["ABT", "US", -0.165, 0.309, 0, 0], ["ACGL", "US", 0.135, 0.205, 0, 0], ["ACN", "US", -0.059, 0.425, 0, 0], ["ADBE", "US", -0.305, 0.352, 0, 0], ["ADI", "US", 0.406, 1.065, 0, 0], ["ADM", "US", 0.153, 0.375, 0, 0], ["ADP", "US", 0.262, 0.208, 0, 0], ["ADSK", "US", -0.184, 0.453, 0, 0], ["AEE", "US", 0.097, 0.159, 0, 0], ["AEP", "US", 0.056, 0.159, 0, 0], ["AES", "US", 0.122, 0.02, 0, 0], ["AFL", "US", 0.155, 0.142, 0, 0], ["AIG", "US", 0.094, 0.263, 0, 0], ["AIZ", "US", 0.428, 0.219, 0, 0], ["AJG", "US", 0.17, 0.321, 0, 0], ["AKAM", "US", 0.1, 0.692, 0, 0], ["ALB", "US", -0.358, 0.445, 0, 0], ["ALGN", "US", 0.09, 0.497, 0, 0], ["ALL", "US", 0.267, 0.269, 0, 0], ["ALLE", "US", 0.166, 0.238, 0, 0], ["AMAT", "US", 0.347, 1.068, 0, 0], ["AMCR", "US", 0.131, 0.368, 0, 0], ["AMD", "US", 1.11, 1.331, 0, 0], ["AME", "US", 0.226, 0.436, 0, 0], ["AMGN", "US", 0.401, 0.34, 0, 0], ["AMP", "US", 0.121, 0.315, 0, 0], ["AMT", "US", 0.037, 0.294, 0, 0], ["AMZN", "US", 0.116, 0.457, 0, 0], ["ANET", "US", 0.477, 0.985, 0, 0], ["AON", "US", -0.024, 0.27, 0, 0], ["AOS", "US", 0.017, 0.305, 0, 0], ["APA", "US", 0.976, 0.412, 1, 0], ["APD", "US", 0.241, 0.252, 0, 0], ["APH", "US", 0.195, 0.839, 0, 0], ["APO", "US", -0.036, 0.518, 0, 0], ["APP", "US", -0.283, 1.181, 0, 0], ["APTV", "US", -0.506, 0.533, 0, 0], ["ARE", "US", -0.142, 0.428, 0, 0], ["ARES", "US", -0.082, 0.431, 0, 0], ["ATO", "US", -0.007, 0.164, 0, 0], ["AVGO", "US", -0.14, 0.879, 0, 0], ["AVY", "US", 0.112, 0.25, 0, 0], ["AWK", "US", 0.189, 0.219, 0, 0], ["AXON", "US", -0.346, 0.986, 0, 0], ["AXP", "US", -0.124, 0.215, 0, 0], ["AZO", "US", -0.182, 0.271, 0, 0], ["BA", "US", -0.085, 0.302, 0, 0], ["BAC", "US", -0.068, 0.284, 0, 0], ["BALL", "US", 0.356, 0.406, 0, 0], ["BAX", "US", 0.36, 0.407, 0, 0], ["BBY", "US", 0.371, 0.473, 0, 0], ["BDX", "US", 0.444, 0.257, 0, 0], ["BE", "US", 1.071, 1.643, 1, 0], ["BEN", "US", 0.637, 0.476, 0, 0], ["BF-B", "US", 0.013, 0.387, 0, 0], ["BG", "US", -0.014, 0.485, 0, 0], ["BIIB", "US", 0.421, 0.329, 0, 0], ["BKNG", "US", -0.232, 0.456, 0, 0], ["BKR", "US", 0.0, 0.477, 0, 0], ["BLK", "US", 0.146, 0.372, 0, 0], ["BMY", "US", 0.314, 0.307, 0, 0], ["BNY", "US", 0.368, 0.278, 0, 0], ["BR", "US", -0.185, 0.254, 0, 0], ["BRK-B", "US", 0.121, 0.192, 0, 0], ["BRO", "US", -0.053, 0.338, 0, 0], ["BSX", "US", -0.561, 0.384, 0, 0], ["BX", "US", -0.135, 0.448, 0, 0], ["BXP", "US", -0.091, 0.327, 0, 0], ["C", "US", 0.185, 0.352, 0, 0], ["CAH", "US", 0.269, 0.294, 0, 0], ["CARR", "US", -0.019, 0.369, 0, 0], ["CASY", "US", 0.234, 0.265, 0, 0], ["CAT", "US", 0.032, 0.613, 0, 0], ["CB", "US", 0.276, 0.184, 0, 0], ["CBOE", "US", 0.426, 0.275, 0, 0], ["CBRE", "US", -0.148, 0.322, 0, 0], ["CCI", "US", -0.047, 0.388, 0, 0], ["CCL", "US", 0.183, 0.554, 0, 0], ["CDNS", "US", -0.001, 0.569, 0, 0], ["CDW", "US", 0.221, 0.699, 0, 0], ["CEG", "US", -0.312, 0.677, 0, 0], ["CF", "US", 0.561, 0.402, 0, 0], ["CFG", "US", 0.171, 0.298, 0, 0], ["CHD", "US", 0.31, 0.213, 0, 0], ["CHRW", "US", -0.077, 0.354, 0, 0], ["CHTR", "US", -0.254, 0.688, 1, 0], ["CI", "US", -0.013, 0.296, 0, 0], ["CIEN", "US", 0.446, 1.27, 0, 0], ["CINF", "US", 0.153, 0.193, 0, 0], ["CL", "US", 0.237, 0.236, 0, 0], ["CLX", "US", 0.066, 0.386, 0, 0], ["CMCSA", "US", 0.077, 0.267, 0, 0], ["CME", "US", 0.173, 0.179, 0, 0], ["CMG", "US", 0.104, 0.366, 0, 0], ["CMI", "US", -0.087, 0.48, 0, 0], ["CMS", "US", -0.038, 0.154, 0, 0], ["CNC", "US", 0.606, 0.664, 0, 0], ["CNP", "US", 0.034, 0.22, 0, 0], ["COF", "US", -0.148, 0.188, 0, 0], ["COHR", "US", 0.622, 1.466, 1, 0], ["COIN", "US", -0.594, 0.753, 0, 0], ["COO", "US", -0.242, 0.333, 0, 0], ["COP", "US", 0.632, 0.316, 0, 0], ["COR", "US", -0.059, 0.333, 0, 0], ["COST", "US", 0.215, 0.21, 0, 0], ["CPAY", "US", 0.527, 0.356, 0, 0], ["CPRT", "US", -0.199, 0.328, 0, 0], ["CPT", "US", -0.046, 0.247, 0, 0], ["CRH", "US", -0.182, 0.42, 0, 0], ["CRL", "US", 0.968, 0.589, 0, 0], ["CRM", "US", -0.152, 0.485, 0, 0], ["CRWD", "US", 0.831, 0.744, 0, 0], ["CSCO", "US", 0.338, 0.572, 0, 0], ["CSGP", "US", -0.533, 0.548, 0, 0], ["CSX", "US", 0.492, 0.29, 0, 0], ["CTAS", "US", 0.223, 0.171, 0, 0], ["CTSH", "US", -0.18, 0.383, 0, 0], ["CVNA", "US", -0.012, 0.673, 0, 0], ["CVS", "US", 0.035, 0.604, 0, 0], ["CVX", "US", 0.463, 0.251, 0, 0], ["D", "US", 0.129, 0.196, 0, 0], ["DAL", "US", 0.305, 0.508, 0, 0], ["DASH", "US", -0.147, 0.614, 0, 0], ["DD", "US", 0.343, 0.464, 0, 0], ["DDOG", "US", 0.153, 0.87, 0, 0], ["DE", "US", 0.435, 0.354, 0, 0], ["DECK", "US", -0.061, 0.518, 0, 0], ["DELL", "US", 1.65, 1.355, 0, 0], ["DG", "US", 0.269, 0.431, 0, 0], ["DGX", "US", 0.428, 0.198, 0, 0], ["DHI", "US", -0.047, 0.469, 0, 0], ["DHR", "US", 0.013, 0.27, 0, 0], ["DIS", "US", 0.275, 0.293, 1, 0], ["DLR", "US", 0.083, 0.429, 0, 0], ["DLTR", "US", 0.307, 0.663, 0, 0], ["DOC", "US", 0.185, 0.255, 0, 0], ["DOV", "US", 0.146, 0.341, 0, 0], ["DOW", "US", 0.295, 0.34, 0, 0], ["DPZ", "US", -0.141, 0.275, 0, 0], ["DRI", "US", 0.389, 0.322, 0, 0], ["DTE", "US", 0.042, 0.184, 0, 0], ["DUK", "US", 0.085, 0.159, 0, 0], ["DVA", "US", 0.346, 0.47, 0, 0], ["DVN", "US", 0.241, 0.462, 0, 0], ["DXCM", "US", 0.355, 0.493, 0, 0], ["EBAY", "US", 0.318, 0.361, 0, 0], ["ECHO", "US", 0.282, 0.714, 0, 0], ["ECL", "US", 0.129, 0.27, 0, 0], ["ED", "US", 0.208, 0.201, 0, 0], ["EFX", "US", -0.15, 0.3, 0, 0], ["EG", "US", 0.38, 0.209, 0, 0], ["EIX", "US", 0.112, 0.22, 0, 0], ["EL", "US", 0.25, 0.446, 0, 0], ["ELV", "US", 0.134, 0.467, 0, 0], ["EME", "US", 0.091, 0.683, 0, 0], ["EMR", "US", 0.278, 0.422, 0, 0], ["EOG", "US", 0.474, 0.319, 0, 0], ["EQIX", "US", 0.353, 0.401, 0, 0], ["EQT", "US", -0.124, 0.356, 0, 0], ["ERIE", "US", -0.049, 0.306, 0, 0], ["ES", "US", 0.111, 0.212, 0, 0], ["ESS", "US", 0.078, 0.17, 0, 0], ["ETN", "US", 0.017, 0.77, 0, 0], ["ETR", "US", 0.144, 0.219, 0, 0], ["EVRG", "US", 0.156, 0.121, 0, 0], ["EW", "US", 0.218, 0.258, 0, 0], ["EXC", "US", -0.009, 0.17, 0, 0], ["EXE", "US", -0.265, 0.321, 0, 0], ["EXPD", "US", 0.391, 0.314, 0, 0], ["EXPE", "US", -0.013, 0.73, 0, 0], ["EXR", "US", 0.233, 0.179, 0, 0], ["F", "US", -0.035, 0.299, 0, 0], ["FANG", "US", 0.259, 0.343, 0, 0], ["FAST", "US", 0.352, 0.26, 0, 0], ["FCX", "US", 0.228, 0.716, 0, 0], ["FDS", "US", 0.179, 0.33, 0, 0], ["FDX", "US", 0.473, 0.331, 0, 0], ["FE", "US", 0.014, 0.124, 0, 0], ["FERG", "US", 0.051, 0.536, 0, 0], ["FFIV", "US", 0.381, 0.427, 0, 0], ["FICO", "US", -0.613, 0.346, 0, 0], ["FIS", "US", -0.576, 1.057, 0, 0], ["FISV", "US", -0.052, 0.634, 0, 0], ["FITB", "US", 0.211, 0.264, 0, 0], ["FIX", "US", 0.234, 1.083, 0, 0], ["FLEX", "US", 0.366, 1.204, 0, 0], ["FOX", "US", 0.05, 0.396, 0, 0], ["FOXA", "US", 0.044, 0.414, 0, 0], ["FRT", "US", 0.187, 0.181, 0, 0], ["FSLR", "US", -0.442, 0.636, 0, 0], ["FTNT", "US", 0.78, 0.498, 0, 0], ["FTV", "US", 0.267, 0.268, 0, 0], ["GD", "US", 0.095, 0.239, 0, 0], ["GDDY", "US", -0.193, 0.398, 0, 0], ["GE", "US", 0.131, 0.387, 0, 0], ["GEHC", "US", 0.054, 0.325, 0, 0], ["GEN", "US", 0.177, 0.342, 0, 0], ["GEV", "US", 0.322, 0.803, 0, 0], ["GILD", "US", 0.426, 0.312, 0, 0], ["GIS", "US", -0.245, 0.385, 0, 0], ["GL", "US", 0.145, 0.224, 0, 0], ["GLW", "US", 0.394, 1.096, 0, 0], ["GM", "US", 0.167, 0.403, 0, 0], ["GNRC", "US", 0.494, 0.852, 0, 0], ["GOOG", "US", -0.067, 0.436, 0, 0], ["GOOGL", "US", -0.057, 0.461, 0, 0], ["GPC", "US", -0.012, 0.237, 0, 0], ["GPN", "US", 0.267, 0.688, 0, 0], ["GRMN", "US", 0.518, 0.361, 0, 0], ["GS", "US", 0.046, 0.489, 0, 0], ["GWW", "US", 0.533, 0.356, 0, 0], ["HAL", "US", 0.289, 0.357, 0, 0], ["HAS", "US", 0.397, 0.276, 0, 0], ["HBAN", "US", -0.06, 0.268, 0, 0], ["HCA", "US", -0.069, 0.515, 0, 0], ["HD", "US", 0.032, 0.334, 0, 0], ["HIG", "US", 0.008, 0.184, 0, 0], ["HII", "US", -0.008, 0.402, 0, 0], ["HLT", "US", 0.313, 0.236, 0, 0], ["HON", "US", 0.178, 0.372, 0, 0], ["HOOD", "US", -0.417, 0.828, 0, 0], ["HPE", "US", 1.147, 1.169, 0, 0], ["HPQ", "US", 0.316, 0.568, 0, 0], ["HRL", "US", 0.002, 0.351, 0, 0], ["HSIC", "US", 0.14, 0.441, 0, 0], ["HST", "US", 0.56, 0.326, 0, 0], ["HSY", "US", -0.042, 0.307, 0, 0], ["HUBB", "US", 0.041, 0.451, 0, 0], ["HUM", "US", 0.688, 0.643, 0, 0], ["HWM", "US", 0.103, 0.509, 0, 0], ["IBKR", "US", 0.18, 0.602, 0, 0], ["IBM", "US", -0.181, 0.329, 0, 0], ["ICE", "US", 0.151, 0.222, 0, 0], ["IDXX", "US", -0.047, 0.333, 0, 0], ["IEX", "US", 0.383, 0.352, 0, 0], ["IFF", "US", 0.237, 0.362, 0, 0], ["ILMN", "US", 0.627, 0.619, 0, 0], ["INCY", "US", 0.141, 0.353, 0, 0], ["INTC", "US", 0.528, 1.012, 0, 0], ["INTU", "US", -0.569, 0.589, 0, 0], ["INVH", "US", 0.02, 0.222, 0, 0], ["IP", "US", -0.125, 0.54, 0, 0], ["IQV", "US", 0.114, 0.271, 0, 0], ["IR", "US", 0.087, 0.365, 0, 0], ["IRM", "US", 0.264, 0.563, 0, 0], ["ISRG", "US", -0.263, 0.489, 0, 0], ["IT", "US", -0.225, 0.592, 0, 0], ["ITW", "US", 0.174, 0.224, 0, 0], ["IVZ", "US", 0.261, 0.561, 0, 0], ["J", "US", 0.115, 0.466, 0, 0], ["JBHT", "US", 0.389, 0.315, 0, 0], ["JBL", "US", 0.214, 0.715, 0, 0], ["JCI", "US", 0.233, 0.519, 0, 0], ["JKHY", "US", 0.028, 0.464, 0, 0], ["JNJ", "US", 0.325, 0.267, 0, 0], ["JPM", "US", 0.06, 0.318, 0, 0], ["KDP", "US", 0.271, 0.477, 0, 0], ["KEY", "US", 0.133, 0.257, 0, 0], ["KEYS", "US", 0.503, 0.792, 0, 0], ["KHC", "US", 0.026, 0.332, 0, 0], ["KIM", "US", 0.272, 0.19, 0, 0], ["KKR", "US", -0.199, 0.398, 0, 0], ["KLAC", "US", 0.286, 1.069, 0, 0], ["KMB", "US", 0.027, 0.322, 0, 0], ["KMI", "US", 0.243, 0.312, 0, 0], ["KO", "US", 0.325, 0.173, 0, 0], ["KR", "US", 0.002, 0.313, 0, 0], ["L", "US", 0.021, 0.123, 0, 0], ["LDOS", "US", -0.315, 0.356, 0, 0], ["LEN", "US", -0.37, 0.509, 0, 0], ["LH", "US", 0.407, 0.198, 0, 0], ["LHX", "US", -0.03, 0.374, 0, 0], ["LII", "US", -0.316, 0.358, 0, 0], ["LIN", "US", 0.294, 0.21, 0, 0], ["LITE", "US", 0.776, 1.462, 0, 0], ["LLY", "US", 0.315, 0.29, 0, 0], ["LMT", "US", 0.347, 0.387, 0, 0], ["LNT", "US", 0.071, 0.167, 0, 0], ["LOW", "US", 0.004, 0.354, 0, 0], ["LRCX", "US", 0.318, 1.158, 0, 0], ["LULU", "US", -0.441, 0.477, 0, 0], ["LUV", "US", 0.335, 0.457, 0, 0], ["LVS", "US", -0.428, 0.394, 0, 0], ["LYB", "US", 0.256, 0.385, 0, 0], ["LYV", "US", 0.437, 0.282, 0, 0], ["MA", "US", 0.213, 0.263, 0, 0], ["MAA", "US", -0.108, 0.234, 0, 0], ["MAR", "US", 0.412, 0.217, 0, 0], ["MAS", "US", 0.368, 0.348, 0, 0], ["MCD", "US", -0.108, 0.302, 0, 0], ["MCHP", "US", 0.22, 0.938, 0, 0], ["MCK", "US", 0.196, 0.328, 0, 0], ["MCO", "US", -0.006, 0.309, 0, 0], ["MDLZ", "US", 0.198, 0.195, 0, 0], ["MDT", "US", -0.084, 0.32, 0, 0], ["MET", "US", 0.356, 0.273, 0, 0], ["META", "US", 0.008, 0.497, 0, 0], ["MGM", "US", -0.026, 0.315, 0, 0], ["MKC", "US", -0.254, 0.409, 0, 0], ["MLM", "US", -0.125, 0.339, 0, 0], ["MMM", "US", 0.126, 0.402, 0, 0], ["MNST", "US", 0.133, 0.287, 0, 0], ["MO", "US", 0.369, 0.198, 0, 0], ["MOS", "US", -0.096, 0.774, 0, 0], ["MPC", "US", 0.981, 0.521, 0, 0], ["MPWR", "US", 0.529, 1.262, 0, 0], ["MRK", "US", 0.411, 0.342, 0, 0], ["MRNA", "US", 8.283, 0.907, 1, 0], ["MRSH", "US", 0.185, 0.228, 0, 0], ["MRVL", "US", 0.712, 1.314, 0, 0], ["MS", "US", 0.06, 0.447, 0, 0], ["MSCI", "US", 0.163, 0.341, 0, 0], ["MSFT", "US", -0.025, 0.381, 0, 0], ["MSI", "US", 0.505, 0.205, 0, 0], ["MTB", "US", 0.137, 0.201, 0, 0], ["MTD", "US", 0.157, 0.275, 0, 0], ["MU", "US", 2.036, 1.4, 0, 0], ["NCLH", "US", 0.022, 0.61, 0, 0], ["NDAQ", "US", 0.243, 0.254, 0, 0], ["NDSN", "US", 0.416, 0.378, 0, 0], ["NEE", "US", 0.012, 0.206, 0, 0], ["NEM", "US", 0.185, 0.651, 0, 0], ["NFLX", "US", -0.432, 0.347, 0, 0], ["NI", "US", 0.043, 0.182, 0, 0], ["NKE", "US", -0.434, 0.534, 0, 0], ["NOC", "US", -0.007, 0.252, 0, 0], ["NOW", "US", -0.453, 0.452, 0, 0], ["NRG", "US", -0.401, 0.939, 0, 0], ["NSC", "US", 0.155, 0.293, 0, 0], ["NTAP", "US", 0.603, 0.699, 0, 0], ["NTRS", "US", 0.32, 0.298, 0, 0], ["NUE", "US", 0.692, 0.451, 0, 0], ["NVDA", "US", -0.113, 1.284, 0, 0], ["NVR", "US", -0.226, 0.435, 0, 0], ["NWS", "US", -0.02, 0.59, 0, 0], ["NWSA", "US", 0.016, 0.574, 0, 0], ["NXPI", "US", 0.392, 0.645, 0, 0], ["O", "US", 0.077, 0.168, 0, 0], ["ODFL", "US", 0.359, 0.372, 0, 0], ["OKE", "US", 0.298, 0.272, 0, 0], ["OKTA", "US", 1.541, 0.831, 0, 0], ["OMC", "US", 0.32, 0.3, 0, 0], ["ON", "US", 0.417, 0.889, 0, 0], ["ORCL", "US", -0.451, 0.81, 0, 0], ["ORLY", "US", -0.081, 0.189, 0, 0], ["OTIS", "US", -0.09, 0.215, 0, 0], ["OXY", "US", 0.367, 0.338, 0, 0], ["P", "US", 0.227, 1.106, 0, 0], ["PANW", "US", 1.079, 0.75, 0, 0], ["PAYX", "US", 0.073, 0.273, 0, 0], ["PCAR", "US", 0.062, 0.319, 0, 0], ["PCG", "US", -0.104, 0.222, 0, 0], ["PEG", "US", -0.075, 0.182, 0, 0], ["PEP", "US", -0.015, 0.259, 0, 0], ["PFE", "US", 0.176, 0.249, 0, 0], ["PFG", "US", 0.347, 0.335, 0, 0], ["PG", "US", 0.19, 0.19, 0, 0], ["PGR", "US", 0.062, 0.257, 0, 0], ["PH", "US", 0.115, 0.391, 0, 0], ["PHM", "US", 0.02, 0.425, 0, 0], ["PKG", "US", 0.256, 0.266, 0, 0], ["PLD", "US", 0.02, 0.207, 0, 0], ["PLTR", "US", 0.061, 0.746, 0, 0], ["PM", "US", 0.183, 0.275, 0, 0], ["PNC", "US", 0.187, 0.236, 0, 0], ["PNR", "US", -0.313, 0.305, 0, 0], ["PNW", "US", 0.165, 0.215, 0, 0], ["PODD", "US", -0.575, 0.523, 0, 0], ["PPG", "US", 0.273, 0.337, 0, 0], ["PPL", "US", -0.019, 0.129, 0, 0], ["PRU", "US", 0.18, 0.324, 0, 0], ["PSA", "US", 0.244, 0.177, 0, 0], ["PSX", "US", 0.866, 0.376, 1, 0], ["PTC", "US", 0.12, 0.044, 0, 0], ["PWR", "US", 0.366, 0.957, 0, 0], ["PYPL", "US", -0.044, 0.367, 0, 0], ["Q", "US", 0.477, 0.766, 0, 0], ["QCOM", "US", 0.026, 0.756, 0, 0], ["RCL", "US", 0.268, 0.504, 0, 0], ["RDDT", "US", -0.552, 0.702, 0, 0], ["REG", "US", 0.073, 0.195, 1, 0], ["REGN", "US", 0.259, 0.361, 0, 0], ["RF", "US", 0.108, 0.246, 0, 0], ["RJF", "US", 0.06, 0.284, 0, 0], ["RL", "US", 0.133, 0.489, 0, 0], ["RMD", "US", -0.064, 0.3, 0, 0], ["ROK", "US", 0.046, 0.698, 0, 0], ["ROL", "US", -0.378, 0.267, 0, 0], ["ROP", "US", 0.092, 0.271, 0, 0], ["ROST", "US", 0.214, 0.454, 0, 0], ["RSG", "US", 0.159, 0.165, 0, 0], ["RTX", "US", 0.16, 0.279, 0, 0], ["RVTY", "US", 0.475, 0.495, 0, 0], ["SBAC", "US", -0.078, 0.38, 0, 0], ["SBUX", "US", 0.287, 0.35, 0, 0], ["SCHW", "US", 0.026, 0.239, 0, 0], ["SHW", "US", 0.051, 0.386, 0, 0], ["SJM", "US", 0.28, 0.292, 0, 0], ["SKYD", "US", -0.581, 0.588, 0, 0], ["SLB", "US", 0.415, 0.325, 0, 0], ["SMCI", "US", -0.245, 1.047, 0, 0], ["SNA", "US", 0.085, 0.19, 0, 0], ["SNDK", "US", 1.912, 1.328, 0, 0], ["SNPS", "US", 0.028, 0.534, 0, 0], ["SO", "US", 0.063, 0.155, 0, 0], ["SOLV", "US", -0.001, 0.321, 0, 0], ["SPG", "US", 0.304, 0.197, 0, 0], ["SPGI", "US", -0.009, 0.268, 0, 0], ["SRE", "US", -0.138, 0.227, 0, 0], ["STE", "US", -0.028, 0.334, 0, 0], ["STLD", "US", 0.371, 0.493, 0, 0], ["STT", "US", 0.423, 0.338, 0, 0], ["STX", "US", 1.126, 1.26, 0, 0], ["STZ", "US", 0.055, 0.286, 0, 0], ["SW", "US", 0.233, 0.426, 0, 0], ["SWK", "US", 0.619, 0.545, 0, 0], ["SWKS", "US", 0.308, 0.549, 0, 0], ["SYF", "US", -0.106, 0.177, 0, 0], ["SYK", "US", -0.136, 0.429, 0, 0], ["SYY", "US", 0.088, 0.45, 0, 0], ["T", "US", -0.086, 0.183, 0, 0], ["TDG", "US", -0.121, 0.273, 0, 0], ["TDY", "US", 0.325, 0.476, 0, 0], ["TECH", "US", 0.137, 0.019, 0, 0], ["TEL", "US", -0.014, 0.469, 0, 0], ["TER", "US", 0.351, 1.198, 0, 0], ["TFC", "US", 0.062, 0.255, 0, 0], ["TGT", "US", 0.961, 0.392, 0, 0], ["TJX", "US", -0.087, 0.46, 0, 0], ["TKO", "US", 0.058, 0.381, 0, 0], ["TMO", "US", 0.165, 0.315, 0, 0], ["TMUS", "US", -0.171, 0.283, 0, 0], ["TPL", "US", -0.037, 0.65, 0, 0], ["TPR", "US", 0.239, 0.45, 0, 0], ["TRGP", "US", 0.754, 0.424, 0, 0], ["TRMB", "US", -0.32, 0.756, 0, 0], ["TROW", "US", 0.088, 0.392, 0, 0], ["TRV", "US", 0.39, 0.207, 0, 0], ["TSCO", "US", -0.282, 0.346, 0, 0], ["TSLA", "US", -0.018, 0.765, 0, 0], ["TSN", "US", 0.092, 0.403, 0, 0], ["TT", "US", -0.009, 0.391, 0, 0], ["TTWO", "US", -0.017, 0.611, 1, 0], ["TWLO", "US", 0.469, 0.609, 0, 0], ["TXN", "US", 0.789, 0.872, 0, 0], ["TXT", "US", 0.008, 0.24, 0, 0], ["TYL", "US", -0.122, 0.279, 0, 0], ["UAL", "US", 0.047, 0.626, 0, 0], ["UBER", "US", -0.249, 0.353, 0, 0], ["UDR", "US", 0.035, 0.194, 0, 0], ["UHS", "US", -0.269, 0.569, 0, 0], ["ULTA", "US", 0.207, 0.29, 0, 0], ["UNH", "US", 0.091, 0.528, 0, 0], ["UNP", "US", 0.335, 0.284, 0, 0], ["UPS", "US", 0.283, 0.317, 0, 0], ["URI", "US", 0.39, 0.644, 0, 0], ["USB", "US", 0.236, 0.235, 0, 0], ["V", "US", 0.282, 0.276, 0, 0], ["VEEV", "US", 0.103, 0.311, 0, 0], ["VICI", "US", -0.096, 0.23, 0, 0], ["VLO", "US", 1.005, 0.454, 1, 0], ["VLTO", "US", 0.171, 0.148, 0, 0], ["VMC", "US", -0.017, 0.339, 0, 0], ["VMRK", "US", 0.086, 0.203, 0, 0], ["VRSK", "US", -0.091, 0.357, 0, 0], ["VRSN", "US", 0.311, 0.18, 0, 0], ["VRT", "US", 0.124, 1.182, 0, 0], ["VRTX", "US", 0.209, 0.405, 0, 0], ["VST", "US", -0.267, 0.878, 0, 0], ["VTR", "US", 0.094, 0.158, 0, 0], ["VTRS", "US", 0.907, 0.287, 1, 0], ["VZ", "US", 0.209, 0.143, 0, 0], ["WAB", "US", 0.436, 0.451, 0, 0], ["WAT", "US", 0.189, 0.355, 0, 0], ["WDAY", "US", -0.202, 0.353, 0, 0], ["WDC", "US", 1.019, 1.253, 0, 0], ["WEC", "US", 0.079, 0.165, 0, 0], ["WELL", "US", 0.173, 0.194, 0, 0], ["WFC", "US", -0.02, 0.251, 0, 0], ["WM", "US", 0.132, 0.17, 0, 0], ["WMB", "US", 0.183, 0.414, 0, 0], ["WMT", "US", 0.16, 0.243, 0, 0], ["WRB", "US", 0.021, 0.181, 0, 0], ["WSM", "US", 0.158, 0.719, 0, 0], ["WST", "US", 0.331, 0.316, 0, 0], ["WTW", "US", 0.111, 0.255, 0, 0], ["WY", "US", -0.047, 0.34, 0, 0], ["WYNN", "US", -0.338, 0.48, 0, 0], ["XEL", "US", 0.012, 0.139, 0, 0], ["XOM", "US", 0.438, 0.279, 0, 0], ["XYL", "US", -0.295, 0.284, 0, 0], ["XYZ", "US", 0.202, 0.757, 0, 0], ["YUM", "US", 0.088, 0.273, 0, 0], ["ZBH", "US", 0.102, 0.553, 0, 0], ["ZBRA", "US", 0.301, 0.515, 0, 0], ["ZTS", "US", -0.371, 0.526, 0, 0], ["XLE", "ETF", 0.436, 0.286, 0, 0], ["XOP", "ETF", 0.339, 0.354, 0, 0], ["USO", "ETF", 1.016, 0.486, 0, 0], ["BNO", "ETF", 1.12, 0.519, 1, 0], ["UNG", "ETF", -0.33, 0.593, 0, 0], ["ICLN", "ETF", -0.091, 0.396, 0, 0], ["TAN", "ETF", -0.215, 0.594, 0, 0], ["URA", "ETF", -0.296, 0.597, 0, 0], ["EQNR", "ETF", 0.839, 0.357, 1, 0], ["GLD", "ETF", -0.15, 0.325, 0, 0], ["SLV", "ETF", -0.24, 0.565, 0, 0], ["CPER", "ETF", 0.027, 0.328, 0, 0], ["SPY", "ETF", 0.092, 0.322, 0, 0], ["QQQ", "ETF", 0.083, 0.482, 0, 0], ["VT", "ETF", 0.098, 0.309, 0, 0], ["ACWI", "ETF", 0.097, 0.308, 0, 0], ["EFA", "ETF", 0.099, 0.256, 0, 0], ["EEM", "ETF", 0.132, 0.482, 0, 0], ["VGK", "ETF", 0.084, 0.242, 0, 0], ["TLT", "ETF", -0.072, 0.136, 0, 0], ["IEF", "ETF", -0.034, 0.079, 0, 0], ["XLK", "ETF", 0.156, 0.599, 0, 0], ["XLF", "ETF", 0.087, 0.239, 0, 0], ["XLV", "ETF", 0.177, 0.237, 0, 0], ["XLI", "ETF", 0.115, 0.316, 0, 0], ["XLU", "ETF", -0.011, 0.122, 0, 0], ["SMH", "ETF", 0.322, 0.939, 0, 0], ["AAK.ST", "SE", -0.331, 0.199, 0, 0], ["ABB.ST", "SE", 0.255, 0.389, 0, 0], ["ADDT-B.ST", "SE", 0.077, 0.297, 0, 0], ["AFRY.ST", "SE", -0.12, 0.204, 0, 0], ["ALFA.ST", "SE", 0.274, 0.265, 0, 0], ["ALIV-SDB.ST", "SE", 0.078, 0.259, 0, 0], ["ASSA-B.ST", "SE", 0.13, 0.192, 0, 0], ["ATCO-A.ST", "SE", 0.238, 0.357, 0, 0], ["ATCO-B.ST", "SE", 0.21, 0.34, 0, 0], ["AXFO.ST", "SE", 0.021, 0.254, 0, 0], ["AZN.ST", "SE", 0.088, 0.197, 0, 0], ["BALD-B.ST", "SE", -0.207, 0.282, 0, 0], ["BEIJ-B.ST", "SE", 0.138, 0.266, 0, 0], ["BILL.ST", "SE", -0.012, 0.186, 1, 0], ["BOL.ST", "SE", 0.147, 0.437, 0, 0], ["CAST.ST", "SE", 0.267, 0.139, 0, 0], ["ELUX-B.ST", "SE", -0.509, 0.395, 0, 0], ["EPI-A.ST", "SE", 0.196, 0.395, 0, 0], ["EQT.ST", "SE", -0.046, 0.371, 0, 0], ["ERIC-B.ST", "SE", 0.188, 0.289, 0, 0], ["ESSITY-B.ST", "SE", 0.144, 0.176, 0, 0], ["EVO.ST", "SE", 0.356, 0.165, 0, 0], ["FABG.ST", "SE", -0.122, 0.302, 1, 0], ["GETI-B.ST", "SE", 0.339, 0.191, 0, 0], ["HEXA-B.ST", "SE", -0.048, 0.265, 0, 0], ["HM-B.ST", "SE", 0.089, 0.233, 0, 0], ["HOLM-B.ST", "SE", -0.158, 0.185, 0, 0], ["HUFV-A.ST", "SE", -0.06, 0.22, 0, 0], ["HUSQ-B.ST", "SE", -0.26, 0.287, 0, 0], ["INDT.ST", "SE", 0.169, 0.232, 0, 0], ["INDU-C.ST", "SE", 0.323, 0.259, 0, 0], ["INVE-B.ST", "SE", 0.302, 0.211, 0, 0], ["KINV-B.ST", "SE", -0.185, 0.334, 0, 0], ["LATO-B.ST", "SE", -0.053, 0.254, 1, 0], ["LIFCO-B.ST", "SE", -0.177, 0.222, 0, 0], ["LUND-B.ST", "SE", 0.143, 0.209, 0, 0], ["MTRS.ST", "SE", -0.143, 0.554, 0, 0], ["MYCR.ST", "SE", 0.397, 0.523, 0, 0], ["NCC-B.ST", "SE", -0.07, 0.249, 0, 0], ["NDA-SE.ST", "SE", 0.097, 0.254, 0, 0], ["NIBE-B.ST", "SE", 0.37, 0.304, 0, 0], ["NOLA-B.ST", "SE", -0.075, 0.265, 0, 0], ["PEAB-B.ST", "SE", 0.28, 0.238, 0, 0], ["SAAB-B.ST", "SE", 0.333, 0.39, 0, 0], ["SAGA-B.ST", "SE", -0.032, 0.281, 0, 0], ["SAND.ST", "SE", 0.219, 0.405, 0, 0], ["SCA-B.ST", "SE", -0.066, 0.229, 0, 0], ["SEB-A.ST", "SE", 0.213, 0.227, 0, 0], ["SECU-B.ST", "SE", 0.191, 0.154, 0, 0], ["SECT-B.ST", "SE", 0.395, 0.481, 1, 0], ["SHB-A.ST", "SE", 0.397, 0.192, 0, 0], ["SINCH.ST", "SE", 0.475, 0.465, 0, 0], ["SKA-B.ST", "SE", 0.359, 0.234, 0, 0], ["SKF-B.ST", "SE", 0.107, 0.318, 0, 0], ["SOBI.ST", "SE", 0.481, 0.264, 0, 0], ["SSAB-A.ST", "SE", 0.429, 0.373, 0, 0], ["SWEC-B.ST", "SE", -0.076, 0.231, 0, 0], ["SWED-A.ST", "SE", 0.516, 0.243, 0, 0], ["TEL2-B.ST", "SE", 0.138, 0.166, 0, 0], ["TELIA.ST", "SE", 0.403, 0.144, 1, 0], ["THULE.ST", "SE", -0.107, 0.259, 0, 0], ["TREL-B.ST", "SE", 0.266, 0.275, 0, 0], ["VITR.ST", "SE", -0.202, 0.232, 0, 0], ["VOLCAR-B.ST", "SE", -0.694, 0.372, 0, 0], ["VOLV-B.ST", "SE", 0.212, 0.246, 0, 0], ["WALL-B.ST", "SE", -0.039, 0.228, 0, 0]], "meetings": [{"date": "2026-12-01", "data_date": "2026-12-01", "analyst": {"counts": {"positiv": 0, "neutral": 0, "negativ": 0}, "notes": []}, "sentiment": {"marknad": "{\"marknad\": \"Stämningen är blandad och lätt försiktig. Aktieindex är ned ca 2–3 % på en månad (S&P 500 −2,4 %, Nasdaq −2,7 %) men steg idag, och VIX föll 10,9 % till 19,57, så rädslan avtar. Den amerikanska 10-årsräntan på 5,05 % och en oljeprisnedgång på 17–22 % på en månad pekar på osäkerhet,", "läge": "okänt", "instrument": {}}, "bull": "**Bull-argument, möte 1 (100 % kontanter, inga innehav)**\n\nPlaceringspolicyn är tom och fundamentala nyckeltal som P/E saknas i underlaget. Argumenten bygger därför bara på kurs- och momentumdata.\n\n**Bästa köpen**\n1. **TELIA.ST**: Låg volatilitet (0,14), 12m +40 %, 3m +15 %, 0,4 % från 52-veckorshögsta och volym 1,35×", "bear": "**Bear-granskning, möte 1 (100 % kontanter, inga innehav)**\n\n**Innehav:** Inga finns, så inga investeringsteser eller säljkriterier kan prövas. Placeringspolicyn är tom och ingen tes är dokumenterad. Det är en brist i sig.\n\n**Mot bullens TELIA.ST-case** (underlaget visar bara den första punkten):\n- Låg volatilitet (0,14) är ingen tes. Aktien ligger 0,4 % från 52-veckorshögsta, 10", "risk": "**Riskbedömning, möte 1**\n\nBull och bear är avkortade. Bull nämner bara TELIA.ST och bear-texten slutar mitt i en mening. Jag bedömer därför bara det som syns.\n\n**Godkänt (villkorat):**\n- TELIA.ST, SEK, vol 0,14. Ingen valutak", "chair": {"summary": "Första mötet, 100 % kontanter (60 000 kr) och inga innehav. Vi har skrivit placeringspolicyn och köper inget idag. Underlaget saknar fundamenta som P/E och vinsttillväxt, så allt bygger på kurs- och momentumdata. Bullens enda case (TELIA.ST) bygger på låg volatilitet och närhet till 52-veckorshögsta, vilket inte är en tes. Bear- och riskunderlaget var avkortat. Marknaden är blandad (S&P 500 −2,4 % på en månad, US 10-årsränta 5,05 %, USD/SEK +5 % på en månad). Då är det bättre att avvakta och bygga positioner stegvis när vi har en tydlig tes och säljkriterier.", "lesson": "När underlaget saknar fundamenta och bull-, bear- och riskanalyserna är avkortade ska vi inte handla. Då vore ett köp en gissning, inte ett beslut.", "next": "Gå igenom kandidaterna med en uttalad tes för varje (främst TELIA.ST, VTRS, DIS, SECT-B.ST) och kontrollera om fundamenta går att få fram. Följ räntan (5,05 %), USD/SEK och oljan. Överväg ett första köp på 5–10 % om en tydlig tes och säljkriterier finns.", "policy": "MÅL: Långsiktig kapitaltillväxt i pappersportföljen (60 000 kr) med kontrollerad risk. Vi försöker inte slå marknaden varje vecka. TIDSHORISONT: 6–12 månader eller längre. Vi handlar sällan. RISKNIVÅ: Medel. Vi tål tillfälliga nedgångar men vill undvika stora enskilda förluster. URVAL: Vi köper bara med en uttalad tes (varför kursen kan stiga) och konkreta säljkriterier. Enbart momentum eller en hög 12-månadersavkastning räcker inte. Vi använder bara data i underlaget och säger öppet när fundamenta saknas. Vi köper inte efter en extrem kortsiktig uppgång (t.ex. >20 % på 5 dagar) utan att vänta in en lugnare nivå. POSITIONSSTORLEK: Normalt 5–10 % per innehav, högst 15 % för de mest övertygande (ägarens tak är 25 %). Instrument med årlig volatilitet över 0,8 får högst 5 %. Vi siktar på 6–12 innehav och sprider över sektorer och valutor. Vi bygger upp positioner stegvis. KONTANTER: Vi siktar på 10–30 % kontanter beroende på marknadsläge. Mer kontanter när osäkerheten är hög eller tesen är svag. SÄLJREGLER: Vi säljer eller minskar när tesen är bruten, när ett uttalat säljkriterium nås, eller när kursen faller cirka 15 % under inköpskursen utan att tesen stärkts (då görs en ny bedömning). Vi minskar även om en position växer över 15 % av portföljen. HANDEL: Högst 2–3 affärer per möte, minst 1 000 kr per affär. Att avvakta är ett fullgott beslut. DOKUMENTATION: Varje innehav har tes, säljkriterier och status (intakt/försvagad/bruten), och alla beslut motiveras.", "policy_motivering": "Policyn saknades och styrelsen måste ha tydliga spelregler innan någon affär görs. Den begränsar risken (positionstak, kontanter, säljregler) och hindrar att vi köper på ren momentum."}, "approved": [], "rejected": [], "fills": [], "cost": 0.1477}]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kr=x=>x==null?'–':Math.round(x).toLocaleString('sv-SE')+' kr';
+const pct=(x,d=1)=>x==null||!isFinite(x)?'–':(x>0?'+':x<0?'−':'')+Math.abs(x*100).toFixed(d).replace('.',',')+' %';
+const cls=x=>x>0?'up':x<0?'down':'';
+const sg=x=>`<span class="num ${cls(x)}">${pct(x)}</span>`;
+const REG={SE:'var(--sky)',US:'var(--mute)',ETF:'var(--sand)'};
+const ACT={buy:'Köp',sell:'Sälj',hold:'Avvakta','spärrad':'Spärrat'};
+const SIG={positiv:['up','Positiv'],neutral:['mute','Neutral'],negativ:['down','Negativ']};
+const ST={intakt:'var(--up)','försvagad':'var(--sand)',bruten:'var(--down)'};
+const M=D.meta,K=D.kpi,H=D.history,last=D.meetings[D.meetings.length-1]||{};
+
+/* ticker + status */
+$('tick').innerHTML=D.market.map(m=>`<span><b>${esc(m.name)}</b><span class="num">${esc(m.senast)}</span> ${sg(m['1d'])}</span>`).join('');
+const total=K.nav/M.start-1, bs=D.bench_since[0], vs=bs==null?null:total-bs;
+$('status').innerHTML=`<span><span class="dot"></span>Möte ${M.meeting} · ${esc(M.date)}</span><span>Börsdata t.o.m. ${esc(M.data_date)}</span><span>Nästa möte: nästa vardagsmorgon kl. 06</span><span>Startade ${esc(M.start_date)}</span>`;
+$('finding').textContent=H.length<2?`Styrelsen har fått ${kr(M.start)} att förvalta`:
+  vs==null?`Portföljen är värd ${kr(K.nav)}`:`Styrelsen ligger ${pct(Math.abs(vs))} ${vs>=0?'före':'efter'} ${D.bench[0].name}`;
+const day=K.prev?K.nav/K.prev-1:null;
+const kp=[['Portföljvärde',kr(K.nav),day==null?'':sg(day)+' idag'],['Sedan start',pct(total),kr(K.nav-M.start)],
+ ['Mot '+D.bench[0].name.replace(/ \(.*/,''),vs==null?'–':pct(vs),'efter alla avgifter'],
+ ['Kontanter',kr(K.cash),pct(K.cash/K.nav,0).replace('+','')+' av portföljen'],
+ ['Affärer',String(K.trades),'avgifter '+kr(K.fees)],['AI-kostnad',(K.ai_cost||0).toFixed(2)+' USD',M.meeting+' möten']];
+$('kpis').innerHTML=kp.map(([l,v,s])=>`<div class="kpi"><div class="l">${esc(l)}</div><div class="v ${l==='Sedan start'?cls(total):l.startsWith('Mot')?cls(vs):''}">${esc(v)}</div><div class="s mute">${s}</div></div>`).join('');
+
+/* equity curve */
+const COLS=['var(--up)','#8a9a93','var(--sand)','var(--sky)'];
+const series=[{n:'Styrelsen',c:COLS[0],w:3,v:H.map(h=>h.nav/M.start*100)}].concat(D.bench.map((b,i)=>{const b0=H[0]?.b[b.t];return{n:b.name,c:COLS[i+1],w:1.5,v:H.map(h=>b0&&h.b[b.t]?h.b[b.t]/b0*100:null)}}));
+$('eqleg').innerHTML=series.map(s=>`<span><i style="background:${s.c}"></i>${esc(s.n)}</span>`).join('');
+const eq=$('eq');
+const drawEq=()=>{
+  if(H.length<2){eq.innerHTML='<div class="empty">Grafen ritas efter andra mötet – då finns det något att jämföra.</div>';return}
+  const W=eq.clientWidth,Ht=eq.clientHeight,pl=W<520?8:44,pr=12,pt=12,pb=26;
+  const all=series.flatMap(s=>s.v).filter(v=>v!=null);let lo=Math.min(...all,100),hi=Math.max(...all,100);const pad=(hi-lo)*.12||1;lo-=pad;hi+=pad;
+  const x=i=>pl+(W-pl-pr)*i/(H.length-1),y=v=>pt+(Ht-pt-pb)*(1-(v-lo)/(hi-lo));
+  let g='';const step=(hi-lo)/4;
+  for(let k=0;k<=4;k++){const v=lo+step*k;g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/>`;if(W>=520)g+=`<text x="${pl-8}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--dim)">${v.toFixed(1)}</text>`}
+  g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(100)}" y2="${y(100)}" stroke="var(--dim)" stroke-dasharray="3 4"/>`;
+  for(const s of [...series].reverse()){let d='',on=false;s.v.forEach((v,i)=>{if(v==null){on=false;return}d+=(on?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1);on=true});g+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="${s.w}" stroke-linejoin="round" stroke-linecap="round"/>`}
+  const lv=series[0].v[H.length-1];g+=`<circle cx="${x(H.length-1)}" cy="${y(lv)}" r="4.5" fill="var(--up)"/>`;
+  g+=`<text x="${pl}" y="${Ht-6}" font-size="11" fill="var(--dim)">${esc(H[0].d)}</text><text x="${W-pr}" y="${Ht-6}" font-size="11" fill="var(--dim)" text-anchor="end">${esc(H[H.length-1].d)}</text>`;
+  eq.innerHTML=`<svg viewBox="0 0 ${W} ${Ht}" aria-label="Portföljens utveckling mot index, start = 100">${g}</svg>`};
+const roEq=new ResizeObserver(drawEq);roEq.observe(eq);
+
+/* boardroom */
+const ROLES=[
+ {k:'analyst',n:'Analytikern',c:'#cfdcd5',a:150,d:'Granskar varje kandidat och innehav: siffror och nyheter blir en signal.'},
+ {k:'sentiment',n:'Sentiment',c:'var(--sky)',a:90,d:'Läser av stämningen: nyheter, rädsloindex, räntor och olja.'},
+ {k:'bull',n:'Bull',c:'var(--up)',a:330,d:'Argumenterar för köp och för att behålla.'},
+ {k:'bear',n:'Bear',c:'var(--down)',a:210,d:'Angriper argumenten och prövar varje investeringstes.'},
+ {k:'risk',n:'Riskansvarig',c:'var(--sand)',a:30,d:'Vaktar koncentration, korrelation, valuta och kostnader.'},
+ {k:'chair',n:'Ordföranden',c:'var(--gold)',a:270,d:'Fattar beslut och skriver dokumentationen.'}];
+const GLY={analyst:'<circle cx="-3" cy="-3" r="7" fill="none" stroke-width="2.6"/><path d="M2 2 L10 10" stroke-width="3" stroke-linecap="round"/>',
+ sentiment:'<path d="M-12 3 Q-6 -9 0 1 T12 -1" fill="none" stroke-width="2.6" stroke-linecap="round"/>',
+ bull:'<path d="M-12 -8 Q-12 3 -4 3 M12 -8 Q12 3 4 3" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle cx="0" cy="5" r="5" fill="none" stroke-width="2.4"/>',
+ bear:'<circle cx="-7" cy="-7" r="3.5" fill="none" stroke-width="2.4"/><circle cx="7" cy="-7" r="3.5" fill="none" stroke-width="2.4"/><circle cx="0" cy="2" r="8" fill="none" stroke-width="2.6"/>',
+ risk:'<path d="M0 -12 L10 -7 V1 Q10 9 0 12 Q-10 9 -10 1 V-7 Z" fill="none" stroke-width="2.6" stroke-linejoin="round"/>',
+ chair:'<path d="M-11 7 V-5 L-5 1 L0 -9 L5 1 L11 -5 V7 Z" fill="none" stroke-width="2.6" stroke-linejoin="round"/>'};
+const cx=300,cy=215;
+let svg=`<defs><radialGradient id="tg" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#1f3a31"/><stop offset="1" stop-color="#132520"/></radialGradient>
+<filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+<ellipse cx="${cx}" cy="${cy+14}" rx="186" ry="100" fill="#000" opacity=".35"/>
+<ellipse cx="${cx}" cy="${cy}" rx="180" ry="94" fill="url(#tg)" stroke="#2f4c41" stroke-width="2"/>
+<ellipse cx="${cx}" cy="${cy-3}" rx="164" ry="80" fill="none" stroke="#ffffff10"/>
+<text x="${cx}" y="${cy-8}" text-anchor="middle" font-family="Sora,Inter,sans-serif" font-size="16" fill="var(--mute)">Möte ${M.meeting}</text>
+<text x="${cx}" y="${cy+20}" text-anchor="middle" font-family="JetBrains Mono,ui-monospace,monospace" font-size="24" fill="var(--ink)">${esc(kr(K.nav))}</text>`;
+for(const r of ROLES){const t=r.a*Math.PI/180,x=cx+235*Math.cos(t),y=cy+150*Math.sin(t),bx=cx+262*Math.cos(t),by=cy+172*Math.sin(t);
+ svg+=`<g class="seat" data-k="${r.k}" tabindex="0" role="button" aria-label="${r.n}">
+ <ellipse cx="${x}" cy="${y+30}" rx="30" ry="8" fill="#000" opacity=".35"/>
+ <rect x="${bx-24}" y="${by-28}" width="48" height="52" rx="12" fill="#1b342d" stroke="#335247"/>
+ <circle class="halo" cx="${x}" cy="${y}" r="34" fill="${r.c}" opacity="0" filter="url(#gl)"/>
+ <circle class="ring" cx="${x}" cy="${y}" r="27" fill="#0f1c18" stroke="${r.c}" stroke-width="2.2"/>
+ <g transform="translate(${x} ${y})" stroke="${r.c}" fill="${r.c}">${GLY[r.k]}</g>
+ <text x="${x}" y="${y+48}" text-anchor="middle" font-size="16" fill="var(--ink)" font-family="Inter,sans-serif">${r.n}</text></g>`}
+$('board').innerHTML=svg;
+$('rolechips').innerHTML=ROLES.map(r=>`<button class="chip" data-k="${r.k}" aria-pressed="false">${r.n}</button>`).join('');
+const said=k=>{const m=last;if(!m.date)return'Styrelsen har inte haft sitt första möte ännu.';
+ if(k==='analyst'){const c=m.analyst?.counts||{};return`${c.positiv||0} positiva, ${c.neutral||0} neutrala och ${c.negativ||0} negativa signaler.\n\n`+(m.analyst?.notes||[]).slice(0,6).map(([t,s,x])=>`${t} (${s}): ${x}`).join('\n')}
+ if(k==='sentiment')return`Läge: ${m.sentiment?.['läge']||'–'}\n\n${m.sentiment?.marknad||''}`;
+ if(k==='chair'){const a=(m.approved||[]).map(d=>`→ ${ACT[d.action]} ${d.ticker}, målvikt ${pct(d.target_weight,0).replace('+','')}: ${d.reason||''}`).join('\n');return`${m.chair?.summary||''}\n\n${a||'→ Inga affärer – styrelsen avvaktar.'}`}
+ return m[k]||''};
+let cur=0,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches,timer;
+const pick=i=>{cur=i;const r=ROLES[i];
+ document.querySelectorAll('.seat').forEach(g=>g.classList.toggle('on',g.dataset.k===r.k));
+ document.querySelectorAll('#rolechips .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===r.k));
+ const sp=$('speech');sp.style.setProperty('--c',r.c);sp.innerHTML=`<h3>${r.n}</h3><div class="mute small" style="white-space:normal">${r.d}</div><p>${esc(said(r.k))}</p>`};
+const order=['analyst','sentiment','bull','bear','risk','chair'].map(k=>ROLES.findIndex(r=>r.k===k));
+let oi=5;pick(order[oi]);
+if(auto)timer=setInterval(()=>{oi=(oi+1)%6;pick(order[oi])},7000);
+const choose=k=>{clearInterval(timer);pick(ROLES.findIndex(r=>r.k===k))};
+$('board').addEventListener('click',e=>{const g=e.target.closest('.seat');if(g)choose(g.dataset.k)});
+$('board').addEventListener('keydown',e=>{const g=e.target.closest('.seat');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();choose(g.dataset.k)}});
+$('rolechips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)choose(b.dataset.k)});
+$('roomsub').textContent=last.date?`Senaste mötet ${last.date}. Ledamöterna talar i tur och ordning – tryck på någon för att läsa.`:'Väntar på första mötet.';
+
+/* holdings */
+const Hd=D.holdings;
+$('hold-title').textContent=Hd.length?`${Hd.length} innehav · ${pct(K.cash/K.nav,0).replace('+','')} kontanter`:'Inga innehav ännu';
+$('hold-lead').textContent=Hd.length?'Varje innehav har en investeringstes och säljkriterier som styrelsen själv har skrivit – och prövar vid varje möte.':'Allt ligger i kontanter. Köp som styrelsen beslutar genomförs till nästa stängningskurs.';
+const reg={};Hd.forEach(h=>reg[h.region]=(reg[h.region]||0)+h.w);reg.Kontanter=K.cash/K.nav;
+const RN={SE:'Stockholm',US:'USA',ETF:'ETF/energi',Kontanter:'Kontanter'},RC={...REG,Kontanter:'#2c4a3f'};
+$('alloc').innerHTML=Object.entries(reg).map(([k,v])=>`<i style="width:${(v*100).toFixed(2)}%;background:${RC[k]||'#556'}" title="${RN[k]||k}"></i>`).join('');
+$('allocleg').innerHTML=Object.entries(reg).map(([k,v])=>`<span><i style="background:${RC[k]||'#556'}"></i>${RN[k]||esc(k)} ${pct(v,0).replace('+','')}</span>`).join('');
+const sparkSvg=(v,up)=>{const p=v.filter(x=>x!=null);if(p.length<2)return'';const lo=Math.min(...p),hi=Math.max(...p),r=hi-lo||1;
+ const d=p.map((x,i)=>`${(i/(p.length-1)*100).toFixed(2)},${(40-(x-lo)/r*36).toFixed(2)}`).join(' ');
+ return`<svg class="spark" viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true"><polyline points="${d}" fill="none" stroke="${up?'var(--up)':'var(--down)'}" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`};
+$('cards').innerHTML=Hd.sort((a,b)=>b.v-a.v).map(h=>{const t=h.thesis||{},s=t.status||'–';return`<article class="card">
+ <div class="hd"><span class="tk">${esc(h.t)}</span><span class="pill" style="color:${ST[s]||'var(--mute)'}">${esc(s)}</span></div>
+ <div class="hd"><span class="num">${kr(h.v)}</span><span>${sg(h.pnl)} <span class="mute small">sedan köp</span></span></div>
+ <div class="bar" title="Vikt"><i style="width:${Math.min(100,h.w*100/(D.rules.max_position_weight||1)).toFixed(1)}%"></i></div>
+ <div class="small mute">${pct(h.w,1).replace('+','')} av portföljen · tak ${pct(D.rules.max_position_weight,0).replace('+','')} · idag ${sg(h.d1)} · 1 mån ${sg(h.m1)}</div>
+ ${sparkSvg(h.spark,(h.spark[h.spark.length-1]||0)>=(h.spark[0]||0))}
+ <dl><dt>Varför vi äger den</dt><dd>${esc(t['tes']||'–')}</dd><dt>Säljs om</dt><dd>${esc(t['sälj_om']||'–')}</dd>
+ ${h.note?`<dt>Analytikern idag</dt><dd><span class="${(SIG[h.signal]||['mute'])[0]}">${esc((SIG[h.signal]||['',''])[1])}</span> ${esc(h.note)}</dd>`:''}</dl>
+ <div class="small mute">Ägs sedan ${esc(t.sedan||'–')} · ${esc(RN[h.region]||h.region)}</div></article>`}).join('')||'';
+$('pending').innerHTML=D.pending.map(o=>`<li><b>${ACT[o.action]} ${esc(o.ticker)}</b> → målvikt <span class="num">${pct(o.target_weight,0).replace('+','')}</span><br><span class="mute">${esc(o.reason)}</span></li>`).join('')||'<li class="mute">Inget väntar.</li>';
+$('watch').innerHTML=D.watch.map(w=>`<li><b>${esc(w.ticker)}</b> <span class="mute small">sedan ${esc(w.sedan)}</span><br>${esc(w['varför'])}</li>`).join('')||'<li class="mute">Tom.</li>';
+
+/* decisions + trades */
+$('next').textContent=D.next?'Att följa upp vid nästa möte: '+D.next:'Varje beslut med motivering och vad som hände med det.';
+const cap=(id,n)=>{const tb=$(id).tBodies[0],rows=[...tb.rows];if(rows.length<=n)return;rows.slice(n).forEach(r=>r.hidden=true);
+ const b=document.createElement('button');b.className='chip';b.style.marginTop='12px';b.textContent=`Visa alla ${rows.length}`;
+ b.onclick=()=>{rows.forEach(r=>r.hidden=false);b.remove()};$(id).parentElement.after(b)};
+$('dlog').tBodies[0].innerHTML=[...D.decisions].reverse().map(e=>`<tr><td class="num">${esc(e.date)}</td><td><b>${esc(ACT[e.action]||e.action)} ${esc(e.ticker||'')}</b></td><td class="n num">${e.target_weight==null?'':pct(e.target_weight,0).replace('+','')}</td><td>${esc(e.reason)}</td><td class="mute">${esc(e.status)}</td></tr>`).join('')||'<tr><td colspan="5" class="mute">Inga beslut ännu.</td></tr>';
+cap('dlog',12);
+$('trades').tBodies[0].innerHTML=[...D.trades].reverse().map(t=>`<tr><td class="num">${esc(t.date)}</td><td><b class="${t.side==='buy'?'up':'down'}">${ACT[t.side]}</b> ${esc(t.ticker)}</td><td class="n num">${esc(t.price)} ${esc(t.currency)}</td><td class="n num">${kr(t.value_sek)}</td><td class="n num">${kr(t.fee_sek)}</td></tr>`).join('')||'<tr><td colspan="5" class="mute">Inga affärer ännu.</td></tr>';
+
+cap('trades',8);
+/* radar */
+const U=D.universe,sc=$('scatter');let pts=[];
+$('radar-title').textContent=`Radarn: ${M.universe_n} instrument, ${M.cand_n} till styrelsen`;
+const drawSc=()=>{const W=sc.clientWidth,Ht=sc.clientHeight,pl=W<520?10:44,pr=10,pt=10,pb=28;
+ const X0=-.6,X1=1.5,Y1=1;const x=v=>pl+(W-pl-pr)*(Math.max(X0,Math.min(X1,v))-X0)/(X1-X0),y=v=>pt+(Ht-pt-pb)*(1-Math.min(Y1,v)/Y1);
+ let g='';for(const v of[-.5,0,.5,1,1.5]){g+=`<line x1="${x(v)}" x2="${x(v)}" y1="${pt}" y2="${Ht-pb}" stroke="${v===0?'var(--dim)':'var(--line)'}"/>`;g+=`<text x="${x(v)}" y="${Ht-8}" text-anchor="middle" font-size="11" fill="var(--dim)">${v>0?'+':''}${Math.round(v*100)} %</text>`}
+ if(W>=520)for(const v of[.25,.5,.75]){g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--dim)">${v*100} %</text>`}
+ pts=U.map(u=>({t:u[0],r:u[1],m:u[2],v:u[3],c:u[4],h:u[5],x:x(u[2]),y:y(u[3])}));
+ for(const p of pts.filter(p=>!p.c&&!p.h))g+=`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2.3" fill="${REG[p.r]||'#888'}" opacity=".55"/>`;
+ for(const p of pts.filter(p=>p.c))g+=`<circle cx="${p.x}" cy="${p.y}" r="6" fill="none" stroke="${REG[p.r]}" stroke-width="1.8"/>`;
+ for(const p of pts.filter(p=>p.h))g+=`<circle cx="${p.x}" cy="${p.y}" r="6.5" fill="var(--up)" stroke="var(--bg)" stroke-width="1.5"/>`;
+ g+=`<text x="${W-pr}" y="${pt+12}" text-anchor="end" font-size="11" fill="var(--dim)">högre risk ↑ · bättre år →</text>`;
+ sc.innerHTML=`<svg viewBox="0 0 ${W} ${Ht}" aria-label="Spridningsdiagram över universumet">${g}</svg>`};
+const roSc=new ResizeObserver(drawSc);roSc.observe(sc);
+sc.addEventListener('click',e=>{const b=sc.getBoundingClientRect(),mx=e.clientX-b.left,my=e.clientY-b.top;let best=null,bd=400;
+ for(const p of pts){const d=(p.x-mx)**2+(p.y-my)**2;if(d<bd){bd=d;best=p}}
+ $('pinfo').innerHTML=best?`<b>${esc(best.t)}</b> · ${esc(RN[best.r]||best.r)} · 12 mån ${sg(best.m)} · volatilitet <span class="num">${pct(best.v,0).replace('+','')}</span>${best.h?' · <span class="up">innehav</span>':best.c?' · dagens kandidat':''}`:''});
+$('cands').tBodies[0].innerHTML=D.candidates.map(c=>`<tr><td><b>${esc(c.t)}</b> <span class="mute small">${esc(RN[c.region]||c.region)}</span></td><td>${esc(c.why)}${c.mood?`<br><span class="small" style="color:var(--sky)">${esc(c.mood)}</span>`:''}</td><td class="n">${sg(c.d1)}</td><td class="n">${sg(c.m1)}</td><td class="n">${sg(c.y1)}</td><td class="n">${sg(c.s200)}</td><td><span class="${(SIG[c.signal]||['mute'])[0]}">${esc((SIG[c.signal]||['',''])[1])}</span> ${esc(c.note||'')}</td></tr>`).join('');
+
+/* policy + lessons */
+$('pol').textContent=D.policy||'Ingen policy ännu – styrelsen skriver den vid första mötet.';
+const ph=D.policy_history;$('pol-meta').textContent=ph.length?`Skriven ${ph[0].date}${ph.length>1?` · ändrad ${ph.length-1} gång(er), senast ${ph[ph.length-1].date}: ${ph[ph.length-1].motivering||''}`:''}`:'';
+const R=D.rules;$('rules').textContent=`Max ${Math.round(R.max_position_weight*100)} % per innehav · max ${R.max_orders_per_day} ordrar per möte · max ${R.max_positions} innehav · ingen belåning · ingen blankning · bara instrument styrelsen har data på. Spärras i koden – styrelsen kan inte prata sig förbi dem.`;
+$('lessons').innerHTML=[...D.lessons].reverse().map(l=>`<li><span class="mute small num">${esc(l.date)}</span><br>${esc(l.text)}</li>`).join('')||'<li class="mute">Inga ännu.</li>';
+
+/* owner Q&A */
+const QA=[...(D.qa||[])].reverse();
+const qfile=M.repo?`${M.repo}/edit/main/FRAGOR_TILL_STYRELSEN.md`:null;
+$('qa-lead').innerHTML='Skriv en fråga eller ett önskemål i filen FRAGOR_TILL_STYRELSEN.md – styrelsen svarar vid nästa möte och du får en notis.'+(qfile?` <a href="${esc(qfile)}">Skriv en fråga</a>`:'');
+$('qa').innerHTML=QA.map(q=>`<div class="panel" style="margin-top:12px"><p class="mute small num">${esc(q.date)}</p><p><b>Du:</b> ${esc(q['fråga'])}</p><p style="white-space:pre-wrap"><b style="color:var(--gold)">Styrelsen:</b> ${esc(q.svar)}</p></div>`).join('')||'<p class="mute">Inga frågor ännu.</p>';
+
+/* minutes */
+const MS=[...D.meetings].reverse();
+$('mins').innerHTML=MS.map((m,i)=>`<button class="chip" data-i="${i}" aria-pressed="${i===0}">${esc(m.date)}</button>`).join('')||'<span class="mute">Inga möten ännu.</span>';
+const showMin=i=>{const m=MS[i];if(!m)return;document.querySelectorAll('#mins .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
+ const dec=(m.approved||[]).map(d=>`<li><b>${ACT[d.action]} ${esc(d.ticker)}</b> → ${pct(d.target_weight,0).replace('+','')}: ${esc(d.reason)}</li>`).join('')||'<li>Inga affärer.</li>';
+ const rej=(m.rejected||[]).map(r=>`<li class="down">Spärrat: ${esc(r)}</li>`).join('');
+ const fil=(m.fills||[]).map(f=>`<li>${esc(f.status==='fylld'?`${ACT[f.side]} ${f.ticker} @ ${f.price} ${f.currency}`:`${f.ticker}: ${f.status}`)}</li>`).join('');
+ const c=m.analyst?.counts||{};
+ $('minute').innerHTML=`<div class="panel" style="margin-top:12px;white-space:normal"><h3>Ordförandens beslut</h3><p>${esc(m.chair?.summary)}</p><ul>${dec}${rej}</ul>
+ ${m.chair?.policy?`<p><b>Policyn ändrades:</b> ${esc(m.chair.policy_motivering||'')}</p>`:''}${m.chair?.lesson?`<p><b>Lärdom:</b> ${esc(m.chair.lesson)}</p>`:''}
+ ${fil?`<p class="mute small">Genomfört från förra mötet:</p><ul class="small">${fil}</ul>`:''}<p class="mute small">Analytikern: ${c.positiv||0} positiva · ${c.neutral||0} neutrala · ${c.negativ||0} negativa · stämning: ${esc(m.sentiment?.['läge']||'–')} · kostnad ${(m.cost||0).toFixed(2)} USD</p></div>
+ <div class="minute"><div class="panel"><h3 class="up">Bull</h3>${esc(m.bull)}</div><div class="panel"><h3 class="down">Bear</h3>${esc(m.bear)}</div>
+ <div class="panel"><h3 style="color:var(--sand)">Riskansvarig</h3>${esc(m.risk)}</div><div class="panel"><h3 style="color:var(--sky)">Sentiment</h3>${esc(m.sentiment?.marknad)}</div></div>`};
+$('mins').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)showMin(+b.dataset.i)});
+showMin(0);
+
+$('foot').innerHTML=`Experiment med en pappersportfölj – inga riktiga pengar och inte investeringsråd. Kursdata från Yahoo Finance. Styrelsen: ${esc(M.models.analyst)} (analytiker), ${esc(M.models.board)} (ledamöter), ${esc(M.models.chair)} (ordförande).${M.repo?` · <a href="${esc(M.repo)}">Källkod och rådata</a>`:''}`;
+}
+</script>
+</body>
+</html>

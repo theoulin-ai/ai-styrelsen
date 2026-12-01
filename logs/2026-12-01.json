@@ -1,0 +1,563 @@
+{
+  "date": "2026-12-01",
+  "data_date": "2026-12-01",
+  "candidates": [
+    {
+      "ticker": "MRNA",
+      "region": "US",
+      "valuta": "USD",
+      "varför_vald": "trend",
+      "price": 241.16,
+      "ret_1d": -0.0108,
+      "ret_5d": 0.1371,
+      "ret_1m": 0.0877,
+      "ret_3m": 0.5632,
+      "ret_12m": 8.2825,
+      "vol_ann": 0.9073,
+      "vs_sma50": 0.1116,
+      "vs_sma200": 1.2741,
+      "from_52w_high": -0.1035,
+      "volume_ratio": 0.8404,
+      "nyheter": [
+        "2026-12-01 Moderna Stock Is Up More Than 700% in 12 Months. Where Will It Be in 5 Years?",
+        "2026-11-30 Can Moderna Build a Diversified Oncology Business Beyond Intismeran?",
+        "2026-11-30 Vertex Pharmaceuticals Up 22% in 6 Months: How to Play the Stock?",
+        "2026-11-29 Goldman Sachs sends a strong signal on Moderna's 675% run",
+        "2026-11-28 Moderna Soars 17% in a Week as Money Rotates Into Biotech. Now Comes the Kidney Cancer Test"
+      ]
+    },
+    {
+      "ticker": "VTRS",
+      "region": "US",
+      "valuta": "USD",
+      "varför_vald": "trend",
+      "price": 19.79,
+      "ret_1d": -0.0222,
+      "ret_5d": 0.0071,
+      "ret_1m": 0.0458,
+      "ret_3m": 0.1973,
+      "ret_12m": 0.9066,
+      "vol_ann": 0.2868,
+      "vs_sma50": 0.0566,
+      "vs_sma200": 0.2131,
+      "from_52w_high": -0.0545,
+      "volume_ratio": 0.8816,
+      "nyheter": [
+        "2026-11-30 Where Did Pfizer Stock Fall Behind Viatris?",
+        "2026-11-27 David Einhorn Bought These 3 Dividend Stocks Last Quarter",
+        "2026-11-27 Mentari Therapeutics (MTRI) Stock Is Up 11.2% Today Without Company News",
+        "2026-11-26 Viatris (VTRS) Stock May Be Undervalued Following Its Pain Deal",
+        "2026-11-26 How Investors May Respond To Viatris (VTRS) Cadillac F1 Partnership"
+      ]
+    },
+    {
+      "ticker": "VLO",
+      "region": "US",
+      "valuta": "USD",
+      "varför_vald": "trend",
+      "price": 347.93,
+      "ret_1d": 0.0244,
+      "ret_5d": 0.0601,
+      "ret_1m": -0.1263,
+      "ret_3m": -0.0353,
+      "ret_12m": 1.0048,
+      "vol_ann": 0.4542,
+      "vs_sma50": -0.1013,
+      "vs_sma200": 0.1569,
+      "from_52w_high": -0.2405,
+      "volume_ratio": 0.6962,
+      "nyheter": [
+        "2026-12-01 3 Reasons Growth Investors Will Love Valero Energy (VLO)",
+        "2026-12-01 Valero Energy (VLO) Upgraded to Buy: Here's What You Should Know",
+        "2026-11-30 3 High-Yield Energy Stocks With the Cash Flow to Keep Raising Dividends",
+        "2026-11-30 5 Oil Stocks to Watch as OPEC+ Leaves 2027 Wide Open",
+        "2026-11-30 Ken Fisher and 9 Other Big Funds Bought Phillips 66 Last Quarter, While 7 Sold. Who’s Right?"
+      ]
+    },
+    {
+      "ticker": "TELIA.ST",
+      "region": "SE",
+      "valuta": "SEK",
+      "varför_vald": "trend",
+      "price": 50.78,
+      "ret_1d": 0.0,
+      "ret_5d": 0.0055,
+      "ret_1m": 0.0389,
+      "ret_3m": 0.1544,
+      "ret_12m": 0.4028,
+      "vol_ann": 0.1435,
+      "vs_sma50": 0.076,
+      "vs_sma200": 0.1016,
+      "from_52w_high": -0.0039,
+      "volume_ratio": 1.3504,
+      "nyheter": [
+        "2026-12-01 10 Best Battery and EV Stocks to Buy in 2027",
+        "2026-12-01 H2O Retailing And 2 More Undervalued Stocks For Cash Flow Investors",
+        "2026-12-01 Lithium Americas Down 68% YTD: Is This Penny Stock a Buy on the Dip?",
+        "2026-12-01 Amber Latvijas Balzams sales slide as US demand softens",
+        "2026-12-01 Should Raised 2026 Sales Outlook Require Action From Bekaert Stock Investors?"
+      ]
+    },
+    {
+      "ticker": "PSX",
+      "region": "US",
+      "valuta": "USD",
+      "varför_vald": "trend",
+      "price": 249.065,
+      "ret_1d": 0.0128,
+      "ret_5d": 0.0499,
+      "ret_1m": -0.1149,
+      "ret_3m": -0.0067,
+      "ret_12m": 0.8661,
+      "vol_ann": 0.376,
+      "vs_sma50": -0.0561,
+      "vs_sma200": 0.1986,
+      "from_52w_high": -0.1579,
+      "volume_ratio": 0.8604,
+      "nyheter": [
+        "2026-11-30 3 High-Yield Energy Stocks With the Cash Flow to Keep Raising Dividends",
+        "2026-11-30 Ken Fisher and 9 Other Big Funds Bought Phillips 66 Last Quarter, While 7 Sold. Who’s Right?",
+        "2026-11-29 Billionaire Paul Singer’s Elliott Has 30% of Its $16.1 Billion Stock Portfolio in Phillips 66",
+        "2026-11-28 How Much Do You Need in a Taxable Account to Collect $4,425 a Month in Dividends and Pay $0 in Federal Tax?",
+        "2026-11-27 Why Is Phillips 66 (PSX) Down 13.7% Since Last Earnings Report?"
+      ]
+    },
+    {
+      "ticker": "EQNR",
+      "region": "ETF",
+      "valuta": "USD",
+      "varför_vald": "trend",
+      "price": 40.39,
+      "ret_1d": 0.0225,
+      "ret_5d": 0.0453,
+      "ret_1m": -0.1639,
+      "ret_3m": -0.0785,
+      "ret_12m": 0.839,
+      "vol_ann": 0.3567,
+      "vs_sma50": -0.0561,
+      "vs_sma200": 0.0501,
+      "from_52w_high": -0.1651,
+      "volume_ratio": 0.978,
+      "nyheter": [
+        "2026-12-01 Germany delays €12B Uniper IPO to April to allow final stake bids - Bloomberg",
+        "2026-12-01 Sector Update: Energy Stocks Advance Pre-Bell Tuesday",
+        "2026-12-01 Petrobras Eyes Logistics Expansion to Tap Brazil's Fuel Demand",
+        "2026-12-01 Cheniere Partners Approves Phase 1 of the Sabine Pass LNG Expansion",
+        "2026-12-01 Germany Said to Delay €12 Billion Uniper IPO to Allow Stake Bids"
+      ]
+    },
+    {
+      "ticker": "APA",
+      "region": "US",
+      "valuta": "USD",
+      "varför_vald": "trend",
+      "price": 47.97,
+      "ret_1d": 0.0257,
+      "ret_5d": 0.0887,
+      "ret_1m": -0.0918,
+      "ret_3m": 0.0883,
+      "ret_12m": 0.9761,
+      "vol_ann": 0.4121,
+      "vs_sma50": 0.0352,
+      "vs_sma200": 0.2169,
+      "from_52w_high": -0.0918,
+      "volume_ratio": 0.6335,
+      "nyheter": [
+        "2026-12-01 Can APA's Permian Efficiency Gains Fuel Stronger Cash Flows?",
+        "2026-11-30 Permian Efficiency and Buybacks Lifed APA Corporation (APA) in Q3",
+        "2026-11-30 Is APA (APA) Stock Outpacing Its Oils-Energy Peers This Year?",
+        "2026-11-30 BP & Iberdrola Start a 25-MW Green Hydrogen Plant in Spain",
+        "2026-11-30 APA Is Up 90%, But The Story Isn't Finished"
+      ]
+    },
+    {
+      "ticker": "BNO",
+      "region": "ETF",
+      "valuta": "USD",
+      "varför_vald": "trend",
+      "price": 61.83,
+      "ret_1d": 0.0407,
+      "ret_5d": 0.0912,
+      "ret_1m": -0.1339,
+      "ret_3m": 0.1129,
+      "ret_12m": 1.1196,
+      "vol_ann": 0.5194,
+      "vs_sma50": -0.0158,
+      "vs_sma200": 0.171,
+      "from_52w_high": -0.1339,
+      "volume_ratio": 0.4373,
+      "nyheter": [
+        "2026-11-30 OPEC’s Members Are Getting Tired of Being Told How Much Oil to Pump",
+        "2026-11-16 ETFs Poised to Benefit as Oil Prices Retreat in a Month",
+        "2026-11-03 OPEC+ Holds Output Steady, Maintains 2M BPD Cuts: ETFs in Focus",
+        "2026-10-30 Will Oil Prices Slump on Peace Hopes? ETFs in Focus",
+        "2026-10-22 Oil ETFs to Benefit as Oil Prices Rally Due to Geopolitical Tensions"
+      ]
+    },
+    {
+      "ticker": "SECT-B.ST",
+      "region": "SE",
+      "valuta": "SEK",
+      "varför_vald": "stor rörelse",
+      "price": 403.2,
+      "ret_1d": 0.0161,
+      "ret_5d": 0.2218,
+      "ret_1m": 0.2196,
+      "ret_3m": 0.3976,
+      "ret_12m": 0.3947,
+      "vol_ann": 0.4812,
+      "vs_sma50": 0.2468,
+      "vs_sma200": 0.4606,
+      "from_52w_high": 0.0,
+      "volume_ratio": 2.0271,
+      "nyheter": [
+        "2026-11-25 Sectra AB (OSTO:SECT B) (Q2 2027) Earnings Call Highlights: Strong Sales Growth and Cloud ...",
+        "2026-11-18 What Sectra (OM:SECT B)'s Canada Pathology Contract Means For Shareholders",
+        "2026-11-18 Is Sectra (OM:SECT B) Fully Priced After Its RSNA 2026 AI Push?",
+        "2026-11-18 Sectra (OM:SECT B) Stock Could Be Overvalued On Fresh AI Diagnostics News",
+        "2026-11-18 Sectra (OM:SECT B) Unveils AI Diagnostics And Lands Ontario Cancer Imaging Deal"
+      ]
+    },
+    {
+      "ticker": "DIS",
+      "region": "US",
+      "valuta": "USD",
+      "varför_vald": "stor rörelse",
+      "price": 131.26,
+      "ret_1d": 0.0208,
+      "ret_5d": 0.0914,
+      "ret_1m": 0.1832,
+      "ret_3m": 0.2357,
+      "ret_12m": 0.2746,
+      "vol_ann": 0.2928,
+      "vs_sma50": 0.1615,
+      "vs_sma200": 0.2587,
+      "from_52w_high": 0.0,
+      "volume_ratio": 1.3881,
+      "nyheter": [
+        "2026-12-01 Disney+ and Hulu officially merge into one streaming app",
+        "2026-12-01 No Turnaround For Netflix",
+        "2026-12-01 What Walt Disney Holders Bought Into",
+        "2026-11-30 Disney Flops at Holiday Box Office. Movie Studios Are Still Eyeing a Record Year.",
+        "2026-11-30 Walt Disney Stock: Is DIS Outperforming the Communication Services Sector?"
+      ]
+    },
+    {
+      "ticker": "FABG.ST",
+      "region": "SE",
+      "valuta": "SEK",
+      "varför_vald": "stor rörelse",
+      "price": 70.4,
+      "ret_1d": 0.0277,
+      "ret_5d": 0.0889,
+      "ret_1m": 0.0789,
+      "ret_3m": -0.0213,
+      "ret_12m": -0.1223,
+      "vol_ann": 0.3021,
+      "vs_sma50": 0.0735,
+      "vs_sma200": -0.0348,
+      "from_52w_high": -0.1552,
+      "volume_ratio": 1.9065,
+      "nyheter": [
+        "2026-11-28 Fabege (OM:FABG) Stock Looks About Right On Earnings",
+        "2026-10-22 Fabege (OM:FABG) Q3 Earnings Spotlight Profit Rebound And Vacancy Risk",
+        "2026-04-24 Fabege AB (FBGGF) Q1 2026 Earnings Call Highlights: Strong Income Growth Amidst Vacancy Challenges",
+        "2026-02-09 Assessing Fabege (OM:FABG) Valuation After Recent Steady Share Price Performance",
+        "2026-02-05 Fabege AB (FRA:WILC) Q4 2025 Earnings Call Highlights: Strong Property Management Growth Amid ..."
+      ]
+    },
+    {
+      "ticker": "TTWO",
+      "region": "US",
+      "valuta": "USD",
+      "varför_vald": "stor rörelse",
+      "price": 241.81,
+      "ret_1d": 0.0177,
+      "ret_5d": 0.155,
+      "ret_1m": 0.2715,
+      "ret_3m": 0.116,
+      "ret_12m": -0.0173,
+      "vol_ann": 0.6112,
+      "vs_sma50": 0.155,
+      "vs_sma200": 0.1028,
+      "from_52w_high": -0.0642,
+      "volume_ratio": 1.2731,
+      "nyheter": [
+        "2026-12-01 These Are The Top 5 S&P 500 Stocks From An Erratic November",
+        "2026-12-01 5 Stocks to Buy Now, According to Wall Street Experts",
+        "2026-12-01 Take-Two Gets Double Analyst Upgrade -- GTA 6 Could Deliver Another Big Win in 2027",
+        "2026-11-30 Take-Two Interactive and gaming stocks outlook amid GTA VI",
+        "2026-11-30 AppLovin, Take-Two, Imax Named Top Media, Entertainment Stocks for 2027 by Wedbush"
+      ]
+    },
+    {
+      "ticker": "BILL.ST",
+      "region": "SE",
+      "valuta": "SEK",
+      "varför_vald": "volymspik",
+      "price": 89.25,
+      "ret_1d": -0.0262,
+      "ret_5d": 0.0102,
+      "ret_1m": 0.0206,
+      "ret_3m": 0.1262,
+      "ret_12m": -0.0122,
+      "vol_ann": 0.1856,
+      "vs_sma50": 0.0422,
+      "vs_sma200": 0.199,
+      "from_52w_high": -0.039,
+      "volume_ratio": 3.1477,
+      "nyheter": [
+        "2026-12-01 Health Care Roundup: Market Talk",
+        "2026-11-30 Novartis Stocks Fall 2.87% as Rhapsido Hits Goal in One of Two HS Trials",
+        "2026-11-30 NVS Posts Mixed Phase III Results for Rhapsido in Skin Disease Study",
+        "2026-11-30 Novartis pill posts mixed results against tough-to-treat skin disease",
+        "2026-11-30 Tesla, SpaceX Merger Talks; Novartis Down on Skin Treatment Results | Stock Movers"
+      ]
+    },
+    {
+      "ticker": "REG",
+      "region": "US",
+      "valuta": "USD",
+      "varför_vald": "volymspik",
+      "price": 73.33,
+      "ret_1d": -0.0073,
+      "ret_5d": -0.0054,
+      "ret_1m": -0.0169,
+      "ret_3m": -0.0261,
+      "ret_12m": 0.073,
+      "vol_ann": 0.1949,
+      "vs_sma50": -0.0065,
+      "vs_sma200": -0.0351,
+      "from_52w_high": -0.1041,
+      "volume_ratio": 2.792,
+      "nyheter": [
+        "2026-11-24 Realty Income vs. Regency Centers: Which Retail REIT Has the Edge Now?",
+        "2026-11-23 American Tower or Regency Centers: I Can Only Pick One Dividend Stock for the Next 10 Years. Here’s Mine",
+        "2026-11-21 The RMD Mistake That Turns a $1.31 Million IRA’s $6,408 Monthly Paycheck Into a Bigger Tax Bill",
+        "2026-11-17 Strip Centers Anchored by the Weekly Grocery Run: $90,000 Across These 3 Owners Pays $3,862 a Year",
+        "2026-11-16 Is Wall Street Bullish or Bearish on Regency Stock?"
+      ]
+    },
+    {
+      "ticker": "LATO-B.ST",
+      "region": "SE",
+      "valuta": "SEK",
+      "varför_vald": "volymspik",
+      "price": 217.6,
+      "ret_1d": 0.0178,
+      "ret_5d": -0.0105,
+      "ret_1m": -0.0064,
+      "ret_3m": 0.0441,
+      "ret_12m": -0.053,
+      "vol_ann": 0.2539,
+      "vs_sma50": 0.0101,
+      "vs_sma200": 0.063,
+      "from_52w_high": -0.0857,
+      "volume_ratio": 2.6838,
+      "nyheter": [
+        "2026-11-05 Will Record Q3 Profit Change Latour Stock Narrative For Investment AB Latour (OM:LATO B)",
+        "2026-11-03 Investment AB Latour (IVTBF) (Q3 2026) Earnings Call Highlights: Record Adjusted EBIT of ...",
+        "2026-10-17 Does Investment AB Latour (OM:LATO B) Merit Its Premium on Earnings?",
+        "2026-08-19 Investment AB Latour (FRA:18LB) (Q2 2026) Earnings Call Highlights: Record Order Backlog and ...",
+        "2026-04-30 Investment AB Latour (IVTBF) Q1 2026 Earnings Call Highlights: Navigating Growth Amidst ..."
+      ]
+    },
+    {
+      "ticker": "BE",
+      "region": "US",
+      "valuta": "USD",
+      "varför_vald": "möjlig vändning",
+      "price": 226.245,
+      "ret_1d": 0.1758,
+      "ret_5d": 0.3455,
+      "ret_1m": 0.1136,
+      "ret_3m": 0.0591,
+      "ret_12m": 1.0711,
+      "vol_ann": 1.6433,
+      "vs_sma50": 0.0141,
+      "vs_sma200": 0.0065,
+      "from_52w_high": -0.3458,
+      "volume_ratio": 1.132,
+      "nyheter": [
+        "2026-12-01 Bloom Energy stock jumps on report that SpaceX plans fuel cells for Texas AI data center",
+        "2026-12-01 SpaceX and Bloom Energy are building a 4.3-gigawatt AI power plant",
+        "2026-12-01 Nvidia, Cerebras, Bloom Energy, Anthropic, Marvell, and More Stocks That Explain Today’s Market",
+        "2026-12-01 Bloom Energy Rockets On Huge SpaceX AI Data Center Order",
+        "2026-12-01 Bloom Energy jumps 17% as SpaceX plans 4.3GW fuel-cell installation"
+      ]
+    },
+    {
+      "ticker": "COHR",
+      "region": "US",
+      "valuta": "USD",
+      "varför_vald": "möjlig vändning",
+      "price": 266.4547,
+      "ret_1d": 0.0981,
+      "ret_5d": 0.2347,
+      "ret_1m": 0.2669,
+      "ret_3m": -0.0205,
+      "ret_12m": 0.6222,
+      "vol_ann": 1.466,
+      "vs_sma50": 0.0757,
+      "vs_sma200": -0.1012,
+      "from_52w_high": -0.3758,
+      "volume_ratio": 1.0028,
+      "nyheter": [
+        "2026-12-01 AXTI Ramps Up InP Capacity: Can It Fuel Sustained Revenue Growth?",
+        "2026-12-01 MRVL Surges 60.2% in a Year: Should You Buy, Sell or Hold the Stock?",
+        "2026-12-01 Here's How Much a $1000 Investment in Coherent Made 10 Years Ago Would Be Worth Today",
+        "2026-11-30 Anthropic, Sandisk, Tesla, Bloom Energy, Palo Alto, and More Stocks That Explain Today’s Market",
+        "2026-11-30 Top Analyst Reports for Tesla, GE Vernova & Vertex"
+      ]
+    },
+    {
+      "ticker": "CHTR",
+      "region": "US",
+      "valuta": "USD",
+      "varför_vald": "möjlig vändning",
+      "price": 149.25,
+      "ret_1d": -0.0065,
+      "ret_5d": 0.1667,
+      "ret_1m": 0.3387,
+      "ret_3m": 0.0209,
+      "ret_12m": -0.2542,
+      "vol_ann": 0.6879,
+      "vs_sma50": 0.2506,
+      "vs_sma200": -0.0485,
+      "from_52w_high": -0.3986,
+      "volume_ratio": 1.3416,
+      "nyheter": [
+        "2026-12-01 These Are The Top 5 S&P 500 Stocks From An Erratic November",
+        "2026-12-01 Which stocks carry the highest fair value upside into year end?",
+        "2026-11-30 Potential Palm Beach Teardown Fetches Full $75 Million Asking Price",
+        "2026-11-30 Is Charter Stock At 12.9 Times Earnings A Trap?",
+        "2026-11-27 Is Charter Stock Worth More Than Its Competitors?"
+      ]
+    }
+  ],
+  "holdings": [],
+  "market": {
+    "OMXS30": {
+      "senast": 3312.214,
+      "1d": 0.0012,
+      "1m": 0.0077
+    },
+    "S&P 500": {
+      "senast": 7400.28,
+      "1d": 0.0076,
+      "1m": -0.0237
+    },
+    "Nasdaq Composite": {
+      "senast": 24748.766,
+      "1d": 0.011,
+      "1m": -0.0271
+    },
+    "VIX (rädsloindex)": {
+      "senast": 19.57,
+      "1d": -0.1088,
+      "1m": -0.0747
+    },
+    "US 10-årsränta": {
+      "senast": 5.052,
+      "1d": 0.0262,
+      "1m": 0.025
+    },
+    "USD/SEK": {
+      "senast": 10.308,
+      "1d": 0.0044,
+      "1m": 0.0498
+    },
+    "Olja WTI (terminskontrakt)": {
+      "senast": 85.98,
+      "1d": 0.0434,
+      "1m": -0.1742
+    },
+    "Olja Brent (terminskontrakt)": {
+      "senast": 91.76,
+      "1d": -0.0408,
+      "1m": -0.22
+    },
+    "Naturgas (terminskontrakt)": {
+      "senast": 3.508,
+      "1d": 0.0369,
+      "1m": 0.2105
+    },
+    "Guld (terminskontrakt)": {
+      "senast": 3625.6,
+      "1d": -0.011,
+      "1m": -0.0701
+    }
+  },
+  "memory_before": {
+    "ägarens_frågor": null,
+    "tidigare_frågor_och_svar": [],
+    "portfölj": {
+      "värde_sek": 60000,
+      "kontanter_sek": 60000,
+      "kontantandel": 1.0,
+      "antal_innehav": 0,
+      "sedan_start": 0.0,
+      "startdatum": "2026-12-01",
+      "möte_nr": 1
+    },
+    "placeringspolicy": "",
+    "investeringsteser": {},
+    "bevakningslista": [],
+    "att_följa_upp": "",
+    "senaste_beslut": [],
+    "lärdomar": [],
+    "genomfört_sedan_förra_mötet": []
+  },
+  "minutes": {
+    "analyst": {},
+    "sentiment": {
+      "marknad": "{\"marknad\": \"Stämningen är blandad och lätt försiktig. Aktieindex är ned ca 2–3 % på en månad (S&P 500 −2,4 %, Nasdaq −2,7 %) men steg idag, och VIX föll 10,9 % till 19,57, så rädslan avtar. Den amerikanska 10-årsräntan på 5,05 % och en oljeprisnedgång på 17–22 % på en månad pekar på osäkerhet,",
+      "läge": "okänt",
+      "instrument": {}
+    },
+    "bull": "**Bull-argument, möte 1 (100 % kontanter, inga innehav)**\n\nPlaceringspolicyn är tom och fundamentala nyckeltal som P/E saknas i underlaget. Argumenten bygger därför bara på kurs- och momentumdata.\n\n**Bästa köpen**\n1. **TELIA.ST**: Låg volatilitet (0,14), 12m +40 %, 3m +15 %, 0,4 % från 52-veckorshögsta och volym 1,35×",
+    "bear": "**Bear-granskning, möte 1 (100 % kontanter, inga innehav)**\n\n**Innehav:** Inga finns, så inga investeringsteser eller säljkriterier kan prövas. Placeringspolicyn är tom och ingen tes är dokumenterad. Det är en brist i sig.\n\n**Mot bullens TELIA.ST-case** (underlaget visar bara den första punkten):\n- Låg volatilitet (0,14) är ingen tes. Aktien ligger 0,4 % från 52-veckorshögsta, 10",
+    "risk": "**Riskbedömning, möte 1**\n\nBull och bear är avkortade. Bull nämner bara TELIA.ST och bear-texten slutar mitt i en mening. Jag bedömer därför bara det som syns.\n\n**Godkänt (villkorat):**\n- TELIA.ST, SEK, vol 0,14. Ingen valutak",
+    "chair": {
+      "decisions": [],
+      "summary": "Första mötet, 100 % kontanter (60 000 kr) och inga innehav. Vi har skrivit placeringspolicyn och köper inget idag. Underlaget saknar fundamenta som P/E och vinsttillväxt, så allt bygger på kurs- och momentumdata. Bullens enda case (TELIA.ST) bygger på låg volatilitet och närhet till 52-veckorshögsta, vilket inte är en tes. Bear- och riskunderlaget var avkortat. Marknaden är blandad (S&P 500 −2,4 % på en månad, US 10-årsränta 5,05 %, USD/SEK +5 % på en månad). Då är det bättre att avvakta och bygga positioner stegvis när vi har en tydlig tes och säljkriterier.",
+      "theses": {},
+      "watch": [
+        {
+          "ticker": "TELIA.ST",
+          "varför": "Låg volatilitet (0,14), +40 % på 12 m, nära 52-veckorshögsta. Vi saknar dock en tes utöver momentum och värdering. Följ upp om fundamenta finns."
+        },
+        {
+          "ticker": "SECT-B.ST",
+          "varför": "Stark trend (+22 % på 5 d, 52-veckorshögsta, volym 2,0×). Vi väntar på en lugnare nivå i stället för att jaga uppgången."
+        },
+        {
+          "ticker": "DIS",
+          "varför": "Nytt 52-veckorshögsta, +18 % på 1 m, volym 1,39×. Kräver tydligare tes än momentum."
+        },
+        {
+          "ticker": "VTRS",
+          "varför": "Måttlig volatilitet (0,29), +91 % på 12 m, 5 % under högsta. Möjlig kandidat om vi får fundamenta."
+        }
+      ],
+      "policy": "MÅL: Långsiktig kapitaltillväxt i pappersportföljen (60 000 kr) med kontrollerad risk. Vi försöker inte slå marknaden varje vecka. TIDSHORISONT: 6–12 månader eller längre. Vi handlar sällan. RISKNIVÅ: Medel. Vi tål tillfälliga nedgångar men vill undvika stora enskilda förluster. URVAL: Vi köper bara med en uttalad tes (varför kursen kan stiga) och konkreta säljkriterier. Enbart momentum eller en hög 12-månadersavkastning räcker inte. Vi använder bara data i underlaget och säger öppet när fundamenta saknas. Vi köper inte efter en extrem kortsiktig uppgång (t.ex. >20 % på 5 dagar) utan att vänta in en lugnare nivå. POSITIONSSTORLEK: Normalt 5–10 % per innehav, högst 15 % för de mest övertygande (ägarens tak är 25 %). Instrument med årlig volatilitet över 0,8 får högst 5 %. Vi siktar på 6–12 innehav och sprider över sektorer och valutor. Vi bygger upp positioner stegvis. KONTANTER: Vi siktar på 10–30 % kontanter beroende på marknadsläge. Mer kontanter när osäkerheten är hög eller tesen är svag. SÄLJREGLER: Vi säljer eller minskar när tesen är bruten, när ett uttalat säljkriterium nås, eller när kursen faller cirka 15 % under inköpskursen utan att tesen stärkts (då görs en ny bedömning). Vi minskar även om en position växer över 15 % av portföljen. HANDEL: Högst 2–3 affärer per möte, minst 1 000 kr per affär. Att avvakta är ett fullgott beslut. DOKUMENTATION: Varje innehav har tes, säljkriterier och status (intakt/försvagad/bruten), och alla beslut motiveras.",
+      "policy_motivering": "Policyn saknades och styrelsen måste ha tydliga spelregler innan någon affär görs. Den begränsar risken (positionstak, kontanter, säljregler) och hindrar att vi köper på ren momentum.",
+      "lesson": "När underlaget saknar fundamenta och bull-, bear- och riskanalyserna är avkortade ska vi inte handla. Då vore ett köp en gissning, inte ett beslut.",
+      "next": "Gå igenom kandidaterna med en uttalad tes för varje (främst TELIA.ST, VTRS, DIS, SECT-B.ST) och kontrollera om fundamenta går att få fram. Följ räntan (5,05 %), USD/SEK och oljan. Överväg ett första köp på 5–10 % om en tydlig tes och säljkriterier finns.",
+      "svar_till_ägaren": null
+    }
+  },
+  "approved": [],
+  "rejected": [],
+  "fills": [],
+  "usage": {
+    "claude-haiku-5-5": {
+      "in": 8835,
+      "out": 5600
+    },
+    "claude-sonnet-5-5": {
+      "in": 44795,
+      "out": 5446
+    }
+  }
+}

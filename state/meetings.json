@@ -1,0 +1,33 @@
+[
+ {
+  "date": "2026-12-01",
+  "data_date": "2026-12-01",
+  "analyst": {
+   "counts": {
+    "positiv": 0,
+    "neutral": 0,
+    "negativ": 0
+   },
+   "notes": []
+  },
+  "sentiment": {
+   "marknad": "{\"marknad\": \"Stämningen är blandad och lätt försiktig. Aktieindex är ned ca 2–3 % på en månad (S&P 500 −2,4 %, Nasdaq −2,7 %) men steg idag, och VIX föll 10,9 % till 19,57, så rädslan avtar. Den amerikanska 10-årsräntan på 5,05 % och en oljeprisnedgång på 17–22 % på en månad pekar på osäkerhet,",
+   "läge": "okänt",
+   "instrument": {}
+  },
+  "bull": "**Bull-argument, möte 1 (100 % kontanter, inga innehav)**\n\nPlaceringspolicyn är tom och fundamentala nyckeltal som P/E saknas i underlaget. Argumenten bygger därför bara på kurs- och momentumdata.\n\n**Bästa köpen**\n1. **TELIA.ST**: Låg volatilitet (0,14), 12m +40 %, 3m +15 %, 0,4 % från 52-veckorshögsta och volym 1,35×",
+  "bear": "**Bear-granskning, möte 1 (100 % kontanter, inga innehav)**\n\n**Innehav:** Inga finns, så inga investeringsteser eller säljkriterier kan prövas. Placeringspolicyn är tom och ingen tes är dokumenterad. Det är en brist i sig.\n\n**Mot bullens TELIA.ST-case** (underlaget visar bara den första punkten):\n- Låg volatilitet (0,14) är ingen tes. Aktien ligger 0,4 % från 52-veckorshögsta, 10",
+  "risk": "**Riskbedömning, möte 1**\n\nBull och bear är avkortade. Bull nämner bara TELIA.ST och bear-texten slutar mitt i en mening. Jag bedömer därför bara det som syns.\n\n**Godkänt (villkorat):**\n- TELIA.ST, SEK, vol 0,14. Ingen valutak",
+  "chair": {
+   "summary": "Första mötet, 100 % kontanter (60 000 kr) och inga innehav. Vi har skrivit placeringspolicyn och köper inget idag. Underlaget saknar fundamenta som P/E och vinsttillväxt, så allt bygger på kurs- och momentumdata. Bullens enda case (TELIA.ST) bygger på låg volatilitet och närhet till 52-veckorshögsta, vilket inte är en tes. Bear- och riskunderlaget var avkortat. Marknaden är blandad (S&P 500 −2,4 % på en månad, US 10-årsränta 5,05 %, USD/SEK +5 % på en månad). Då är det bättre att avvakta och bygga positioner stegvis när vi har en tydlig tes och säljkriterier.",
+   "lesson": "När underlaget saknar fundamenta och bull-, bear- och riskanalyserna är avkortade ska vi inte handla. Då vore ett köp en gissning, inte ett beslut.",
+   "next": "Gå igenom kandidaterna med en uttalad tes för varje (främst TELIA.ST, VTRS, DIS, SECT-B.ST) och kontrollera om fundamenta går att få fram. Följ räntan (5,05 %), USD/SEK och oljan. Överväg ett första köp på 5–10 % om en tydlig tes och säljkriterier finns.",
+   "policy": "MÅL: Långsiktig kapitaltillväxt i pappersportföljen (60 000 kr) med kontrollerad risk. Vi försöker inte slå marknaden varje vecka. TIDSHORISONT: 6–12 månader eller längre. Vi handlar sällan. RISKNIVÅ: Medel. Vi tål tillfälliga nedgångar men vill undvika stora enskilda förluster. URVAL: Vi köper bara med en uttalad tes (varför kursen kan stiga) och konkreta säljkriterier. Enbart momentum eller en hög 12-månadersavkastning räcker inte. Vi använder bara data i underlaget och säger öppet när fundamenta saknas. Vi köper inte efter en extrem kortsiktig uppgång (t.ex. >20 % på 5 dagar) utan att vänta in en lugnare nivå. POSITIONSSTORLEK: Normalt 5–10 % per innehav, högst 15 % för de mest övertygande (ägarens tak är 25 %). Instrument med årlig volatilitet över 0,8 får högst 5 %. Vi siktar på 6–12 innehav och sprider över sektorer och valutor. Vi bygger upp positioner stegvis. KONTANTER: Vi siktar på 10–30 % kontanter beroende på marknadsläge. Mer kontanter när osäkerheten är hög eller tesen är svag. SÄLJREGLER: Vi säljer eller minskar när tesen är bruten, när ett uttalat säljkriterium nås, eller när kursen faller cirka 15 % under inköpskursen utan att tesen stärkts (då görs en ny bedömning). Vi minskar även om en position växer över 15 % av portföljen. HANDEL: Högst 2–3 affärer per möte, minst 1 000 kr per affär. Att avvakta är ett fullgott beslut. DOKUMENTATION: Varje innehav har tes, säljkriterier och status (intakt/försvagad/bruten), och alla beslut motiveras.",
+   "policy_motivering": "Policyn saknades och styrelsen måste ha tydliga spelregler innan någon affär görs. Den begränsar risken (positionstak, kontanter, säljregler) och hindrar att vi köper på ren momentum."
+  },
+  "approved": [],
+  "rejected": [],
+  "fills": [],
+  "cost": 0.1477
+ }
+]
