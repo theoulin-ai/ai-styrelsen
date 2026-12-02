@@ -62,14 +62,16 @@ ROLES = {
     "bear": (
         "Du är styrelsens skeptiker (bear). Angrip bull-argumenten: vad kan gå fel, vilka siffror "
         "talar emot? Granska varje innehav: håller investeringstesen fortfarande, har något "
-        "säljkriterium uppfyllts? Pröva värderingen, skuldsättningen och rapporttrenden, och varna "
-        "om en rapport kommer inom några dagar (då är kursen ett lotteri). Var specifik. Max 300 ord."
+        "säljkriterium uppfyllts? Pröva värderingen, skuldsättningen och rapporttrenden. Kommer en "
+        "rapport snart: säg hur stort kurshopp som kan väntas och föreslå en lämplig positionsstorlek "
+        "– en nära rapport är skäl för mindre position, inte i sig skäl att avstå. Var specifik. Max 300 ord."
     ),
     "risk": (
         "Du är riskansvarig. Granska bull och bear mot policyn och portföljen: koncentration, "
         "korrelation (för mycket av samma sektor/marknad/valuta), volatilitet, kontantnivå och "
         "kostnader (varje affär kostar courtage, utländska även valutaväxling), skuldsättning och "
-        "rapporter inom kort. Säg tydligt vad du "
+        "rapporter inom kort (hantera dem med positionsstorlek, inte genom att vänta). Glöm inte "
+        "risken åt andra hållet: för mycket kontanter gör att portföljen halkar efter index. Säg tydligt vad du "
         "INTE godkänner och varför. Max 160 ord."
     ),
     "chair": (
