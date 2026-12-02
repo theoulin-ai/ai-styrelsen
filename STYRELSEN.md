@@ -1,21 +1,21 @@
 # 🏛️ AI-styrelsen – levande dokument
 
-_Uppdaterad efter möte 2 den 2026-12-02 (börsdata t.o.m. 2026-12-01). Startade 2026-12-01 med 60 000 kr i fiktiva pengar._
+_Uppdaterad efter möte 2 den 2026-12-03 (börsdata t.o.m. 2026-12-02). Startade 2026-12-01 med 60 000 kr i fiktiva pengar._
 
 ## 📊 Läget just nu
 
 | | |
 |---|---|
-| **Portföljvärde** | **60 000 kr** |
-| Idag | +0,0% |
-| Sedan start | +0,0% |
-| MSCI ACWI (global) sedan start | -0,1% |
+| **Portföljvärde** | **59 985 kr** |
+| Idag | -0,0% |
+| Sedan start | -0,0% |
+| MSCI ACWI (global) sedan start | +0,4% |
 | OMXS30 sedan start | -0,0% |
-| S&P 500 sedan start | -0,1% |
-| **Styrelsen mot MSCI ACWI (global)** | **+0,1%** |
-| Kontanter | 60 000 kr (100%) |
-| Antal innehav | 0 |
-| Antal affärer totalt | 0 (avgifter 0 kr) |
+| S&P 500 sedan start | – |
+| **Styrelsen mot MSCI ACWI (global)** | **-0,4%** |
+| Kontanter | 50 946 kr (85%) |
+| Antal innehav | 1 |
+| Antal affärer totalt | 1 (avgifter 32 kr) |
 | AI-kostnad totalt | 0.56 USD |
 
 ![Utveckling](state/utveckling.svg)
@@ -30,14 +30,13 @@ _Policyn har ändrats 1 gång(er). Senaste motivering (2026-12-02): Den gamla po
 
 ## 💼 Innehav och investeringstes
 
-_Inga innehav – allt ligger i kontanter._
+| Innehav | Vikt | Värde | Resultat | Tes | Säljs om | Status |
+|---|---|---|---|---|---|---|
+| **VT** | 15% | 9 039 kr | -0,2% | Kärninnehav som ger global aktiemarknadsexponering (cirka 9 000 aktier) till lägsta möjliga avgift (0,06 %), så att portföljen följer ACWI-målet medan vi söker enskilda idéer med tydlig tes. Kursen är 6 % under årshögsta, -4,2 % på tre månader och +9,9 % på tolv månader. Värdering och rapporter saknas i underlaget för fonder. Vi tar valutarisken i USD, som ACWI också har. | Vi säljer eller minskar om en bättre kärnfond finns (lägre avgift eller bättre match mot ACWI i SEK), om vi behöver kontanter för ett enskilt innehav med tydligare tes, eller om vi vill sänka marknadsrisken efter en tydlig försämring av marknadsläget. Vi har ingen kursgräns, eftersom fonden ska följa marknaden. | 🟢 intakt |
 
 ## ⏳ Beslutat, väntar på att genomföras
 
-_Genomförs en timme efter börsens öppning – Stockholm 10:00, USA 16:30 svensk tid – till verklig kurs då. Bokförs samma kväll._
-
-- **KÖP VT** → målvikt 15%: Portföljen är 100 % kontanter och målet är att slå MSCI ACWI. VT är en bred global indexfond (FTSE Global All Cap) med årsavgift 0,06 % mot ACWI:s 0,32 %, och den ger global marknadsexponering direkt. Kursen är 6 % under årshögsta efter sämsta novembern sedan 2008. Hela styrelsen stödjer köpet, och storleken 9 000 kr följer policyns tak på 15 %.  
-  _Tes:_ Kärninnehav som ger global aktiemarknadsexponering (cirka 9 000 aktier) till lägsta möjliga avgift (0,06 %), så att portföljen följer ACWI-målet medan vi söker enskilda idéer med tydlig tes. Kursen är 6 % under årshögsta, -4,2 % på tre månader och +9,9 % på tolv månader. Värdering och rapporter saknas i underlaget för fonder. Vi tar valutarisken i USD, som ACWI också har. _Säljs om:_ Vi säljer eller minskar om en bättre kärnfond finns (lägre avgift eller bättre match mot ACWI i SEK), om vi behöver kontanter för ett enskilt innehav med tydligare tes, eller om vi vill sänka marknadsrisken efter en tydlig försämring av marknadsläget. Vi har ingen kursgräns, eftersom fonden ska följa marknaden.
+_Inget väntar._
 
 ## 👀 Bevakningslista
 
@@ -54,7 +53,7 @@ _Genomförs en timme efter börsens öppning – Stockholm 10:00, USA 16:30 sven
 
 | Datum | Beslut | Målvikt | Motivering | Status |
 |---|---|---|---|---|
-| 2026-12-02 | KÖP VT | 15% | Portföljen är 100 % kontanter och målet är att slå MSCI ACWI. VT är en bred global indexfond (FTSE Global All Cap) med årsavgift 0,06 % mot ACWI:s 0,32 %, och den ger global marknadsexponering direkt. Kursen är 6 % under årshögsta efter sämsta novembern sedan 2008. Hela styrelsen stödjer köpet, och storleken 9 000 kr följer policyns tak på 15 %. | väntar |
+| 2026-12-02 | KÖP VT | 15% | Portföljen är 100 % kontanter och målet är att slå MSCI ACWI. VT är en bred global indexfond (FTSE Global All Cap) med årsavgift 0,06 % mot ACWI:s 0,32 %, och den ger global marknadsexponering direkt. Kursen är 6 % under årshögsta efter sämsta novembern sedan 2008. Hela styrelsen stödjer köpet, och storleken 9 000 kr följer policyns tak på 15 %. | fylld 2026-12-02 16:30 @ 152.19 USD |
 | 2026-12-01 | AVVAKTA  |  | Första mötet, 100 % kontanter (60 000 kr) och inga innehav. Vi har skrivit placeringspolicyn och köper inget idag. Underlaget saknar fundamenta som P/E och vinsttillväxt, så allt bygger på kurs- och momentumdata. Bullens enda case (TELIA.ST) bygger på låg volatilitet och närhet till 52-veckorshögsta, vilket inte är en tes. Bear- och riskunderlaget var avkortat. Marknaden är blandad (S&P 500 −2,4 % på en månad, US 10-årsränta 5,05 %, USD/SEK +5 % på en månad). Då är det bättre att avvakta och bygga positioner stegvis när vi har en tydlig tes och säljkriterier. | – |
 
 ## 💡 Styrelsens lärdomar

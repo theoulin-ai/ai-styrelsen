@@ -1,22 +1,32 @@
 {
   "start_date": "2026-12-01",
   "start_capital_sek": 60000,
-  "cash_sek": 60000,
-  "positions": {},
-  "pending_orders": [
+  "cash_sek": 50946.13928139961,
+  "positions": {
+    "VT": {
+      "shares": 5.741457641202725,
+      "cost_sek": 9053.860718600386
+    }
+  },
+  "pending_orders": [],
+  "trades": [
     {
+      "date": "2026-12-02",
+      "time": "16:30",
+      "time_local": "10:30 New York",
       "ticker": "VT",
-      "action": "buy",
-      "target_weight": 0.15,
+      "side": "buy",
+      "shares": 5.7415,
+      "price": 152.19,
+      "currency": "USD",
+      "value_sek": 9022.28,
+      "fee_sek": 31.58,
+      "price_source": "minutdata",
       "reason": "Portföljen är 100 % kontanter och målet är att slå MSCI ACWI. VT är en bred global indexfond (FTSE Global All Cap) med årsavgift 0,06 % mot ACWI:s 0,32 %, och den ger global marknadsexponering direkt. Kursen är 6 % under årshögsta efter sämsta novembern sedan 2008. Hela styrelsen stödjer köpet, och storleken 9 000 kr följer policyns tak på 15 %.",
-      "decided": "2026-12-02",
-      "decided_at": "2026-12-02T06:29:57.230491+00:00",
-      "data_date": "2026-12-01",
-      "nav_ref": 60000,
-      "plan": "Genomförs kl 16:30 svensk tid (10:30 i New York)"
+      "fx": 10.3254,
+      "fx_source": "minutdata"
     }
   ],
-  "trades": [],
   "policy": "MÅL: Slå MSCI ACWI (i SEK) efter avgifter över 3–6 månader och längre, med medelrisk. TIDSHORISONT: 6–12 månader eller längre; vi handlar sällan. KÄRNA OCH SATELLITER: En bred, billig global indexfond (idag VT) är portföljens kärna. Kärnfonden får vara upp till 25 % (ägarens tak) eftersom den är bred och inte en enskild-bolagsrisk, och byggs stegvis. Enskilda aktier och sektorfonder är satelliter. RISKNIVÅ: Medel; vi tål tillfälliga nedgångar men undviker stora enskilda förluster. URVAL: Satelliter köps bara med en uttalad tes bygd på bolagsdata och rapporter, samt konkreta säljkriterier. Enbart momentum eller hög 12-månadersavkastning räcker inte. Vi köper inte efter extrem kortsiktig uppgång (t.ex. över 20 % på 5 dagar) utan att vänta in en lugnare nivå. Vi undviker nya enskilda köp strax före rapport (inom cirka 15 börsdagar) om volatiliteten är hög, om vi inte har ett tydligt skäl. POSITIONSSTORLEK: Enskilda bolag normalt 5–10 %, högst 15 % för de mest övertygande. Instrument med årlig volatilitet över 0,8 får högst 5 %. Vi siktar på 6–12 innehav (kärnfonden inräknad) och sprider över sektorer och valutor. Hög korrelation (t.ex. flera AI-halvledare) räknas som en gemensam risk. KONTANTER: Mål 10–30 %. Under uppbyggnad från 100 % kontanter får kontanterna tillfälligt vara högre, men målet är att nå 30 % eller lägre inom några möten, eftersom för mycket kontanter ger risk att halka efter index. SÄLJREGLER: Vi säljer eller minskar när tesen är bruten, när ett säljkriterium nås, eller när kursen faller cirka 15 % under inköpskursen utan att tesen stärkts (ny bedömning). Enskilda positioner som växer över 15 % minskas. HANDEL: Högst 2–3 affärer per möte, minst 1 000 kr per affär. Att avvakta är ett fullgott beslut. DOKUMENTATION: Varje innehav har tes, säljkriterier och status (intakt/försvagad/bruten), och alla beslut motiveras.",
   "policy_history": [
     {
@@ -96,12 +106,37 @@
       "action": "buy",
       "target_weight": 0.15,
       "reason": "Portföljen är 100 % kontanter och målet är att slå MSCI ACWI. VT är en bred global indexfond (FTSE Global All Cap) med årsavgift 0,06 % mot ACWI:s 0,32 %, och den ger global marknadsexponering direkt. Kursen är 6 % under årshögsta efter sämsta novembern sedan 2008. Hela styrelsen stödjer köpet, och storleken 9 000 kr följer policyns tak på 15 %.",
-      "status": "väntar"
+      "status": "fylld 2026-12-02 16:30 @ 152.19 USD"
     }
   ],
   "next_followup": "Följ MU-rapporten 17 dec (guidning, minnespriser, beats) och bedöm ett stegvis köp efteråt. Bedöm om VT ska ökas mot 20–25 %. Följ NVDA:s styrnings- och exportkontrollfrågor, räntan (5,05 %), USD/SEK och oljan. Kontrollera om fundamenta förklarar VTRS:s nettoförlust, och sök fler satelliter med tydlig tes i andra sektorer och valutor.",
   "owner_qa": [],
   "meetings": 2,
   "total_cost_usd": 0.5638,
-  "unreported_fills": []
+  "unreported_fills": [
+    {
+      "ticker": "VT",
+      "action": "buy",
+      "target_weight": 0.15,
+      "reason": "Portföljen är 100 % kontanter och målet är att slå MSCI ACWI. VT är en bred global indexfond (FTSE Global All Cap) med årsavgift 0,06 % mot ACWI:s 0,32 %, och den ger global marknadsexponering direkt. Kursen är 6 % under årshögsta efter sämsta novembern sedan 2008. Hela styrelsen stödjer köpet, och storleken 9 000 kr följer policyns tak på 15 %.",
+      "decided": "2026-12-02",
+      "decided_at": "2026-12-02T06:29:57.230491+00:00",
+      "data_date": "2026-12-01",
+      "nav_ref": 60000,
+      "plan": "Genomförs kl 16:30 svensk tid (10:30 i New York)",
+      "status": "fylld",
+      "date": "2026-12-02",
+      "time": "16:30",
+      "time_local": "10:30 New York",
+      "side": "buy",
+      "shares": 5.7415,
+      "price": 152.19,
+      "currency": "USD",
+      "value_sek": 9022.28,
+      "fee_sek": 31.58,
+      "price_source": "minutdata",
+      "fx": 10.3254,
+      "fx_source": "minutdata"
+    }
+  ]
 }
