@@ -2,7 +2,13 @@ name: Styrelsemöte
 
 on:
   schedule:
-    - cron: "0 5 * * 2-6"   # tis–lör 05:00 UTC (06:00 svensk vintertid) – efter USA:s stängning
+    # GitHub försenar eller hoppar ibland över schemalagda jobb, särskilt på hel timme.
+    # Därför tre försök på udda minuter: det första som får köra håller mötet, de andra
+    # ser att börsdagen redan är behandlad och avslutas direkt (inga AI-anrop, gratis).
+    # Tider i UTC: 03:41, 04:23, 05:07 = 04:41, 05:23, 06:07 svensk vintertid (en timme senare sommartid).
+    - cron: "41 3 * * 2-6"
+    - cron: "23 4 * * 2-6"
+    - cron: "7 5 * * 2-6"
   workflow_dispatch: {}      # knapp för att köra manuellt
 
 permissions:
@@ -41,4 +47,5 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add STYRELSEN.md FRAGOR_TILL_STYRELSEN.md docs state logs reports
           git diff --cached --quiet || git commit -m "Styrelsemöte $(date -u +%F)"
+          git pull --rebase -q
           git push

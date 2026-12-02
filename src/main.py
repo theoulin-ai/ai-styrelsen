@@ -140,8 +140,8 @@ def main() -> None:
                       "sparade_nyckeltal": {fundcache.NAMES.get(k, k): v for k, v in fcache[t].items() if k != "hämtad"}}
             return t, {"nyheter": data.headlines(t), "bolagsdata": fd}
 
-        with ThreadPoolExecutor(max_workers=3) as ex:
-            extra_data = dict(ex.map(fetch, review))
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            extra_data = dict(pool.map(fetch, review))
         n_ok = sum(1 for v in extra_data.values() if "all bolagsdata" not in " ".join(v["bolagsdata"].get("saknas", [])))
         log.info("Bolagsdata hämtad för %d av %d instrument", n_ok, len(review))
 
