@@ -1,48 +1,22 @@
 {
   "start_date": "2026-12-01",
   "start_capital_sek": 60000,
-  "cash_sek": 50946.13928139961,
+  "cash_sek": 41868.22741080311,
   "positions": {
     "VT": {
-      "shares": 5.741457641202725,
-      "cost_sek": 9053.860718600386
+      "shares": 9.157758482561889,
+      "cost_sek": 14464.074668297766
+    },
+    "MU": {
+      "shares": 0.24254357718631114,
+      "cost_sek": 1900.339463227223
+    },
+    "INSW": {
+      "shares": 1.6447929698366375,
+      "cost_sek": 1767.358457671896
     }
   },
-  "pending_orders": [
-    {
-      "ticker": "VT",
-      "action": "buy",
-      "target_weight": 0.24,
-      "reason": "Kärninnehavet ska upp från 15 % till cirka 24 % (ca +5 400 kr) för att sänka kontanterna. VT har samma valuta- och marknadsexponering som ACWI men kostar 0,06 % mot 0,32 %. Kontanter ger ingen indexliknande avkastning, och vi lämnar utrymme under ägarens tak på 25 %.",
-      "decided": "2026-12-03",
-      "decided_at": "2026-12-03T05:25:14.626811+00:00",
-      "data_date": "2026-12-02",
-      "nav_ref": 59969.66,
-      "plan": "Genomförs kl 16:30 svensk tid (10:30 i New York)"
-    },
-    {
-      "ticker": "MU",
-      "action": "buy",
-      "target_weight": 0.03,
-      "reason": "Liten position före rapporten 17 dec (ca 1 800 kr), enligt ägarens önskan. Tesen bygger på P/E framåt 3,5, omsättning +379 %, fritt kassaflöde 29 mdr USD och fyra beats i rad. Vi tar bara 3 % eftersom volatiliteten är 1,41 och överraskningarna krymper (+33 % till +5 %). Vi bygger på efter rapporten.",
-      "decided": "2026-12-03",
-      "decided_at": "2026-12-03T05:25:14.626811+00:00",
-      "data_date": "2026-12-02",
-      "nav_ref": 59969.66,
-      "plan": "Genomförs kl 16:30 svensk tid (10:30 i New York)"
-    },
-    {
-      "ticker": "INSW",
-      "action": "buy",
-      "target_weight": 0.03,
-      "reason": "Liten position (ca 1 800 kr) som sprider bort från tech: P/E 5,0, rörelsemarginal 60 %, skuld/eget kapital 0,3, rapport först om 61 börsdagar och volatilitet 0,42. Tesen är svagare än MU:s eftersom P/E framåt är 10,8, beatet senast var 0,9 % och fraktprisdata saknas. Därför blir storleken liten.",
-      "decided": "2026-12-03",
-      "decided_at": "2026-12-03T05:25:14.626811+00:00",
-      "data_date": "2026-12-02",
-      "nav_ref": 59969.66,
-      "plan": "Genomförs kl 16:30 svensk tid (10:30 i New York)"
-    }
-  ],
+  "pending_orders": [],
   "trades": [
     {
       "date": "2026-12-02",
@@ -58,6 +32,54 @@
       "price_source": "minutdata",
       "reason": "Portföljen är 100 % kontanter och målet är att slå MSCI ACWI. VT är en bred global indexfond (FTSE Global All Cap) med årsavgift 0,06 % mot ACWI:s 0,32 %, och den ger global marknadsexponering direkt. Kursen är 6 % under årshögsta efter sämsta novembern sedan 2008. Hela styrelsen stödjer köpet, och storleken 9 000 kr följer policyns tak på 15 %.",
       "fx": 10.3254,
+      "fx_source": "minutdata"
+    },
+    {
+      "date": "2026-12-03",
+      "time": "16:30",
+      "time_local": "10:30 New York",
+      "ticker": "VT",
+      "side": "buy",
+      "shares": 3.4163,
+      "price": 152.29,
+      "currency": "USD",
+      "value_sek": 5391.34,
+      "fee_sek": 18.87,
+      "price_source": "minutdata",
+      "reason": "Kärninnehavet ska upp från 15 % till cirka 24 % (ca +5 400 kr) för att sänka kontanterna. VT har samma valuta- och marknadsexponering som ACWI men kostar 0,06 % mot 0,32 %. Kontanter ger ingen indexliknande avkastning, och vi lämnar utrymme under ägarens tak på 25 %.",
+      "fx": 10.3626,
+      "fx_source": "minutdata"
+    },
+    {
+      "date": "2026-12-03",
+      "time": "16:30",
+      "time_local": "10:30 New York",
+      "ticker": "MU",
+      "side": "buy",
+      "shares": 0.2425,
+      "price": 753.45,
+      "currency": "USD",
+      "value_sek": 1893.71,
+      "fee_sek": 6.63,
+      "price_source": "minutdata",
+      "reason": "Liten position före rapporten 17 dec (ca 1 800 kr), enligt ägarens önskan. Tesen bygger på P/E framåt 3,5, omsättning +379 %, fritt kassaflöde 29 mdr USD och fyra beats i rad. Vi tar bara 3 % eftersom volatiliteten är 1,41 och överraskningarna krymper (+33 % till +5 %). Vi bygger på efter rapporten.",
+      "fx": 10.3626,
+      "fx_source": "minutdata"
+    },
+    {
+      "date": "2026-12-03",
+      "time": "16:30",
+      "time_local": "10:30 New York",
+      "ticker": "INSW",
+      "side": "buy",
+      "shares": 1.6448,
+      "price": 103.33,
+      "currency": "USD",
+      "value_sek": 1761.19,
+      "fee_sek": 6.16,
+      "price_source": "minutdata",
+      "reason": "Liten position (ca 1 800 kr) som sprider bort från tech: P/E 5,0, rörelsemarginal 60 %, skuld/eget kapital 0,3, rapport först om 61 börsdagar och volatilitet 0,42. Tesen är svagare än MU:s eftersom P/E framåt är 10,8, beatet senast var 0,9 % och fraktprisdata saknas. Därför blir storleken liten.",
+      "fx": 10.3626,
       "fx_source": "minutdata"
     }
   ],
@@ -181,7 +203,7 @@
       "action": "buy",
       "target_weight": 0.24,
       "reason": "Kärninnehavet ska upp från 15 % till cirka 24 % (ca +5 400 kr) för att sänka kontanterna. VT har samma valuta- och marknadsexponering som ACWI men kostar 0,06 % mot 0,32 %. Kontanter ger ingen indexliknande avkastning, och vi lämnar utrymme under ägarens tak på 25 %.",
-      "status": "väntar"
+      "status": "fylld 2026-12-03 16:30 @ 152.29 USD"
     },
     {
       "date": "2026-12-03",
@@ -189,7 +211,7 @@
       "action": "buy",
       "target_weight": 0.03,
       "reason": "Liten position före rapporten 17 dec (ca 1 800 kr), enligt ägarens önskan. Tesen bygger på P/E framåt 3,5, omsättning +379 %, fritt kassaflöde 29 mdr USD och fyra beats i rad. Vi tar bara 3 % eftersom volatiliteten är 1,41 och överraskningarna krymper (+33 % till +5 %). Vi bygger på efter rapporten.",
-      "status": "väntar"
+      "status": "fylld 2026-12-03 16:30 @ 753.45 USD"
     },
     {
       "date": "2026-12-03",
@@ -197,7 +219,7 @@
       "action": "buy",
       "target_weight": 0.03,
       "reason": "Liten position (ca 1 800 kr) som sprider bort från tech: P/E 5,0, rörelsemarginal 60 %, skuld/eget kapital 0,3, rapport först om 61 börsdagar och volatilitet 0,42. Tesen är svagare än MU:s eftersom P/E framåt är 10,8, beatet senast var 0,9 % och fraktprisdata saknas. Därför blir storleken liten.",
-      "status": "väntar"
+      "status": "fylld 2026-12-03 16:30 @ 103.33 USD"
     }
   ],
   "next_followup": "Efter Fed-beskedet nästa vecka: se om VT ska ökas mot 25 % eller om en andra bred indexfond behövs. MU-rapporten 17 dec (guidning, minnespriser, beat-storlek) avgör om MU byggs på mot 5 % eller minskas. Följ INSW:s fraktpriser och oljan, förklaringen till VTRS:s förlust, NVDA efter Senatsvittnesmålet och HALO:s Keytruda SC-process. Hitta ytterligare 1–2 satelliter med tydlig tes i andra sektorer och valutor. Kontanterna ska ner till högst cirka 60 %.",
@@ -210,5 +232,78 @@
   ],
   "meetings": 3,
   "total_cost_usd": 1.1173,
-  "unreported_fills": []
+  "unreported_fills": [
+    {
+      "ticker": "VT",
+      "action": "buy",
+      "target_weight": 0.24,
+      "reason": "Kärninnehavet ska upp från 15 % till cirka 24 % (ca +5 400 kr) för att sänka kontanterna. VT har samma valuta- och marknadsexponering som ACWI men kostar 0,06 % mot 0,32 %. Kontanter ger ingen indexliknande avkastning, och vi lämnar utrymme under ägarens tak på 25 %.",
+      "decided": "2026-12-03",
+      "decided_at": "2026-12-03T05:25:14.626811+00:00",
+      "data_date": "2026-12-02",
+      "nav_ref": 59969.66,
+      "plan": "Genomförs kl 16:30 svensk tid (10:30 i New York)",
+      "status": "fylld",
+      "date": "2026-12-03",
+      "time": "16:30",
+      "time_local": "10:30 New York",
+      "side": "buy",
+      "shares": 3.4163,
+      "price": 152.29,
+      "currency": "USD",
+      "value_sek": 5391.34,
+      "fee_sek": 18.87,
+      "price_source": "minutdata",
+      "fx": 10.3626,
+      "fx_source": "minutdata"
+    },
+    {
+      "ticker": "MU",
+      "action": "buy",
+      "target_weight": 0.03,
+      "reason": "Liten position före rapporten 17 dec (ca 1 800 kr), enligt ägarens önskan. Tesen bygger på P/E framåt 3,5, omsättning +379 %, fritt kassaflöde 29 mdr USD och fyra beats i rad. Vi tar bara 3 % eftersom volatiliteten är 1,41 och överraskningarna krymper (+33 % till +5 %). Vi bygger på efter rapporten.",
+      "decided": "2026-12-03",
+      "decided_at": "2026-12-03T05:25:14.626811+00:00",
+      "data_date": "2026-12-02",
+      "nav_ref": 59969.66,
+      "plan": "Genomförs kl 16:30 svensk tid (10:30 i New York)",
+      "status": "fylld",
+      "date": "2026-12-03",
+      "time": "16:30",
+      "time_local": "10:30 New York",
+      "side": "buy",
+      "shares": 0.2425,
+      "price": 753.45,
+      "currency": "USD",
+      "value_sek": 1893.71,
+      "fee_sek": 6.63,
+      "price_source": "minutdata",
+      "fx": 10.3626,
+      "fx_source": "minutdata"
+    },
+    {
+      "ticker": "INSW",
+      "action": "buy",
+      "target_weight": 0.03,
+      "reason": "Liten position (ca 1 800 kr) som sprider bort från tech: P/E 5,0, rörelsemarginal 60 %, skuld/eget kapital 0,3, rapport först om 61 börsdagar och volatilitet 0,42. Tesen är svagare än MU:s eftersom P/E framåt är 10,8, beatet senast var 0,9 % och fraktprisdata saknas. Därför blir storleken liten.",
+      "decided": "2026-12-03",
+      "decided_at": "2026-12-03T05:25:14.626811+00:00",
+      "data_date": "2026-12-02",
+      "nav_ref": 59969.66,
+      "plan": "Genomförs kl 16:30 svensk tid (10:30 i New York)",
+      "status": "fylld",
+      "date": "2026-12-03",
+      "time": "16:30",
+      "time_local": "10:30 New York",
+      "side": "buy",
+      "shares": 1.6448,
+      "price": 103.33,
+      "currency": "USD",
+      "value_sek": 1761.19,
+      "fee_sek": 6.16,
+      "price_source": "minutdata",
+      "fx": 10.3626,
+      "fx_source": "minutdata"
+    }
+  ]
 }

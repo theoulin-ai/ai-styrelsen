@@ -1,21 +1,21 @@
 # 🏛️ AI-styrelsen – levande dokument
 
-_Uppdaterad efter möte 3 den 2026-12-03 (börsdata t.o.m. 2026-12-02). Startade 2026-12-01 med 60 000 kr i fiktiva pengar._
+_Uppdaterad efter möte 3 den 2026-12-04 (börsdata t.o.m. 2026-12-03). Startade 2026-12-01 med 60 000 kr i fiktiva pengar._
 
 ## 📊 Läget just nu
 
 | | |
 |---|---|
-| **Portföljvärde** | **59 970 kr** |
-| Idag | -0,1% |
-| Sedan start | -0,1% |
-| MSCI ACWI (global) sedan start | +0,2% |
+| **Portföljvärde** | **60 021 kr** |
+| Idag | +0,1% |
+| Sedan start | +0,0% |
+| MSCI ACWI (global) sedan start | +0,7% |
 | OMXS30 sedan start | +0,7% |
-| S&P 500 sedan start | +0,0% |
-| **Styrelsen mot MSCI ACWI (global)** | **-0,2%** |
-| Kontanter | 50 946 kr (85%) |
-| Antal innehav | 1 |
-| Antal affärer totalt | 1 (avgifter 32 kr) |
+| S&P 500 sedan start | +0,5% |
+| **Styrelsen mot MSCI ACWI (global)** | **-0,7%** |
+| Kontanter | 41 868 kr (70%) |
+| Antal innehav | 3 |
+| Antal affärer totalt | 4 (avgifter 63 kr) |
 | AI-kostnad totalt | 1.12 USD |
 
 ![Utveckling](state/utveckling.svg)
@@ -32,18 +32,13 @@ _Policyn har ändrats 2 gång(er). Senaste motivering (2026-12-03): Ägaren vill
 
 | Innehav | Vikt | Värde | Resultat | Tes | Säljs om | Status |
 |---|---|---|---|---|---|---|
-| **VT** | 15% | 9 024 kr | -0,3% | Kärninnehav med global aktieexponering (FTSE Global All Cap, cirka 9 000 aktier) till 0,06 % i avgift mot ACWI:s 0,32 %. Kursen är 5,9 % under årshögsta, −4,5 % på tre månader och +10,5 % på tolv månader. Fonden har ingen aktiv risk mot ACWI-målet, och USD-risken har ACWI också. Värdering och rapporter saknas i underlaget för fonder. | Vi minskar om en bättre kärnfond finns (lägre avgift eller bättre match mot ACWI i SEK), om vi behöver kontanter för en tydligare tes, eller om vi vill sänka marknadsrisken efter en tydlig försämring av marknadsläget. Vi minskar om vikten växer över 25 %. Det finns ingen kursgräns. | 🟢 intakt |
+| **VT** | 24% | 14 474 kr | +0,1% | Kärninnehav med global aktieexponering (FTSE Global All Cap, cirka 9 000 aktier) till 0,06 % i avgift mot ACWI:s 0,32 %. Kursen är 5,9 % under årshögsta, −4,5 % på tre månader och +10,5 % på tolv månader. Fonden har ingen aktiv risk mot ACWI-målet, och USD-risken har ACWI också. Värdering och rapporter saknas i underlaget för fonder. | Vi minskar om en bättre kärnfond finns (lägre avgift eller bättre match mot ACWI i SEK), om vi behöver kontanter för en tydligare tes, eller om vi vill sänka marknadsrisken efter en tydlig försämring av marknadsläget. Vi minskar om vikten växer över 25 %. Det finns ingen kursgräns. | 🟢 intakt |
+| **MU** | 3% | 1 911 kr | +0,5% | Minnestillverkare i AI-cykeln med omsättning +379 % och vinsttillväxt över 1 000 %, bruttomarginal 81 %, fritt kassaflöde 29 mdr USD och skuld/eget kapital 0,04. Värderingen är P/E framåt 3,5, PEG 0,13 och EV/EBITDA 7,1, men lågt P/E kan spegla toppvinster i en minnescykel. Fyra beats i rad, men överraskningen har krympt från +33 % till +5 %. Kursen är 41 % under årshögsta. Positionen är liten (3 %) eftersom volatiliteten är 1,41, beta 2,4 och rapporten 17 dec är om 11 börsdagar. Analytikernas riktkurs på 1 503 USD är andras åsikt och räknas inte som stöd. Vi bygger på upp till högst 5 % efter rapporten om guidning och minnespriser håller. Underlaget saknar prisdata för minnesmarknaden. | Vi säljer eller minskar om kursen faller cirka 15 % under inköpskursen utan att tesen stärkts. Vi säljer också om rapporten 17 dec visar sänkt guidning, ett miss mot vinstförväntan eller tydligt fallande bruttomarginal, eller om minnespriserna vänder ned enligt nyheter eller rapporter. | 🟢 intakt |
+| **INSW** | 3% | 1 768 kr | +0,1% | Tankerrederi (råolja och oljeprodukter) med P/E 5,0, PEG 0,76, rörelsemarginal 60 %, skuld/eget kapital 0,3 och omsättning +147 %. Tre av fyra rapporter slog förväntan stort, men senaste beatet var bara 0,9 % och vinsten per aktie sjönk från 5,91 till 5,84. P/E framåt 10,8 mot 5,0 bakåt antyder lägre vinst, och fritt kassaflöde är bara 0,17 mdr USD mot börsvärde 5,4 mdr. Nyheterna säger att Hormuzstörningar drivit tankerpriserna nära 35-årshögsta, vilket kan vända. Vi tar därför bara 3 % och använder positionen för att sprida bort från tech. Fraktprisdata saknas i underlaget. | Vi säljer eller minskar om kursen faller cirka 15 % under inköpskursen (ca 90 USD) utan att tesen stärkts. Vi säljer också om nästa rapport (25 feb) visar vinst per aktie under cirka 5 USD eller ett miss mot förväntan, eller om nyheter visar att tankerpriserna faller tydligt. Vi minskar om vikten växer över 10 % eller om vi hittar en bättre diversifierare. | 🟢 intakt |
 
 ## ⏳ Beslutat, väntar på att genomföras
 
-_Genomförs en timme efter börsens öppning – Stockholm 10:00, USA 16:30 svensk tid – till verklig kurs då. Bokförs samma kväll._
-
-- **KÖP VT** → målvikt 24%: Kärninnehavet ska upp från 15 % till cirka 24 % (ca +5 400 kr) för att sänka kontanterna. VT har samma valuta- och marknadsexponering som ACWI men kostar 0,06 % mot 0,32 %. Kontanter ger ingen indexliknande avkastning, och vi lämnar utrymme under ägarens tak på 25 %.  
-  _Tes:_ Kärninnehav med global aktieexponering (FTSE Global All Cap, cirka 9 000 aktier) till 0,06 % i avgift mot ACWI:s 0,32 %. Kursen är 5,9 % under årshögsta, −4,5 % på tre månader och +10,5 % på tolv månader. Fonden har ingen aktiv risk mot ACWI-målet, och USD-risken har ACWI också. Värdering och rapporter saknas i underlaget för fonder. _Säljs om:_ Vi minskar om en bättre kärnfond finns (lägre avgift eller bättre match mot ACWI i SEK), om vi behöver kontanter för en tydligare tes, eller om vi vill sänka marknadsrisken efter en tydlig försämring av marknadsläget. Vi minskar om vikten växer över 25 %. Det finns ingen kursgräns.
-- **KÖP MU** → målvikt 3%: Liten position före rapporten 17 dec (ca 1 800 kr), enligt ägarens önskan. Tesen bygger på P/E framåt 3,5, omsättning +379 %, fritt kassaflöde 29 mdr USD och fyra beats i rad. Vi tar bara 3 % eftersom volatiliteten är 1,41 och överraskningarna krymper (+33 % till +5 %). Vi bygger på efter rapporten.  
-  _Tes:_ Minnestillverkare i AI-cykeln med omsättning +379 % och vinsttillväxt över 1 000 %, bruttomarginal 81 %, fritt kassaflöde 29 mdr USD och skuld/eget kapital 0,04. Värderingen är P/E framåt 3,5, PEG 0,13 och EV/EBITDA 7,1, men lågt P/E kan spegla toppvinster i en minnescykel. Fyra beats i rad, men överraskningen har krympt från +33 % till +5 %. Kursen är 41 % under årshögsta. Positionen är liten (3 %) eftersom volatiliteten är 1,41, beta 2,4 och rapporten 17 dec är om 11 börsdagar. Analytikernas riktkurs på 1 503 USD är andras åsikt och räknas inte som stöd. Vi bygger på upp till högst 5 % efter rapporten om guidning och minnespriser håller. Underlaget saknar prisdata för minnesmarknaden. _Säljs om:_ Vi säljer eller minskar om kursen faller cirka 15 % under inköpskursen utan att tesen stärkts. Vi säljer också om rapporten 17 dec visar sänkt guidning, ett miss mot vinstförväntan eller tydligt fallande bruttomarginal, eller om minnespriserna vänder ned enligt nyheter eller rapporter.
-- **KÖP INSW** → målvikt 3%: Liten position (ca 1 800 kr) som sprider bort från tech: P/E 5,0, rörelsemarginal 60 %, skuld/eget kapital 0,3, rapport först om 61 börsdagar och volatilitet 0,42. Tesen är svagare än MU:s eftersom P/E framåt är 10,8, beatet senast var 0,9 % och fraktprisdata saknas. Därför blir storleken liten.  
-  _Tes:_ Tankerrederi (råolja och oljeprodukter) med P/E 5,0, PEG 0,76, rörelsemarginal 60 %, skuld/eget kapital 0,3 och omsättning +147 %. Tre av fyra rapporter slog förväntan stort, men senaste beatet var bara 0,9 % och vinsten per aktie sjönk från 5,91 till 5,84. P/E framåt 10,8 mot 5,0 bakåt antyder lägre vinst, och fritt kassaflöde är bara 0,17 mdr USD mot börsvärde 5,4 mdr. Nyheterna säger att Hormuzstörningar drivit tankerpriserna nära 35-årshögsta, vilket kan vända. Vi tar därför bara 3 % och använder positionen för att sprida bort från tech. Fraktprisdata saknas i underlaget. _Säljs om:_ Vi säljer eller minskar om kursen faller cirka 15 % under inköpskursen (ca 90 USD) utan att tesen stärkts. Vi säljer också om nästa rapport (25 feb) visar vinst per aktie under cirka 5 USD eller ett miss mot förväntan, eller om nyheter visar att tankerpriserna faller tydligt. Vi minskar om vikten växer över 10 % eller om vi hittar en bättre diversifierare.
+_Inget väntar._
 
 ## 👀 Bevakningslista
 
@@ -62,9 +57,9 @@ _Genomförs en timme efter börsens öppning – Stockholm 10:00, USA 16:30 sven
 
 | Datum | Beslut | Målvikt | Motivering | Status |
 |---|---|---|---|---|
-| 2026-12-03 | KÖP INSW | 3% | Liten position (ca 1 800 kr) som sprider bort från tech: P/E 5,0, rörelsemarginal 60 %, skuld/eget kapital 0,3, rapport först om 61 börsdagar och volatilitet 0,42. Tesen är svagare än MU:s eftersom P/E framåt är 10,8, beatet senast var 0,9 % och fraktprisdata saknas. Därför blir storleken liten. | väntar |
-| 2026-12-03 | KÖP MU | 3% | Liten position före rapporten 17 dec (ca 1 800 kr), enligt ägarens önskan. Tesen bygger på P/E framåt 3,5, omsättning +379 %, fritt kassaflöde 29 mdr USD och fyra beats i rad. Vi tar bara 3 % eftersom volatiliteten är 1,41 och överraskningarna krymper (+33 % till +5 %). Vi bygger på efter rapporten. | väntar |
-| 2026-12-03 | KÖP VT | 24% | Kärninnehavet ska upp från 15 % till cirka 24 % (ca +5 400 kr) för att sänka kontanterna. VT har samma valuta- och marknadsexponering som ACWI men kostar 0,06 % mot 0,32 %. Kontanter ger ingen indexliknande avkastning, och vi lämnar utrymme under ägarens tak på 25 %. | väntar |
+| 2026-12-03 | KÖP INSW | 3% | Liten position (ca 1 800 kr) som sprider bort från tech: P/E 5,0, rörelsemarginal 60 %, skuld/eget kapital 0,3, rapport först om 61 börsdagar och volatilitet 0,42. Tesen är svagare än MU:s eftersom P/E framåt är 10,8, beatet senast var 0,9 % och fraktprisdata saknas. Därför blir storleken liten. | fylld 2026-12-03 16:30 @ 103.33 USD |
+| 2026-12-03 | KÖP MU | 3% | Liten position före rapporten 17 dec (ca 1 800 kr), enligt ägarens önskan. Tesen bygger på P/E framåt 3,5, omsättning +379 %, fritt kassaflöde 29 mdr USD och fyra beats i rad. Vi tar bara 3 % eftersom volatiliteten är 1,41 och överraskningarna krymper (+33 % till +5 %). Vi bygger på efter rapporten. | fylld 2026-12-03 16:30 @ 753.45 USD |
+| 2026-12-03 | KÖP VT | 24% | Kärninnehavet ska upp från 15 % till cirka 24 % (ca +5 400 kr) för att sänka kontanterna. VT har samma valuta- och marknadsexponering som ACWI men kostar 0,06 % mot 0,32 %. Kontanter ger ingen indexliknande avkastning, och vi lämnar utrymme under ägarens tak på 25 %. | fylld 2026-12-03 16:30 @ 152.29 USD |
 | 2026-12-02 | KÖP VT | 15% | Portföljen är 100 % kontanter och målet är att slå MSCI ACWI. VT är en bred global indexfond (FTSE Global All Cap) med årsavgift 0,06 % mot ACWI:s 0,32 %, och den ger global marknadsexponering direkt. Kursen är 6 % under årshögsta efter sämsta novembern sedan 2008. Hela styrelsen stödjer köpet, och storleken 9 000 kr följer policyns tak på 15 %. | fylld 2026-12-02 16:30 @ 152.19 USD |
 | 2026-12-01 | AVVAKTA  |  | Första mötet, 100 % kontanter (60 000 kr) och inga innehav. Vi har skrivit placeringspolicyn och köper inget idag. Underlaget saknar fundamenta som P/E och vinsttillväxt, så allt bygger på kurs- och momentumdata. Bullens enda case (TELIA.ST) bygger på låg volatilitet och närhet till 52-veckorshögsta, vilket inte är en tes. Bear- och riskunderlaget var avkortat. Marknaden är blandad (S&P 500 −2,4 % på en månad, US 10-årsränta 5,05 %, USD/SEK +5 % på en månad). Då är det bättre att avvakta och bygga positioner stegvis när vi har en tydlig tes och säljkriterier. | – |
 
