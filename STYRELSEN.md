@@ -1,21 +1,21 @@
 # 🏛️ AI-styrelsen – levande dokument
 
-_Uppdaterad efter möte 4 den 2026-12-04 (börsdata t.o.m. 2026-12-03). Startade 2026-12-01 med 60 000 kr i fiktiva pengar._
+_Uppdaterad efter möte 4 den 2026-12-04 (börsdata t.o.m. 2026-12-04). Startade 2026-12-01 med 60 000 kr i fiktiva pengar._
 
 ## 📊 Läget just nu
 
 | | |
 |---|---|
-| **Portföljvärde** | **59 964 kr** |
-| Idag | -0,0% |
+| **Portföljvärde** | **59 914 kr** |
+| Idag | -0,1% |
 | Sedan start | -0,1% |
-| MSCI ACWI (global) sedan start | +0,4% |
-| OMXS30 sedan start | +1,5% |
-| S&P 500 sedan start | +0,2% |
-| **Styrelsen mot MSCI ACWI (global)** | **-0,5%** |
-| Kontanter | 41 868 kr (70%) |
-| Antal innehav | 3 |
-| Antal affärer totalt | 4 (avgifter 63 kr) |
+| MSCI ACWI (global) sedan start | -0,4% |
+| OMXS30 sedan start | +1,4% |
+| S&P 500 sedan start | -0,9% |
+| **Styrelsen mot MSCI ACWI (global)** | **+0,3%** |
+| Kontanter | 35 840 kr (60%) |
+| Antal innehav | 5 |
+| Antal affärer totalt | 6 (avgifter 77 kr) |
 | AI-kostnad totalt | 1.63 USD |
 
 ![Utveckling](state/utveckling.svg)
@@ -32,18 +32,15 @@ _Policyn har ändrats 2 gång(er). Senaste motivering (2026-12-03): Ägaren vill
 
 | Innehav | Vikt | Värde | Resultat | Tes | Säljs om | Status |
 |---|---|---|---|---|---|---|
-| **VT** | 24% | 14 428 kr | -0,2% | Kärninnehav: global aktieexponering (FTSE Global All Cap, ca 9 000 aktier) för 0,06 % i avgift mot ACWI:s 0,32 %. Ingen aktiv risk mot ACWI-målet. Värdering och rapporter saknas i underlaget för fonder. Vikten är 24,1 %, nära ägarens tak på 25 %. | Vi minskar om en bättre kärnfond finns, om vi behöver kontanter för en tydligare tes, om vi vill sänka marknadsrisken efter en tydlig försämring, eller om vikten växer över 25 %. Ingen kursgräns. | 🟢 intakt |
-| **MU** | 3% | 1 905 kr | +0,2% | Minnestillverkare i AI-cykeln: omsättning +379 %, bruttomarginal 81 %, fritt kassaflöde 29 mdr USD, skuld/eget kapital 0,04, P/E framåt 3,7. Lågt P/E kan spegla toppvinster i en minnescykel, och beatet har krympt från +33 % till +5 %. Liten position (3,2 %) eftersom volatiliteten är 1,40 och kursen steg 27 % på fem dagar. Riktkursen (ca 1 500 USD) är andras åsikt. Prisdata för minnesmarknaden saknas. Vi bygger inte på före rapporten. | Kursen faller cirka 15 % under inköpskursen (753 USD) utan att tesen stärkts, rapporten 17 dec visar sänkt guidning, miss mot vinstförväntan eller tydligt fallande bruttomarginal, eller minnespriserna vänder ned. Efter en stark rapport bygger vi på till högst 5 %. | 🟢 intakt |
-| **INSW** | 3% | 1 763 kr | -0,3% | Tankerrederi med P/E bakåt 4,9, rörelsemarginal 60 %, skuld/eget kapital 0,3 och omsättning +147 %. Svagheter: senaste beatet var bara 0,9 %, P/E framåt är 10,6 mot 4,9 bakåt, och fritt kassaflöde är 0,17 mdr mot börsvärde 5,3 mdr. Tesen vilar på rekordhöga tankerpriser (Hormuz), men oljan faller kraftigt (Brent −14 % på en månad) och fraktprisdata saknas. Positionen (2,9 %) är en diversifierare bort från tech (beta −0,1). | Kursen faller cirka 15 % under inköpskursen (103 USD) utan att tesen stärkts, rapporten 25 feb visar vinst per aktie under cirka 5 USD eller ett miss, eller nyheter visar att tankerpriserna faller tydligt. Vi minskar om vikten växer över 10 % eller om vi hittar en bättre diversifierare. Vi ökar inte. | 🟡 försvagad |
+| **VT** | 24% | 14 320 kr | -1,0% | Kärninnehav: global aktieexponering (FTSE Global All Cap, ca 9 000 aktier) för 0,06 % i avgift mot ACWI:s 0,32 %. Ingen aktiv risk mot ACWI-målet. Värdering och rapporter saknas i underlaget för fonder. Vikten är 24,1 %, nära ägarens tak på 25 %. | Vi minskar om en bättre kärnfond finns, om vi behöver kontanter för en tydligare tes, om vi vill sänka marknadsrisken efter en tydlig försämring, eller om vikten växer över 25 %. Ingen kursgräns. | 🟢 intakt |
+| **HAE** | 5% | 3 131 kr | +1,8% | Medicinteknikbolag (plasma, MedSurg, sjukhus). Fyra beats i rad (1,4–5,8 %), omsättning +9,3 % och nettoresultat +19,7 % mot fjolåret, rörelsemarginal 18,8 %, P/E framåt 19,6, fritt kassaflöde 0,3 mdr USD och volatilitet 0,28. Ger sektorspridning bort från tech och energi. Risker: skuld/eget kapital 1,25, P/E bakåt 55, PEG 1,82, kursen +52 % på ett år och nära årshögsta. Analytikernas riktkurs (+20 %) är andras åsikt. Position 5 % (ca 3 000 kr). | Kursen faller cirka 15 % under inköpskursen utan att tesen stärkts, rapporten 4 feb visar miss mot vinstförväntan eller sänkt guidning, tillväxten i plasma/MedSurg bromsar tydligt, eller skuldsättningen ökar. Vi minskar om vikten växer över 10 %. | 🟢 intakt |
+| **GRNG.ST** | 5% | 2 991 kr | +1,3% | Tillverkare av valsade aluminiumprodukter. Fyra beats på 16–21 % (senast 3,998 mot 3,30 kr), omsättning +36,8 %, vinst +59,9 %, P/E 14, PEG 1,07, EV/EBITDA 8,7, volatilitet 0,35, 12 % under årshögsta. Ger SEK-exponering och spridning till material. Svagheter: fritt kassaflöde −1,08 mdr SEK, rörelsemarginal 5,8 %, volymspik (3,6×) som underlaget inte förklarar och jämförelse mot samma kvartal i fjol saknas. Aktien har inte stigit på rekordrapporterna. Därför 5 % (ca 3 000 kr), inte mer. | Kursen faller cirka 15 % under inköpskursen utan att tesen stärkts, rapporten 28 jan visar miss mot förväntan, fallande marginal eller fortsatt negativt kassaflöde utan förklaring, eller aluminium- och gaspriser slår tydligt mot lönsamheten. Vi minskar om vikten växer över 10 %. | 🟢 intakt |
+| **MU** | 3% | 1 828 kr | -3,8% | Minnestillverkare i AI-cykeln: omsättning +379 %, bruttomarginal 81 %, fritt kassaflöde 29 mdr USD, skuld/eget kapital 0,04, P/E framåt 3,7. Lågt P/E kan spegla toppvinster i en minnescykel, och beatet har krympt från +33 % till +5 %. Liten position (3,2 %) eftersom volatiliteten är 1,40 och kursen steg 27 % på fem dagar. Riktkursen (ca 1 500 USD) är andras åsikt. Prisdata för minnesmarknaden saknas. Vi bygger inte på före rapporten. | Kursen faller cirka 15 % under inköpskursen (753 USD) utan att tesen stärkts, rapporten 17 dec visar sänkt guidning, miss mot vinstförväntan eller tydligt fallande bruttomarginal, eller minnespriserna vänder ned. Efter en stark rapport bygger vi på till högst 5 %. | 🟢 intakt |
+| **INSW** | 3% | 1 804 kr | +2,1% | Tankerrederi med P/E bakåt 4,9, rörelsemarginal 60 %, skuld/eget kapital 0,3 och omsättning +147 %. Svagheter: senaste beatet var bara 0,9 %, P/E framåt är 10,6 mot 4,9 bakåt, och fritt kassaflöde är 0,17 mdr mot börsvärde 5,3 mdr. Tesen vilar på rekordhöga tankerpriser (Hormuz), men oljan faller kraftigt (Brent −14 % på en månad) och fraktprisdata saknas. Positionen (2,9 %) är en diversifierare bort från tech (beta −0,1). | Kursen faller cirka 15 % under inköpskursen (103 USD) utan att tesen stärkts, rapporten 25 feb visar vinst per aktie under cirka 5 USD eller ett miss, eller nyheter visar att tankerpriserna faller tydligt. Vi minskar om vikten växer över 10 % eller om vi hittar en bättre diversifierare. Vi ökar inte. | 🟡 försvagad |
 
 ## ⏳ Beslutat, väntar på att genomföras
 
-_Genomförs en timme efter börsens öppning – Stockholm 10:00, USA 16:30 svensk tid – till verklig kurs då. Bokförs samma kväll._
-
-- **KÖP HAE** → målvikt 5%: Medicinteknikbolag i en ny sektor: fyra beats i rad, omsättning +9,3 %, nettoresultat +19,7 % mot fjolåret, P/E framåt 19,6, volatilitet 0,28 och rapport först om 45 börsdagar. Vi tar 5 % (ca 3 000 kr) eftersom skuld/eget kapital är 1,25 och kursen ligger nära årshögsta.  
-  _Tes:_ Medicinteknikbolag (plasma, MedSurg, sjukhus). Fyra beats i rad (1,4–5,8 %), omsättning +9,3 % och nettoresultat +19,7 % mot fjolåret, rörelsemarginal 18,8 %, P/E framåt 19,6, fritt kassaflöde 0,3 mdr USD och volatilitet 0,28. Ger sektorspridning bort från tech och energi. Risker: skuld/eget kapital 1,25, P/E bakåt 55, PEG 1,82, kursen +52 % på ett år och nära årshögsta. Analytikernas riktkurs (+20 %) är andras åsikt. Position 5 % (ca 3 000 kr). _Säljs om:_ Kursen faller cirka 15 % under inköpskursen utan att tesen stärkts, rapporten 4 feb visar miss mot vinstförväntan eller sänkt guidning, tillväxten i plasma/MedSurg bromsar tydligt, eller skuldsättningen ökar. Vi minskar om vikten växer över 10 %.
-- **KÖP GRNG.ST** → målvikt 5%: Fyra beats på 16–21 %, omsättning +36,8 %, vinst +59,9 %, P/E 14 och volatilitet 0,35. Ger SEK-exponering och en ny sektor (material). Fritt kassaflöde är negativt och volymspiken oförklarad, så vi stannar vid 5 % (ca 3 000 kr).  
-  _Tes:_ Tillverkare av valsade aluminiumprodukter. Fyra beats på 16–21 % (senast 3,998 mot 3,30 kr), omsättning +36,8 %, vinst +59,9 %, P/E 14, PEG 1,07, EV/EBITDA 8,7, volatilitet 0,35, 12 % under årshögsta. Ger SEK-exponering och spridning till material. Svagheter: fritt kassaflöde −1,08 mdr SEK, rörelsemarginal 5,8 %, volymspik (3,6×) som underlaget inte förklarar och jämförelse mot samma kvartal i fjol saknas. Aktien har inte stigit på rekordrapporterna. Därför 5 % (ca 3 000 kr), inte mer. _Säljs om:_ Kursen faller cirka 15 % under inköpskursen utan att tesen stärkts, rapporten 28 jan visar miss mot förväntan, fallande marginal eller fortsatt negativt kassaflöde utan förklaring, eller aluminium- och gaspriser slår tydligt mot lönsamheten. Vi minskar om vikten växer över 10 %.
+_Inget väntar._
 
 ## 👀 Bevakningslista
 
@@ -63,8 +60,8 @@ _Genomförs en timme efter börsens öppning – Stockholm 10:00, USA 16:30 sven
 
 | Datum | Beslut | Målvikt | Motivering | Status |
 |---|---|---|---|---|
-| 2026-12-04 | KÖP GRNG.ST | 5% | Fyra beats på 16–21 %, omsättning +36,8 %, vinst +59,9 %, P/E 14 och volatilitet 0,35. Ger SEK-exponering och en ny sektor (material). Fritt kassaflöde är negativt och volymspiken oförklarad, så vi stannar vid 5 % (ca 3 000 kr). | väntar |
-| 2026-12-04 | KÖP HAE | 5% | Medicinteknikbolag i en ny sektor: fyra beats i rad, omsättning +9,3 %, nettoresultat +19,7 % mot fjolåret, P/E framåt 19,6, volatilitet 0,28 och rapport först om 45 börsdagar. Vi tar 5 % (ca 3 000 kr) eftersom skuld/eget kapital är 1,25 och kursen ligger nära årshögsta. | väntar |
+| 2026-12-04 | KÖP GRNG.ST | 5% | Fyra beats på 16–21 %, omsättning +36,8 %, vinst +59,9 %, P/E 14 och volatilitet 0,35. Ger SEK-exponering och en ny sektor (material). Fritt kassaflöde är negativt och volymspiken oförklarad, så vi stannar vid 5 % (ca 3 000 kr). | fylld 2026-12-04 10:07 @ 168.7 SEK |
+| 2026-12-04 | KÖP HAE | 5% | Medicinteknikbolag i en ny sektor: fyra beats i rad, omsättning +9,3 %, nettoresultat +19,7 % mot fjolåret, P/E framåt 19,6, volatilitet 0,28 och rapport först om 45 börsdagar. Vi tar 5 % (ca 3 000 kr) eftersom skuld/eget kapital är 1,25 och kursen ligger nära årshögsta. | fylld 2026-12-04 16:30 @ 124.93 USD |
 | 2026-12-03 | KÖP INSW | 3% | Liten position (ca 1 800 kr) som sprider bort från tech: P/E 5,0, rörelsemarginal 60 %, skuld/eget kapital 0,3, rapport först om 61 börsdagar och volatilitet 0,42. Tesen är svagare än MU:s eftersom P/E framåt är 10,8, beatet senast var 0,9 % och fraktprisdata saknas. Därför blir storleken liten. | fylld 2026-12-03 16:30 @ 103.33 USD |
 | 2026-12-03 | KÖP MU | 3% | Liten position före rapporten 17 dec (ca 1 800 kr), enligt ägarens önskan. Tesen bygger på P/E framåt 3,5, omsättning +379 %, fritt kassaflöde 29 mdr USD och fyra beats i rad. Vi tar bara 3 % eftersom volatiliteten är 1,41 och överraskningarna krymper (+33 % till +5 %). Vi bygger på efter rapporten. | fylld 2026-12-03 16:30 @ 753.45 USD |
 | 2026-12-03 | KÖP VT | 24% | Kärninnehavet ska upp från 15 % till cirka 24 % (ca +5 400 kr) för att sänka kontanterna. VT har samma valuta- och marknadsexponering som ACWI men kostar 0,06 % mot 0,32 %. Kontanter ger ingen indexliknande avkastning, och vi lämnar utrymme under ägarens tak på 25 %. | fylld 2026-12-03 16:30 @ 152.29 USD |

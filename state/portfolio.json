@@ -1,7 +1,7 @@
 {
   "start_date": "2026-12-01",
   "start_capital_sek": 60000,
-  "cash_sek": 41868.22741080311,
+  "cash_sek": 35839.955886535725,
   "positions": {
     "VT": {
       "shares": 9.157758482561889,
@@ -14,32 +14,17 @@
     "INSW": {
       "shares": 1.6447929698366375,
       "cost_sek": 1767.358457671896
+    },
+    "GRNG.ST": {
+      "shares": 17.492453948456628,
+      "cost_sek": 2953.927904649622
+    },
+    "HAE": {
+      "shares": 2.364406390218669,
+      "cost_sek": 3074.343619617767
     }
   },
-  "pending_orders": [
-    {
-      "ticker": "HAE",
-      "action": "buy",
-      "target_weight": 0.05,
-      "reason": "Medicinteknikbolag i en ny sektor: fyra beats i rad, omsättning +9,3 %, nettoresultat +19,7 % mot fjolåret, P/E framåt 19,6, volatilitet 0,28 och rapport först om 45 börsdagar. Vi tar 5 % (ca 3 000 kr) eftersom skuld/eget kapital är 1,25 och kursen ligger nära årshögsta.",
-      "decided": "2026-12-04",
-      "decided_at": "2026-12-04T04:55:14.383279+00:00",
-      "data_date": "2026-12-03",
-      "nav_ref": 59964.13,
-      "plan": "Genomförs kl 16:30 svensk tid (10:30 i New York)"
-    },
-    {
-      "ticker": "GRNG.ST",
-      "action": "buy",
-      "target_weight": 0.05,
-      "reason": "Fyra beats på 16–21 %, omsättning +36,8 %, vinst +59,9 %, P/E 14 och volatilitet 0,35. Ger SEK-exponering och en ny sektor (material). Fritt kassaflöde är negativt och volymspiken oförklarad, så vi stannar vid 5 % (ca 3 000 kr).",
-      "decided": "2026-12-04",
-      "decided_at": "2026-12-04T04:55:14.383279+00:00",
-      "data_date": "2026-12-03",
-      "nav_ref": 59964.13,
-      "plan": "Genomförs kl 10:00 i Stockholm"
-    }
-  ],
+  "pending_orders": [],
   "trades": [
     {
       "date": "2026-12-02",
@@ -103,6 +88,36 @@
       "price_source": "minutdata",
       "reason": "Liten position (ca 1 800 kr) som sprider bort från tech: P/E 5,0, rörelsemarginal 60 %, skuld/eget kapital 0,3, rapport först om 61 börsdagar och volatilitet 0,42. Tesen är svagare än MU:s eftersom P/E framåt är 10,8, beatet senast var 0,9 % och fraktprisdata saknas. Därför blir storleken liten.",
       "fx": 10.3626,
+      "fx_source": "minutdata"
+    },
+    {
+      "date": "2026-12-04",
+      "time": "10:07",
+      "time_local": "10:07 Stockholm",
+      "ticker": "GRNG.ST",
+      "side": "buy",
+      "shares": 17.4925,
+      "price": 168.7,
+      "currency": "SEK",
+      "value_sek": 2950.98,
+      "fee_sek": 2.95,
+      "price_source": "minutdata",
+      "reason": "Fyra beats på 16–21 %, omsättning +36,8 %, vinst +59,9 %, P/E 14 och volatilitet 0,35. Ger SEK-exponering och en ny sektor (material). Fritt kassaflöde är negativt och volymspiken oförklarad, så vi stannar vid 5 % (ca 3 000 kr)."
+    },
+    {
+      "date": "2026-12-04",
+      "time": "16:30",
+      "time_local": "10:30 New York",
+      "ticker": "HAE",
+      "side": "buy",
+      "shares": 2.3644,
+      "price": 124.93,
+      "currency": "USD",
+      "value_sek": 3063.62,
+      "fee_sek": 10.72,
+      "price_source": "minutdata",
+      "reason": "Medicinteknikbolag i en ny sektor: fyra beats i rad, omsättning +9,3 %, nettoresultat +19,7 % mot fjolåret, P/E framåt 19,6, volatilitet 0,28 och rapport först om 45 börsdagar. Vi tar 5 % (ca 3 000 kr) eftersom skuld/eget kapital är 1,25 och kursen ligger nära årshögsta.",
+      "fx": 10.3716,
       "fx_source": "minutdata"
     }
   ],
@@ -273,7 +288,7 @@
       "action": "buy",
       "target_weight": 0.05,
       "reason": "Medicinteknikbolag i en ny sektor: fyra beats i rad, omsättning +9,3 %, nettoresultat +19,7 % mot fjolåret, P/E framåt 19,6, volatilitet 0,28 och rapport först om 45 börsdagar. Vi tar 5 % (ca 3 000 kr) eftersom skuld/eget kapital är 1,25 och kursen ligger nära årshögsta.",
-      "status": "väntar"
+      "status": "fylld 2026-12-04 16:30 @ 124.93 USD"
     },
     {
       "date": "2026-12-04",
@@ -281,7 +296,7 @@
       "action": "buy",
       "target_weight": 0.05,
       "reason": "Fyra beats på 16–21 %, omsättning +36,8 %, vinst +59,9 %, P/E 14 och volatilitet 0,35. Ger SEK-exponering och en ny sektor (material). Fritt kassaflöde är negativt och volymspiken oförklarad, så vi stannar vid 5 % (ca 3 000 kr).",
-      "status": "väntar"
+      "status": "fylld 2026-12-04 10:07 @ 168.7 SEK"
     }
   ],
   "next_followup": "Följ Fed-beskedet, AVGO-rapporten 9 dec och MU-rapporten 17 dec (guidning, minnespriser, beat-storlek). Kontanterna ska ner till högst cirka 45 % efter möte 5, alltså ytterligare ca 9 000 kr i köp. VT är nära 25 %-taket, så det behövs 1–2 nya satelliter med tydlig tes eller en andra bred indexfond. Följ INSW:s fraktpriser och oljan, volymspiken och kassaflödet i GRNG.ST, och förklaringarna till VTRS, HALO och RNG.",
@@ -294,5 +309,52 @@
   ],
   "meetings": 4,
   "total_cost_usd": 1.6286,
-  "unreported_fills": []
+  "unreported_fills": [
+    {
+      "ticker": "GRNG.ST",
+      "action": "buy",
+      "target_weight": 0.05,
+      "reason": "Fyra beats på 16–21 %, omsättning +36,8 %, vinst +59,9 %, P/E 14 och volatilitet 0,35. Ger SEK-exponering och en ny sektor (material). Fritt kassaflöde är negativt och volymspiken oförklarad, så vi stannar vid 5 % (ca 3 000 kr).",
+      "decided": "2026-12-04",
+      "decided_at": "2026-12-04T04:55:14.383279+00:00",
+      "data_date": "2026-12-03",
+      "nav_ref": 59964.13,
+      "plan": "Genomförs kl 10:00 i Stockholm",
+      "status": "fylld",
+      "date": "2026-12-04",
+      "time": "10:07",
+      "time_local": "10:07 Stockholm",
+      "side": "buy",
+      "shares": 17.4925,
+      "price": 168.7,
+      "currency": "SEK",
+      "value_sek": 2950.98,
+      "fee_sek": 2.95,
+      "price_source": "minutdata"
+    },
+    {
+      "ticker": "HAE",
+      "action": "buy",
+      "target_weight": 0.05,
+      "reason": "Medicinteknikbolag i en ny sektor: fyra beats i rad, omsättning +9,3 %, nettoresultat +19,7 % mot fjolåret, P/E framåt 19,6, volatilitet 0,28 och rapport först om 45 börsdagar. Vi tar 5 % (ca 3 000 kr) eftersom skuld/eget kapital är 1,25 och kursen ligger nära årshögsta.",
+      "decided": "2026-12-04",
+      "decided_at": "2026-12-04T04:55:14.383279+00:00",
+      "data_date": "2026-12-03",
+      "nav_ref": 59964.13,
+      "plan": "Genomförs kl 16:30 svensk tid (10:30 i New York)",
+      "status": "fylld",
+      "date": "2026-12-04",
+      "time": "16:30",
+      "time_local": "10:30 New York",
+      "side": "buy",
+      "shares": 2.3644,
+      "price": 124.93,
+      "currency": "USD",
+      "value_sek": 3063.62,
+      "fee_sek": 10.72,
+      "price_source": "minutdata",
+      "fx": 10.3716,
+      "fx_source": "minutdata"
+    }
+  ]
 }
