@@ -818,5 +818,301 @@
    }
   ],
   "cost": 0.5113
+ },
+ {
+  "date": "2026-12-05",
+  "data_date": "2026-12-04",
+  "analyst": {
+   "counts": {
+    "positiv": 6,
+    "neutral": 26,
+    "negativ": 10
+   },
+   "notes": [
+    [
+     "VT",
+     "neutral",
+     "Vanguard Total World Stock Index Fund ETF är en indexfond som följer FTSE Global All Cap och sprider placeringen över ungefär 9 000 aktier i världen, med en årsavgift på 0,06 %. Värdering, tillväxt, marginaler och rapporter saknas helt i underlaget för fonder, så vi kan inte bedöma fonden fundamentalt. Kursen är svag på kort sikt: −4,4 % på en månad, −6,5 % på tre månader och 6,9 % under årshögsta, men +8,7 % på tolv månader med volatilitet 26,6 %. Nyheterna är mestadels allmänna marknadsartiklar, bland annat en Buffett-signal och en artikel om fonden i allmänhet, och säger inget nytt om fondens utveckling; vikten 24,1 % ligger nära taket på 25 %, vilket bör bevakas."
+    ],
+    [
+     "MU",
+     "neutral",
+     "Micron Technology tillverkar minneschip och lagring för AI-datacenter och andra tillämpningar. Värderingen är låg: P/E bakåt 10,2, P/E framåt 3,6, PEG 0,16 och EV/EBITDA 7,2, men P/B är 5,94, vilket visar att värdet bygger på resultat i en cykel. Senaste kvartalet (augusti 2026) växte omsättningen 379 % och nettoresultatet ungefär 1 078 % mot föregående år, och vinst per aktie slog förväntan med 5 %, vilket är klart lägre än tidigare beat på 21–33 %. Nästa rapport är 17 december, 9 börsdagar bort, och kursen är 40 % under årshögsta med −8,6 % på en månad. Nyheterna är blandade: TrendForce rapporterade att kinesiska molnleverantörer kraftigt sänkt sina SSD-order för 2027 och Micron föll 14 % den 20 november, vilket direkt träffar cykeltesen. Riktkursen 1 500 USD (45 analytiker, strong_buy) är andras åsikt och inte ett faktum."
+    ],
+    [
+     "INSW",
+     "neutral",
+     "International Seaways äger och driver oljetankfartyg för råolja och petroleumprodukter. Värderingen är låg med P/E bakåt 5,0, men P/E framåt är 10,8 i underlaget (tesen anger 10,6), vilket indikerar att vinsten väntas sjunka; PEG är 0,76 och EV/EBITDA 5,4. Rörelsemarginalen är 60 % och skuld/eget kapital 0,3, men fritt kassaflöde är bara 0,17 mdr USD mot ett börsvärde på 5,4 mdr. Senaste kvartalet (september 2026) hade omsättning på 0,48 mdr USD, enligt underlaget +146 % mot föregående år, och nettoresultat på 0,34 mdr USD, +388 %, men vinst per aktie slog förväntan med bara 0,9 % efter tidigare beat på 12–44 %. Nästa rapport är 25 februari 2027, 59 börsdagar bort. Kursen är 15 % under årshögsta men +135 % på tolv månader, och nyheterna (positiva estimatrevideringar och höga tankerpriser vid Hormuz) står mot tesens egen varning om att oljan fallit kraftigt. Riktkursen 131 USD ger 24 % uppsida men är andras bedömning."
+    ],
+    [
+     "GRNG.ST",
+     "neutral",
+     "Gränges tillverkar valsade aluminiumprodukter för bland annat förpacknings- och industrikunder i Amerika, Asien och Europa. Värderingen är rimlig med P/E 13,4 bakåt, 13,9 framåt, PEG 1,07, EV/EBITDA 8,7 och P/B 1,63, men marginalerna är tunna med rörelsemarginal 5,8 % och fritt kassaflöde på −1,08 mdr SEK. Vinsten har slagit förväntan i fyra kvartal i rad med 16–21 %, senast 3,998 kr mot 3,30 kr i kvartalet september 2026, och omsättningen växer 36,8 % och vinsten 59,9 % på tolv månader. Jämförelse mot samma kvartal i fjol saknas i underlaget, så tillväxten på kvartalsnivå går inte att verifiera. Nästa rapport är 28 januari 2027, 39 börsdagar bort. Kursen är 11 % under årshögsta med volymen 3,5 gånger normal, men underlaget förklarar inte volymspiken; nyheterna är mest allmänna värderings- och kassaflödesartiklar och en bredare oro kring gas- och energipriser. Riktkursen 216,8 kr (5 analytiker, ingen rekommendation) är andras åsikt."
+    ],
+    [
+     "HAE",
+     "neutral",
+     "Haemonetics är ett medicinteknikbolag inom plasmainsamling, MedSurg och sjukhusteknik, med en rörelsemarginal på 18,8 %. Värderingen är krävande: P/E bakåt 56,5, P/E framåt 20,4, PEG 1,88 och skuld/eget kapital 1,25. Senaste rapporten (kvartal till 30 september 2026) slog förväntan med 4,6 %, och omsättningen växte 9,3 % och nettoresultatet 19,7 % mot samma kvartal i fjol. Fyra rapporter i rad har slagit förväntan, med överraskningar på 1,4–5,8 %. Nästa rapport är 4 februari 2027, om 44 börsdagar. Kursen har stigit 56 % på 12 månader, ligger 49 % över 200-dagarsglidande medelvärdet och nära årshögsta, vilket gör att mycket av uppgången redan är prissatt. Nyheterna (Zacks, 2 och 27 november) handlar om stark MedSurg-efterfrågan och plasmatillväxt, men också om konkurrens och valutamotvind. Analytikernas snittriktkurs på 147,18 USD ger 15 % uppsida, men det är andras åsikt, och rekommendationen saknas i underlaget. Saknas: data om guidning framåt och hur valutaeffekten påverkar resultatet."
+    ],
+    [
+     "SNDK",
+     "neutral",
+     "Sandisk utvecklar och säljer NAND-baserade lagringslösningar, och är ett cykliskt minnesbolag med mycket hög lönsamhet: rörelsemarginal 72,7 %, skuld/eget kapital 0,01 och fritt kassaflöde på 11,2 md. Värderingen är låg, med P/E bakåt 6,5, P/E framåt 2,9 och EV/EBITDA 5,3. Senaste kvartalet (till 30 september 2026) slog förväntan med 6,7 %, och alla fyra senaste rapporterna har slagit förväntan, med överraskningar på 7–75 %. Omsättningen växte 378 % och nettoresultatet mångdubblades mot samma kvartal i fjol, vilket talar för att tillväxten är exceptionell men också kan vara toppnära i en cykel. Nästa rapport är 10 februari 2027, om 48 börsdagar. Kursen har fallit 65 % från årshögsta, 30 % under 50-dagarsglidande medelvärdet och 3 månader är −53 %, med volatilitet på 135 %. Nyheterna är blandade: TrendForce rapporterar att kinesiska molnleverantörer kraftigt sänkt sina SSD-order för 2027, vilket gav ett kursfall i november, och Goldman Sachs sänkte riktkursen 4 december. Analytikerna har snittriktkurs 236 USD (+130 %) och rekommendationen strong buy, men det är deras åsikt. Saknas: orderläge och guidning framåt samt en tydlig bedömning av var i cykeln bolaget befinner sig."
+    ],
+    [
+     "PLTR",
+     "neutral",
+     "Palantir bygger mjukvaruplattformar för underrättelse- och myndighetsbruk samt för företag, med en bruttomarginal på 84,7 % och en rörelsemarginal på 45,6 %. Värderingen är extrem: P/E bakåt 119,4, P/E framåt 69,9, EV/EBITDA 124,7 och P/B 38,2, medan PEG 1,26 är rimligare och skuld/eget kapital ligger på 0,02. Alla fyra senaste rapporterna har slagit förväntan med 8–19 %, och omsättningen växte 96 % mot samma kvartal i fjol. Nettoresultatet ökade enligt underlaget med cirka 137 %, men fältet är otydligt, så tillväxten bör tolkas med försiktighet. Nästa rapport är 1 februari 2027, om 41 börsdagar. Kursen ligger 15 % under årshögsta, 14 % över 200-dagarsmedelvärdet och har varit i stort sett platt de senaste 12 månaderna, med beta 1,64. Nyheterna är blandade: en CTO har sålt aktier för 20 miljoner dollar enligt en förutbestämd handelsplan, ARK har sålt PLTR, och IBD skriver om köpzoner utan att det ger någon fast bedömning. Analytikernas snittriktkurs på 223 USD (+25 %) och rekommendationen buy är andras åsikt. Saknas: en tydlig förklaring till nettoresultatets utveckling och uppgifter om kundtillväxt."
+    ],
+    [
+     "ALAB",
+     "negativ",
+     "Astera Labs säljer halvledarbaserade anslutningslösningar för moln- och AI-infrastruktur, med bruttomarginal 73,9 % och rörelsemarginal 25,5 %. Värderingen är hög i absoluta tal (P/E bakåt 79,6, EV/EBITDA 82,1), men PEG 0,8 och P/E framåt 27,8 talar för att tillväxten motiverar nivån. Alla fyra senaste rapporterna har slagit förväntan med 11–16 %, och senaste kvartalet visade omsättningstillväxt på 154 % och nettoresultattillväxt på cirka 101 %. Fritt kassaflöde är bara 0,13 md mot ett börsvärde på 35,2 md, vilket gör kassaflödet svagt i förhållande till värderingen. Nästa rapport är 9 februari 2027, om 47 börsdagar. Kursen har fallit 58 % från årshögsta, ligger 23 % under 200-dagarsmedelvärdet, har tappat 35 % på tre månader, och beta är 3,9. Nyheterna är övervägande negativa: en rapport om att OpenAI:s intäkter stannat nära 50 md USD och ligger under målet drev ned AI-chipaktier, inklusive Astera med 7 %. Det finns också uppgifter om att bolaget kan bli aktuellt för S&P 500, men det är ej bekräftat. Analytikernas snittriktkurs på 339 USD (+68 %) och rekommendationen buy är andras åsikt. Saknas: bolagets egna kundkoncentration och guidning, samt en bedömning av hur stor andel av intäkterna som hänger på OpenAI."
+    ],
+    [
+     "TPL",
+     "neutral",
+     "Texas Pacific Land är ett mark- och resursbolag med intäkter från olje- och gasroyalties i Permianbassängen samt vattenlösningar, med mycket hög bruttomarginal (94 %) och rörelsemarginal (76 %) samt nästan ingen skuld (skuld/eget kapital 0,01). Värderingen är hög: P/E 32,9, P/B 10,7 och EV/EBITDA 23,4, och fritt kassaflöde på 0,08 mdr USD mot ett börsvärde på 19,3 mdr USD ger en låg kassaflödesavkastning. Den senaste rapporten (30 september 2026) slog förväntan med 4 % (vinst per aktie 2,42 mot 2,327), men fältet för senaste kvartalet visar lägre nettoresultat (0,17 mdr mot 0,38 i fjol enligt underlaget), och det är oklart om 'mot fjol'-fälten är fjolårsvärden eller tillväxttal. Nyheterna gäller ett planerat förvärv av EagleRock för ca 3 mdr USD i ett helaktiebyte, och det är osäkert hur det påverkar bolaget. Kursen ligger 48 % under årshögsta och 28 % under 200-dagarssnittet, och analytikernas riktkurs 319 USD (2 analytiker, 'hold') ger 14 % uppsida, men det är andras bedömning. Framåt-P/E på 3,8 är inkonsekvent med övriga nyckeltal och bör inte användas. Signal: neutral."
+    ],
+    [
+     "INDU-C.ST",
+     "neutral",
+     "AB Industrivärden är ett börsnoterat investmentbolag som förvaltar innehav i nordiska börsbolag, och bolagets värde styrs därför främst av innehavens marknadsvärden. Värderingen är låg med P/E 4,2, P/B 1,03 och EV/EBITDA 4,3, men nyckeltalet fritt kassaflöde på 33,77 mdr SEK är orimligt högt mot ett börsvärde på 230,1 mdr SEK och måste behandlas som osäkert. Senaste kvartalet (30 september 2026) redovisade en nettoförlust på 1,65 mdr SEK och en negativ omsättning på 1,66 mdr SEK, och underlaget saknar rapportutfall mot förväntan och tillväxtjämförelse mot fjol. Nästa rapport är den 5 februari 2027, 45 börsdagar bort. Analytikernas riktkurs 485 SEK (2 analytiker, 'underperform') ligger 9 % under kursen 530,8 SEK, vilket talar emot fortsatt uppgång, men aktien har stigit 37 % på 12 månader och handlas nära årshögsta (−5,6 %) med ökad volym. Nyheterna är generella analysartiklar, och den om förlusten är från oktober. Signal: neutral."
+    ],
+    [
+     "TBBK",
+     "neutral",
+     "The Bancorp är en regional amerikansk bank med insättningar och utlåning, och bolaget har hög avkastning på eget kapital (33 %) och vinstmarginal (45 %). Värderingen är låg med P/E 8,0, framåt-P/E 6,5 och P/B 2,73, men aktien har fallit kraftigt med −31 % på 12 och 3 månader och ligger 36 % under årshögsta. Under de senaste fyra rapporterna har vinst per aktie slagit förväntan i tre av fyra kvartal och varit i linje i det fjärde (1,47 mot 1,47), men intäkterna i senaste kvartalet föll kort av Wall Street-förväntan enligt nyhetskällan och underlagets 'mot fjol'-fält är otydliga. Analytikernas riktkurs 63,33 USD (3 analytiker) ger 38 % uppsida, men rekommendationsfältet är 'none' och riktkursen är andras åsikt. Nyheterna om bankbeslag och räntehöjningsoro är branschrelaterade och inte specifika för bolaget, och en artikel uppger en uppgång på 43 % trots fallet på 12 månader, vilket motsägs av kursdatan och bör ignoreras. Nästa rapport är den 28 januari 2027, 39 börsdagar bort. Signal: neutral."
+    ],
+    [
+     "PRIC-B.ST",
+     "positiv",
+     "Pricer tillverkar elektroniska prislappar och digitala lösningar för butiker i Europa, Mellanöstern, Afrika, Amerika och Asien-Stillahavsområdet. Värderingen är låg med P/E 11,6, framåt-P/E 6,2, P/B 0,81 och EV/EBITDA 6,2, och fritt kassaflöde på 0,08 mdr SEK mot börsvärde 0,9 mdr SEK ger en hög kassaflödesavkastning, men omsättningen minskar (−15,7 %), bruttomarginalen är 26,5 % och avkastningen på eget kapital är bara 7,2 %. Alla fyra senaste rapporterna har vinst per aktie över eller nära förväntan, och det senaste kvartalet (0,303 mot 0,15) är ett tydligt positivt utfall, men procentsiffrorna för första och andra kvartalet är överdrivna eftersom förväntan var negativ. Underlaget saknar tillväxtjämförelse mot fjol för omsättningen i senaste kvartalet. Nyheterna talar om starkt försäljnings- och marginalbättring i Q2, vilket inte stämmer med −15,7 % omsättningstillväxt i nyckeltalen, och det bör flaggas. Aktien ligger nära årshögsta efter +49 % på 12 månader, men volatiliteten är hög (74 % årlig). Analytikernas riktkurs 6,1 SEK (1 analytiker) ger endast 5,5 % uppsida. Nästa rapport är den 5 februari 2027, 45 börsdagar bort. Signal: positiv."
+    ],
+    [
+     "TDS",
+     "neutral",
+     "Telephone and Data Systems är ett amerikanskt telekombolag med verksamheten TDS Telecom och Array. Värderingen är låg med P/E 8,7 och P/B 0,96, men omsättningen minskar (-0,6 %), rörelsemarginalen är negativ (-3,5 %) och det fria kassaflödet är -0,49 mdr USD, medan EV/EBITDA på 15,1 är förhållandevis högt. Senaste kvartalet (Q3 2026) slog förväntan med EPS 0,25 mot 0,115 väntat, men omsättningen var något lägre än i fjol och nettoresultatet var 0,05 mdr. Kursen är 27 % under årshögsta och under 200-dagarsmedelvärdet, och analytikernas riktkurs 44,67 (+29,6 %) är andras bedömning. Nyheterna är till stor del om T-Mobile och andra bolag, så endast rubriken från 8 november om rapporten handlar faktiskt om TDS. Nästa rapport är 2027-02-19, 55 börsdagar bort. Signal: neutral, eftersom låg värdering och rapportbeat står mot krympande försäljning och negativt kassaflöde."
+    ],
+    [
+     "PTGX",
+     "positiv",
+     "Protagonist Therapeutics är ett biotechbolag som enligt underlaget utvecklar Icotyde, en oral peptid för behandling av bl.a. psoriasis. Värderingen är krävande med P/E 30,9 bakåt, P/B 8,79 och EV/EBITDA 27,0, och framåtriktat P/E på 420,1 gör att resultatförväntningarna är svåra att läsa. Omsättningen har ökat kraftigt (tillväxt 57,2 i decimalform, alltså ca 5 720 %) och rörelsemarginalen är 58,6 %, men fritt kassaflöde är -0,02 mdr USD. Senaste kvartalet (Q3 2026) slog förväntan med EPS 3,07 mot 2,661, och även Q2 slog förväntan. Kursen är 146,22, 7,8 % under årshögsta och +70 % på 12 månader, och analytikernas riktkurs 182,36 (+24,7 %, 14 analytiker, strong_buy) är andras bedömning. Nyheterna gäller framför allt Icotyde:s Crohn-studie, men flera artiklar tillskriver läkemedlet J&J, vilket inte stämmer med bolagsbeskrivningen i underlaget och bör bekräftas. Nästa rapport är 2027-02-25, 59 börsdagar bort. Signal: positiv, med fortsatt tillväxt, rapportbeat och nyhetsflöde som stöd, men med hög värdering och osäkerhet kring vem som äger läkemedlet."
+    ],
+    [
+     "LQDA",
+     "neutral",
+     "Liquidia är ett specialläkemedelsbolag med fokus på sällsynta kardiopulmonella sjukdomar, med YUTREPIA som huvudkandidat. Omsättningen är kraftigt uppåt (+314,6 % mot i fjol) och bruttomarginalen är 92,7 %, men vinstmarginalen är -15,1 % och senaste kvartalets nettoresultat var -0,24 mdr USD. Fritt kassaflöde är +0,54 mdr, P/E framåt är 17,1 och EV/EBITDA 18,0, medan P/B är negativt och därmed inte användbart. Senaste rapporten (Q3 2026) slog förväntan med EPS 1,222 mot 0,976, men Q4 2025 och Q2 2026 missade, så bilden är blandad. Kursen är 61,45, 32 % under årshögsta men +82 % på 12 månader, och analytikernas riktkurs 66,12 ger bara +7,6 % med rekommendationen 'none'. Flera nyheter gäller andra bolag (Insmed och Liquidity Services med samma ticker på NASDAQ), och bara Simply Wall St-artikeln om Liquidias kvartal är direkt relevant. Nästa rapport är 2027-03-11, 69 börsdagar bort. Signal: neutral, då tillväxt och rapportbeat står mot förlust, mmycket volatil kurs och liten uppsida mot riktkurs."
+    ],
+    [
+     "MRNA",
+     "negativ",
+     "Moderna utvecklar mRNA-baserade läkemedel, främst vaccin mot luftvägssjukdomar. Bolaget är olönsamt med rörelsemarginal -80,8 %, vinstmarginal -110,5 %, negativt framåtriktat P/E (-60,5) och EV/EBITDA på -57,0, samtidigt som det fria kassaflödet är -0,58 mdr USD och skuldsättningen är 0,62 gånger eget kapital. Senaste kvartalet (Q3 2026) gav positivt EPS på 0,38 mot förväntat -1,255 och omsättningen ökade 30,9 % mot i fjol till 1,31 mdr, men det är ett enda kvartal efter tre förlustkvartal. Kursen är 253,34 efter ca 906 % på 12 månader, volatiliteten är 79 % och analytikernas riktkurs 166,37 innebär -34,3 % nedsida med rekommendationen 'hold' från 19 analytiker. Nyheterna är nästan uteslutande momentum- och hypeartiklar utan ny fundamental information, och det finns inget i underlaget som förklarar varför kursen skiljer sig så mycket från riktkursen. Nästa rapport är 2027-02-12, 50 börsdagar bort. Signal: negativ, eftersom värderingen bygger på momentum medan fundamentala nyckeltal och analytikerna pekar åt andra hållet."
+    ],
+    [
+     "LNTH",
+     "neutral",
+     "Lantheus utvecklar, tillverkar och säljer diagnostiska och terapeutiska produkter för hjärt-, cancer- och andra sjukdomar, bland annat ultraljudskontrastmedlet DEFINITY. Värderingen är måttlig framåt (P/E 15,4 framåt mot 25,4 bakåt, PEG 0,23), men P/B 4,93 och EV/EBITDA 18,7 är höga, medan lönsamheten är god (rörelsemarginal 16,9 %, avkastning på eget kapital 21,8 %). Senaste rapporten (kvartal september 2026) slog förväntan: vinst per aktie 1,68 mot 1,261, men omsättningen växte bara 1,5 % och nettoresultatet föll 19,4 % mot i fjol. Nyhetsrapporten om kvartalet är ofullständig (siffrorna är trasiga i texten), och nästa rapport är 25 februari 2027, om 59 börsdagar. Kursen ligger 7,8 % under årshögsta men är upp 71 % på 12 månader; analytikerna (6 st, rekommendation hold) ser 3,7 % uppsida mot riktkurs 106,08, vilket är deras åsikt och inte ett faktum. Signal: neutral."
+    ],
+    [
+     "SYNA",
+     "negativ",
+     "Synaptics utvecklar halvledarprodukter för edge-AI, trådlös uppkoppling, pekskärmskontroller och biometri, bland annat för robotik och så kallad physical AI. Värderingen framåt är rimlig (P/E 17,7), men EV/EBITDA 50,9 och P/B 4,98 är höga, och lönsamheten är svag: rörelsemarginal -2,9 %, vinstmarginal -40,7 % och avkastning på eget kapital -42,1 %, med skuld/eget kapital på 0,96. Senaste kvartalet (september 2026) slog förväntan med små marginaler (1,26 mot 1,247), och omsättningen växte bara 0,5 %, medan nettoresultatet var negativt (-0,02 mdr); jämförelsen mot i fjol saknas. Nästa rapport är 4 februari 2027, om 44 börsdagar. Kursen är 21,9 % under årshögsta, beta 2,0 och volymen är över normalt, och analytikerna (8 st) ser 12,9 % uppsida mot riktkurs 130,12, men rekommendationen är ’none’ och det är deras åsikt. Nyheterna handlar främst om ON Semiconductor och inte om Synaptics, så de säger lite om bolaget. Signal: negativ."
+    ],
+    [
+     "SLAB",
+     "neutral",
+     "Silicon Laboratories är ett fabless-halvledarbolag som tillverkar analoga blandsignalprodukter för många elektroniska tillämpningar. Värderingen är mycket ansträngd: P/E framåt 48,2, EV/EBITDA 183,8 och P/B 6,59, samtidigt som rörelsemarginalen bara är 0,5 % och vinstmarginalen -2,3 %. Omsättningen växte 21,8 % i senaste kvartalet (september 2026), och vinst per aktie 1,05 slog förväntan 0,848 med 23,8 %, efter att även de tre föregående kvartalen slagit förväntan. Nettoresultatet var dock bara 0,01 mdr och jämförelsen mot i fjol saknas. Nästa rapport är 3 februari 2027, om 43 börsdagar. Kursen ligger nära årshögsta (-0,5 %) och är upp 61 % på 12 månader, medan analytikerna (7 st, rekommendation ’none’) har riktkurs 222,86, vilket ger 0,4 % uppsida och ingen tydlig köpsignal. Nyhetsflödet handlar mest om andra bolag (TXN, Semtech, SiTime) och en Zacks-notering om kursrörelse, så det ger lite bolagsspecifik information. Signal: neutral."
+    ],
+    [
+     "SAFT",
+     "neutral",
+     "Safety Insurance Group är ett försäkringsbolag som erbjuder bil- och hemförsäkring i Massachusetts. Värderingen är rimlig (P/E 21,6 bakåt, 16,6 framåt, P/B 1,78, EV/EBITDA 15,6) och bolaget har låg skuldsättning (0,07) och en direktavkastning på 3,54 %, men lönsamheten är låg (avkastning på eget kapital 8 %). Den enda rapportdata som finns i underlaget för senaste kvartalen är från 2017, så den senaste rapporten (september 2026) saknar jämförbar förväntan; omsättningen minskade 0,5 % och nettoresultatet var 0,03 mdr, upp 6 % mot i fjol. Nästa rapport är 24 februari 2027, om 58 börsdagar. Den enskilt viktigaste nyheten är ett uppköpserbjudande i juli 2026 på 105 USD per aktie i kontant betalning, värt cirka 1,54 mdr. Kursen 103,89 ligger nära detta pris, vilket tyder på att marknaden prissätter affären med liten extra uppsida, men underlaget säger inget om affärens status eller slutförande. Analytikernas riktkurs saknas. Signal: neutral."
+    ],
+    [
+     "CART",
+     "neutral",
+     "Maplebear (Instacart) är en teknikplattform som hjälper dagligvaruhandlare att sälja och leverera mat via sin marknadsplats i USA och internationellt. Värderingen är blandad: P/E 29,4 bakåt men 11,3 framåt, EV/EBITDA 19,6 och P/B 5,19, medan omsättningstillväxten på 16,6 %, vinsttillväxten på 16,8 % och skuld/eget kapital på 0,01 talar för en stark balansräkning, men PEG på 2,3 är inte billigt. Senaste rapporten (Q3 2026) gav vinst per aktie 0,60 mot förväntat 0,626 (−4,2 %), omsättningen växte 16,6 % mot i fjol och nettoresultatet 2,1 %, och två av de senaste fyra kvartalen missade förväntan. Nästa rapport är 2027-02-04, om 44 börsdagar. Kursen ligger 7,6 % under årshögsta, ned 5 % på en månad men upp 32 % på tolv månader; nyheterna domineras av DoorDashs köp av Instacart för 17 mdr USD, där senatorer ifrågasätter lagligheten, och det saknas uppgift om köpeskilling per aktie och tidplan. Analytikernas riktkurs 62,57 (uppsida 11,3 %, rekommendation hold) är andras åsikt."
+    ],
+    [
+     "GKOS",
+     "negativ",
+     "Glaukos utvecklar och säljer medicintekniska produkter och läkemedel mot glaukom, hornhinnesjukdomar och retinasjukdomar, bland annat iStent. Värderingen är extrem: forward P/E 189,4, P/B 21,97, och EV/EBITDA är inte meningsfullt eftersom EBITDA är negativt; bolaget har negativ rörelsemarginal (−9 %), negativ vinstmarginal (−24,6 %) och negativ avkastning på eget kapital (−22,8 %), trots omsättningstillväxt på 58 %. Senaste rapporten (Q3 2026) gav vinst per aktie 0,47 mot förväntat −0,091, en stor positiv överraskning, men den verkar vara ett engångsutfall eftersom bolaget förlorade pengar de tre kvartalen före; nettoresultatet för kvartalet anges till 0,0 mdr utan jämförelse med i fjol. Nästa rapport är 2027-02-16, om 52 börsdagar. Kursen är på årshögsta efter +50 % på tre månader och +148 % på tolv månader, och analytikernas riktkurs 248,08 ligger 6,9 % under kursen (13 analytiker, strong_buy). Nyheterna i underlaget handlar i praktiken om andra bolag (Cooper, Philips, HealthEquity, Veeva, OPKO), så inga bolagsspecifika nyheter om Glaukos finns."
+    ],
+    [
+     "NBHC",
+     "negativ",
+     "National Bank Holdings är en regional bank som erbjuder inlåning och banktjänster till företag och privatkunder i USA. Värderingen är låg på bokförda värden (P/B 0,88) och forward P/E 8,3, men PEG på 6,6 och en avkastning på eget kapital på bara 3,6 % visar svag lönsamhet, och omsättningstillväxten anges till −22,3 %. Senaste rapporten (Q3 2026) gav vinst per aktie 0,06 mot förväntat 0,28 (−78,6 %), och nyhetsunderlaget beskriver en nettoförlust på 8,76 mdr USD, vilket är oförenligt med vinst per aktie 0,06; omsättningen för kvartalet anges växa 15,7 % mot i fjol, vilket också står i konflikt med omsättningstillväxten på −22,3 %. Nästa rapport är 2027-01-26, om 37 börsdagar. Kursen är 30 % under årshögsta, ned 14,5 % på en månad och under både 50- och 200-dagarsglidande medelvärdet; utdelningen på 0,33 per kvartal ger 3,91 % i direktavkastning, men med svagt resultat är det osäkert hur den täcks. Analytikernas riktkurs 42 (uppsida 29,7 %) bygger på bara 5 analytiker utan tydlig rekommendation, och det saknas uppgift om kreditkvalitet och kapitaltäckning."
+    ],
+    [
+     "CBSH",
+     "positiv",
+     "Commerce Bancshares är en regional bankkoncern som erbjuder bank-, företags-, förmögenhets- och kapitalförvaltningstjänster till privatpersoner och företag i USA. Värderingen är rimlig med P/E 11,7 bakåt och 10,7 framåt samt P/B 1,65, och lönsamheten är god med rörelsemarginal 42,7 %, vinstmarginal 31,4 % och avkastning på eget kapital 15,1 %; PEG på 4,63 talar dock emot att tillväxten är hög. Senaste rapporten (Q3 2026) gav vinst per aktie 1,029 mot förväntat 1,024 (+0,5 %), och bolaget har slagit förväntan i alla fyra senaste kvartalen; omsättningen växte 11 % mot i fjol och nettoresultatet var 0,15 mdr mot 0,095 mdr i fjol. Nästa rapport är 2027-01-21, om 34 börsdagar. Kursen är 19 % under årshögsta och ned 12 % på en månad, men analytikernas riktkurs 60,98 ger 25,2 % uppsida (9 analytiker, hold) och direktavkastningen är 2,24 %; nyheterna är blandade med BofA:s neutrala syn på mellanstora banker och en Zacks-notering om att aktien fallit 1,7 % sedan senaste rapporten. Saknas gör kreditförluster och räntenettots utveckling per kvartal."
+    ],
+    [
+     "CUBI",
+     "positiv",
+     "Customers Bancorp är en regional bankholding som driver Customers Bank med inlåning och bankprodukter för företag och privatkunder. Värderingen är låg med P/E 8,7 bakåt, 7,2 framåt och P/B 1,09, men PEG på 2,95 visar att den låga multipeln inte motsvaras av lika hög vinsttillväxt (2,3 %), och ROE är 13,6 %. Alla fyra senaste rapporterna slog förväntan, senast Q3 med vinst per aktie 2,27 mot 2,131 förväntat, och omsättningen växte 3,3 % mot fjolåret enligt underlaget (nyhetsartikeln anger 3,7 %, så siffran är osäker). Nästa rapport är 2027-01-21, om 34 börsdagar. Kursen har fallit 17,6 % på en månad och ligger 17,9 % under årshögsta, men volymen är nästan dubbel (1,96x) och nyheterna är övervägande positiva: uppgradering till Zacks Rank #2 och bedömningen att säljtrycket kan vara överdrivet. Analytikernas riktkurs 100,09 (uppsida 39 %, 11 analytiker, köp) är deras åsikt, inte ett faktum. Inget av underlaget saknas för bolaget."
+    ],
+    [
+     "KFAST-B.ST",
+     "neutral",
+     "K-Fast Holding är ett projektutvecklingsbolag inom svensk bostadsbyggnation med fastighetsförvaltning och byggverksamhet. Värderingen är lågt på P/B 0,45 och P/E 11,0 bakåt, men P/E framåt på 17,0 är högre, vilket tyder på väntad vinstnedgång, och skuld/eget kapital på 1,83 är högt. Underlaget visar avkastning på eget kapital på bara 2,8 % och EV/EBITDA på 26,9, och PEG på 0,02 är inte meningsfullt att räkna på. De tre senaste rapporterna i underlaget är från 2025 och två av tre missade förväntan kraftigt, medan senaste kvartalet (Q3 2026) visar omsättning +8,2 % mot fjolåret; uppgiften om nettoresultat mot fjolåret (6,946) är orimlig och går inte att tolka. Förväntade vinster för 2026-kvartalen saknas, så det går inte att säga om Q3 slog förväntan. Nästa rapport är 2027-02-16, om 52 börsdagar. Kursen är ned 28,6 % på tolv månader, men volymen är 5,9 gånger normal och nyheten om Q3 talar om en vinstförbättring. Analytikernas riktkurs saknas."
+    ],
+    [
+     "ALLEI.ST",
+     "neutral",
+     "Alleima tillverkar rostfria stål, specialegeringar, medicinska trådar och elektriska värmesystem, med en sektorprofil som är cyklisk. Värderingen är blandad: P/E 21,2 bakåt men 13,6 framåt, EV/EBITDA 9,4 och P/B 1,26, medan omsättningstillväxten bara är 0,8 % och rörelsemarginalen 8,3 %. Skuld/eget kapital på 0,06 och direktavkastning på 2,86 % är positivt, men vinsttillväxten på 141 % beror troligen på en låg bas och bör inte tas på allvar. Av de fyra senaste rapporterna slog två förväntan och två missade, och senaste kvartalet (Q3 2026) var en miss med vinst per aktie 0,46 mot 0,637 förväntat; jämförelse mot fjolåret saknas. Nästa rapport är 2027-01-27, om 38 börsdagar. Kursen är ned 25,6 % på tre månader och 28,5 % från årshögsta, men volymen är 3,5 gånger normal. Nyheterna om marginalpress efter Q3 är negativa, medan artikeln om undervärdering baserad på kassaflöde är en åsikt från en analysplattform. Riktkursen 99,25 (uppsida 13 %) kommer från fyra analytiker utan tydlig rekommendation. Tre X-Energy-artiklar hör till ett annat bolag och har ingen relevans här."
+    ],
+    [
+     "TOBII.ST",
+     "negativ",
+     "Tobii utvecklar eye-tracking-teknik för bland annat forskning, industri och bilar. Bolaget är olönsamt med rörelsemarginal -30,8 %, nettomarginal -75,6 %, ROE -138,7 % och framåtriktat P/E -2,9, samtidigt som omsättningen minskar 11,4 % och skuld/eget kapital är 4,74. Bruttomarginalen på 80,5 % är hög, men det positiva fria kassaflödet på 0,13 miljarder kronor stämmer inte med det negativa nettoresultatet och bör kontrolleras. Alla tre rapporterna för 2026 missade förväntan kraftigt, senast Q3 med vinst per aktie -1,0 mot -0,15 förväntat, och jämförelse mot fjolåret saknas. Nästa rapport är 2027-02-04, om 44 börsdagar. Kursen har stigit 57 % på en månad och 46 % på fem dagar men ligger 68,5 % under årshögsta, och volatiliteten är mycket hög (125 %). Den snabba uppgången saknar stöd i nyheter och fundamenta, och nyhetsunderlaget är bara en artikel från augusti om ett 46-procentigt omsättningsfall (siffran skiljer sig från underlagets -11,4 %). Den enda analytikern har riktkurs 0,80, vilket är 32 % under kursen."
+    ],
+    [
+     "BE",
+     "neutral",
+     "Bloom Energy säljer bränslecellssystem för egen kraftproduktion på plats, främst till AI-datacenter. Värderingen är extrem: P/E 130,6 bakåt, 40,3 framåt, EV/EBITDA 106,2 och skuld/eget kapital 1,42, med fritt kassaflöde på noll. Senaste rapporten (30 sep) slog förväntan, vinst per aktie 0,94 mot 0,676, och omsättningen var 1,24 mdr med nettoresultat 0,25 mdr. Fjolårssiffran för omsättning saknas som bekräftad uppgift, eftersom fältet 'omsättning_mot_fjol' har samma värde som tillväxtnyckeltalet (1,381), så tillväxten mot i fjol kan inte verifieras fullt ut. Kursen är −38 % från årshögsta men +110 % på 12 mån, så 'möjlig vändning' stämmer dåligt; volatiliteten är 146 % och beta 3,62. Nyheterna om off-grid-kraft till datacenter är branschvind, men rubrikerna om '35 % på SpaceX' och '734 % i år' nämner inte tydligt Bloom. Riktkursen 278,73 (+29 %, 26 analytiker, köp) är analytikernas åsikt. Nästa rapport är 4 feb 2027, 44 börsdagar bort. Signal: neutral."
+    ],
+    [
+     "AVGO",
+     "positiv",
+     "Broadcom designar halvledare och infrastrukturprogramvara. Värderingen är rimlig framåt: P/E 16,4 framåt mot 38,4 bakåt, PEG 0,3 och fritt kassaflöde 30,6 mdr, med bruttomarginal 75,5 % och rörelsemarginal 48,8 %. Bolaget har slagit förväntan i alla fyra senaste rapporterna, men med små marginaler (1,3–4,4 %). Senaste kvartalet (31 jul) gav vinst per aktie 3,32 mot 3,238 och omsättning 29,59 mdr, +85,5 % mot i fjol. Uppgiften om nettoresultat (13,09 mdr mot 2,161) stämmer inte med vinsttillväxten på 215 %, vilket är en oförklarad avvikelse som måste klaras ut innan köp. Kursen är −7,8 % på en dag, −34 % från årshögsta och −13 % under 200-dagarssnittet. Nyheterna visar beroende av OpenAI, där försäljningsmålet enligt uppgift inte nåddes, och en AI-chiprusning med Nvidia. Riktkursen 519,17 (+64 %, 47 analytiker, starkt köp) är andras bedömning. Rapporten är 9 dec 2026, 3 börsdagar bort. Signal: positiv."
+    ],
+    [
+     "NVDA",
+     "negativ",
+     "Nvidia levererar datacenterinfrastruktur för AI, och fundamenten är starka: P/E 8,4 framåt, EV/EBITDA 13,5, rörelsemarginal 66,1 %, fritt kassaflöde 99,2 mdr och låg skuldsättning (0,14). Bolaget har slagit förväntan i alla fyra senaste rapporterna med 5–8 %, senast vinst per aktie 2,68 mot 2,475 och vinsttillväxt 108 % bakåt. Kvartalsomsättning saknas i underlaget, så jämförelsen mot i fjol kan inte göras för omsättningen. Kursen är −42 % från årshögsta, −22 % på 12 mån, −40 % på tre mån och −8 % på en dag. Nyhetsflödet är den tyngsta faktorn: förhör där Huang svarade 'I do not recall' 138 gånger, en utredning om chiphandel till Kina och en försenad kvartalsrapport till SEC med hänvisning till brister i interna kontroller och VD:ns affärer med anställda. Riktkursen 239,11 (+72 %, 58 analytiker) väger lätt mot dessa olösta bolagsrisker. Nästa rapport är 24 feb 2027, 58 börsdagar bort. Signal: negativ."
+    ],
+    [
+     "HALO",
+     "negativ",
+     "Halozyme är ett biofarmabolag med enzymplattformar och royalties, med bruttomarginal 76 %, rörelsemarginal 57 % och fritt kassaflöde 0,43 mdr. Värderingen är låg framåt, P/E 9,4, men PEG 3,25 och eget kapital är negativt, vilket gör P/B (−204) och ROE (216 %) olämpliga att tolka. Rapporterna är blandade: Q4 2025 gav vinst per aktie −0,24 mot förväntat 2,198, men de tre senaste kvartalen slog förväntan. Senaste kvartalet (30 sep) gav vinst per aktie 2,39 mot 2,356, omsättning 0,49 mdr mot 0,392 i fjol, men nettoresultatet föll till 0,25 mdr från 0,41. Skuld/eget kapital saknas i underlaget. Kursen är −24 % på en månad och −25 % från årshögsta, trots +53 % på 12 mån. Nyheterna gäller ett rättsligt bakslag i Tyskland mot Merck:s Keytruda SC, som är kärnan i Halozymes intäkter, och en ny patenttvist; de flesta rubrikerna är analysartiklar utan nya fakta. Riktkursen 120,11 (+21 %) bygger på bara 9 analytiker utan tydlig rekommendation. Nästa rapport är 16 feb 2027, 52 börsdagar bort. Signal: negativ."
+    ],
+    [
+     "VTRS",
+     "neutral",
+     "Viatris är ett läkemedelsbolag med generika och specialläkemedel, börsvärde 23,5 mdr USD, P/E framåt 7,2 och EV/EBITDA 8,0. PEG på 3,56, vinstmarginal på −4,1 % och avkastning på eget kapital på −4,2 % visar att den låga vinstmultipeln inte är kopplad till lönsam tillväxt. I senaste kvartalet (september 2026) var omsättningen i stort sett flat (−0,3 % mot i fjol) och nettoresultatet −0,33 mdr USD, trots att bolaget slagit förväntan fyra kvartal i rad med 7–18 %. Fritt kassaflöde på 3,16 mdr USD och direktavkastning på 2,42 % talar för kassagenerering, men skuld/eget kapital på 0,99 väger in. Kursen är upp 94 % på 12 månader och 2,3 % under årshögsta. Analytikernas riktkurs 21,91 USD ger 7,1 % uppsida (11 analytiker, köp), vilket är deras åsikt. Nyheterna säger lite om resultatet: Einhorn ökade innehavet med 55 % och Cadillac F1-sponsringen är marknadsföring. Nästa rapport är 2027-02-25, 59 börsdagar bort. Saknas: en förklaring till nettoförlusten. Signalen är neutral tills den förklaringen finns."
+    ],
+    [
+     "RNG",
+     "neutral",
+     "RingCentral är ett molnbaserat leverantörsbolag för affärskommunikation (telefoni, SMS, kontaktcenter, videosamarbete), börsvärde 6,2 mdr USD. P/E senaste 12 månader är 9,6, P/E framåt 13,4 och PEG 0,33, medan EV/EBITDA på 16,5 och skuld/eget kapital på 5,63 visar hög skuldsättning. P/B på −503,5 är meningslöst eftersom eget kapital är negativt. Omsättningen växte 5,9 % i senaste kvartalet, och bolaget har slagit förväntan fyra kvartal i rad med 2,7–4,3 %. Nettoresultatet i september-kvartalet var 0,57 mdr USD mot 0,57 mdr USD/31,4 gånger i fjol enligt underlaget, vilket är en tydlig engångspost som underlaget inte förklarar. Fritt kassaflöde på 0,69 mdr USD står mot ett börsvärde på 6,2 mdr. Kursen är upp 155 % på 12 månader men ner 14,1 % från årshögsta och 4,9 % den senaste månaden. Analytikernas riktkurs 97,86 USD ger 32,2 % uppsida (14 analytiker, köp), men det är en åsikt. Nyheten att betalda AI-ARR fördubblats (MarketBeat, 22 nov) är relevant, medan Twilio- och Zoom-artiklarna främst handlar om andra bolag. Nästa rapport är 2027-02-18, 54 börsdagar bort. Saknas: förklaring till engångsposten och hur den påverkar underliggande resultat. Signalen är neutral."
+    ],
+    [
+     "LPG",
+     "neutral",
+     "Dorian LPG äger och driver 28 stora gastankfartyg för transport av LPG, börsvärde 2,0 mdr USD. P/E senaste 12 månader är 4,2, P/E framåt 8,3 och EV/EBITDA 4,4, med vinstmarginal på 70,7 % och avkastning på eget kapital på 38,8 %. Omsättningen växte 78,4 % och nettoresultatet ungefär 2,9 gånger mot i fjol i senaste kvartalet (september 2026), och bolaget har slagit förväntan i tre av de senaste fyra kvartalen, med 21–46 %. Det fria kassaflödet är däremot bara 0,03 mdr USD och skuld/eget kapital är 0,43. Kursen är upp 104 % på 12 månader men ner 13,6 % på tre månader och 18,2 % från årshögsta. Analytikernas riktkurs 57,2 USD ger 23,2 % uppsida, men det är bara fem analytiker och rekommendationen är 'none', så underlaget ger inget tydligt konsensus. Nyheterna beskriver rekordresultat och högre fraktpriser, men även att resultaten kan vara toppnivåer (Motley Fool: 'peak freight rates') och att vinsthållbarheten ifrågasätts (Simply Wall St). Utdelningen på 1,25 USD per aktie är oregelbunden och direktavkastningen 8,55 % kan därför inte räknas som stabil. Nästa rapport är 2027-02-04, 44 börsdagar bort. Saknas: uppgifter om INSW, som underlaget nämner som jämförelse, så jämförelsen kan inte göras. Signalen är neutral på grund av cykelrisken och svagt kassaflöde."
+    ],
+    [
+     "DIS",
+     "neutral",
+     "The Walt Disney Company är ett underhållningsbolag med tre segment (Entertainment, Sport och Experiences), börsvärde 222,1 mdr USD. P/E senaste 12 månader är 23,1, P/E framåt 15,2 och EV/EBITDA 12,0, men PEG på 3,8 visar att värderingen är hög i förhållande till tillväxten. Omsättningen växte 15,5 % i senaste kvartalet (september 2026) och nettoresultatet ökade med 98,9 % enligt underlaget. Bolaget har slagit förväntan fyra kvartal i rad med 3,4–11,1 %, och fritt kassaflöde på 7,45 mdr USD är starkt med skuld/eget kapital på 0,4. Kursen är upp 25 % på 12 månader, 9,3 % den senaste månaden och ligger 1 % under årshögsta, med volymen 1,5 gånger normal. Analytikernas riktkurs 131,34 USD ger bara 1,0 % uppsida (31 analytiker, köp), vilket signalerar att marknaden redan prissatt bolaget. Nyheterna om Doug McMillon i styrelsen är en styrningsfråga och har liten direkt effekt på resultatet, medan artikeln 'earnings compounder' (TIKR) bygger på fiscal 2026 adjusterad vinst per aktie på 7,02 USD, upp 18 %. Nästa rapport är 2027-02-01, 41 börsdagar bort. Saknas: inget väsentligt, men uppsidan mot riktkursen är för liten för att motivera ett köp nu. Signalen är neutral."
+    ],
+    [
+     "BURE.ST",
+     "neutral",
+     "Bure Equity är ett investmentbolag (private equity och venture capital) med verksamhet i Sverige. Värderingen är låg: P/E 3,6, P/B 0,87, EV/EBITDA 3,5 och avkastning på eget kapital 27,7 %, utan nettoskuld (skuld/eget kapital 0,0). Senaste kvartalet (30 sep 2026) redovisades omsättning 0,03 mdr SEK och nettoresultat 1,26 mdr SEK, men jämförelse mot samma kvartal i fjol saknas. Rapportutfall mot förväntan och analytikernas riktkurs saknas, och nyheterna handlar om andra bolag (RTX, Derichebourg, Sipef m.fl.), så de säger inget om Bure. Kursen har stigit 28,4 % på 12 månader och ligger 2,4 % under årshögsta, med volym på 2,0 gånger normalt utan någon förklarande nyhet. Nästa rapport är 25 feb 2027, 59 börsdagar bort."
+    ],
+    [
+     "CRWD",
+     "negativ",
+     "CrowdStrike är ett cybersäkerhetsbolag som levererar molnbaserat skydd för slutpunkter, molnarbetslaster, identitet och data via SaaS. Värderingen är extrem: P/E 2 228 bakåt och 161 framåt, P/B 46,6, EV/EBITDA 1 412 och PEG 5,9, med rörelsemarginal på -1,3 % och avkastning på eget kapital på 2,3 %. Omsättningen växer 28,3 %, och de fyra senaste rapporterna har slagit förväntan i vinst per aktie (överraskning +1,4 % till +9,3 %), men senaste kvartalets jämförelse mot samma kvartal i fjol saknas. Analytikernas snittriktkurs är 250,42 USD, vilket ligger 6,3 % under kursen 267,31 USD, och analytikerna rekommenderar köp (andra åsikter, inte fakta). Kursen har stigit 23 % på fem dagar och 104 % på tolv månader och handlas 4,1 % under årshögsta med hög volatilitet (78 % annualiserat). Nyheterna om kvantrisk och cybersäkerhetsaktier nämner sektorn men inte CrowdStrike specifikt; en nyhet om en 'CRWD CEO' gäller sannolikt ett annat bolag. Nästa rapport är 2 mar 2027, 62 börsdagar bort."
+    ],
+    [
+     "ACWI",
+     "neutral",
+     "iShares MSCI ACWI är en börshandlad indexfond som följer globala large cap-aktier i över 40 länder, med en årsavgift på 0,3 % och cirka 32,6 mdr USD i förvaltat kapital. Fonden saknar egna nyckeltal som P/E, vinsttillväxt och rapportutfall, eftersom den är en korg av bolag. Kursen har fallit 4,5 % den senaste månaden och 6,5 % på tre månader, ligger 6,8 % under årshögsta och strax under både 50- och 200-dagars glidande medelvärde, men har stigit 8,5 % på tolv månader. Nyheterna är mest flöden och omviktningar (Apple och Nvidia lades till) samt en UBS-bedömning från augusti om en bredare global uppgång, vilket är äldre och inte entydigt. Ingen nyhet beskriver marknadsläget i december direkt, och kursvolatiliteten är 27 % annualiserat."
+    ],
+    [
+     "SPY",
+     "neutral",
+     "SPDR S&P 500 ETF följer S&P 500-indexet, har en årsavgift på 0,094 % och förvaltar cirka 783,6 mdr USD. Fonden saknar egna värderings- och rapportdata, eftersom den består av indexets bolag; underlaget ger ingen P/E eller vinsttillväxt för fonden. Kursen har fallit 5,1 % på en månad och 5,2 % på tre månader, ligger 6,6 % under årshögsta, 3,4 % under 50-dagarsmedelvärdet och 0,6 % under 200-dagarsmedelvärdet, men har stigit 7,6 % på tolv månader. Nyheterna den 4 dec beskriver en svagare marknad med Nvidia-svaghet och en Trefis-artikel som säger att SPY ligger ungefär 5 % under sitt rekord, vilket är allmänna åsikter och inte fakta. Volymen ligger på 0,9 gånger normalt och volatiliteten är 28 % annualiserat."
+    ]
+   ]
+  },
+  "sentiment": {
+   "marknad": "Stämningen är försiktig och på väg mot nervös i tech: Nasdaq föll 2,4 % på en dag och 6,0 % på en månad. Rubrikerna om Nvidia, OpenAI:s missade intäktsmål och kvantoron som skickade bitcoin till 28-månaderslägsta driver rörelsen. VIX är 21,7 (+17 % på en dag, men −23 % på en månad), alltså oro men inte panik. US 10-årsräntan på 5,0 %, talet om fler räntehöjningar och ett oväntat jobbtapp i november ger ingen trygghet, medan OMXS30 är i stort sett opåverkat (−0,1 % på dagen, +1,8 % på månaden).",
+   "läge": "försiktig",
+   "instrument": {
+    "VT": "Följer breda marknaden ned (−1,2 % på dagen, −4,4 % på månaden) utan egna nyheter, så stämningen är bara marknadens.",
+    "MU": "Aktien är splittrad mellan hausseartade rubriker (analytikeruppgraderingar, 'Micron races ahead') och NAND-varningen som gav −14 % den 20 november; −4,5 % på dagen efter en +12 % vecka visar nervositet.",
+    "INSW": "Stämningen är måttligt positiv (stigande estimat, Hormuz-rubriker, +1,9 % på dagen) men beror på tankerpriser medan oljan faller, så en del optimism kan vara på väg att blåsa ut.",
+    "GRNG.ST": "Nyhetsflödet är lugnt och neutralt, och den stora volymen (3,5×) har ingen förklarande rubrik, så den kan vara teknisk eller institutionell snarare än känslodriven.",
+    "HAE": "Lugn positiv stämning: aktien ligger på årshögsta med stigande kurs och positiva Zacks- och StockStory-rubriker, utan tecken på hets men med visst 'alla äger vinnaren'-risk efter +56 % på ett år.",
+    "NVDA": "Närmast panikartad: −7,8 % på en dag, −30 % på en månad och rubriker om förhör, smuggling och försenad rapport; stämningen är fruktan för bolagsspecifika skandaler, inte bara marknadsoro.",
+    "AVGO": "Drogs ned i AI-chipsäljet (−7,8 % på dagen) av OpenAI-rapporten; analytikerna är fortfarande positiva, men rapporten om tre börsdagar gör stämningen spänd.",
+    "ALAB": "Kraftigt nedsåld (−7,4 % på dagen, −58 % från toppen, beta 3,9) på OpenAI-oron, med ett obekräftat S&P 500-rykte som enda ljuspunkt; kapitulation snarare än eufori.",
+    "SNDK": "Ligger 65 % under årshögsta men studsade +20 % på fem dagar; rubrikerna är blandade (NAND-varning, sänkt riktkurs, cybervarningar), så det är ett nervöst, spekulativt studsande snarare än tillit.",
+    "PLTR": "Relativt lugn stämning med blandade signaler (insiderförsäljning enligt plan, ARK säljer, IBD ser köpzoner) och ingen tydlig flock åt något håll.",
+    "CRWD": "Rubrikdriven rusning (+23 % på fem dagar) efter kvantvarningarna, med jämförelser till Y2K-paniken och kurs över riktkursen; tydligt tecken på tematiskt flockbeteende.",
+    "MRNA": "Eufori-liknande: '900 %' och 'årets bästa aktie' dominerar rubrikerna medan analytikernas snittriktkurs ligger 34 % under kursen; klassiskt momentum- och hypeläge.",
+    "BE": "Spekulativ hetta kring AI-datacentrens kraftbehov (+32 % på fem dagar, beta 3,6) men −5 % på dagen; rubrikerna drivs av temat snarare än bolagsspecifika nyheter.",
+    "TOBII.ST": "Spekulativ spik (+46 % på fem dagar, −10,7 % på dagen, volym 3×) utan någon förklarande nyhet; ser ut som kortsiktigt tradingdrivet beteende.",
+    "GKOS": "Aktien ligger på årshögsta efter +148 % på ett år, och nyheterna i underlaget handlar om andra bolag; kursen drivs av momentum utan synlig katalysator.",
+    "HALO": "Fortsatt dämpad efter −24 % på en månad på den tyska Keytruda SC-domen; en liten studs (+2 %) men rubrikerna är mest 'kan den nå 140?'-analyser och inte tecken på panik.",
+    "NBHC": "Svag stämning (−11,8 % på fem dagar) kopplad till räntehöjningsoro och bankrelaterade rubriker (bankbeslag), med bolagets egen svaga rapport som extra belastning.",
+    "CUBI": "Säljtrycket är kraftigt (−12,8 % på fem dagar, hög volym) men rubrikerna tolkar det som överdrivet ('oversold', uppgradering), vilket pekar mot nervös men inte ren panik.",
+    "CBSH": "Dras ned av sektorn (−9,8 % på fem dagar) utan egna dåliga nyheter; stämningen är regionbanksoro snarare än bolagsrädsla.",
+    "KFAST-B.ST": "Volymen är 5,9× normalt men underlaget har ingen förklarande nyhet, och aktien är −29 % på ett år, så rörelsen är oklar och bör inte tolkas som optimism.",
+    "PRIC-B.ST": "Momentum och trendköp (+25 % på en månad, nära årshögsta, hög volatilitet) med nyhetsflöde som är månader gammalt, så den positiva stämningen verkar bygga på kursen själv.",
+    "DIS": "Lugn och positiv stämning nära årshögsta, med styrelse- och 'compounder'-rubriker; riktkursen ligger bara 1 % över kursen, så mycket optimism är redan inprisad.",
+    "SAFT": "Kursen är fastlåst nära uppköpspriset (105 USD) med nästan ingen volatilitet, så stämningen är knappt märkbar och marknadsoron påverkar den inte.",
+    "QQQ": "Hårdast träffad av AI-nervositeten (−2,6 % på dagen, −5,4 % på månaden); rubrikerna om Anthropics inträde i indexet väger lätt mot tech-oron.",
+    "SPY": "Brett men måttligt fall (−1,5 % på dagen) med rubriker som 'köp dippen' som antyder att många ser utrymme för studs; ingen panik.",
+    "ACWI": "Faller i takt med marknaden (−1,3 % på dagen), med neutrala nyheter om flöden; inget som skiljer stämningen från VT.",
+    "XACT-OMXS30.ST": "Svenska marknaden är lugn och nära rekordnivå (−0,1 % på dagen, 0,2 % under årshögsta), men underlaget saknar nyheter, så stämningen är bara läsbar ur kursen."
+   }
+  },
+  "bull": "**Bull: köp tre satelliter/index och behåll allt befintligt**\n\n**Läge:** Portföljen ligger på −0,16 % mot ACWI −0,47 %, en skillnad som är för liten för att dra slutsatser. Kontanterna är 59,8 % mot glidbanans tak på ca 45 % efter möte 5. Det betyder minst ca 8 900 kr i köp. Att stå still innebär att vi halkar efter vid en studs, och VT är nära 25 %-taket.\n\n**Köp (ca 9 000 kr, 3 affärer):**\n1. **CBSH, ca 3 000 kr (5 %).** Regionbank med ROE 15,1 %, P/E framåt 10,7, omsättning +11 % och nettoresultat 0,15 mot 0,095 mdr i fjol. Fyra beats i rad, dock små (senast +0,5 %). Beta 0,6 och volatilitet 0,32. Kursen är −19 % från årshögsta efter sektorsäljet (−9,8 % på 5 dagar) utan egna dåliga nyheter. Rapport om 34 börsdagar, så vi väntar inte på den. Det ger spridning bort från tech. Risken är räntehöjningsoro, och data om kreditförluster saknas.\n   *Sälj om:* −15 % under inköpskurs, miss 21 jan eller försämrade kreditsignaler.\n2. **PTGX, ca 3 000 kr (5 %).** Snabbväxare med omsättning +57× (ca 5 700 %), rörelsemarginal 59 %, skuld/eget kapital 0,01 och beats på 15–19 % de senaste två kvartalen. Volatiliteten är 0,50 och rapport kommer först om 59 börsdagar. Svagheter: framåt-P/E 420, fritt kassaflöde −0,02 mdr och oklart hur intäkterna bildas. Nyheterna nämner J&J och underlaget förklarar inte relationen. Därför inte mer än 5 %.\n   *Sälj om:* −15 %, miss 25 feb eller bakslag för Icotyde.\n3. **XACT-OMXS30, ca 3 000 kr (5 %).** Billig SEK-exponering som sprider valutan. Volatiliteten är 0,21, kursen ligger nära årshögsta (+23 % på 12 mån) och OMXS30 är +1,4 % sedan start mot ACWI −0,5 %. Underlaget saknar fundamenta, så motiveringen bygger på kurs och spridning. Det är ett litet svenskt tilt mot ACWI, och vi är medvetna om det.\n\n**Kassa efter köp:** 35 840 − 9 000 = 26 840 kr, alltså 44,8 % (ordföranden bör kontrollera).\n\n**Behåll:**\n- **HAE:** intakt, årshögsta, fyra beats. Ingen ökning på toppen.\n- **GRNG.ST:** intakt, P/E 14 och beats på 16–21 %.\n- **MU:** behåll, rapport 17 dec. Kursen 727 mot inköp 753 ger ca −3,5 % och säljgränsen ligger vid ca 640 USD.\n- **INSW:** behåll men öka inte, tesen är försvagad.\n- **VT:** behåll.\n\n**Bevakningslistan:** AVGO (P/E framåt 16,4, FCF 30,6 mdr) kan köpas upp till 3 % efter rapporten 9 dec om guidningen håller och avvikelsen i vinsttillväxten är förklarad. NVDA, CRWD och MRNA köper vi inte.",
+  "bear": "**Bear: svagare satelliter än Bull säger. Fyll glidbanan med index.**\n\n**Kassa:** Bulls räkning stämmer (26 840 kr, 44,8 %). Det är kvaliteten på satelliterna som brister.\n\n**Mot Bulls köp:**\n- **PTGX (avstyr):** Omsättningen +5 700 % är troligen engångsintäkter. P/E bakåt är 30,9 men framåt 420, vilket antyder cirka 93 % lägre väntad vinst. Fritt kassaflöde är −0,02 mdr trots 0,22 mdr i nettoresultat, så vinsten är inte kassa. Q4 2025 var en miss (−27 %), och relationen till J&J:s Icotyde är oförklarad. Det är ett binärt biotech-case utan förklarad intäktskälla.\n- **CBSH (högst 3 %, cirka 1 800 kr):** Kursen faller i en trend (−12 % på en månad, under både 50- och 200-dagarssnittet). Beatet har krympt från +12,8 % till +0,5 %, PEG är 4,6 och kreditdata saknas. Med 10-årsränta på 5,0 %, talet om räntehöjningar och en bankkonfiskering i nyheterna kan sektorsäljet fortsätta. \"Billig efter fall\" är ingen tes ensam.\n- **XACT-OMXS30 (avstyr):** Ingen tes, bara kurs. Den är köpt nära årshögsta (−0,2 %), och ett rent Sverigetilt är en aktiv risk mot ACWI, inte en neutral position. +1,4 % sedan start är brus.\n\n**Förslag:** CBSH 1 800 kr och ACWI 7 200 kr (12 %). Det ger kassa 26 840 kr (44,8 %) utan ny aktiv risk. VT ligger på 23,9 %, så ACWI är enda breda alternativet.\n\n**Innehav:**\n- **MU:** Tesen är intakt men utsatt. NAND-varningen om sänkta SSD-order för 2027 träffar cykeltesen, och beatet har krympt från 33 % till 5 %. Rapporten 17 dec kan ge ±15–20 %, vilket på 3 % blir cirka 0,5 % av portföljen. Öka inte före rapporten. Kursen 727 ligger −3,5 % under inköp, och säljgränsen är cirka 640 USD.\n- **INSW:** Försvagad. P/E framåt 10,8 mot 5,0 bakåt visar att vinsten väntas halveras, och beatet var bara 0,9 %. Ingen säljtrigger än, men öka inte.\n- **GRNG.ST:** Naturgas är +21 % på en månad, vilket pekar mot säljkriteriet \"gaspriser slår mot lönsamheten\". Fritt kassaflöde är fortsatt −1,08 mdr SEK och volymspiken oförklarad. Bevaka.\n- **HAE:** Intakt, men PEG är 1,9 och kursen ligger på årshögsta. Öka inte.\n\n**AVGO:** Vänta på rapporten 9 dec. Den oförklarade avvikelsen i vinsttillväxten måste klaras ut först.",
+  "risk": "**Riskbedömning**\n\n**Kassa:** Både Bulls och Bears räkning stämmer. Ett köp på 9 000 kr ger 26 840 kr, alltså 44,8 %, vilket klarar glidbanan. Att stå still godkänner jag inte, eftersom 59,8 % kassa ger risk att halka efter index.\n\n**Godkänner inte:**\n- **PTGX.** Framåt-P/E är 420, fritt kassaflöde är negativt och intäktskällan är oförklarad. Relationen till J&J är också oklar. Bolaget är en biotech med binär risk och överlappar med HAE i vårdsektorn. Att storleken är 5 % räddar inte en otydlig tes.\n- **CBSH på 5 %.** Beatet har krympt till +0,5 %, räntehöjningsoron kvarstår och kreditdata saknas. Max 3 %.\n\n**Godkänner:**\n- CBSH 1 800 kr (3 %).\n- XACT-OMXS30 3 000 kr (5 %). Det är den enda SEK-spridningen vi kan köpa, eftersom USD-exponeringen redan är cirka 35 %. Det är ett litet tilt, men tillräckligt litet för att inte bli en aktiv huvudrisk.\n- ACWI 4 200 kr (7 %). VT kan inte ökas utan att passera 25 %, och ACWI är själva målindexet. Avgiften är högre (0,32 % mot 0,06 %), så detta är en tillfällig lösning.\n\n**Kassa efter köp:** 26 840 kr, 44,8 %. Det är tre affärer, vilket håller courtage och valutaväxling nere.\n\n**Innehav:** MU (3 %) är rätt storlek inför rapporten den 17 december. Bygg inte på före rapporten. INSW är försvagad, så öka inte. GRNG.ST ska följas med tanke på gaspriset.",
+  "chair": {
+   "summary": "Kassan är 59,8 % mot ett glidbanetak på ca 45 % efter möte 5. Vi köper därför för ca 9 300 kr i tre affärer: ACWI 4 500 kr, XACT-OMXS30 3 000 kr och CBSH 1 800 kr. Kassan blir då ca 26 540 kr, alltså 44,3 % (ordföranden har räknat om). Vi avstår från PTGX eftersom intäktskällan är oförklarad och bolagets relation till J&J:s Icotyde är oklar. Framåt-P/E är 420, fritt kassaflöde är negativt och caset är binärt. Vi avstår också från AVGO före rapporten 9 dec, från NVDA, som har olösta bolagsrisker, och från varma momentumnamn som MRNA, CRWD och BE. Befintliga innehav behålls oförändrade. ACWI och VT är nästan samma exponering, och det är medvetet: det bygger på valet att hellre följa index än gissa med svaga satelliter.",
+   "lesson": "När glidbanan kräver köp och satelliterna är svaga eller oförklarade (PTGX, CBSH med krympande beat) är små satellitpositioner plus breda index bättre än att tvinga fram en gissning. Räkna om kassan med marginal under taket, eftersom kurserna rör sig innan affärerna fylls.",
+   "next": "Följ AVGO-rapporten 9 dec (guidning, förklaring av vinsttillväxten) och MU-rapporten 17 dec (guidning, minnespriser, beat-storlek). Följ också CBSH (kreditsignaler, räntebesked), INSW:s fraktpriser och oljan, samt GRNG.ST:s volymspik, kassaflöde och gaspris. Kassan ska nå högst ca 30 % efter möte 6, alltså ytterligare ca 9 000 kr i köp. Leta efter 1–2 satelliter med tydlig tes, helst i nya sektorer eller valutor, och undvik fler AI-chip- eller bankpositioner.",
+   "policy": null,
+   "policy_motivering": null
+  },
+  "approved": [
+   {
+    "ticker": "ACWI",
+    "action": "buy",
+    "target_weight": 0.075,
+    "reason": "Kassan är 59,8 % mot glidbanans tak på ca 45 %, och VT kan inte ökas utan att passera ägarens tak på 25 %. ACWI är målindexet självt, så köpet ger ingen ny aktiv risk mot målet. Avgiften är 0,32 % mot VT:s 0,06 %, så det är en tillfällig lösning tills vi hittar satelliter med tydlig tes. Ca 4 500 kr."
+   },
+   {
+    "ticker": "XACT-OMXS30.ST",
+    "action": "buy",
+    "target_weight": 0.05,
+    "reason": "Ger SEK-spridning, eftersom portföljens USD-exponering är cirka 35 % och USD/SEK rört sig +6,5 % på en månad. Volatiliteten är måttlig (0,21). Det är ett litet svenskt tilt mot ACWI. Underlaget saknar fundamenta för fonden, så motiveringen är spridning och inte en värderingstes. Ca 3 000 kr."
+   },
+   {
+    "ticker": "CBSH",
+    "action": "buy",
+    "target_weight": 0.03,
+    "reason": "Regionbank med ROE 15,1 %, P/E framåt 10,7, omsättning +11 %, nettoresultat 0,15 mot 0,095 mdr i fjol, beta 0,6 och sektorspridning bort från tech. Positionen är liten (ca 1 800 kr) eftersom beatet krympt till +0,5 %, kreditdata saknas och räntehöjningsoron kvarstår."
+   }
+  ],
+  "rejected": [],
+  "fills": [
+   {
+    "ticker": "GRNG.ST",
+    "status": "fylld",
+    "side": "buy",
+    "price": 168.7,
+    "currency": "SEK",
+    "value_sek": 2950.98
+   },
+   {
+    "ticker": "HAE",
+    "status": "fylld",
+    "side": "buy",
+    "price": 124.93,
+    "currency": "USD",
+    "value_sek": 3063.62
+   }
+  ],
+  "cost": 0.5766
  }
 ]
