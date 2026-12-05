@@ -23,7 +23,7 @@ def _f(x, n=4):
 
 
 def build_data(*, pf, cfg, date, data_date, nav, prev_nav, bench_rep, history, market, minutes,
-               holdings_rep, cand_table, metrics, regions, md, meetings, repo_url) -> dict:
+               holdings_rep, cand_table, metrics, regions, md, meetings, repo_url, facit_data=None) -> dict:
     briefs = minutes.get("analyst", {})
     sent = minutes.get("sentiment", {})
 
@@ -84,6 +84,8 @@ def build_data(*, pf, cfg, date, data_date, nav, prev_nav, bench_rep, history, m
         "decisions": pf.decision_log[-80:],
         "trades": pf.trades[-60:],
         "lessons": pf.lessons[-30:],
+        "principles": pf.principles, "principles_updated": pf.principles_updated,
+        "facit": facit_data,
         "next": pf.next_followup,
         "qa": pf.owner_qa[-20:],
         "candidates": cands,

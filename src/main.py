@@ -16,7 +16,7 @@ from pathlib import Path
 import pandas as pd
 import yaml
 
-from . import board, data, document, execution, fundcache, report, screen, site
+from . import board, data, document, execution, fundcache, report, screen, site, facit
 from .portfolio import Portfolio
 from .universe import build_universe, currency_of, SWEDEN, ENERGY_AND_BROAD, US_FALLBACK
 
@@ -203,7 +203,9 @@ def main() -> None:
         "bevakningslista": pf.watch,
         "att_följa_upp": pf.next_followup,
         "senaste_beslut": pf.decision_log[-15:],
-        "lärdomar": [x["text"] for x in pf.lessons[-10:]],
+        "principer": pf.principles,
+        "lärdomar": [x["text"] for x in pf.lessons[-6:]],
+        "facit": facit.build(pf, md),
         "genomfört_sedan_förra_mötet": [{k: f.get(k) for k in ("ticker", "status", "side", "date", "time", "price", "value_sek")}
                                          for f in fills_all],
         "väntar_fortfarande": [{k: o.get(k) for k in ("ticker", "action", "target_weight", "decided")} for o in pf.pending_orders],
@@ -250,6 +252,16 @@ def main() -> None:
                 for w in (chair.get("watch") or []) if isinstance(w, dict) and w.get("ticker") in m.index][:10]
     if chair.get("lesson"):
         pf.lessons.append({"date": a.date, "text": chair["lesson"]})
+    # Bortvalda kandidater – facit visar senare om bortvalet var rätt
+    for av in (chair.get("avstår") or [])[:5]:
+        if isinstance(av, dict) and av.get("ticker") in m.index and av["ticker"] not in new_t:
+            pf.avoided.append({"ticker": av["ticker"], "date": data_date, "varför": str(av.get("varför", ""))[:300]})
+    pf.avoided = pf.avoided[-60:]
+    # Principer: hela listan ersätts bara när ordföranden skickar en ny (högst 12, korta)
+    pr = chair.get("principer")
+    if isinstance(pr, list) and pr:
+        pf.principles = [str(p).strip()[:300] for p in pr if str(p).strip()][:12]
+        pf.principles_updated = a.date
     pf.next_followup = chair.get("next") or ""
     answered = bool(owner_q)
     if owner_q:
@@ -314,7 +326,7 @@ def main() -> None:
     sdata = site.build_data(pf=pf, cfg=cfg, date=a.date, data_date=data_date, nav=nav, prev_nav=prev_nav,
                             bench_rep=bench_rep, history=history_all, market=market, minutes=minutes,
                             holdings_rep=hold_rep, cand_table=cand_table, metrics=m, regions=regions, md=md,
-                            meetings=meetings, repo_url=repo_url)
+                            meetings=meetings, repo_url=repo_url, facit_data=facit.build(pf, md))
     # Instrumentsidor: kursgrafer, namn, nyckeltal och positioner (behåll namn/nyckeltal från förra mötet)
     sida_old = base / "state/sida.json"
     try:

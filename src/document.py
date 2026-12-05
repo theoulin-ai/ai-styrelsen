@@ -139,6 +139,13 @@ def build(pf, *, date: str, data_date: str, nav: float, prev_nav: float | None, 
                  f"{'' if tw is None else f'{tw:.0%}'} | {_c(e.get('reason', ''))} | {_c(e.get('status', ''))} |")
     L.append("")
 
+    # ---------- Principer ----------
+    L += ["## 🧭 Styrelsens principer", ""]
+    L += [f"{i}. {p}" for i, p in enumerate(pf.principles, 1)] or ["_Inga ännu._"]
+    if pf.principles_updated:
+        L += ["", f"_Senast ändrade {pf.principles_updated}._"]
+    L.append("")
+
     # ---------- Lärdomar ----------
     L += ["## 💡 Styrelsens lärdomar", ""]
     L += [f"- {x['date']}: {x['text']}" for x in reversed(pf.lessons[-20:])] or ["_Inga ännu._"]
