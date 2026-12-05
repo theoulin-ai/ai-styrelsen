@@ -315,6 +315,16 @@ def main() -> None:
                             bench_rep=bench_rep, history=history_all, market=market, minutes=minutes,
                             holdings_rep=hold_rep, cand_table=cand_table, metrics=m, regions=regions, md=md,
                             meetings=meetings, repo_url=repo_url)
+    # Instrumentsidor: kursgrafer, namn, nyckeltal och positioner (behåll namn/nyckeltal från förra mötet)
+    sida_old = base / "state/sida.json"
+    try:
+        old = json.loads(sida_old.read_text()) if sida_old.exists() else {}
+    except Exception:  # noqa: BLE001
+        old = {}
+    sdata["names"], sdata["fund"] = old.get("names", {}), old.get("fund", {})
+    bd = {t: (v.get("bolagsdata") or {}) for t, v in extra_data.items()}
+    site.enrich(sdata, pf, md, offline=a.offline, names={t: f.get("namn") for t, f in bd.items()},
+                fund={"live": bd, "cache": {t: fcache[t] for t in site.chart_tickers(pf) if t in fcache}})
     site.render(sdata, base / "docs/index.html")
     # sparas så att kvällskörningen (src/fill.py) kan uppdatera sidan efter affärer utan nytt möte
     (base / "state/sida.json").write_text(json.dumps(sdata, ensure_ascii=False, default=str))

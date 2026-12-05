@@ -4,365 +4,618 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AI-styrelsen</title>
-<meta name="theme-color" content="#0c1512">
+<meta name="theme-color" content="#07090c">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Styrelsen"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a trading terminal crossed with a board's minute book – exact, calm, alive.
-   IDEA: the boardroom on the trading floor; every number has a minute behind it.
-   PICTURE: the boardroom table with six seats, the speaker lit, beside the equity curve.
-   COLOUR and TYPE: evergreen night ground, mint for growth, coral for loss; Sora + Inter, mono numerals.
-   LAYOUT: ticker strip, finding + figures + curve + boardroom, then holdings, decisions, radar, policy, minutes. */
-:root{color-scheme:dark;--bg:#0c1512;--bg2:#111d19;--panel:#15231f;--line:#24382f;--ink:#e8f1ec;--mute:#93aa9f;--dim:#5f766c;
---up:#45d99c;--down:#ff7b67;--sand:#d9bf7f;--sky:#6fc6ea;--gold:#e9c96b;--r:14px;--mono:"JetBrains Mono",ui-monospace,monospace}
+/* Mäklarklarhet (som Avanza/Nordnet) i mörk terminalform: lugn yta, hårfina linjer,
+   siffror i tabellform, färg bara där den betyder något – grönt upp, rött ner, cyan = vi. */
+:root{color-scheme:dark;
+--bg:#07090c;--bg2:#0b0e12;--s1:#0f1318;--s2:#151a21;--s3:#1c232c;--hair:#1d242d;--hair2:#283240;
+--ink:#e7edf3;--ink2:#b9c4cf;--mute:#7f8c99;--dim:#55616d;
+--acc:#3ad1f0;--acc2:#7fe3f7;--acc-bg:rgba(58,209,240,.1);
+--up:#22c983;--up-bg:rgba(34,201,131,.12);--down:#ff5a5f;--down-bg:rgba(255,90,95,.12);--warn:#f2b84b;--warn-bg:rgba(242,184,75,.12);
+--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--r:10px;--tabh:62px}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Sora,Inter,sans-serif;font-weight:600;margin:0;text-wrap:balance}
-h1{font-size:clamp(28px,4.4vw,48px);line-height:1.05}
-h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin-bottom:6px}
-h3{font-size:17px}
-p{margin:.4em 0}
-a{color:var(--sky)}
-.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.lead{color:var(--mute);max-width:70ch}
-.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
-.up{color:var(--up)}.down{color:var(--down)}.mute{color:var(--mute)}.small{font-size:13px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}
-/* ticker strip */
-.top{background:var(--bg2);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;padding-top:env(safe-area-inset-top)}
-.tick{display:flex;gap:22px;overflow-x:auto;padding:9px max(5vw,16px);font-size:13px;scrollbar-width:none}
-.tick::-webkit-scrollbar{display:none}
-.tick span{flex:none;white-space:nowrap}.tick b{font-weight:500;color:var(--mute);margin-right:6px}
-.nav{display:flex;gap:6px;overflow-x:auto;padding:0 max(5vw,16px) 8px;scrollbar-width:none}
-.nav a{flex:none;color:var(--mute);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px;min-height:36px}
-.nav a:hover,.nav a:focus-visible{background:var(--panel);color:var(--ink);outline:none}
-/* hero */
-.status{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--mute);font-size:14px;margin:10px 0 18px}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--up);margin-right:6px;box-shadow:0 0 0 3px #45d99c33}
-.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;margin-top:18px}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
-.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.kpi .l{font-size:13px;color:var(--mute)}.kpi .v{font-family:var(--mono);font-size:clamp(18px,2.2vw,24px);margin-top:2px;white-space:nowrap}
-.kpi .s{font-size:13px;font-family:var(--mono)}
-.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:8px}
-.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
-.empty{display:grid;place-items:center;text-align:center;color:var(--mute);height:100%;padding:20px}
-/* boardroom */
-.room{display:flex;flex-direction:column}
-.room svg{width:100%;height:auto;display:block}
-.seat{cursor:pointer}.seat .halo{opacity:0;transition:opacity .3s}
-.seat.on .halo{opacity:1;animation:pulse 1.8s ease-in-out infinite}
-.seat:focus-visible{outline:none}.seat:focus-visible .ring{stroke-width:4}
-@keyframes pulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.18);opacity:.35}}
-.halo{transform-box:fill-box;transform-origin:center}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.chip{font:inherit;font-size:14px;color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 12px;min-height:40px;cursor:pointer}
-.chip[aria-pressed=true]{color:var(--bg);background:var(--ink);border-color:var(--ink)}
-.chip:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
-.speech{border-left:3px solid var(--c,var(--ink));padding:4px 0 4px 14px;white-space:pre-wrap;max-height:260px;overflow:auto;color:#d3e0d9;font-size:15px}
-.speech h3{white-space:normal;margin-bottom:2px}
-/* holdings */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:8px}
-.card .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.card .tk{font-family:Sora,sans-serif;font-weight:600;font-size:19px}
-.pill{font-size:13px;border-radius:999px;padding:2px 10px;border:1px solid currentColor;white-space:nowrap}
-.bar{height:6px;background:var(--line);border-radius:4px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--up)}
-.spark{width:100%;height:44px;display:block}
-dl{margin:0;display:grid;gap:4px}dt{font-size:13px;color:var(--mute)}dd{margin:0 0 6px}
-.alloc{display:flex;height:14px;border-radius:7px;overflow:hidden;margin-top:14px;background:var(--line)}
-.alloc i{display:block;height:100%}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
-ul.clean{list-style:none;margin:0;padding:0}ul.clean li{padding:10px 0;border-bottom:1px solid var(--line)}
-/* tables */
-table{width:100%;border-collapse:collapse;font-size:14px}
-th{text-align:left;font-weight:500;color:var(--mute);font-size:13px;border-bottom:1px solid var(--line);padding:8px 10px 8px 0}
-td{border-bottom:1px solid var(--line);padding:9px 10px 9px 0;vertical-align:top}
-td.n,th.n{text-align:right}
-pre,.scroll{overflow-x:auto}
-.mins{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
-.mins .chip{flex:none;scroll-snap-align:start}
-.minute{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:12px}
-.minute .panel{white-space:pre-wrap}
-.policy{font-size:17px;white-space:pre-wrap;max-width:75ch}
-.info{min-height:24px;font-size:14px;color:var(--mute);margin-top:6px}
-footer{color:var(--dim);font-size:13px}
-.sample{font-size:13px;color:var(--sand)}
-html{scroll-padding-top:96px}
-@media(max-width:900px){.hero,.two,.minute{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.fig{min-height:240px}
-table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
-.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}
-.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);white-space:normal}.stack td:empty{display:none}}
-@media(prefers-reduced-motion:reduce){.seat.on .halo{animation:none}}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,sans-serif;font-feature-settings:"tnum" 1,"cv11" 1;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.01em}
+p{margin:.45em 0}a{color:var(--acc);text-decoration:none}
+button{font:inherit;color:inherit}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.mono{font-family:var(--mono);font-feature-settings:normal}
+.up{color:var(--up)}.down{color:var(--down)}.mute{color:var(--mute)}.dim{color:var(--dim)}.small{font-size:13px}.xs{font-size:12px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* ---------- topp ---------- */
+.top{position:sticky;top:0;z-index:20;background:rgba(7,9,12,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--hair);padding-top:env(safe-area-inset-top)}
+.bar1{display:flex;align-items:center;gap:14px;height:54px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:-.01em;cursor:pointer;background:none;border:0;padding:0}
+.brand .mk{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:linear-gradient(135deg,#0d2a33,#0a161c);border:1px solid #1f4652}
+.brand .mk svg{width:15px;height:15px}
+.live{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--mute);white-space:nowrap}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--up);box-shadow:0 0 0 0 rgba(34,201,131,.6);animation:ping 2.4s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(34,201,131,.5)}70%{box-shadow:0 0 0 7px rgba(34,201,131,0)}100%{box-shadow:0 0 0 0 rgba(34,201,131,0)}}
+.tabs{display:flex;gap:2px;margin-left:18px}
+.tabs a{color:var(--mute);font-size:14px;font-weight:500;padding:7px 12px;border-radius:8px}
+.tabs a:hover{color:var(--ink);background:var(--s1)}
+.tabs a.on{color:var(--ink);background:var(--s2)}
+.sp{flex:1}
+.tape{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;height:30px;align-items:center;border-top:1px solid var(--hair);font-size:12px;color:var(--mute);white-space:nowrap}
+.tape::-webkit-scrollbar{display:none}
+.tape>span{flex:none}
+.tape span b{font-weight:500;color:var(--ink2);margin-right:6px}
+.tape .num{margin-right:6px;color:var(--ink2)}
+
+/* ---------- mobilens flikrad ---------- */
+.btabs{display:none}
+@media(max-width:760px){
+  .tabs,.live .lt{display:none}
+  .btabs{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(9,12,16,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--hair);padding-bottom:env(safe-area-inset-bottom)}
+  .btabs a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0 7px;color:var(--dim);font-size:11px;font-weight:500}
+  .btabs a svg{width:21px;height:21px}
+  .btabs a.on{color:var(--acc)}
+  main{padding-bottom:calc(var(--tabh) + env(safe-area-inset-bottom) + 16px)}
+  .wrap{padding:0 14px}
+}
+
+/* ---------- ytor ---------- */
+main{padding-top:22px;padding-bottom:48px}
+.sec{margin-top:26px}
+.sec-h{display:flex;align-items:baseline;gap:10px;margin:0 0 10px}
+.sec-h h2{font-size:17px}
+.sec-h .ct{font-size:12px;color:var(--mute);background:var(--s2);border-radius:6px;padding:1px 7px}
+.sec-h .sp{flex:1}
+.sec-h a,.lnk{font-size:13px;color:var(--acc);cursor:pointer;background:none;border:0;padding:0}
+.card{background:var(--s1);border:1px solid var(--hair);border-radius:var(--r)}
+.pad{padding:16px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:980px){.grid2{grid-template-columns:minmax(0,1fr);gap:0}.grid2>div{display:contents}.grid2 .o1{order:1}.grid2 .o2{order:2;margin-top:16px}.grid2 .o3{order:3}.grid2 .o4{order:4}.grid2 .o5{order:5;margin-top:26px}}
+.lbl{font-size:12px;color:var(--mute);font-weight:500;letter-spacing:.02em}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:6px;white-space:nowrap;line-height:1.5}
+.t-up{color:var(--up);background:var(--up-bg)}.t-down{color:var(--down);background:var(--down-bg)}.t-warn{color:var(--warn);background:var(--warn-bg)}.t-acc{color:var(--acc);background:var(--acc-bg)}.t-mute{color:var(--ink2);background:var(--s3)}
+.tk{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--ink2);background:var(--s3);border:1px solid var(--hair2);border-radius:5px;padding:1px 6px;white-space:nowrap}
+
+/* ---------- huvudsiffran ---------- */
+.hero{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 28px;margin-bottom:14px}
+.hero .big{font-size:clamp(34px,6vw,46px);font-weight:600;letter-spacing:-.03em;line-height:1.05}
+.hero .big small{font-size:.48em;font-weight:500;color:var(--mute);margin-left:6px;letter-spacing:0}
+.hero .chg{font-size:15px;font-weight:600;margin-top:4px}
+.hero .chg span{font-weight:500;color:var(--mute)}
+.vs{display:flex;align-items:center;gap:10px;padding:9px 13px;border-radius:10px;border:1px solid var(--hair2);background:var(--s1)}
+.vs .v{font-size:18px;font-weight:650}
+.vs .l{font-size:12px;color:var(--mute);line-height:1.3}
+
+/* ---------- graf ---------- */
+.chart{position:relative;height:300px;margin:0 -2px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.chart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.chart.sm{height:220px}
+@media(max-width:760px){.chart{height:250px}}
+.chips{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:0;background:transparent;color:var(--mute);font-size:13px;font-weight:600;padding:6px 10px;border-radius:7px;cursor:pointer}
+.chip:hover{color:var(--ink)}
+.chip.on{background:var(--s3);color:var(--ink);box-shadow:inset 0 0 0 1px var(--hair2)}
+.ch-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.ch-read{font-size:13px;color:var(--mute);min-height:20px}
+.ch-read b{color:var(--ink);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.lg{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink2);border:1px solid var(--hair2);background:transparent;border-radius:999px;padding:4px 11px;cursor:pointer}
+.lg i{width:10px;height:3px;border-radius:2px;background:var(--c)}
+.lg.off{opacity:.4}
+.lg .num{color:var(--mute)}
+.ax{font-family:var(--mono);font-size:10.5px;fill:var(--dim)}
+.tip{position:absolute;z-index:5;pointer-events:none;background:rgba(15,19,24,.97);border:1px solid var(--hair2);border-radius:9px;padding:9px 11px;font-size:12.5px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.45);max-width:250px;opacity:0;transition:opacity .12s}
+.tip.on{opacity:1}
+.tip .h{font-weight:650;margin-bottom:2px}
+.mk-pin{cursor:pointer}
+
+/* ---------- nyckeltal ---------- */
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--hair);border-radius:var(--r);background:var(--s1);overflow:hidden}
+.stat{padding:12px 14px;border-left:1px solid var(--hair)}
+.stat:first-child{border-left:0}
+.stat .v{font-size:17px;font-weight:600;margin-top:2px}
+.stat .s{font-size:12px;color:var(--mute)}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{border-left:0;border-top:1px solid var(--hair)}.stat:nth-child(even){border-left:1px solid var(--hair)}.stat:nth-child(-n+2){border-top:0}.stat:last-child:nth-child(odd){grid-column:span 2}}
+
+/* fördelning */
+.alloc{display:flex;height:8px;border-radius:4px;overflow:hidden;gap:2px;margin:12px 0 8px}
+.alloc i{display:block;height:100%;border-radius:2px}
+.aleg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--ink2)}
+.aleg span{display:inline-flex;align-items:center;gap:6px}
+.aleg i{width:8px;height:8px;border-radius:2px;background:var(--c)}
+
+/* ---------- listor (innehav, ordrar, affärer) ---------- */
+.list{background:var(--s1);border:1px solid var(--hair);border-radius:var(--r);overflow:hidden}
+.row{display:grid;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--hair);cursor:pointer;transition:background .1s}
+.row:first-child{border-top:0}
+.row:hover{background:var(--s2)}
+.row:active{background:var(--s3)}
+.lh{display:grid;gap:12px;padding:9px 16px;font-size:11.5px;color:var(--dim);font-weight:500;letter-spacing:.03em;text-transform:uppercase;border-bottom:1px solid var(--hair);background:var(--bg2)}
+.r-hold,.lh.h-hold{grid-template-columns:minmax(0,2.2fr) 110px 90px 90px 120px 96px 78px}
+.nm{display:flex;align-items:center;gap:11px;min-width:0}
+.logo{flex:none;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:-.02em;color:var(--ink);background:linear-gradient(140deg,var(--s3),var(--s2));border:1px solid var(--hair2)}
+.nm .t1{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm .t2{font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r{text-align:right}
+.cell .a{font-weight:600}.cell .b{font-size:12.5px;color:var(--mute)}
+.spk{width:78px;height:30px;display:block}
+@media(max-width:760px){
+  .lh.h-hold{display:none}
+  .r-hold{grid-template-columns:minmax(0,1fr) auto;row-gap:2px}
+  .r-hold .c-x{display:none}
+  .row{padding:12px 14px}
+}
+.r-ord{grid-template-columns:auto minmax(0,1fr) auto}
+.side{font-size:11px;font-weight:700;letter-spacing:.04em;border-radius:6px;padding:3px 7px}
+.side.b{color:var(--up);background:var(--up-bg)}.side.s{color:var(--down);background:var(--down-bg)}
+.empty{padding:22px 16px;color:var(--mute);font-size:14px;text-align:center}
+
+/* text som får fällas ut */
+.clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--l,3);overflow:hidden}
+.clamp.open{-webkit-line-clamp:unset;display:block}
+.more{font-size:13px;color:var(--acc);background:none;border:0;padding:4px 0 0;cursor:pointer}
+.prose{color:var(--ink2);font-size:14.5px;line-height:1.6}
+.prose p{margin:.5em 0}.prose ul{margin:.4em 0;padding-left:1.1em}.prose li{margin:.25em 0}
+.prose strong{color:var(--ink);font-weight:600}
+.prose h4{font-size:14px;color:var(--ink);margin:.9em 0 .2em}
+
+/* ---------- instrumentsida ---------- */
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--mute);font-size:14px;background:none;border:0;padding:6px 0;cursor:pointer}
+.back:hover{color:var(--ink)}
+.back svg,.chev svg{width:17px;height:17px;display:block}
+.svgm{font-family:var(--mono)}
+.ihead{display:flex;align-items:center;gap:14px;margin:6px 0 14px}
+.ihead .logo{width:46px;height:46px;border-radius:12px;font-size:12px}
+.ihead h1{font-size:clamp(19px,3vw,24px);line-height:1.2}
+.ihead .sub{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px;font-size:12.5px;color:var(--mute)}
+.price{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px}
+.price .p{font-size:clamp(28px,5vw,36px);font-weight:600;letter-spacing:-.025em}
+.price .p small{font-size:.45em;color:var(--mute);font-weight:500;margin-left:5px;letter-spacing:0}
+.price .c{font-size:14.5px;font-weight:600}
+.price .c span{color:var(--mute);font-weight:500}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.kv>div{padding:11px 16px;border-top:1px solid var(--hair)}
+.kv>div:nth-child(-n+2){border-top:0}
+.kv>div:nth-child(even){border-left:1px solid var(--hair)}
+.kv .v{font-size:15.5px;font-weight:600;margin-top:1px}
+.kv .s{font-size:12px;color:var(--mute)}
+.blk{padding:14px 16px;border-top:1px solid var(--hair)}
+.blk:first-child{border-top:0}
+.blk h3{font-size:13px;color:var(--mute);font-weight:600;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.tx{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 16px;border-top:1px solid var(--hair)}
+.tx:first-child{border-top:0}
+.ftab{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-size:14px}
+.ftab div{padding:7px 0;border-top:1px solid var(--hair)}
+.ftab div:nth-child(-n+2){border-top:0}
+.ftab .r{font-weight:600}
+.eps{display:flex;gap:8px;align-items:flex-end;height:86px;margin-top:6px}
+.eps div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--mute)}
+.eps b{display:block;width:100%;max-width:38px;border-radius:4px 4px 1px 1px;background:var(--c)}
+.gauge{height:6px;border-radius:3px;background:var(--s3);position:relative;margin:8px 0 4px}
+.gauge i{position:absolute;top:-4px;width:2px;height:14px;background:var(--ink);border-radius:1px}
+.gauge span{position:absolute;inset:0 auto 0 0;border-radius:3px;background:linear-gradient(90deg,#1b5c7a,var(--acc))}
+
+/* ---------- styrelsen ---------- */
+.mtabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.mtabs::-webkit-scrollbar{display:none}
+.mt{flex:none;border:1px solid var(--hair2);background:var(--s1);color:var(--ink2);font-size:13px;font-weight:600;padding:7px 12px;border-radius:8px;cursor:pointer}
+.mt.on{background:var(--acc-bg);border-color:rgba(58,209,240,.45);color:var(--acc)}
+.seats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.seat{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px 10px;border:1px solid var(--hair);border-radius:10px;background:var(--s1);cursor:pointer;font-size:12px;color:var(--mute);font-weight:500}
+.seat svg{width:20px;height:20px;color:var(--c)}
+.seat .ring{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 9%,transparent)}
+.seat.on{border-color:color-mix(in srgb,var(--c) 60%,transparent);color:var(--ink);background:color-mix(in srgb,var(--c) 6%,var(--s1))}
+@media(max-width:600px){.seats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.speech{border-left:2px solid var(--c);padding:2px 0 2px 14px;margin-top:14px}
+.dec{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 12px;align-items:start;padding:12px 16px;border-top:1px solid var(--hair)}
+.dec:first-child{border-top:0}
+details.acc{border-top:1px solid var(--hair)}
+details.acc:first-child{border-top:0}
+details.acc summary{list-style:none;display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer;font-weight:600}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary .chev{margin-left:auto;transition:transform .15s;color:var(--mute)}
+details.acc[open] summary .chev{transform:rotate(180deg)}
+details.acc .in{padding:0 16px 16px}
+.pol dt{font-size:11.5px;font-weight:650;color:var(--acc);letter-spacing:.06em;margin-top:12px}
+.pol dd{margin:2px 0 0;color:var(--ink2);font-size:14.5px}
+.qa{padding:14px 16px;border-top:1px solid var(--hair)}
+.qa:first-child{border-top:0}
+.qa .q{color:var(--ink);font-weight:500}
+.qa .a{margin-top:8px;padding-left:12px;border-left:2px solid var(--acc)}
+
+.foot{margin-top:40px;color:var(--dim);font-size:12.5px;line-height:1.6}
+.foot a{color:var(--mute);text-decoration:underline}
+.sample{font-size:13px;color:var(--warn);margin:0 0 10px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header class="top">
-  <div class="tick" id="tick" aria-label="Marknaden"></div>
-  <nav class="nav" aria-label="Avsnitt">
-    <a href="#laget">Läget</a><a href="#styrelserummet">Styrelserummet</a><a href="#innehav">Innehav</a>
-    <a href="#beslut">Beslut</a><a href="#radar">Radar</a><a href="#policy">Policy</a><a href="#fragor">Frågor</a><a href="#protokoll">Protokoll</a>
-  </nav>
+  <div class="wrap bar1">
+    <button class="brand" data-go=""><span class="mk"><svg viewBox="0 0 16 16" fill="none" stroke="#3ad1f0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12 L5.5 7.5 L8.5 10 L14.5 3.5"/><path d="M10.5 3.5 H14.5 V7.5"/></svg></span>AI-styrelsen</button>
+    <nav class="tabs" id="tabs"></nav>
+    <span class="sp"></span>
+    <span class="live" id="live"></span>
+  </div>
+  <div class="wrap tape" id="tape" aria-label="Marknaden"></div>
 </header>
-
-<main>
-<section class="band" id="laget"><div class="wrap">
-  <!--__SAMPLE__-->
-  <h1 id="finding">AI-styrelsen</h1>
-  <div class="status" id="status"></div>
-  <div class="hero">
-    <div>
-      <div class="kpis" id="kpis"></div>
-      <div class="panel"><div class="fig" id="eq"></div><div class="legend" id="eqleg"></div></div>
-    </div>
-    <div class="panel room" id="styrelserummet">
-      <h2>Styrelserummet</h2>
-      <p class="mute small" id="roomsub">Klicka på en ledamot för att se vad den sa vid senaste mötet.</p>
-      <svg id="board" viewBox="0 0 600 430" role="img" aria-label="Styrelsebordet med sex ledamöter"></svg>
-      <div class="chips" id="rolechips" role="group" aria-label="Välj ledamot"></div>
-      <div class="speech" id="speech"></div>
-    </div>
-  </div>
-</div></section>
-
-<section class="band" id="innehav" style="background:var(--bg2)"><div class="wrap">
-  <h2 id="hold-title">Innehav</h2>
-  <p class="lead" id="hold-lead"></p>
-  <div class="alloc" id="alloc" aria-label="Fördelning"></div>
-  <div class="legend" id="allocleg"></div>
-  <div class="grid" id="cards"></div>
-  <div class="two" style="margin-top:28px">
-    <div><h3>Beslutat, väntar på att genomföras</h3><ul class="clean" id="pending"></ul></div>
-    <div><h3>Bevakningslista</h3><ul class="clean" id="watch"></ul></div>
-  </div>
-</div></section>
-
-<section class="band" id="beslut"><div class="wrap">
-  <h2>Beslutslogg</h2>
-  <p class="lead" id="next"></p>
-  <div class="scroll"><table class="stack" id="dlog"><thead><tr><th>Datum</th><th>Beslut</th><th class="n">Målvikt</th><th>Motivering</th><th>Status</th></tr></thead><tbody></tbody></table></div>
-  <h3 style="margin-top:28px">Genomförda affärer</h3>
-  <div class="scroll"><table class="stack" id="trades"><thead><tr><th>Datum</th><th>Affär</th><th class="n">Kurs</th><th class="n">Belopp</th><th class="n">Avgift</th></tr></thead><tbody></tbody></table></div>
-</div></section>
-
-<section class="band" id="radar" style="background:var(--bg2)"><div class="wrap">
-  <h2 id="radar-title">Radarn</h2>
-  <p class="lead">Hela universumet efter 12 månaders avkastning (vågrätt) och volatilitet (lodrätt). Ringar = dagens kandidater, fyllda = innehav. Tryck på en punkt.</p>
-  <div class="panel"><div class="fig" id="scatter" style="min-height:380px"></div><div class="info" id="pinfo"></div>
-  <div class="legend"><span><i style="background:var(--sky)"></i>Stockholm</span><span><i style="background:var(--mute)"></i>USA</span><span><i style="background:var(--sand)"></i>ETF, energi, råvaror</span></div></div>
-  <h3 style="margin-top:28px">Dagens kandidater</h3>
-  <div class="scroll"><table class="stack" id="cands"><thead><tr><th>Ticker</th><th>Varför vald</th><th class="n">1 dag</th><th class="n">1 mån</th><th class="n">12 mån</th><th class="n">vs 200d</th><th>Analytikern</th></tr></thead><tbody></tbody></table></div>
-</div></section>
-
-<section class="band" id="policy"><div class="wrap two">
-  <div><h2>Placeringspolicy</h2><p class="mute small" id="pol-meta"></p><div class="policy" id="pol"></div>
-    <h3 style="margin-top:22px">Ägarens ramar</h3><p class="mute" id="rules"></p></div>
-  <div><h2>Lärdomar</h2><ul class="clean" id="lessons"></ul></div>
-</div></section>
-
-<section class="band" id="fragor"><div class="wrap">
-  <h2>Frågor till styrelsen</h2>
-  <p class="lead" id="qa-lead"></p>
-  <div id="qa"></div>
-</div></section>
-
-<section class="band" id="protokoll" style="background:var(--bg2)"><div class="wrap">
-  <h2>Mötesprotokoll</h2>
-  <p class="lead">Varje möte i sin helhet: ordförandens beslut och hela diskussionen.</p>
-  <div class="mins" id="mins" role="group" aria-label="Välj möte"></div>
-  <div id="minute"></div>
-</div></section>
-</main>
-
-<footer class="band"><div class="wrap" id="foot"></div></footer>
+<main class="wrap" id="app"><!--__SAMPLE__--></main>
+<nav class="btabs" id="btabs"></nav>
+<div class="tip" id="tip"></div>
 
 <script>
-{
 const D=/*__DATA__*/null;
-const $=id=>document.getElementById(id);
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const kr=x=>x==null?'–':Math.round(x).toLocaleString('sv-SE')+' kr';
-const pct=(x,d=1)=>x==null||!isFinite(x)?'–':(x>0?'+':x<0?'−':'')+Math.abs(x*100).toFixed(d).replace('.',',')+' %';
-const cls=x=>x>0?'up':x<0?'down':'';
-const sg=x=>`<span class="num ${cls(x)}">${pct(x)}</span>`;
-const REG={SE:'var(--sky)',US:'var(--mute)',ETF:'var(--sand)'};
-const ACT={buy:'Köp',sell:'Sälj',hold:'Avvakta','spärrad':'Spärrat'};
-const SIG={positiv:['up','Positiv'],neutral:['mute','Neutral'],negativ:['down','Negativ']};
-const ST={intakt:'var(--up)','försvagad':'var(--sand)',bruten:'var(--down)'};
-const M=D.meta,K=D.kpi,H=D.history,last=D.meetings[D.meetings.length-1]||{};
+const sv=(x,d=0)=>x==null||!isFinite(x)?'–':Number(x).toLocaleString('sv-SE',{minimumFractionDigits:d,maximumFractionDigits:d}).replace(/ /g,' ');
+const kr=(x,d=0)=>x==null?'–':sv(x,d)+' kr';
+const krS=x=>x==null?'–':(x>0?'+':x<0?'−':'')+sv(Math.abs(x))+' kr';
+const pct=(x,d=2)=>x==null||!isFinite(x)?'–':(x>0?'+':x<0?'−':'')+sv(Math.abs(x*100),d)+' %';
+const pp=(x,d=2)=>x==null||!isFinite(x)?'–':(x>0?'+':x<0?'−':'')+sv(Math.abs(x*100),d)+' %-enh.';
+const cl=x=>x>0?'up':x<0?'down':'';
+const dp=(v)=>v>=1000?2:v>=10?2:v>=1?3:4;
+const px=(v,cur)=>v==null?'–':sv(v,dp(v))+(cur?' '+cur:'');
+const MON=['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec'];
+const DOW=['sön','mån','tis','ons','tors','fre','lör'];
+const dt=(s,y)=>{if(!s)return'–';const d=new Date(String(s).length<=10?s+'T12:00:00':s);return`${d.getDate()} ${MON[d.getMonth()]}${y||d.getFullYear()!==new Date().getFullYear()?' '+d.getFullYear():''}`};
+const IC={
+ home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+ swap:'<path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/>',
+ board:'<circle cx="12" cy="8" r="3"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="4.5" cy="10" r="2"/><circle cx="19.5" cy="10" r="2"/>',
+ eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ back:'<path d="M15 18l-6-6 6-6"/>',chev:'<path d="M6 9l6 6 6-6"/>',
+ analyst:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.3-4.3"/>',sentiment:'<path d="M3 12c2.5-5 5-5 7.5 0s5 5 7.5 0 3-3 3-3"/>',
+ bull:'<path d="M5 5c0 4 3 6 7 6s7-2 7-6"/><path d="M8 13v3a4 4 0 0 0 8 0v-3"/>',bear:'<circle cx="7" cy="6.5" r="2.5"/><circle cx="17" cy="6.5" r="2.5"/><circle cx="12" cy="14" r="6"/>',
+ risk:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/>',chair:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>'};
+const ico=(k,w=1.8)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
 
-/* ticker + status */
-$('tick').innerHTML=D.market.map(m=>`<span><b>${esc(m.name)}</b><span class="num">${esc(m.senast)}</span> ${sg(m['1d'])}</span>`).join('');
-const total=K.nav/M.start-1, bs=D.bench_since[0], vs=bs==null?null:total-bs;
-$('status').innerHTML=`<span><span class="dot"></span>Möte ${M.meeting} · ${esc(M.date)}</span><span>Börsdata t.o.m. ${esc(M.data_date)}</span><span>Nästa möte: nästa vardagsmorgon kl. 06</span><span>Startade ${esc(M.start_date)}</span>${M.updated?`<span>Uppdaterad ${esc(M.updated)}</span>`:''}`;
-$('finding').textContent=H.length<2?`Styrelsen har fått ${kr(M.start)} att förvalta`:
-  vs==null?`Portföljen är värd ${kr(K.nav)}`:`Styrelsen ligger ${pct(Math.abs(vs))} ${vs>=0?'före':'efter'} ${D.bench[0].name}`;
-const day=K.prev?K.nav/K.prev-1:null;
-const kp=[['Portföljvärde',kr(K.nav),day==null?'':sg(day)+' idag'],['Sedan start',pct(total),kr(K.nav-M.start)],
- ['Mot '+D.bench[0].name.replace(/ \(.*/,''),vs==null?'–':pct(vs),'efter alla avgifter'],
- ['Kontanter',kr(K.cash),pct(K.cash/K.nav,0).replace('+','')+' av portföljen'],
- ['Affärer',String(K.trades),'avgifter '+kr(K.fees)],['AI-kostnad',(K.ai_cost||0).toFixed(2)+' USD',M.meeting+' möten']];
-$('kpis').innerHTML=kp.map(([l,v,s])=>`<div class="kpi"><div class="l">${esc(l)}</div><div class="v ${l==='Sedan start'?cls(total):l.startsWith('Mot')?cls(vs):''}">${esc(v)}</div><div class="s mute">${s}</div></div>`).join('');
+/* ================== data ================== */
+const M=D.meta,K=D.kpi,H=D.history||[],CH=D.charts||{},NM=D.names||{},FU=D.fund||{},POS=D.positions||{};
+const TR=(D.trades||[]).slice().sort((a,b)=>(a.ts||0)-(b.ts||0));
+const HOLD=(D.holdings||[]).slice().sort((a,b)=>b.v-a.v);
+const lastMeet=(D.meetings||[])[D.meetings.length-1]||{};
+const name=t=>NM[t]||t;
+const short=t=>{const n=NM[t];if(!n)return t;return n.replace(/,? (Inc\.?|Corporation|Corp\.?|Ltd\.?|AB \(publ\)|Holdings?|plc|N\.V\.|S\.A\.)$/i,'').replace(/ Index Fund ETF Shares$/,'').replace(/ ETF$/,' ETF')};
+const logoTxt=t=>t.replace(/\.ST$/,'').replace(/^\^/,'').replace(/-.*/,'').slice(0,4);
+const curOf=t=>(CH[t]&&CH[t].cur)||(POS[t]&&POS[t].cur)||(t.endsWith('.ST')?'SEK':'USD');
+const market=t=>t.endsWith('.ST')?'Stockholm':'USA';
+const PAL=['#3ad1f0','#a78bfa','#f2b84b','#22c983','#ff8a65','#60a5fa','#f472b6','#94a3b8','#2dd4bf','#facc15'];
+const colorOf={};HOLD.forEach((h,i)=>colorOf[h.t]=PAL[i%PAL.length]);
+const _dc={},_ic={};
+const daily=t=>_dc[t]||(_dc[t]=(()=>{const c=CH[t];if(!c||!c.do)return[];const t0=Date.parse(c.d0+'T12:00:00Z');return c.do.map((o,k)=>{const tt=t0+o*864e5;return{t:tt,d:new Date(tt).toISOString().slice(0,10),v:c.dv[k]}})})());
+const intra=t=>_ic[t]||(_ic[t]=(()=>{const c=CH[t];if(!c||!c.io)return[];return c.io.map((o,k)=>({t:(c.i0+o*60)*1000,v:c.iv[k]}))})());
+const dayChg=t=>{const s=daily(t);if(s.length<2)return null;return s[s.length-1].v/s[s.length-2].v-1};
+const lastPx=t=>{const i=intra(t),d=daily(t);const a=i.length?i[i.length-1]:null,b=d.length?d[d.length-1]:null;return(a&&(!b||a.t>b.t))?a.v:b?.v??POS[t]?.last};
+const total=K.nav/M.start-1, bs=(D.bench_since||[])[0], vs=bs==null?null:total-bs, day=K.prev?K.nav/K.prev-1:null;
 
-/* equity curve */
-const COLS=['var(--up)','#8a9a93','var(--sand)','var(--sky)'];
-const series=[{n:'Styrelsen',c:COLS[0],w:3,v:H.map(h=>h.nav/M.start*100)}].concat(D.bench.map((b,i)=>{const b0=H[0]?.b[b.t];return{n:b.name,c:COLS[i+1],w:1.5,v:H.map(h=>b0&&h.b[b.t]?h.b[b.t]/b0*100:null)}}));
-$('eqleg').innerHTML=series.map(s=>`<span><i style="background:${s.c}"></i>${esc(s.n)}</span>`).join('');
-const eq=$('eq');
-const drawEq=()=>{
-  if(H.length<2){eq.innerHTML='<div class="empty">Grafen ritas efter andra mötet – då finns det något att jämföra.</div>';return}
-  const W=eq.clientWidth,Ht=eq.clientHeight,pl=W<520?8:44,pr=12,pt=12,pb=26;
-  const all=series.flatMap(s=>s.v).filter(v=>v!=null);let lo=Math.min(...all,100),hi=Math.max(...all,100);const pad=(hi-lo)*.12||1;lo-=pad;hi+=pad;
-  const x=i=>pl+(W-pl-pr)*i/(H.length-1),y=v=>pt+(Ht-pt-pb)*(1-(v-lo)/(hi-lo));
-  let g='';const step=(hi-lo)/4;
-  for(let k=0;k<=4;k++){const v=lo+step*k;g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/>`;if(W>=520)g+=`<text x="${pl-8}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--dim)">${v.toFixed(1)}</text>`}
-  g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(100)}" y2="${y(100)}" stroke="var(--dim)" stroke-dasharray="3 4"/>`;
-  for(const s of [...series].reverse()){let d='',on=false;s.v.forEach((v,i)=>{if(v==null){on=false;return}d+=(on?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1);on=true});g+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="${s.w}" stroke-linejoin="round" stroke-linecap="round"/>`}
-  const lv=series[0].v[H.length-1];g+=`<circle cx="${x(H.length-1)}" cy="${y(lv)}" r="4.5" fill="var(--up)"/>`;
-  g+=`<text x="${pl}" y="${Ht-6}" font-size="11" fill="var(--dim)">${esc(H[0].d)}</text><text x="${W-pr}" y="${Ht-6}" font-size="11" fill="var(--dim)" text-anchor="end">${esc(H[H.length-1].d)}</text>`;
-  eq.innerHTML=`<svg viewBox="0 0 ${W} ${Ht}" aria-label="Portföljens utveckling mot index, start = 100">${g}</svg>`};
-const roEq=new ResizeObserver(drawEq);roEq.observe(eq);
+/* ================== graf ================== */
+const tip=$('#tip');
+function showTip(html,x,y,host){tip.innerHTML=html;tip.classList.add('on');const r=host.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;
+  let L=r.left+x-tw/2,T=r.top+y-th-14;L=Math.max(8,Math.min(L,innerWidth-tw-8));if(T<60)T=r.top+y+16;tip.style.left=L+'px';tip.style.top=(T+scrollY)+'px';tip.style.position='absolute'}
+function hideTip(){tip.classList.remove('on')}
+addEventListener('scroll',hideTip,{passive:true});
 
-/* boardroom */
-const ROLES=[
- {k:'analyst',n:'Analytikern',c:'#cfdcd5',a:150,d:'Granskar varje kandidat och innehav: kurs, bolagsdata, rapporter och nyheter blir en signal.'},
- {k:'sentiment',n:'Sentiment',c:'var(--sky)',a:90,d:'Läser av stämningen: nyheter, rädsloindex, räntor och olja.'},
- {k:'bull',n:'Bull',c:'var(--up)',a:330,d:'Argumenterar för köp och för att behålla.'},
- {k:'bear',n:'Bear',c:'var(--down)',a:210,d:'Angriper argumenten och prövar varje investeringstes.'},
- {k:'risk',n:'Riskansvarig',c:'var(--sand)',a:30,d:'Vaktar koncentration, korrelation, valuta och kostnader.'},
- {k:'chair',n:'Ordföranden',c:'var(--gold)',a:270,d:'Fattar beslut och skriver dokumentationen.'}];
-const GLY={analyst:'<circle cx="-3" cy="-3" r="7" fill="none" stroke-width="2.6"/><path d="M2 2 L10 10" stroke-width="3" stroke-linecap="round"/>',
- sentiment:'<path d="M-12 3 Q-6 -9 0 1 T12 -1" fill="none" stroke-width="2.6" stroke-linecap="round"/>',
- bull:'<path d="M-12 -8 Q-12 3 -4 3 M12 -8 Q12 3 4 3" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle cx="0" cy="5" r="5" fill="none" stroke-width="2.4"/>',
- bear:'<circle cx="-7" cy="-7" r="3.5" fill="none" stroke-width="2.4"/><circle cx="7" cy="-7" r="3.5" fill="none" stroke-width="2.4"/><circle cx="0" cy="2" r="8" fill="none" stroke-width="2.6"/>',
- risk:'<path d="M0 -12 L10 -7 V1 Q10 9 0 12 Q-10 9 -10 1 V-7 Z" fill="none" stroke-width="2.6" stroke-linejoin="round"/>',
- chair:'<path d="M-11 7 V-5 L-5 1 L0 -9 L5 1 L11 -5 V7 Z" fill="none" stroke-width="2.6" stroke-linejoin="round"/>'};
-const cx=300,cy=215;
-let svg=`<defs><radialGradient id="tg" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#1f3a31"/><stop offset="1" stop-color="#132520"/></radialGradient>
-<filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter></defs>
-<ellipse cx="${cx}" cy="${cy+14}" rx="186" ry="100" fill="#000" opacity=".35"/>
-<ellipse cx="${cx}" cy="${cy}" rx="180" ry="94" fill="url(#tg)" stroke="#2f4c41" stroke-width="2"/>
-<ellipse cx="${cx}" cy="${cy-3}" rx="164" ry="80" fill="none" stroke="#ffffff10"/>
-<text x="${cx}" y="${cy-8}" text-anchor="middle" font-family="Sora,Inter,sans-serif" font-size="16" fill="var(--mute)">Möte ${M.meeting}</text>
-<text x="${cx}" y="${cy+20}" text-anchor="middle" font-family="JetBrains Mono,ui-monospace,monospace" font-size="24" fill="var(--ink)">${esc(kr(K.nav))}</text>`;
-for(const r of ROLES){const t=r.a*Math.PI/180,x=cx+235*Math.cos(t),y=cy+150*Math.sin(t),bx=cx+262*Math.cos(t),by=cy+172*Math.sin(t);
- svg+=`<g class="seat" data-k="${r.k}" tabindex="0" role="button" aria-label="${r.n}">
- <ellipse cx="${x}" cy="${y+30}" rx="30" ry="8" fill="#000" opacity=".35"/>
- <rect x="${bx-24}" y="${by-28}" width="48" height="52" rx="12" fill="#1b342d" stroke="#335247"/>
- <circle class="halo" cx="${x}" cy="${y}" r="34" fill="${r.c}" opacity="0" filter="url(#gl)"/>
- <circle class="ring" cx="${x}" cy="${y}" r="27" fill="#0f1c18" stroke="${r.c}" stroke-width="2.2"/>
- <g transform="translate(${x} ${y})" stroke="${r.c}" fill="${r.c}">${GLY[r.k]}</g>
- <text x="${x}" y="${y+48}" text-anchor="middle" font-size="16" fill="var(--ink)" font-family="Inter,sans-serif">${r.n}</text></g>`}
-$('board').innerHTML=svg;
-$('rolechips').innerHTML=ROLES.map(r=>`<button class="chip" data-k="${r.k}" aria-pressed="false">${r.n}</button>`).join('');
-const said=k=>{const m=last;if(!m.date)return'Styrelsen har inte haft sitt första möte ännu.';
- if(k==='analyst'){const c=m.analyst?.counts||{};return`${c.positiv||0} positiva, ${c.neutral||0} neutrala och ${c.negativ||0} negativa signaler.\n\n`+(m.analyst?.notes||[]).slice(0,6).map(([t,s,x])=>`${t} (${s}): ${x}`).join('\n')}
- if(k==='sentiment')return`Läge: ${m.sentiment?.['läge']||'–'}\n\n${m.sentiment?.marknad||''}`;
- if(k==='chair'){const a=(m.approved||[]).map(d=>`→ ${ACT[d.action]} ${d.ticker}, målvikt ${pct(d.target_weight,0).replace('+','')}: ${d.reason||''}`).join('\n');return`${m.chair?.summary||''}\n\n${a||'→ Inga affärer – styrelsen avvaktar.'}`}
- return m[k]||''};
-let cur=0,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches,timer;
-const pick=i=>{cur=i;const r=ROLES[i];
- document.querySelectorAll('.seat').forEach(g=>g.classList.toggle('on',g.dataset.k===r.k));
- document.querySelectorAll('#rolechips .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===r.k));
- const sp=$('speech');sp.style.setProperty('--c',r.c);sp.innerHTML=`<h3>${r.n}</h3><div class="mute small" style="white-space:normal">${r.d}</div><p>${esc(said(r.k))}</p>`};
-const order=['analyst','sentiment','bull','bear','risk','chair'].map(k=>ROLES.findIndex(r=>r.k===k));
-let oi=5;pick(order[oi]);
-if(auto)timer=setInterval(()=>{oi=(oi+1)%6;pick(order[oi])},7000);
-const choose=k=>{clearInterval(timer);pick(ROLES.findIndex(r=>r.k===k))};
-$('board').addEventListener('click',e=>{const g=e.target.closest('.seat');if(g)choose(g.dataset.k)});
-$('board').addEventListener('keydown',e=>{const g=e.target.closest('.seat');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();choose(g.dataset.k)}});
-$('rolechips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)choose(b.dataset.k)});
-$('roomsub').textContent=last.date?`Senaste mötet ${last.date}. Ledamöterna talar i tur och ordning – tryck på någon för att läsa.`:'Väntar på första mötet.';
-
-/* holdings */
-const Hd=D.holdings;
-$('hold-title').textContent=Hd.length?`${Hd.length} innehav · ${pct(K.cash/K.nav,0).replace('+','')} kontanter`:'Inga innehav ännu';
-$('hold-lead').textContent=Hd.length?'Varje innehav har en investeringstes och säljkriterier som styrelsen själv har skrivit – och prövar vid varje möte.':'Allt ligger i kontanter. Köp som styrelsen beslutar genomförs till nästa stängningskurs.';
-const reg={};Hd.forEach(h=>reg[h.region]=(reg[h.region]||0)+h.w);reg.Kontanter=K.cash/K.nav;
-const RN={SE:'Stockholm',US:'USA',ETF:'ETF/energi',Kontanter:'Kontanter'},RC={...REG,Kontanter:'#2c4a3f'};
-$('alloc').innerHTML=Object.entries(reg).map(([k,v])=>`<i style="width:${(v*100).toFixed(2)}%;background:${RC[k]||'#556'}" title="${RN[k]||k}"></i>`).join('');
-$('allocleg').innerHTML=Object.entries(reg).map(([k,v])=>`<span><i style="background:${RC[k]||'#556'}"></i>${RN[k]||esc(k)} ${pct(v,0).replace('+','')}</span>`).join('');
-const sparkSvg=(v,up)=>{const p=v.filter(x=>x!=null);if(p.length<2)return'';const lo=Math.min(...p),hi=Math.max(...p),r=hi-lo||1;
- const d=p.map((x,i)=>`${(i/(p.length-1)*100).toFixed(2)},${(40-(x-lo)/r*36).toFixed(2)}`).join(' ');
- return`<svg class="spark" viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true"><polyline points="${d}" fill="none" stroke="${up?'var(--up)':'var(--down)'}" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`};
-$('cards').innerHTML=Hd.sort((a,b)=>b.v-a.v).map(h=>{const t=h.thesis||{},s=t.status||'–';return`<article class="card">
- <div class="hd"><span class="tk">${esc(h.t)}</span><span class="pill" style="color:${ST[s]||'var(--mute)'}">${esc(s)}</span></div>
- <div class="hd"><span class="num">${kr(h.v)}</span><span>${sg(h.pnl)} <span class="mute small">sedan köp</span></span></div>
- <div class="bar" title="Vikt"><i style="width:${Math.min(100,h.w*100/(D.rules.max_position_weight||1)).toFixed(1)}%"></i></div>
- <div class="small mute">${pct(h.w,1).replace('+','')} av portföljen · tak ${pct(D.rules.max_position_weight,0).replace('+','')} · idag ${sg(h.d1)} · 1 mån ${sg(h.m1)}</div>
- ${sparkSvg(h.spark,(h.spark[h.spark.length-1]||0)>=(h.spark[0]||0))}
- <dl><dt>Varför vi äger den</dt><dd>${esc(t['tes']||'–')}</dd><dt>Säljs om</dt><dd>${esc(t['sälj_om']||'–')}</dd>${t['nästa_rapport']?`<dt>Nästa rapport</dt><dd class="num">${esc(t['nästa_rapport'])}</dd>`:''}
- ${h.note?`<dt>Analytikern idag</dt><dd><span class="${(SIG[h.signal]||['mute'])[0]}">${esc((SIG[h.signal]||['',''])[1])}</span> ${esc(h.note)}</dd>`:''}</dl>
- <div class="small mute">Ägs sedan ${esc(t.sedan||'–')} · ${esc(RN[h.region]||h.region)}</div></article>`}).join('')||'';
-$('pending').innerHTML=D.pending.map(o=>`<li><b>${ACT[o.action]} ${esc(o.ticker)}</b> → målvikt <span class="num">${pct(o.target_weight,0).replace('+','')}</span>${o.plan?`<br><span class="small num">⏱ ${esc(o.plan)}</span>`:''}<br><span class="mute">${esc(o.reason)}</span></li>`).join('')||'<li class="mute">Inget väntar.</li>';
-$('watch').innerHTML=D.watch.map(w=>`<li><b>${esc(w.ticker)}</b> <span class="mute small">sedan ${esc(w.sedan)}</span><br>${esc(w['varför'])}</li>`).join('')||'<li class="mute">Tom.</li>';
-
-/* decisions + trades */
-$('next').textContent=D.next?'Att följa upp vid nästa möte: '+D.next:'Varje beslut med motivering och vad som hände med det.';
-const cap=(id,n)=>{const tb=$(id).tBodies[0],rows=[...tb.rows];if(rows.length<=n)return;rows.slice(n).forEach(r=>r.hidden=true);
- const b=document.createElement('button');b.className='chip';b.style.marginTop='12px';b.textContent=`Visa alla ${rows.length}`;
- b.onclick=()=>{rows.forEach(r=>r.hidden=false);b.remove()};$(id).parentElement.after(b)};
-$('dlog').tBodies[0].innerHTML=[...D.decisions].reverse().map(e=>`<tr><td class="num">${esc(e.date)}</td><td><b>${esc(ACT[e.action]||e.action)} ${esc(e.ticker||'')}</b></td><td class="n num">${e.target_weight==null?'':pct(e.target_weight,0).replace('+','')}</td><td>${esc(e.reason)}</td><td class="mute">${esc(e.status)}</td></tr>`).join('')||'<tr><td colspan="5" class="mute">Inga beslut ännu.</td></tr>';
-cap('dlog',12);
-$('trades').tBodies[0].innerHTML=[...D.trades].reverse().map(t=>`<tr><td class="num">${esc(t.date)}${t.time?`<br><span class="mute small">kl ${esc(t.time)}</span>`:''}</td><td><b class="${t.side==='buy'?'up':'down'}">${ACT[t.side]}</b> ${esc(t.ticker)}</td><td class="n num">${esc(t.price)} ${esc(t.currency)}${t.price_source&&t.price_source!=='minutdata'?`<br><span class="mute small" title="${esc(t.price_source)}">≈ ${esc(t.price_source.split(' (')[0])}</span>`:''}</td><td class="n num">${kr(t.value_sek)}</td><td class="n num">${kr(t.fee_sek)}</td></tr>`).join('')||'<tr><td colspan="5" class="mute">Inga affärer ännu.</td></tr>';
-
-cap('trades',8);
-/* radar */
-const U=D.universe,sc=$('scatter');let pts=[];
-$('radar-title').textContent=`Radarn: ${M.universe_n} instrument, ${M.cand_n} till styrelsen`;
-const drawSc=()=>{const W=sc.clientWidth,Ht=sc.clientHeight,pl=W<520?10:44,pr=10,pt=10,pb=28;
- const X0=-.6,X1=1.5,Y1=1;const x=v=>pl+(W-pl-pr)*(Math.max(X0,Math.min(X1,v))-X0)/(X1-X0),y=v=>pt+(Ht-pt-pb)*(1-Math.min(Y1,v)/Y1);
- let g='';for(const v of[-.5,0,.5,1,1.5]){g+=`<line x1="${x(v)}" x2="${x(v)}" y1="${pt}" y2="${Ht-pb}" stroke="${v===0?'var(--dim)':'var(--line)'}"/>`;g+=`<text x="${x(v)}" y="${Ht-8}" text-anchor="middle" font-size="11" fill="var(--dim)">${v>0?'+':''}${Math.round(v*100)} %</text>`}
- if(W>=520)for(const v of[.25,.5,.75]){g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--dim)">${v*100} %</text>`}
- pts=U.map(u=>({t:u[0],r:u[1],m:u[2],v:u[3],c:u[4],h:u[5],x:x(u[2]),y:y(u[3])}));
- for(const p of pts.filter(p=>!p.c&&!p.h))g+=`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2.3" fill="${REG[p.r]||'#888'}" opacity=".55"/>`;
- for(const p of pts.filter(p=>p.c))g+=`<circle cx="${p.x}" cy="${p.y}" r="6" fill="none" stroke="${REG[p.r]}" stroke-width="1.8"/>`;
- for(const p of pts.filter(p=>p.h))g+=`<circle cx="${p.x}" cy="${p.y}" r="6.5" fill="var(--up)" stroke="var(--bg)" stroke-width="1.5"/>`;
- g+=`<text x="${W-pr}" y="${pt+12}" text-anchor="end" font-size="11" fill="var(--dim)">högre risk ↑ · bättre år →</text>`;
- sc.innerHTML=`<svg viewBox="0 0 ${W} ${Ht}" aria-label="Spridningsdiagram över universumet">${g}</svg>`};
-const roSc=new ResizeObserver(drawSc);roSc.observe(sc);
-sc.addEventListener('click',e=>{const b=sc.getBoundingClientRect(),mx=e.clientX-b.left,my=e.clientY-b.top;let best=null,bd=400;
- for(const p of pts){const d=(p.x-mx)**2+(p.y-my)**2;if(d<bd){bd=d;best=p}}
- $('pinfo').innerHTML=best?`<b>${esc(best.t)}</b> · ${esc(RN[best.r]||best.r)} · 12 mån ${sg(best.m)} · volatilitet <span class="num">${pct(best.v,0).replace('+','')}</span>${best.h?' · <span class="up">innehav</span>':best.c?' · dagens kandidat':''}`:''});
-$('cands').tBodies[0].innerHTML=D.candidates.map(c=>`<tr><td><b>${esc(c.t)}</b> <span class="mute small">${esc(RN[c.region]||c.region)}</span></td><td>${esc(c.why)}${c.mood?`<br><span class="small" style="color:var(--sky)">${esc(c.mood)}</span>`:''}</td><td class="n">${sg(c.d1)}</td><td class="n">${sg(c.m1)}</td><td class="n">${sg(c.y1)}</td><td class="n">${sg(c.s200)}</td><td><span class="${(SIG[c.signal]||['mute'])[0]}">${esc((SIG[c.signal]||['',''])[1])}</span> ${esc(c.note||'')}</td></tr>`).join('');
-
-/* policy + lessons */
-$('pol').textContent=D.policy||'Ingen policy ännu – styrelsen skriver den vid första mötet.';
-const ph=D.policy_history;$('pol-meta').textContent=ph.length?`Skriven ${ph[0].date}${ph.length>1?` · ändrad ${ph.length-1} gång(er), senast ${ph[ph.length-1].date}: ${ph[ph.length-1].motivering||''}`:''}`:'';
-const R=D.rules;$('rules').textContent=`Max ${Math.round(R.max_position_weight*100)} % per innehav · max ${R.max_orders_per_day} ordrar per möte · max ${R.max_positions} innehav · ingen belåning · ingen blankning · bara instrument styrelsen har data på. Spärras i koden – styrelsen kan inte prata sig förbi dem.`;
-$('lessons').innerHTML=[...D.lessons].reverse().map(l=>`<li><span class="mute small num">${esc(l.date)}</span><br>${esc(l.text)}</li>`).join('')||'<li class="mute">Inga ännu.</li>';
-
-/* owner Q&A */
-const QA=[...(D.qa||[])].reverse();
-const qfile=M.repo?`${M.repo}/edit/main/FRAGOR_TILL_STYRELSEN.md`:null;
-$('qa-lead').innerHTML='Skriv en fråga eller ett önskemål i filen FRAGOR_TILL_STYRELSEN.md – styrelsen svarar vid nästa möte och du får en notis.'+(qfile?` <a href="${esc(qfile)}">Skriv en fråga</a>`:'');
-$('qa').innerHTML=QA.map(q=>`<div class="panel" style="margin-top:12px"><p class="mute small num">${esc(q.date)}</p><p><b>Du:</b> ${esc(q['fråga'])}</p><p style="white-space:pre-wrap"><b style="color:var(--gold)">Styrelsen:</b> ${esc(q.svar)}</p></div>`).join('')||'<p class="mute">Inga frågor ännu.</p>';
-
-/* minutes */
-const MS=[...D.meetings].reverse();
-$('mins').innerHTML=MS.map((m,i)=>`<button class="chip" data-i="${i}" aria-pressed="${i===0}">${esc(m.date)}</button>`).join('')||'<span class="mute">Inga möten ännu.</span>';
-const showMin=i=>{const m=MS[i];if(!m)return;document.querySelectorAll('#mins .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
- const dec=(m.approved||[]).map(d=>`<li><b>${ACT[d.action]} ${esc(d.ticker)}</b> → ${pct(d.target_weight,0).replace('+','')}: ${esc(d.reason)}</li>`).join('')||'<li>Inga affärer.</li>';
- const rej=(m.rejected||[]).map(r=>`<li class="down">Spärrat: ${esc(r)}</li>`).join('');
- const fil=(m.fills||[]).map(f=>`<li>${esc(f.status==='fylld'?`${ACT[f.side]} ${f.ticker} @ ${f.price} ${f.currency}`:`${f.ticker}: ${f.status}`)}</li>`).join('');
- const c=m.analyst?.counts||{};
- $('minute').innerHTML=`<div class="panel" style="margin-top:12px;white-space:normal"><h3>Ordförandens beslut</h3><p>${esc(m.chair?.summary)}</p><ul>${dec}${rej}</ul>
- ${m.chair?.policy?`<p><b>Policyn ändrades:</b> ${esc(m.chair.policy_motivering||'')}</p>`:''}${m.chair?.lesson?`<p><b>Lärdom:</b> ${esc(m.chair.lesson)}</p>`:''}
- ${fil?`<p class="mute small">Genomfört från förra mötet:</p><ul class="small">${fil}</ul>`:''}<p class="mute small">Analytikern: ${c.positiv||0} positiva · ${c.neutral||0} neutrala · ${c.negativ||0} negativa · stämning: ${esc(m.sentiment?.['läge']||'–')} · kostnad ${(m.cost||0).toFixed(2)} USD</p></div>
- <div class="minute"><div class="panel"><h3 class="up">Bull</h3>${esc(m.bull)}</div><div class="panel"><h3 class="down">Bear</h3>${esc(m.bear)}</div>
- <div class="panel"><h3 style="color:var(--sand)">Riskansvarig</h3>${esc(m.risk)}</div><div class="panel"><h3 style="color:var(--sky)">Sentiment</h3>${esc(m.sentiment?.marknad)}</div></div>`};
-$('mins').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)showMin(+b.dataset.i)});
-showMin(0);
-
-$('foot').innerHTML=`Experiment med en pappersportfölj – inga riktiga pengar och inte investeringsråd. Kursdata från Yahoo Finance. Styrelsen: ${esc(M.models.analyst)} (analytiker), ${esc(M.models.board)} (ledamöter), ${esc(M.models.chair)} (ordförande).${M.repo?` · <a href="${esc(M.repo)}">Källkod och rådata</a>`:''}`;
+/* Linjegraf med index-baserad x-axel (bara handelstid, inga luckor – som hos mäklarna).
+   o = {pts:[{t,v}], lines:[{pts,color,width,name}], markers:[{i,v,side,label,html}], ref:{v,label}, fmt, axFmt, xfmt, onMove, pct} */
+function lineChart(host,o){
+  const draw=()=>{
+    const W=host.clientWidth,Hh=host.clientHeight;if(!W)return;
+    const n=o.pts.length;host.innerHTML='';if(n<2){host.innerHTML='<div class="empty">För lite kursdata för perioden.</div>';return}
+    const pl=4,pr=W<500?46:58,pt=26,pb=24;
+    let vals=o.pts.map(p=>p.v);(o.lines||[]).forEach(l=>l.on!==false&&l.pts.forEach(p=>p!=null&&vals.push(p)));(o.markers||[]).forEach(m=>vals.push(m.v));if(o.ref)vals.push(o.ref.v);
+    vals=vals.filter(v=>v!=null&&isFinite(v));let lo=Math.min(...vals),hi=Math.max(...vals);const pad=(hi-lo)*.1||Math.abs(hi)*.01||1;lo-=pad;hi+=pad*.6;
+    const X=i=>pl+(W-pl-pr)*i/(n-1),Y=v=>pt+(Hh-pt-pb)*(1-(v-lo)/(hi-lo));
+    const up=o.pts[n-1].v>=o.pts[0].v, col=o.color||'var(--acc)';
+    let g=`<defs><linearGradient id="ga${o.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${o.color||'#3ad1f0'}" stop-opacity=".22"/><stop offset="1" stop-color="${o.color||'#3ad1f0'}" stop-opacity="0"/></linearGradient></defs>`;
+    // rutnät + y-axel till höger
+    const ticks=niceTicks(lo,hi,4);
+    for(const v of ticks){const y=Y(v);if(y<pt-4||y>Hh-pb+2)continue;g+=`<line x1="${pl}" x2="${W-pr+6}" y1="${y}" y2="${y}" stroke="var(--hair)" stroke-dasharray="${v===0&&o.pct?'':'2 4'}"/><text class="ax" x="${W-pr+10}" y="${y+3.5}">${esc((o.axFmt||o.fmt)(v))}</text>`}
+    // x-etiketter
+    const xl=Math.max(2,Math.min(5,Math.floor((W-pr)/110)));let lastLab='';
+    for(let k=0;k<xl;k++){const i=Math.round((n-1)*(k+.5)/xl),lab=o.xfmt(o.pts[i].t,i);if(lab===lastLab)continue;lastLab=lab;g+=`<text class="ax" x="${X(i)}" y="${Hh-6}" text-anchor="middle">${esc(lab)}</text>`}
+    // referenslinje (GAV eller 0 %)
+    if(o.ref){const y=Y(o.ref.v);g+=`<line x1="${pl}" x2="${W-pr+6}" y1="${y}" y2="${y}" stroke="var(--warn)" stroke-width="1" stroke-dasharray="4 4" opacity=".8"/>`;
 }
+    // jämförelselinjer
+    for(const l of (o.lines||[])){if(l.on===false)continue;let d='',on=false;l.pts.forEach((v,i)=>{if(v==null){on=false;return}d+=(on?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1);on=true});g+=`<path d="${d}" fill="none" stroke="${l.color}" stroke-width="${l.width||1.4}" stroke-linejoin="round" opacity=".9"/>`}
+    // huvudlinjen med yta
+    let d='';o.pts.forEach((p,i)=>d+=(i?'L':'M')+X(i).toFixed(1)+' '+Y(p.v).toFixed(1));
+    g+=`<path d="${d}L${X(n-1)} ${Hh-pb}L${X(0)} ${Hh-pb}Z" fill="url(#ga${o.id})"/>`;
+    g+=`<path d="${d}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    if(o.ref&&o.ref.label){const y=Y(o.ref.v);g+=`<g transform="translate(${pl+4},${y-9})"><rect width="${o.ref.label.length*6.6+14}" height="17" rx="4" fill="var(--bg)" stroke="rgba(242,184,75,.55)"/><text class="svgm" x="7" y="12" font-size="10.5" fill="var(--warn)">${esc(o.ref.label)}</text></g>`}
+    g+=`<circle cx="${X(n-1)}" cy="${Y(o.pts[n-1].v)}" r="3.5" fill="${col}"/><circle cx="${X(n-1)}" cy="${Y(o.pts[n-1].v)}" r="8" fill="${col}" opacity=".18"/>`;
+    // köp/sälj-markeringar med belopp
+    let lastX=-99;
+    (o.markers||[]).forEach((m,k)=>{const x=X(m.i),y=Y(m.v),c=m.side==='sell'?'var(--down)':m.side==='order'?'var(--warn)':'var(--up)';
+      g+=`<line x1="${x}" x2="${x}" y1="${y+9}" y2="${Hh-pb}" stroke="${c}" stroke-width="1" stroke-dasharray="2 3" opacity=".55"/>`;
+      g+=`<g class="mk-pin" data-k="${k}" transform="translate(${x},${y})"><circle r="13" fill="transparent"/><circle r="9" fill="var(--bg)" stroke="${c}" stroke-width="1.8" ${m.side==='order'?'stroke-dasharray="3 2"':''}/><text y="3.6" text-anchor="middle" font-size="10" font-weight="700" fill="${c}" style="font-family:Inter,system-ui,sans-serif">${m.side==='sell'?'S':m.side==='order'?'O':'K'}</text></g>`;
+      if(m.label&&x-lastX>64){g+=`<text x="${x}" y="${y-15}" text-anchor="middle" font-size="10.5" font-weight="600" fill="${c}" class="svgm">${esc(m.label)}</text>`;lastX=x}});
+    g+=`<g id="cx${o.id}" style="display:none"><line y1="${pt-6}" y2="${Hh-pb}" stroke="var(--ink2)" stroke-width="1" stroke-dasharray="3 3"/><circle r="4.5" fill="var(--bg)" stroke="${col}" stroke-width="2"/></g>`;
+    host.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 ${W} ${Hh}">${g}</svg>`);
+    const svg=host.querySelector('svg'),cx=svg.querySelector('#cx'+o.id);
+    const move=e=>{const r=svg.getBoundingClientRect();const x=(e.touches?e.touches[0].clientX:e.clientX)-r.left;let i=Math.round((x-pl)/(W-pl-pr)*(n-1));i=Math.max(0,Math.min(n-1,i));
+      cx.style.display='';cx.querySelector('line').setAttribute('x1',X(i));cx.querySelector('line').setAttribute('x2',X(i));const c=cx.querySelector('circle');c.setAttribute('cx',X(i));c.setAttribute('cy',Y(o.pts[i].v));o.onMove&&o.onMove(i)};
+    const leave=()=>{cx.style.display='none';o.onMove&&o.onMove(null)};
+    svg.addEventListener('pointermove',e=>{if(e.target.closest('.mk-pin'))return;move(e)});
+    svg.addEventListener('pointerdown',e=>{if(!e.target.closest('.mk-pin'))hideTip()});svg.addEventListener('pointerleave',leave);
+    svg.addEventListener('touchmove',e=>{move(e)},{passive:true});svg.addEventListener('touchend',leave);
+    svg.querySelectorAll('.mk-pin').forEach(el=>{const m=o.markers[+el.dataset.k];const show=e=>{e.stopPropagation();showTip(m.html,X(m.i),Y(m.v),host)};
+      el.addEventListener('pointerenter',show);el.addEventListener('click',show);el.addEventListener('pointerleave',hideTip)});
+  };
+  draw();const ro=new ResizeObserver(()=>draw());ro.observe(host);host._ro&&host._ro.disconnect();host._ro=ro;
+}
+function niceTicks(lo,hi,n){const span=hi-lo,step0=span/n,mag=Math.pow(10,Math.floor(Math.log10(step0))),f=step0/mag,step=(f<1.5?1:f<3?2:f<7?5:10)*mag;const out=[];for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step)out.push(+v.toFixed(10));return out}
+function spark(vals,up){if(!vals||vals.length<2)return'';const lo=Math.min(...vals),hi=Math.max(...vals),W=78,Hh=30;const x=i=>i/(vals.length-1)*W,y=v=>Hh-2-(Hh-4)*(v-lo)/((hi-lo)||1);
+  return`<svg class="spk" viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none"><path d="${vals.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join('')}" fill="none" stroke="${up?'var(--up)':'var(--down)'}" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>`}
+
+/* ================== ramverk ================== */
+const PAGES=[['','Översikt','home'],['affarer','Affärer','swap'],['styrelsen','Styrelsen','board'],['bevakning','Bevakning','eye']];
+function nav(){const r=route()[0];$('#tabs').innerHTML=PAGES.map(([k,n])=>`<a href="#/${k}" class="${r===k||(r==='i'&&k==='')?'on':''}">${n}</a>`).join('');
+  $('#btabs').innerHTML=PAGES.map(([k,n,ic])=>`<a href="#/${k}" class="${r===k||(r==='i'&&k==='')?'on':''}">${ico(ic)}<span>${n}</span></a>`).join('')}
+const route=()=>location.hash.replace(/^#\/?/,'').split('/').map(decodeURIComponent);
+const SAMPLE=$('#app').innerHTML;
+function render(){hideTip();const [p,arg]=route();nav();const app=$('#app');
+  app.innerHTML=SAMPLE+(p==='i'&&arg?pageInstr(arg):p==='affarer'?pageTrades():p==='styrelsen'?pageBoard():p==='bevakning'?pageWatch():pageHome())+foot();
+  (afterRender.shift()||(()=>{}))();afterRender.length=0;bindCommon()}
+const afterRender=[];
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+function bindCommon(){$$('[data-go]').forEach(el=>el.onclick=()=>{location.hash='#/'+el.dataset.go});
+  $$('[data-i]').forEach(el=>el.onclick=e=>{if(e.target.closest('a,button.more'))return;location.hash='#/i/'+encodeURIComponent(el.dataset.i)});
+  $$('.more').forEach(b=>b.onclick=e=>{e.stopPropagation();const c=b.previousElementSibling;c.classList.toggle('open');b.textContent=c.classList.contains('open')?'Visa mindre':'Visa mer'});
+  // dölj "Visa mer" när texten ändå får plats
+  requestAnimationFrame(()=>$$('.clamp').forEach(c=>{const b=c.nextElementSibling;if(b&&b.classList.contains('more')&&c.scrollHeight<=c.clientHeight+2)b.remove()}))}
+const clampBox=(html,l=3)=>`<div class="clamp prose" style="--l:${l}">${html}</div><button class="more">Visa mer</button>`;
+function md(s){s=esc(String(s||'').trim());if(s.startsWith('{')){try{const j=JSON.parse(String(s).replace(/&quot;/g,'"'));s=esc(j.marknad||j.text||s)}catch{}}
+  const lines=s.split(/\n/);let h='',inl=false;
+  for(let ln of lines){ln=ln.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+    if(/^\s*[-•*]\s+/.test(ln)){if(!inl){h+='<ul>';inl=true}h+='<li>'+ln.replace(/^\s*[-•*]\s+/,'')+'</li>';continue}
+    if(inl){h+='</ul>';inl=false}
+    if(/^#{1,4}\s/.test(ln)){h+='<h4>'+ln.replace(/^#+\s/,'')+'</h4>';continue}
+    if(ln.trim())h+='<p>'+ln+'</p>'}
+  return h+(inl?'</ul>':'')}
+
+/* ================== topp: status och marknad ================== */
+function topBar(){const upd=M.updated||`möte ${M.meeting} · ${dt(M.date,1)}`;
+  $('#live').innerHTML=`<i></i><span class="lt">Data t.o.m. ${dt(M.data_date)} · </span><span>Möte ${M.meeting}</span>`;$('#live').title='Uppdaterad: '+upd;
+  $('#tape').innerHTML=(D.market||[]).map(m=>`<span><b>${esc(m.name.replace(/ \(.*\)/,''))}</b><span class="num">${sv(m.senast,m.senast>100?0:2)}</span><span class="num ${cl(m['1d'])}">${pct(m['1d'])}</span></span>`).join('')}
+
+/* ================== Översikt ================== */
+const PRANGES=[['1V',7],['1M',31],['3M',92],['6M',183],['1 år',366],['Allt',0]];
+let pRange='Allt',pOff={};
+function pageHome(){
+  const cash=K.cash,inv=K.nav-cash;
+  let h=`<section class="hero"><div><div class="lbl">Portföljvärde</div><div class="big num">${sv(K.nav)}<small>kr</small></div>
+    <div class="chg num ${cl(day)}">${day==null?'':`${krS(K.nav-K.prev)} (${pct(day)}) <span>sedan förra mötet</span>`}</div></div>
+    <div class="vs" title="Portföljen sedan start minus MSCI ACWI sedan start, båda i kronor"><div class="v num ${cl(vs)}">${pp(vs)}</div><div class="l">mot MSCI ACWI<br>sedan start, efter avgifter</div></div></section>`;
+  h+=`<section class="card pad"><div class="ch-head"><div class="chips" id="pchips"></div><span class="sp" style="flex:1"></span><div class="ch-read" id="pread"></div></div>
+    <div class="chart" id="pchart"></div><div class="legend" id="pleg"></div></section>`;
+  h+=`<section class="sec"><div class="stats">
+    <div class="stat"><div class="lbl">Sedan start</div><div class="v num ${cl(total)}">${pct(total)}</div><div class="s num">${krS(K.nav-M.start)}</div></div>
+    <div class="stat"><div class="lbl">MSCI ACWI</div><div class="v num ${cl(bs)}">${pct(bs)}</div><div class="s">samma period i kr</div></div>
+    <div class="stat"><div class="lbl">Kassa</div><div class="v num">${kr(cash)}</div><div class="s num">${pct(cash/K.nav,1).replace('+','')} av portföljen</div></div>
+    <div class="stat"><div class="lbl">Avgifter</div><div class="v num">${kr(K.fees)}</div><div class="s">${K.trades} affärer</div></div>
+    <div class="stat"><div class="lbl">AI-kostnad</div><div class="v num">${sv(K.ai_cost,2)} USD</div><div class="s">${M.meeting} möten</div></div></div></section>`;
+  // innehav
+  h+=`<section class="sec"><div class="sec-h"><h2>Innehav</h2><span class="ct">${HOLD.length}</span><span class="sp"></span><span class="small mute num">Investerat ${kr(inv)}</span></div>`;
+  h+=`<div class="alloc">${HOLD.map(x=>`<i style="width:${x.v/K.nav*100}%;background:${colorOf[x.t]}" title="${esc(x.t)}"></i>`).join('')}<i style="width:${cash/K.nav*100}%;background:var(--s3)" title="Kassa"></i></div>
+    <div class="aleg">${HOLD.map(x=>`<span style="--c:${colorOf[x.t]}"><i></i>${esc(x.t)} <span class="mute num">${pct(x.w,1).replace('+','')}</span></span>`).join('')}<span style="--c:var(--s3)"><i></i>Kassa <span class="mute num">${pct(cash/K.nav,1).replace('+','')}</span></span></div>`;
+  h+=`<div class="list" style="margin-top:12px">${holdList()}</div></section>`;
+  // ordrar
+  const P=D.pending||[];
+  h+=`<section class="sec"><div class="sec-h"><h2>Lagda ordrar</h2><span class="ct">${P.length}</span><span class="sp"></span><a href="#/affarer">Alla affärer</a></div>
+    <div class="list">${P.length?P.map(orderRow).join(''):'<div class="empty">Inga ordrar väntar.</div>'}</div></section>`;
+  // senaste mötet
+  const ch=lastMeet.chair||{};
+  if(ch.summary)h+=`<section class="sec"><div class="sec-h"><h2>Senaste mötet</h2><span class="ct">${dt(lastMeet.date)}</span><span class="sp"></span><a href="#/styrelsen">Protokollet</a></div>
+    <div class="card pad">${clampBox(md(ch.summary),4)}${D.next?`<div class="lbl" style="margin-top:14px">Följs upp</div>${clampBox('<p>'+esc(D.next)+'</p>',2)}`:''}</div></section>`;
+  afterRender.push(drawPortfolio);
+  return h}
+
+function holdList(){
+  if(!HOLD.length)return'<div class="empty">Inga innehav än.</div>';
+  return `<div class="lh h-hold"><span>Innehav</span><span class="r">Antal</span><span class="r">GAV</span><span class="r">Senast</span><span class="r">Idag</span><span class="r">Värde · avk.</span><span class="r">3 mån</span></div>`+
+  HOLD.map(x=>{const p=POS[x.t]||{},cur=curOf(x.t),d1=dayChg(x.t)??x.d1,s=daily(x.t).slice(-63).map(q=>q.v),sp=s.length>1?s:x.spark;const lp=lastPx(x.t);
+    return`<div class="row r-hold" data-i="${esc(x.t)}">
+      <div class="nm"><span class="logo" style="box-shadow:inset 3px 0 0 ${colorOf[x.t]}">${esc(logoTxt(x.t))}</span><div><div class="t1">${esc(short(x.t))}</div><div class="t2"><span class="mono">${esc(x.t)}</span> · ${sv(p.shares,p.shares<10?2:0)} st · ${pct(x.w,1).replace('+','')}</div></div></div>
+      <div class="r cell c-x"><div class="a num">${sv(p.shares,p.shares<10?4:2)}</div></div>
+      <div class="r cell c-x"><div class="a num">${px(p.gav)}</div><div class="b">${cur}</div></div>
+      <div class="r cell c-x"><div class="a num">${px(lp)}</div><div class="b">${cur}</div></div>
+      <div class="r cell c-x"><div class="a num ${cl(d1)}">${pct(d1)}</div></div>
+      <div class="r cell"><div class="a num">${kr(x.v)}</div><div class="b num ${cl(x.pnl)}">${pct(x.pnl)} · ${krS(x.v-(p.cost||x.v/(1+x.pnl)))}</div></div>
+      <div class="r c-x">${spark(sp,(sp?.[sp.length-1]??0)>=(sp?.[0]??0))}</div></div>`}).join('')}
+
+function orderRow(o){const buy=o.action!=='sell',est=o.nav_ref&&o.target_weight!=null?o.nav_ref*o.target_weight:null;
+  const tm=(o.plan||'').match(/(\d{1,2}:\d{2})/),when=tm?'kl '+tm[1]:'';
+  return`<div class="row r-ord" data-i="${esc(o.ticker)}"><span class="side ${buy?'b':'s'}">${buy?'KÖP':'SÄLJ'}</span>
+    <div class="nm" style="gap:10px"><div><div class="t1">${esc(short(o.ticker))} <span class="tk">${esc(o.ticker)}</span></div><div class="t2">Målvikt ${pct(o.target_weight,1).replace('+','')}${est?` · ca ${kr(Math.round(est/100)*100)}`:''}</div></div></div>
+    <div class="r"><span class="tag t-warn">Väntar</span><div class="xs mute" style="margin-top:3px">${esc(when)}</div></div></div>`}
+
+function drawPortfolio(){
+  if(!H.length)return;
+  const pts0=H.map(h=>({t:Date.parse(h.d+'T12:00:00Z'),d:h.d,v:h.nav,b:h.b}));
+  // en punkt per börsdag (behåll den sista om flera möten har samma data)
+  const seen=new Map();pts0.forEach(p=>seen.set(p.d,p));const all=[...seen.values()];
+  const first=all[0].t,lastT=all[all.length-1].t;
+  const avail=PRANGES.filter(([n,dd])=>dd===0||lastT-dd*864e5>=first);
+  if(!avail.find(r=>r[0]===pRange))pRange='Allt';
+  $('#pchips').innerHTML=avail.map(([n])=>`<button class="chip ${n===pRange?'on':''}" data-r="${n}">${n==='Allt'?'Sedan start':n}</button>`).join('');
+  $$('#pchips .chip').forEach(b=>b.onclick=()=>{pRange=b.dataset.r;drawPortfolio()});
+  const dd=PRANGES.find(r=>r[0]===pRange)[1];const pts=dd?all.filter(p=>p.t>=lastT-dd*864e5):all;
+  const base=pts[0];const rel=v=>v/base.v-1;
+  const cols=['#8b98a5','#f2b84b','#a78bfa'];
+  const lines=(D.bench||[]).map((b,i)=>({name:b.name,color:cols[i],on:pOff[b.t]===undefined?i===0:!pOff[b.t],t:b.t,pts:pts.map(p=>base.b[b.t]&&p.b[b.t]?p.b[b.t]/base.b[b.t]-1:null)}));
+  const ser=pts.map(p=>({t:p.t,v:rel(p.v)}));
+  const read=i=>{const k=i==null?ser.length-1:i;const p=pts[k];$('#pread').innerHTML=`${i==null?'':dt(p.d)+' · '}<b class="${cl(ser[k].v)}">${pct(ser[k].v)}</b> styrelsen${lines.filter(l=>l.on).map(l=>` · <span style="color:${l.color}">${esc(l.name.replace(/ \(.*\)/,''))} ${pct(l.pts[k])}</span>`).join('')}`};
+  read(null);
+  lineChart($('#pchart'),{id:'p',pts:ser,lines,pct:true,ref:{v:0},fmt:v=>pct(v,1),axFmt:v=>pct(v,1),xfmt:t=>dt(new Date(t).toISOString().slice(0,10)),onMove:read});
+  $('#pleg').innerHTML=`<span class="lg" style="--c:var(--acc)"><i></i>Styrelsen <span class="num">${pct(ser[ser.length-1].v)}</span></span>`+lines.map(l=>`<button class="lg ${l.on?'':'off'}" data-b="${esc(l.t)}" style="--c:${l.color}"><i></i>${esc(l.name)} <span class="num">${pct(l.pts[l.pts.length-1])}</span></button>`).join('');
+  $$('#pleg [data-b]').forEach(b=>b.onclick=()=>{const l=lines.find(x=>x.t===b.dataset.b);pOff[l.t]=l.on;drawPortfolio()});
+}
+
+/* ================== Instrumentsida ================== */
+const IR=[['1V','w'],['1M','m'],['3M',92],['6M',183],['I år','ytd'],['1 år',366],['3 år',1096],['5 år',1827]];
+let iRange='1M';
+function pageInstr(t){
+  const cur=curOf(t),p=POS[t],h=HOLD.find(x=>x.t===t),f=FU[t]||{},th=(h&&h.thesis)||null;
+  const trades=TR.filter(x=>x.ticker===t),orders=(D.pending||[]).filter(o=>o.ticker===t);
+  const watch=(D.watch||[]).find(w=>w.ticker===t),cand=(D.candidates||[]).find(c=>c.t===t);
+  const lp=lastPx(t),d1=dayChg(t);
+  const typ=f.typ||(/ETF|Fund|Trust|XACT/i.test(name(t))?'fond (ETF)':'aktie');
+  let s=`<button class="back" onclick="history.length>1?history.back():location.hash='#/'">${ico('back',2)} Tillbaka</button>
+  <div class="ihead"><span class="logo" style="${colorOf[t]?`box-shadow:inset 3px 0 0 ${colorOf[t]}`:''}">${esc(logoTxt(t))}</span><div><h1>${esc(name(t))}</h1>
+    <div class="sub"><span class="tk">${esc(t)}</span><span>${market(t)} · ${cur}</span>${f.sektor?`<span>· ${esc(f.sektor)}</span>`:''}${p?'<span class="tag t-acc">Innehav</span>':''}${orders.length?'<span class="tag t-warn">Lagd order</span>':''}${watch?'<span class="tag t-mute">Bevakas</span>':''}</div></div></div>`;
+  s+=`<div class="grid2"><div>
+    <section class="card pad o1"><div class="price"><div class="p num" id="ipx">${px(lp)}<small>${cur}</small></div><div class="c num" id="ichg"></div></div>
+      <div class="ch-head" style="margin-top:10px"><div class="chips" id="ichips"></div></div>
+      <div class="chart" id="ichart"></div>
+      <div class="legend xs mute" style="gap:14px"><span><b class="up">K</b> köp</span><span><b class="down">S</b> sälj</span>${orders.length?'<span><b style="color:var(--warn)">O</b> lagd order</span>':''}${p&&p.gav?'<span><b style="color:var(--warn)">- -</b> GAV (snittkurs)</span>':''}<span>Tryck på en markering för detaljer.</span></div>
+    </section>`;
+  // transaktioner
+  s+=`<section class="sec o3"><div class="sec-h"><h2>Transaktioner</h2><span class="ct">${trades.length}</span></div><div class="list">${trades.length?trades.slice().reverse().map(x=>txRow(x)).join(''):'<div class="empty">Inga affärer i '+esc(t)+' än.</div>'}</div></section>`;
+  // styrelsen
+  const note=(h&&h.note)||(cand&&cand.note),sig=(h&&h.signal)||(cand&&cand.signal);
+  let bs='';
+  if(th&&th.tes)bs+=`<div class="blk"><h3>Investeringstes ${th.status?`<span class="tag ${th.status==='bruten'?'t-down':th.status==='försvagad'?'t-warn':'t-up'}">${esc(th.status)}</span>`:''}<span class="xs dim" style="font-weight:500">sedan ${dt(th.sedan)}</span></h3>${clampBox(md(th.tes),4)}</div>`;
+  if(th&&th['sälj_om'])bs+=`<div class="blk"><h3>Säljs om</h3>${clampBox(md(th['sälj_om']),3)}</div>`;
+  if(note)bs+=`<div class="blk"><h3>Analytikern ${sig?`<span class="tag ${sig==='positiv'?'t-up':sig==='negativ'?'t-down':'t-mute'}">${esc(sig)}</span>`:''}</h3>${clampBox(md(note),3)}</div>`;
+  if(watch)bs+=`<div class="blk"><h3>På bevakningslistan <span class="xs dim" style="font-weight:500">sedan ${dt(watch.sedan)}</span></h3>${clampBox(md(watch['varför']),3)}</div>`;
+  orders.forEach(o=>bs+=`<div class="blk"><h3>Lagd order <span class="tag t-warn">${o.action==='sell'?'Sälj':'Köp'} · målvikt ${pct(o.target_weight,1).replace('+','')}</span></h3>${clampBox(md(o.reason),3)}<div class="xs mute" style="margin-top:6px">${esc(o.plan||'')}</div></div>`);
+  const lastBuy=trades.filter(x=>x.side==='buy').pop();
+  if(!bs&&lastBuy)bs+=`<div class="blk"><h3>Varför vi köpte</h3>${clampBox(md(lastBuy.reason),3)}</div>`;
+  if(bs)s+=`<section class="sec o4"><div class="sec-h"><h2>Styrelsens syn</h2></div><div class="card">${bs}</div></section>`;
+  s+=`</div><div>`;
+  // position
+  if(p){const val=h?h.v:p.shares*(p.last||0)*(p.fx||1),pnl=val-p.cost;
+    s+=`<section class="card o2"><div class="blk" style="padding-bottom:4px"><h3>Min position</h3></div><div class="kv">
+      <div><div class="lbl">Marknadsvärde</div><div class="v num">${kr(val)}</div><div class="s num">${pct(h?.w,1).replace('+','')} av portföljen</div></div>
+      <div><div class="lbl">Avkastning</div><div class="v num ${cl(pnl)}">${krS(pnl)}</div><div class="s num ${cl(pnl)}">${pct(pnl/p.cost)}</div></div>
+      <div><div class="lbl">Antal</div><div class="v num">${sv(p.shares,4)}</div><div class="s">andelar (bråkdelar tillåts)</div></div>
+      <div><div class="lbl">GAV</div><div class="v num">${px(p.gav,cur)}</div><div class="s num">${p.gav_sek?sv(p.gav_sek,2)+' kr inkl. avgifter':''}</div></div>
+      <div><div class="lbl">Inköpt för</div><div class="v num">${kr(p.cost)}</div><div class="s">inkl. courtage och valuta</div></div>
+      <div><div class="lbl">Senaste kurs</div><div class="v num">${px(lp,cur)}</div><div class="s num ${cl(d1)}">${pct(d1)} senaste dagen</div></div>
+    </div></section>`}
+  // nyckeltal
+  const rows=f.rows||[];
+  const fmt=([l,v,t])=>t==='pct'?pct(v,1):t==='pct2'?sv(v*100,2)+' %':t==='mdr'?sv(v,1)+' mdr '+(f.valuta||cur):t==='mdrusd'?sv(v,1)+' mdr USD':t==='x'?sv(v,v>=100?0:1):esc(v);
+  if(rows.length||f.analyst||f.reports){s+=`<section class="${p?'sec ':''}card o5">`;
+    if(f.next_report)s+=`<div class="blk"><h3>Nästa rapport</h3><div class="num" style="font-weight:600;font-size:16px">${dt(f.next_report,1)}</div></div>`;
+    if(f.analyst&&f.analyst.riktkurs_snitt){const a=f.analyst,up=a.uppsida_mot_riktkurs;
+      s+=`<div class="blk"><h3>Analytikernas riktkurs <span class="xs dim" style="font-weight:500">snitt av ${a.antal||'?'} · andras åsikt</span></h3><div style="display:flex;align-items:baseline;gap:10px"><span class="num" style="font-weight:600;font-size:16px">${px(a.riktkurs_snitt,f.valuta||cur)}</span><span class="num ${cl(up)}">${pct(up,1)} mot senaste</span></div>${a.rekommendation?`<div class="xs mute">Rekommendation: ${esc(String(a.rekommendation).replace('_',' '))}</div>`:''}</div>`}
+    if(f.reports&&f.reports.length){const R=f.reports.slice(-4),mx=Math.max(...R.map(r=>Math.abs(r.vinst_per_aktie||0),...R.map(r=>Math.abs(r['förväntat']||0))))||1;
+      s+=`<div class="blk"><h3>Vinst per aktie mot förväntan</h3><div class="eps">${R.map(r=>{const v=r.vinst_per_aktie,e=r['förväntat'],o=r['överraskning'];return`<div title="Utfall ${sv(v,2)} mot förväntat ${sv(e,2)}"><span class="num ${cl(o)}" style="font-weight:600">${pct(o,0)}</span><b style="height:${Math.max(4,Math.abs(v)/mx*52)}px;--c:${o>=0?'var(--up)':'var(--down)'};opacity:.85"></b><span>${esc(String(r.kvartal).slice(2,7))}</span></div>`}).join('')}</div></div>`}
+    if(rows.length)s+=`<div class="blk"><h3>Nyckeltal</h3><div class="ftab">${rows.map(r=>`<div>${esc(r[0])}</div><div class="r num">${fmt(r)}</div>`).join('')}</div></div>`;
+    if(f.about)s+=`<div class="blk"><h3>Om ${typ.startsWith('fond')?'fonden':'bolaget'}</h3>${clampBox('<p>'+esc(f.about)+'</p>',4)}${f.bransch?`<div class="xs mute" style="margin-top:6px">${esc(f.bransch)}${f.land?' · '+esc(f.land):''}</div>`:''}</div>`;
+    s+=`</section>`}
+  s+=`</div></div>`;
+  afterRender.push(()=>drawInstr(t));
+  return s}
+
+function txRow(x,withName){const buy=x.side==='buy';
+  return`<div class="tx" ${withName?`data-i="${esc(x.ticker)}" style="cursor:pointer"`:''}><span class="side ${buy?'b':'s'}">${buy?'KÖP':'SÄLJ'}</span>
+    <div><div style="font-weight:600">${withName?`${esc(short(x.ticker))} <span class="tk">${esc(x.ticker)}</span>`:`${sv(x.shares,4)} st à ${px(x.price,x.currency)}`}</div>
+    <div class="xs mute">${withName?`${sv(x.shares,4)} st à ${px(x.price,x.currency)} · `:''}${dt(x.date,1)} kl ${esc(x.time||'')}${x.time_local?' ('+esc(x.time_local)+')':''}${x.fx&&x.currency!=='SEK'?` · USD/SEK ${sv(x.fx,4)}`:''}</div></div>
+    <div class="r"><div class="num" style="font-weight:600">${buy?'−':'+'}${kr(x.value_sek)}</div><div class="xs mute num">avgift ${kr(x.fee_sek,2)}</div></div></div>`}
+
+function drawInstr(t){
+  const cur=curOf(t),D1=daily(t),I1=intra(t),p=POS[t];
+  if(!D1.length&&!I1.length){$('#ichart').innerHTML='<div class="empty">Kursdata saknas för '+esc(t)+'.</div>';return}
+  const lastT=(D1[D1.length-1]||I1[I1.length-1]).t,firstT=(D1[0]||I1[0]).t;
+  const yStart=Date.parse(new Date(lastT).getUTCFullYear()+'-01-01T00:00:00Z');
+  const cutoff=r=>r==='w'||r==='m'?null:r==='ytd'?yStart:lastT-r*864e5;
+  const avail=IR.filter(([n,r],k)=>{if(r==='w'||r==='m')return I1.length>20||D1.length>5;const c=cutoff(r);return c>=firstT-12*864e5});
+  if(!avail.find(r=>r[0]===iRange))iRange=avail.find(r=>r[0]==='1M')?'1M':avail[avail.length-1][0];
+  $('#ichips').innerHTML=avail.map(([n])=>`<button class="chip ${n===iRange?'on':''}" data-r="${n}">${n}</button>`).join('');
+  $$('#ichips .chip').forEach(b=>b.onclick=()=>{iRange=b.dataset.r;drawInstr(t)});
+  const r=IR.find(x=>x[0]===iRange)[1];
+  let pts,isIntra=false;
+  if(r==='w'||r==='m'){
+    if(I1.length>20){isIntra=true;const days=[...new Set(I1.map(q=>new Date(q.t).toISOString().slice(0,10)))];const keep=new Set(days.slice(r==='w'?-5:-23));pts=I1.filter(q=>keep.has(new Date(q.t).toISOString().slice(0,10)))}
+    else pts=D1.slice(r==='w'?-6:-23)}
+  else{const c=cutoff(r);pts=D1.filter(q=>q.t>=c)}
+  // köp och sälj placeras på den punkt där de skedde
+  const idxFor=x=>{if(isIntra){if(!x.ts)return-1;let k=-1;for(let i=0;i<pts.length;i++){if(pts[i].t<=x.ts)k=i;else break}return k}
+    let k=pts.findIndex(q=>q.d>=x.date);return k};
+  const markers=[];
+  TR.filter(x=>x.ticker===t).forEach(x=>{const i=idxFor(x);if(i<0)return;const buy=x.side==='buy';
+    markers.push({i,v:x.price,side:x.side,label:(buy?'+':'−')+sv(x.value_sek/1000,1)+'k',html:`<div class="h ${buy?'up':'down'}">${buy?'Köp':'Sälj'} ${dt(x.date,1)} kl ${esc(x.time||'')}</div>${sv(x.shares,4)} st à <b>${px(x.price,x.currency)}</b><br>Belopp <b>${kr(x.value_sek)}</b> · avgift ${kr(x.fee_sek,2)}${x.reason?`<div class="mute" style="margin-top:5px">${esc(String(x.reason).slice(0,140))}${x.reason.length>140?'…':''}</div>`:''}`})});
+  (D.pending||[]).filter(o=>o.ticker===t).forEach(o=>{const est=o.nav_ref&&o.target_weight!=null?o.nav_ref*o.target_weight:null;
+    markers.push({i:pts.length-1,v:pts[pts.length-1].v,side:'order',label:est?'≈'+sv(est/1000,1)+'k':'',html:`<div class="h" style="color:var(--warn)">Lagd order: ${o.action==='sell'?'sälj':'köp'}</div>Målvikt ${pct(o.target_weight,1).replace('+','')}${est?` · ca ${kr(Math.round(est/100)*100)}`:''}<br>${esc(o.plan||'')}`})});
+  const v0=pts[0].v,vN=pts[pts.length-1].v;
+  const lbl={w:'1 vecka',m:'1 månad','ytd':'i år'}[r]||iRange.replace('M',' mån');
+  const head=(i)=>{const k=i==null?pts.length-1:i,v=pts[k].v,c=v/v0-1;
+    $('#ipx').innerHTML=`${px(v)}<small>${cur}</small>`;
+    $('#ichg').innerHTML=i==null?`<span class="${cl(c)}">${pct(c)}</span> <span>${lbl}</span>`:`<span class="${cl(c)}">${pct(c)}</span> <span>${isIntra?dtTime(pts[k].t):dt(pts[k].d,1)}</span>`};
+  head(null);
+  lineChart($('#ichart'),{id:'i',pts,markers,ref:p&&p.gav?{v:p.gav,label:'GAV '+sv(p.gav,dp(p.gav))}:null,fmt:v=>sv(v,dp(v)),
+    xfmt:(tt,i)=>isIntra?(r==='w'?DOW[new Date(tt).getDay()]+' '+new Date(tt).getDate():dt(new Date(tt).toISOString().slice(0,10))):r==='m'||r===92||r===183||r==='ytd'?dt(pts[i].d):MON[new Date(tt).getMonth()]+' '+String(new Date(tt).getFullYear()).slice(2),
+    onMove:head});
+}
+const dtTime=t=>{const d=new Date(t);return`${DOW[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+
+/* ================== Affärer ================== */
+function pageTrades(){const P=D.pending||[];const byDate={};TR.slice().reverse().forEach(x=>(byDate[x.date]=byDate[x.date]||[]).push(x));
+  const buys=TR.filter(x=>x.side==='buy').reduce((a,x)=>a+x.value_sek,0),sells=TR.filter(x=>x.side==='sell').reduce((a,x)=>a+x.value_sek,0);
+  let h=`<div class="sec-h"><h2 style="font-size:22px">Affärer</h2></div>
+  <div class="stats" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div class="stat"><div class="lbl">Affärer</div><div class="v num">${TR.length}</div></div>
+    <div class="stat"><div class="lbl">Köpt för</div><div class="v num">${kr(buys)}</div></div><div class="stat"><div class="lbl">Sålt för</div><div class="v num">${kr(sells)}</div></div>
+    <div class="stat"><div class="lbl">Avgifter</div><div class="v num">${kr(K.fees)}</div><div class="s">courtage 0,10 % + valuta 0,25 %</div></div></div>`;
+  h+=`<section class="sec"><div class="sec-h"><h2>Lagda ordrar</h2><span class="ct">${P.length}</span></div><div class="list">${P.length?P.map(orderRow).join(''):'<div class="empty">Inga ordrar väntar.</div>'}</div>
+    <p class="xs mute">Ordrar läggs på mötet på morgonen och genomförs samma dag en timme efter börsens öppning – Stockholm 10:00, New York 10:30 (16:30 svensk tid) – till verklig kurs.</p></section>`;
+  h+=`<section class="sec"><div class="sec-h"><h2>Genomförda</h2></div>${Object.keys(byDate).length?Object.entries(byDate).map(([d,xs])=>`<div class="lbl" style="margin:14px 2px 6px">${dt(d,1)}</div><div class="list">${xs.map(x=>txRow(x,true)).join('')}</div>`).join(''):'<div class="list"><div class="empty">Inga affärer än.</div></div>'}</section>`;
+  return h}
+
+/* ================== Styrelsen ================== */
+const ROLES=[['analyst','Analytikern','#60a5fa','Läser kurser, bolagsdata och nyheter för varje kandidat.'],['sentiment','Sentiment','#2dd4bf','Läser av stämningen på marknaden.'],
+  ['bull','Bull','#22c983','Argumenterar för att köpa.'],['bear','Bear','#ff5a5f','Argumenterar emot.'],['risk','Riskansvarig','#f2b84b','Prövar storlek, spridning och regler.'],['chair','Ordföranden','#e7c86b','Fattar beslut och skriver dokumentationen.']];
+let mIdx=null,seat='analyst';
+function pageBoard(){const Ms=D.meetings||[];if(mIdx==null)mIdx=Ms.length-1;const m=Ms[mIdx]||{};
+  let h=`<div class="sec-h"><h2 style="font-size:22px">Styrelsen</h2><span class="sp"></span><span class="small mute">${Ms.length} möten · ${sv(K.ai_cost,2)} USD totalt</span></div>
+  <div class="mtabs">${Ms.map((x,i)=>`<button class="mt ${i===mIdx?'on':''}" data-m="${i}">Möte ${i+1} · ${dt(x.date)}</button>`).reverse().join('')}</div>`;
+  const ch=m.chair||{},A=m.approved||[],R=m.rejected||[],F=m.fills||[];
+  h+=`<section class="sec"><div class="card pad"><div class="lbl" style="margin-bottom:4px">Ordförandens beslut · data t.o.m. ${dt(m.data_date,1)}</div>${clampBox(md(ch.summary||'Inget protokoll.'),5)}</div></section>`;
+  h+=`<section class="sec"><div class="sec-h"><h2>Beslut</h2><span class="ct">${A.length}</span></div><div class="list">${A.length?A.map(d=>{const b=d.action==='buy',s=d.action==='sell';return`<div class="dec" ${D.charts?.[d.ticker]?`data-i="${esc(d.ticker)}" style="cursor:pointer"`:''}><span class="side ${s?'s':'b'}">${b?'KÖP':s?'SÄLJ':'AVVAKTA'}</span><div><div style="font-weight:600">${esc(short(d.ticker)||'Hela portföljen')} ${d.ticker?`<span class="tk">${esc(d.ticker)}</span>`:''}</div>${clampBox(md(d.reason),2)}</div><span class="num small">${d.target_weight!=null?pct(d.target_weight,1).replace('+',''):''}</span></div>`}).join(''):'<div class="empty">Inga affärer – styrelsen avvaktade.</div>'}
+    ${R.map(d=>`<div class="dec"><span class="side" style="color:var(--mute);background:var(--s3)">STOPP</span><div><div style="font-weight:600">${esc(d.ticker||'')} – spärrat av reglerna</div><div class="small mute">${esc(d.why||d.reason||'')}</div></div><span></span></div>`).join('')}</div>
+    ${F.length?`<div class="xs mute" style="margin-top:8px">Bokfört vid mötet: ${F.map(f=>`${esc(f.ticker)} ${esc(f.status)}${f.price?` à ${px(f.price,f.currency)}`:''}`).join(' · ')}</div>`:''}</section>`;
+  // ledamöterna
+  const said=k=>{if(k==='analyst'){const c=m.analyst?.counts||{};return`<p><strong>${c.positiv||0} positiva, ${c.neutral||0} neutrala, ${c.negativ||0} negativa</strong> signaler.</p>`+(m.analyst?.notes||[]).map(([t,sg,x])=>`<p><span class="tk">${esc(t)}</span> <span class="tag ${sg==='positiv'?'t-up':sg==='negativ'?'t-down':'t-mute'}">${esc(sg)}</span> ${esc(x)}</p>`).join('')}
+    if(k==='sentiment'){const s=m.sentiment||{};return(s['läge']?`<p><span class="tag t-acc">${esc(s['läge'])}</span></p>`:'')+md(s.marknad)+Object.entries(s.instrument||{}).map(([t,x])=>`<p><span class="tk">${esc(t)}</span> ${esc(x)}</p>`).join('')}
+    if(k==='chair')return md(ch.summary)+(ch.lesson?`<h4>Lärdom</h4>`+md(ch.lesson):'')+(ch.next?`<h4>Följs upp</h4>`+md(ch.next):'')+(ch.policy?`<h4>Ändrad policy</h4>`+md(ch.policy_motivering||''):'');
+    return md(m[k])};
+  const r=ROLES.find(x=>x[0]===seat);
+  h+=`<section class="sec"><div class="sec-h"><h2>Ledamöterna</h2><span class="small mute">tryck för att läsa</span></div>
+    <div class="seats">${ROLES.map(([k,n,c])=>`<button class="seat ${k===seat?'on':''}" data-s="${k}" style="--c:${c}"><span class="ring">${ico(k)}</span>${n}</button>`).join('')}</div>
+    <div class="card pad" style="margin-top:10px"><div class="speech" style="--c:${r[2]};margin:0"><div style="font-weight:600">${r[1]}</div><div class="xs mute">${r[3]}</div>${clampBox(said(seat),12)}</div></div></section>`;
+  // policy, lärdomar, frågor
+  h+=`<section class="sec"><div class="list">
+    <details class="acc"><summary>Placeringspolicy <span class="xs mute" style="font-weight:500">${D.policy_history?.length?'ändrad '+dt(D.policy_history[D.policy_history.length-1].date):''}</span><span class="chev">${ico('chev',2)}</span></summary><div class="in">${policyHTML(D.policy)}<div class="xs mute" style="margin-top:12px">Ägarens ramar i kod: max ${pct(D.rules?.max_position_weight,0).replace('+','')} per innehav, max ${D.rules?.max_orders_per_day} ordrar per möte, max ${D.rules?.max_positions} innehav, ingen belåning eller blankning.</div></div></details>
+    <details class="acc"><summary>Lärdomar <span class="ct" style="font-size:12px;color:var(--mute);background:var(--s2);border-radius:6px;padding:1px 7px">${(D.lessons||[]).length}</span><span class="chev">${ico('chev',2)}</span></summary><div class="in prose">${(D.lessons||[]).slice().reverse().map(l=>`<p><span class="xs dim">${dt(l.date)}</span><br>${esc(l.text)}</p>`).join('')}</div></details>
+    <details class="acc"><summary>Frågor från ägaren <span class="ct" style="font-size:12px;color:var(--mute);background:var(--s2);border-radius:6px;padding:1px 7px">${(D.qa||[]).length}</span><span class="chev">${ico('chev',2)}</span></summary><div class="in" style="padding:0">${(D.qa||[]).slice().reverse().map(q=>`<div class="qa"><div class="xs dim">${dt(q.date,1)}</div><div class="q">${clampBox(md(q['fråga']),3)}</div><div class="a">${clampBox(md(q.svar),4)}</div></div>`).join('')||'<div class="empty">Inga frågor än.</div>'}</div></details>
+  </div><p class="xs mute">Ställ en fråga till styrelsen i <a href="${esc(M.repo)}/edit/main/FRAGOR_TILL_STYRELSEN.md">FRAGOR_TILL_STYRELSEN.md</a> – den besvaras vid nästa möte.</p></section>`;
+  afterRender.push(()=>{$$('[data-m]').forEach(b=>b.onclick=()=>{mIdx=+b.dataset.m;render()});$$('[data-s]').forEach(b=>b.onclick=()=>{seat=b.dataset.s;render()})});
+  return h}
+function policyHTML(t){t=String(t||'');const parts=t.split(/(?:^|\s)([A-ZÅÄÖ][A-ZÅÄÖ /&-]{2,}):\s/).filter(x=>x!=='');if(parts.length<3)return'<div class="prose">'+md(t)+'</div>';
+  let h='<dl class="pol">';if(parts.length%2)h+=`<dd>${esc(parts.shift())}</dd>`;for(let i=0;i<parts.length;i+=2)h+=`<dt>${esc(parts[i])}</dt><dd>${esc(parts[i+1])}</dd>`;return h+'</dl>'}
+
+/* ================== Bevakning ================== */
+function pageWatch(){const W=D.watch||[],C=D.candidates||[];
+  let h=`<div class="sec-h"><h2 style="font-size:22px">Bevakning</h2></div>
+  <section><div class="sec-h"><h2>Bevakningslista</h2><span class="ct">${W.length}</span></div><div class="list">${W.length?W.map(w=>{const d1=dayChg(w.ticker),has=!!CH[w.ticker];return`<div class="row" style="grid-template-columns:minmax(0,1fr) auto;cursor:${has?'pointer':'default'}" ${has?`data-i="${esc(w.ticker)}"`:''}>
+      <div class="nm" style="align-items:flex-start"><span class="logo">${esc(logoTxt(w.ticker))}</span><div><div class="t1">${esc(short(w.ticker))} <span class="tk">${esc(w.ticker)}</span></div>${clampBox(esc(w['varför']),2)}</div></div>
+      <div class="r cell"><div class="a num">${px(lastPx(w.ticker))}</div><div class="b num ${cl(d1)}">${pct(d1)}</div></div></div>`}).join(''):'<div class="empty">Inget på bevakningslistan.</div>'}</div></section>`;
+  h+=`<section class="sec"><div class="sec-h"><h2>Kandidater vid senaste mötet</h2><span class="ct">${C.length}</span></div><p class="small mute" style="margin-top:-4px">Valda i kod ur ${sv(M.universe_n)} instrument. Tryck för analytikerns anteckning.</p>
+    <div class="list"><div class="lh" style="grid-template-columns:minmax(0,1.4fr) 80px 80px 70px"><span>Instrument</span><span class="r">1 mån</span><span class="r">12 mån</span><span class="r">Signal</span></div>
+    ${C.map(c=>`<details class="acc"><summary style="display:grid;grid-template-columns:minmax(0,1.4fr) 80px 80px 70px;gap:12px;font-weight:500"><span class="nm"><span class="tk">${esc(c.t)}</span><span class="small mute" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.why)}</span></span><span class="r num ${cl(c.m1)}">${pct(c.m1,1)}</span><span class="r num ${cl(c.y1)}">${pct(c.y1,0)}</span><span class="r"><span class="tag ${c.signal==='positiv'?'t-up':c.signal==='negativ'?'t-down':'t-mute'}">${esc(c.signal||'–')}</span></span></summary><div class="in prose">${esc(c.note||'Ingen anteckning.')}${c.mood?`<p class="small mute">Sentiment: ${esc(c.mood)}</p>`:''}</div></details>`).join('')}</div></section>`;
+  return h}
+
+function foot(){return`<footer class="foot">Ett experiment: en AI-styrelse förvaltar en pappersportfölj på ${kr(M.start)} fiktiva kronor sedan ${dt(M.start_date,1)}. Inga riktiga pengar och inget investeringsråd.
+  Kurser från Yahoo Finance. Affärer till verklig kurs en timme efter börsens öppning, med courtage 0,10 % och valutaväxling 0,25 %.<br>
+  Allt som görs och varför finns i <a href="${esc(M.repo)}">repot</a>. Möte ${M.meeting} · ${dt(M.date,1)}${M.updated?' · '+esc(M.updated):''}.</footer>`}
+
+topBar();render();
 </script>
 </body>
 </html>
