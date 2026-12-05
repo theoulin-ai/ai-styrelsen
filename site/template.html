@@ -150,7 +150,9 @@ main{padding-top:22px;padding-bottom:48px}
   .row{padding:12px 14px}
 }
 .r-ord{grid-template-columns:auto minmax(0,1fr) auto}
-.side{font-size:11px;font-weight:700;letter-spacing:.04em;border-radius:6px;padding:3px 7px}
+:root{--fc:minmax(0,1fr) 78px 78px 86px}
+@media(max-width:600px){:root{--fc:minmax(0,1fr) 58px 58px 66px}}
+.side{flex:none;font-size:11px;font-weight:700;letter-spacing:.04em;border-radius:6px;padding:3px 7px}
 .side.b{color:var(--up);background:var(--up-bg)}.side.s{color:var(--down);background:var(--down-bg)}
 .empty{padding:22px 16px;color:var(--mute);font-size:14px;text-align:center}
 
@@ -589,14 +591,35 @@ function pageBoard(){const Ms=D.meetings||[];if(mIdx==null)mIdx=Ms.length-1;cons
   h+=`<section class="sec"><div class="sec-h"><h2>Ledamöterna</h2><span class="small mute">tryck för att läsa</span></div>
     <div class="seats">${ROLES.map(([k,n,c])=>`<button class="seat ${k===seat?'on':''}" data-s="${k}" style="--c:${c}"><span class="ring">${ico(k)}</span>${n}</button>`).join('')}</div>
     <div class="card pad" style="margin-top:10px"><div class="speech" style="--c:${r[2]};margin:0"><div style="font-weight:600">${r[1]}</div><div class="xs mute">${r[3]}</div>${clampBox(said(seat),12)}</div></div></section>`;
-  // policy, lärdomar, frågor
+  // facit
+  h+=facitHTML();
+  // policy, principer, lärdomar, frågor
+  const PR=D.principles||[];
   h+=`<section class="sec"><div class="list">
+    <details class="acc" ${PR.length?'open':''}><summary>Principer <span class="ct" style="font-size:12px;color:var(--mute);background:var(--s2);border-radius:6px;padding:1px 7px">${PR.length}</span>${D.principles_updated?`<span class="xs mute" style="font-weight:500">ändrade ${dt(D.principles_updated)}</span>`:''}<span class="chev">${ico('chev',2)}</span></summary><div class="in">${PR.length?`<ol class="prose" style="margin:0;padding-left:1.3em">${PR.map(p=>`<li>${esc(p)}</li>`).join('')}</ol>`:'<div class="small mute">Styrelsen har inte skrivit några principer än. De skrivs när en lärdom har bekräftats vid mer än ett möte.</div>'}</div></details>
     <details class="acc"><summary>Placeringspolicy <span class="xs mute" style="font-weight:500">${D.policy_history?.length?'ändrad '+dt(D.policy_history[D.policy_history.length-1].date):''}</span><span class="chev">${ico('chev',2)}</span></summary><div class="in">${policyHTML(D.policy)}<div class="xs mute" style="margin-top:12px">Ägarens ramar i kod: max ${pct(D.rules?.max_position_weight,0).replace('+','')} per innehav, max ${D.rules?.max_orders_per_day} ordrar per möte, max ${D.rules?.max_positions} innehav, ingen belåning eller blankning.</div></div></details>
     <details class="acc"><summary>Lärdomar <span class="ct" style="font-size:12px;color:var(--mute);background:var(--s2);border-radius:6px;padding:1px 7px">${(D.lessons||[]).length}</span><span class="chev">${ico('chev',2)}</span></summary><div class="in prose">${(D.lessons||[]).slice().reverse().map(l=>`<p><span class="xs dim">${dt(l.date)}</span><br>${esc(l.text)}</p>`).join('')}</div></details>
     <details class="acc"><summary>Frågor från ägaren <span class="ct" style="font-size:12px;color:var(--mute);background:var(--s2);border-radius:6px;padding:1px 7px">${(D.qa||[]).length}</span><span class="chev">${ico('chev',2)}</span></summary><div class="in" style="padding:0">${(D.qa||[]).slice().reverse().map(q=>`<div class="qa"><div class="xs dim">${dt(q.date,1)}</div><div class="q">${clampBox(md(q['fråga']),3)}</div><div class="a">${clampBox(md(q.svar),4)}</div></div>`).join('')||'<div class="empty">Inga frågor än.</div>'}</div></details>
   </div><p class="xs mute">Ställ en fråga till styrelsen i <a href="${esc(M.repo)}/edit/main/FRAGOR_TILL_STYRELSEN.md">FRAGOR_TILL_STYRELSEN.md</a> – den besvaras vid nästa möte.</p></section>`;
   afterRender.push(()=>{$$('[data-m]').forEach(b=>b.onclick=()=>{mIdx=+b.dataset.m;render()});$$('[data-s]').forEach(b=>b.onclick=()=>{seat=b.dataset.s;render()})});
   return h}
+function facitHTML(){const F=D.facit;if(!F)return'';const S=F.sammanfattning||{};
+  const rows=[...(F['köp_och_sälj']||[]),...(F.bortvalda||[])].filter(r=>r['börsdagar']>0).sort((a,b)=>a.datum<b.datum?1:-1);
+  const n=(S['köp_med_facit']||0)+(S['bortval_med_facit']||0),days=S['äldsta_beslut_börsdagar']||0;
+  const bar=(v,max)=>`<div class="gauge" style="margin:6px 0 2px"><span style="width:${Math.min(100,v/max*100)}%"></span></div>`;
+  let h=`<section class="sec"><div class="sec-h"><h2>Facit</h2><span class="small mute">räknat i kod, inte av styrelsen</span></div><div class="card">
+    <div class="blk"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px">
+      <div><div class="lbl">Köp som slagit ACWI</div><div class="num" style="font-size:18px;font-weight:600">${S['köp_som_slagit_acwi']??0} av ${S['köp_med_facit']??0}</div><div class="xs mute num">snitt ${pp(S['köp_snitt_mot_acwi'])}</div></div>
+      <div><div class="lbl">Bortval som gått sämre än ACWI</div><div class="num" style="font-size:18px;font-weight:600">${S['bortval_som_gått_sämre_än_acwi']??0} av ${S['bortval_med_facit']??0}</div><div class="xs mute">rätt att avstå</div></div>
+      <div><div class="lbl">Underlag för slutsatser</div><div class="num" style="font-size:13px;margin-top:3px">${n} av 20 beslut${bar(n,20)}${days} av 60 börsdagar${bar(days,60)}</div></div></div>
+      <p class="small ${S['slutsatser_tillåtna']?'up':'mute'}" style="margin:12px 0 0">${esc(S.kommentar||'')}</p></div>
+    ${rows.length?`<div class="lh" style="grid-template-columns:var(--fc)"><span>Beslut</span><span class="r">Sedan</span><span class="r">ACWI</span><span class="r">Mot ACWI</span></div>`+rows.map(r=>{const av=r['händelse']==='avstod',sold=r['händelse'].startsWith('sålt');
+      return`<div class="row" style="grid-template-columns:var(--fc);cursor:${CH[r.ticker]?'pointer':'default'}" ${CH[r.ticker]?`data-i="${esc(r.ticker)}"`:''}>
+        <div class="nm" style="gap:9px"><span class="side ${av?'':sold?'s':'b'}" style="${av?'color:var(--mute);background:var(--s3)':''}">${av?'AVSTOD':sold?'SÅLT':'KÖP'}</span><div><div class="t1"><span class="mono" style="font-size:13px">${esc(r.ticker)}</span></div><div class="t2">${dt(r.datum)} · ${r['börsdagar']} börsdagar${r['varför']?' · '+esc(r['varför']):''}</div></div></div>
+        <div class="r num ${cl(r.avkastning_sek)}">${pct(r.avkastning_sek,1)}</div><div class="r num mute">${pct(r.acwi_sek,1)}</div>
+        <div class="r num ${cl(av||sold?-r.mot_acwi:r.mot_acwi)}" style="font-weight:600" title="${av||sold?'Negativt mot ACWI = rätt att avstå/sälja':''}">${pp(r.mot_acwi,1).replace(' %-enh.',' pp')}</div></div>`}).join(''):'<div class="empty">Inga beslut med facit än.</div>'}
+    <div class="blk xs mute">I kronor från stängningskursen beslutsdagen till senaste stängning, mot MSCI ACWI samma period. För bortvalda och sålda är det bra om de gått sämre än ACWI (grönt).</div>
+  </div></section>`;return h}
 function policyHTML(t){t=String(t||'');const parts=t.split(/(?:^|\s)([A-ZÅÄÖ][A-ZÅÄÖ /&-]{2,}):\s/).filter(x=>x!=='');if(parts.length<3)return'<div class="prose">'+md(t)+'</div>';
   let h='<dl class="pol">';if(parts.length%2)h+=`<dd>${esc(parts.shift())}</dd>`;for(let i=0;i<parts.length;i+=2)h+=`<dt>${esc(parts[i])}</dt><dd>${esc(parts[i+1])}</dd>`;return h+'</dl>'}
 

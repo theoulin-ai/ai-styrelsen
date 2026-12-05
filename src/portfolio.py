@@ -39,6 +39,9 @@ class Portfolio:
     meetings: int = 0
     total_cost_usd: float = 0.0
     unreported_fills: list = field(default_factory=list)  # bokförda på kvällen, rapporteras vid nästa möte
+    principles: list = field(default_factory=list)       # styrelsens bestående principer (max 12)
+    principles_updated: str = ""
+    avoided: list = field(default_factory=list)          # [{ticker, date, varför}] – bortvalda, för facit
 
     # ---------- lagring ----------
     @classmethod

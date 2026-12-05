@@ -33,7 +33,13 @@ GROUND_RULE = (
     "tillväxt). Indexfonderna är alltid valbara. Gå igenom ALLT som finns innan du drar slutsatser – kurs, "
     "bolagsdata, rapporter och nyheter. Står något under 'saknas' ska du säga det och väga in "
     "osäkerheten. Bedöm själv om en nyhet faktiskt handlar om bolaget. Analytikernas riktkurs är "
-    "andras åsikt, inte ett faktum."
+    "andras åsikt, inte ett faktum.\n"
+    "STYRELSENS MINNE innehåller 'facit' (räknat i kod): hur era köp, försäljningar och bortvalda bolag "
+    "har gått mot MSCI ACWI sedan beslutet, och 'principer': styrelsens bestående principer. Läs facit "
+    "med ödmjukhet – få beslut och några dagars kursrörelser är mest slump. Så länge "
+    "facit.sammanfattning.slutsatser_tillåtna är false drar ni inga slutsatser om er egen förmåga och "
+    "ändrar inte strategi på grund av resultaten; ni rättar bara rena misstag (fel räkning, missad regel, "
+    "missad data). Följ principerna, eller säg uttryckligen varför ni avviker."
 )
 
 ROLES = {
@@ -86,6 +92,12 @@ ROLES = {
         "säljkriterier, status (intakt|försvagad|bruten) och nästa rapportdatum om det finns.\n"
         "- policy: skriv bara ny text om policyn ska ändras (eller om ingen finns), annars null. Är "
         "nuvarande policy inte förenlig med ägarens mål ska ni skriva om den och motivera.\n"
+        "- avstår: de viktigaste kandidaterna ni valde bort idag (högst 5), en mening var om varför – "
+        "så att facit senare kan visa om bortvalet var rätt.\n"
+        "- principer: styrelsens bestående principer, högst 12, var och en en kort mening. Skicka HELA den "
+        "uppdaterade listan bara om något ska ändras, annars null. En lärdom blir princip först när den "
+        "bekräftats vid mer än ett möte. Slå ihop överlapp, stryk det som inte håller. Principer om er egen "
+        "förmåga (vad som fungerar) får bara bygga på facit när slutsatser_tillåtna är true.\n"
         "Svara ENDAST med JSON:\n"
         '{"decisions": [{"ticker": "...", "action": "buy|sell", "target_weight": 0.10, '
         '"reason": "1–2 meningar"}], '
@@ -94,6 +106,7 @@ ROLES = {
         '"watch": [{"ticker": "...", "varför": "..."}], '
         '"policy": null, "policy_motivering": null, '
         '"lesson": "en lärdom från dagens möte eller null", '
+        '"avstår": [{"ticker": "...", "varför": "en mening"}], "principer": null, '
         '"next": "vad styrelsen vill följa upp vid nästa möte", '
         '"svar_till_ägaren": null}\n'
         "Om ägaren har skickat frågor eller önskemål (fältet ägarens_frågor): svara på svenska i "
@@ -304,6 +317,9 @@ def _fake_answer(role: str, user: str) -> str:
                    "på cirka 10–12 % vardera, blandat Stockholm, USA och råvaror. Kontanter när det saknas bra köp.") if first else None,
         "policy_motivering": "Styrelsens första policy." if first else None,
         "lesson": "Trendföljning ger få men tydliga beslut – vi handlar bara när siffrorna talar samma språk." if buys else None,
+        "avstår": [{"ticker": c["ticker"], "varför": "Positiv trend men för hög volatilitet just nu."} for c in pos[5:8]],
+        "principer": (["Handla bara när kurs och bolagsdata pekar åt samma håll.",
+                       "Håll varje nytt innehav kring 10–12 % så att inget enskilt bolag avgör utfallet."] if first else None),
         "next": "Kontrollera att nya innehav håller sin trend och om bevakade kandidater bekräftar.",
         "svar_till_ägaren": ("Tack för frågan. (Testskript-styrelse – den riktiga styrelsen svarar utförligt.)"
                              if data["styrelsens_minne"].get("ägarens_frågor") else None),
