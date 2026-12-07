@@ -1,7 +1,7 @@
 {
   "start_date": "2026-12-01",
   "start_capital_sek": 60000,
-  "cash_sek": 35839.955886535725,
+  "cash_sek": 26583.80162025337,
   "positions": {
     "VT": {
       "shares": 9.157758482561889,
@@ -22,43 +22,21 @@
     "HAE": {
       "shares": 2.364406390218669,
       "cost_sek": 3074.343619617767
+    },
+    "XACT-OMXS30.ST": {
+      "shares": 5.978660678642715,
+      "cost_sek": 2989.3273499910183
+    },
+    "ACWI": {
+      "shares": 2.8653521294226176,
+      "cost_sek": 4465.150196648974
+    },
+    "CBSH": {
+      "shares": 3.5619546499334036,
+      "cost_sek": 1801.6767196423623
     }
   },
-  "pending_orders": [
-    {
-      "ticker": "ACWI",
-      "action": "buy",
-      "target_weight": 0.075,
-      "reason": "Kassan är 59,8 % mot glidbanans tak på ca 45 %, och VT kan inte ökas utan att passera ägarens tak på 25 %. ACWI är målindexet självt, så köpet ger ingen ny aktiv risk mot målet. Avgiften är 0,32 % mot VT:s 0,06 %, så det är en tillfällig lösning tills vi hittar satelliter med tydlig tes. Ca 4 500 kr.",
-      "decided": "2026-12-05",
-      "decided_at": "2026-12-05T04:40:33.813930+00:00",
-      "data_date": "2026-12-04",
-      "nav_ref": 59906.18,
-      "plan": "Genomförs kl 16:30 svensk tid (10:30 i New York)"
-    },
-    {
-      "ticker": "XACT-OMXS30.ST",
-      "action": "buy",
-      "target_weight": 0.05,
-      "reason": "Ger SEK-spridning, eftersom portföljens USD-exponering är cirka 35 % och USD/SEK rört sig +6,5 % på en månad. Volatiliteten är måttlig (0,21). Det är ett litet svenskt tilt mot ACWI. Underlaget saknar fundamenta för fonden, så motiveringen är spridning och inte en värderingstes. Ca 3 000 kr.",
-      "decided": "2026-12-05",
-      "decided_at": "2026-12-05T04:40:33.813930+00:00",
-      "data_date": "2026-12-04",
-      "nav_ref": 59906.18,
-      "plan": "Genomförs kl 10:00 i Stockholm"
-    },
-    {
-      "ticker": "CBSH",
-      "action": "buy",
-      "target_weight": 0.03,
-      "reason": "Regionbank med ROE 15,1 %, P/E framåt 10,7, omsättning +11 %, nettoresultat 0,15 mot 0,095 mdr i fjol, beta 0,6 och sektorspridning bort från tech. Positionen är liten (ca 1 800 kr) eftersom beatet krympt till +0,5 %, kreditdata saknas och räntehöjningsoron kvarstår.",
-      "decided": "2026-12-05",
-      "decided_at": "2026-12-05T04:40:33.813930+00:00",
-      "data_date": "2026-12-04",
-      "nav_ref": 59906.18,
-      "plan": "Genomförs kl 16:30 svensk tid (10:30 i New York)"
-    }
-  ],
+  "pending_orders": [],
   "trades": [
     {
       "date": "2026-12-02",
@@ -152,6 +130,52 @@
       "price_source": "minutdata",
       "reason": "Medicinteknikbolag i en ny sektor: fyra beats i rad, omsättning +9,3 %, nettoresultat +19,7 % mot fjolåret, P/E framåt 19,6, volatilitet 0,28 och rapport först om 45 börsdagar. Vi tar 5 % (ca 3 000 kr) eftersom skuld/eget kapital är 1,25 och kursen ligger nära årshögsta.",
       "fx": 10.3716,
+      "fx_source": "minutdata"
+    },
+    {
+      "date": "2026-12-07",
+      "time": "10:02",
+      "time_local": "10:02 Stockholm",
+      "ticker": "XACT-OMXS30.ST",
+      "side": "buy",
+      "shares": 5.9787,
+      "price": 499.5,
+      "currency": "SEK",
+      "value_sek": 2986.34,
+      "fee_sek": 2.99,
+      "price_source": "minutdata",
+      "reason": "Ger SEK-spridning, eftersom portföljens USD-exponering är cirka 35 % och USD/SEK rört sig +6,5 % på en månad. Volatiliteten är måttlig (0,21). Det är ett litet svenskt tilt mot ACWI. Underlaget saknar fundamenta för fonden, så motiveringen är spridning och inte en värderingstes. Ca 3 000 kr."
+    },
+    {
+      "date": "2026-12-07",
+      "time": "16:30",
+      "time_local": "10:30 New York",
+      "ticker": "ACWI",
+      "side": "buy",
+      "shares": 2.8654,
+      "price": 150.53,
+      "currency": "USD",
+      "value_sek": 4449.58,
+      "fee_sek": 15.57,
+      "price_source": "minutdata",
+      "reason": "Kassan är 59,8 % mot glidbanans tak på ca 45 %, och VT kan inte ökas utan att passera ägarens tak på 25 %. ACWI är målindexet självt, så köpet ger ingen ny aktiv risk mot målet. Avgiften är 0,32 % mot VT:s 0,06 %, så det är en tillfällig lösning tills vi hittar satelliter med tydlig tes. Ca 4 500 kr.",
+      "fx": 10.3161,
+      "fx_source": "minutdata"
+    },
+    {
+      "date": "2026-12-07",
+      "time": "16:30",
+      "time_local": "10:30 New York",
+      "ticker": "CBSH",
+      "side": "buy",
+      "shares": 3.562,
+      "price": 48.86,
+      "currency": "USD",
+      "value_sek": 1795.39,
+      "fee_sek": 6.28,
+      "price_source": "minutdata",
+      "reason": "Regionbank med ROE 15,1 %, P/E framåt 10,7, omsättning +11 %, nettoresultat 0,15 mot 0,095 mdr i fjol, beta 0,6 och sektorspridning bort från tech. Positionen är liten (ca 1 800 kr) eftersom beatet krympt till +0,5 %, kreditdata saknas och räntehöjningsoron kvarstår.",
+      "fx": 10.3161,
       "fx_source": "minutdata"
     }
   ],
@@ -368,7 +392,7 @@
       "action": "buy",
       "target_weight": 0.075,
       "reason": "Kassan är 59,8 % mot glidbanans tak på ca 45 %, och VT kan inte ökas utan att passera ägarens tak på 25 %. ACWI är målindexet självt, så köpet ger ingen ny aktiv risk mot målet. Avgiften är 0,32 % mot VT:s 0,06 %, så det är en tillfällig lösning tills vi hittar satelliter med tydlig tes. Ca 4 500 kr.",
-      "status": "väntar"
+      "status": "fylld 2026-12-07 16:30 @ 150.53 USD"
     },
     {
       "date": "2026-12-05",
@@ -376,7 +400,7 @@
       "action": "buy",
       "target_weight": 0.05,
       "reason": "Ger SEK-spridning, eftersom portföljens USD-exponering är cirka 35 % och USD/SEK rört sig +6,5 % på en månad. Volatiliteten är måttlig (0,21). Det är ett litet svenskt tilt mot ACWI. Underlaget saknar fundamenta för fonden, så motiveringen är spridning och inte en värderingstes. Ca 3 000 kr.",
-      "status": "väntar"
+      "status": "fylld 2026-12-07 10:02 @ 499.5 SEK"
     },
     {
       "date": "2026-12-05",
@@ -384,7 +408,7 @@
       "action": "buy",
       "target_weight": 0.03,
       "reason": "Regionbank med ROE 15,1 %, P/E framåt 10,7, omsättning +11 %, nettoresultat 0,15 mot 0,095 mdr i fjol, beta 0,6 och sektorspridning bort från tech. Positionen är liten (ca 1 800 kr) eftersom beatet krympt till +0,5 %, kreditdata saknas och räntehöjningsoron kvarstår.",
-      "status": "väntar"
+      "status": "fylld 2026-12-07 16:30 @ 48.86 USD"
     }
   ],
   "next_followup": "Följ AVGO-rapporten 9 dec (guidning, förklaring av vinsttillväxten) och MU-rapporten 17 dec (guidning, minnespriser, beat-storlek). Följ också CBSH (kreditsignaler, räntebesked), INSW:s fraktpriser och oljan, samt GRNG.ST:s volymspik, kassaflöde och gaspris. Kassan ska nå högst ca 30 % efter möte 6, alltså ytterligare ca 9 000 kr i köp. Leta efter 1–2 satelliter med tydlig tes, helst i nya sektorer eller valutor, och undvik fler AI-chip- eller bankpositioner.",
@@ -397,5 +421,76 @@
   ],
   "meetings": 5,
   "total_cost_usd": 2.2052,
-  "unreported_fills": []
+  "unreported_fills": [
+    {
+      "ticker": "XACT-OMXS30.ST",
+      "action": "buy",
+      "target_weight": 0.05,
+      "reason": "Ger SEK-spridning, eftersom portföljens USD-exponering är cirka 35 % och USD/SEK rört sig +6,5 % på en månad. Volatiliteten är måttlig (0,21). Det är ett litet svenskt tilt mot ACWI. Underlaget saknar fundamenta för fonden, så motiveringen är spridning och inte en värderingstes. Ca 3 000 kr.",
+      "decided": "2026-12-05",
+      "decided_at": "2026-12-05T04:40:33.813930+00:00",
+      "data_date": "2026-12-04",
+      "nav_ref": 59906.18,
+      "plan": "Genomförs kl 10:00 i Stockholm",
+      "status": "fylld",
+      "date": "2026-12-07",
+      "time": "10:02",
+      "time_local": "10:02 Stockholm",
+      "side": "buy",
+      "shares": 5.9787,
+      "price": 499.5,
+      "currency": "SEK",
+      "value_sek": 2986.34,
+      "fee_sek": 2.99,
+      "price_source": "minutdata"
+    },
+    {
+      "ticker": "ACWI",
+      "action": "buy",
+      "target_weight": 0.075,
+      "reason": "Kassan är 59,8 % mot glidbanans tak på ca 45 %, och VT kan inte ökas utan att passera ägarens tak på 25 %. ACWI är målindexet självt, så köpet ger ingen ny aktiv risk mot målet. Avgiften är 0,32 % mot VT:s 0,06 %, så det är en tillfällig lösning tills vi hittar satelliter med tydlig tes. Ca 4 500 kr.",
+      "decided": "2026-12-05",
+      "decided_at": "2026-12-05T04:40:33.813930+00:00",
+      "data_date": "2026-12-04",
+      "nav_ref": 59906.18,
+      "plan": "Genomförs kl 16:30 svensk tid (10:30 i New York)",
+      "status": "fylld",
+      "date": "2026-12-07",
+      "time": "16:30",
+      "time_local": "10:30 New York",
+      "side": "buy",
+      "shares": 2.8654,
+      "price": 150.53,
+      "currency": "USD",
+      "value_sek": 4449.58,
+      "fee_sek": 15.57,
+      "price_source": "minutdata",
+      "fx": 10.3161,
+      "fx_source": "minutdata"
+    },
+    {
+      "ticker": "CBSH",
+      "action": "buy",
+      "target_weight": 0.03,
+      "reason": "Regionbank med ROE 15,1 %, P/E framåt 10,7, omsättning +11 %, nettoresultat 0,15 mot 0,095 mdr i fjol, beta 0,6 och sektorspridning bort från tech. Positionen är liten (ca 1 800 kr) eftersom beatet krympt till +0,5 %, kreditdata saknas och räntehöjningsoron kvarstår.",
+      "decided": "2026-12-05",
+      "decided_at": "2026-12-05T04:40:33.813930+00:00",
+      "data_date": "2026-12-04",
+      "nav_ref": 59906.18,
+      "plan": "Genomförs kl 16:30 svensk tid (10:30 i New York)",
+      "status": "fylld",
+      "date": "2026-12-07",
+      "time": "16:30",
+      "time_local": "10:30 New York",
+      "side": "buy",
+      "shares": 3.562,
+      "price": 48.86,
+      "currency": "USD",
+      "value_sek": 1795.39,
+      "fee_sek": 6.28,
+      "price_source": "minutdata",
+      "fx": 10.3161,
+      "fx_source": "minutdata"
+    }
+  ]
 }
