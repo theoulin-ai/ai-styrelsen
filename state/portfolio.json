@@ -1,7 +1,7 @@
 {
   "start_date": "2026-12-01",
   "start_capital_sek": 60000,
-  "cash_sek": 26583.80162025337,
+  "cash_sek": 16670.995181026334,
   "positions": {
     "VT": {
       "shares": 9.157758482561889,
@@ -28,49 +28,23 @@
       "cost_sek": 2989.3273499910183
     },
     "ACWI": {
-      "shares": 2.8653521294226176,
-      "cost_sek": 4465.150196648974
+      "shares": 5.757276379726572,
+      "cost_sek": 8981.870577429636
     },
     "CBSH": {
       "shares": 3.5619546499334036,
       "cost_sek": 1801.6767196423623
+    },
+    "DIS": {
+      "shares": 2.598093187832558,
+      "cost_sek": 3601.768633586012
+    },
+    "LNTH": {
+      "shares": 1.6889511722907637,
+      "cost_sek": 1794.3174248603593
     }
   },
-  "pending_orders": [
-    {
-      "ticker": "DIS",
-      "action": "buy",
-      "target_weight": 0.06,
-      "reason": "Fyra beats i rad (3–11 %), omsättning +15,5 %, nettoresultat +98,9 % mot fjolåret, P/E framåt 15,5, PEG 0,6, fritt kassaflöde 7,45 mdr USD och skuld/eget kapital 0,4. Volatiliteten är 0,26, sektorn (kommunikation) är ny för oss och rapporten kommer först om 40 börsdagar. Kursen står på årshögsta och över riktkursen, så vi tar en normal startposition (ca 3 600 kr) och ökar inte.",
-      "decided": "2026-12-08",
-      "decided_at": "2026-12-08T04:43:18.150459+00:00",
-      "data_date": "2026-12-07",
-      "nav_ref": 59727.29,
-      "plan": "Genomförs kl 16:30 svensk tid (10:30 i New York)"
-    },
-    {
-      "ticker": "LNTH",
-      "action": "buy",
-      "target_weight": 0.03,
-      "reason": "Fyra beats på 19–43 %, P/E framåt 15,4, ROE 21,8 %, fritt kassaflöde 0,4 mdr USD och 8 % under årshögsta. Omsättningen är bara +1,5 % och vinsten −19,5 %. Volatilitet 4 % och beta 0,03 ser ut som ett datafel, och AP:s vinst per aktie (0,33) strider mot tabellen (1,68), så positionen blir liten (ca 1 800 kr).",
-      "decided": "2026-12-08",
-      "decided_at": "2026-12-08T04:43:18.150459+00:00",
-      "data_date": "2026-12-07",
-      "nav_ref": 59727.29,
-      "plan": "Genomförs kl 16:30 svensk tid (10:30 i New York)"
-    },
-    {
-      "ticker": "ACWI",
-      "action": "buy",
-      "target_weight": 0.15,
-      "reason": "Kassan på 44,5 % ligger över glidbanans tak på 30 %, och VT ligger nära ägarens tak på 25 %. ACWI är målindexet självt och ger ingen ny aktiv risk (ca +4 500 kr). Avgiften på 0,32 % mot VT:s 0,06 % gör detta till en tillfällig lösning tills vi har fler satelliter med tydlig tes.",
-      "decided": "2026-12-08",
-      "decided_at": "2026-12-08T04:43:18.150459+00:00",
-      "data_date": "2026-12-07",
-      "nav_ref": 59727.29,
-      "plan": "Genomförs kl 16:30 svensk tid (10:30 i New York)"
-    }
-  ],
+  "pending_orders": [],
   "trades": [
     {
       "date": "2026-12-02",
@@ -210,6 +184,54 @@
       "price_source": "minutdata",
       "reason": "Regionbank med ROE 15,1 %, P/E framåt 10,7, omsättning +11 %, nettoresultat 0,15 mot 0,095 mdr i fjol, beta 0,6 och sektorspridning bort från tech. Positionen är liten (ca 1 800 kr) eftersom beatet krympt till +0,5 %, kreditdata saknas och räntehöjningsoron kvarstår.",
       "fx": 10.3161,
+      "fx_source": "minutdata"
+    },
+    {
+      "date": "2026-12-08",
+      "time": "16:30",
+      "time_local": "10:30 New York",
+      "ticker": "DIS",
+      "side": "buy",
+      "shares": 2.5981,
+      "price": 133.2,
+      "currency": "USD",
+      "value_sek": 3589.21,
+      "fee_sek": 12.56,
+      "price_source": "minutdata",
+      "reason": "Fyra beats i rad (3–11 %), omsättning +15,5 %, nettoresultat +98,9 % mot fjolåret, P/E framåt 15,5, PEG 0,6, fritt kassaflöde 7,45 mdr USD och skuld/eget kapital 0,4. Volatiliteten är 0,26, sektorn (kommunikation) är ny för oss och rapporten kommer först om 40 börsdagar. Kursen står på årshögsta och över riktkursen, så vi tar en normal startposition (ca 3 600 kr) och ökar inte.",
+      "fx": 10.3715,
+      "fx_source": "minutdata"
+    },
+    {
+      "date": "2026-12-08",
+      "time": "16:30",
+      "time_local": "10:30 New York",
+      "ticker": "ACWI",
+      "side": "buy",
+      "shares": 2.8919,
+      "price": 150.065,
+      "currency": "USD",
+      "value_sek": 4500.97,
+      "fee_sek": 15.75,
+      "price_source": "minutdata",
+      "reason": "Kassan på 44,5 % ligger över glidbanans tak på 30 %, och VT ligger nära ägarens tak på 25 %. ACWI är målindexet självt och ger ingen ny aktiv risk (ca +4 500 kr). Avgiften på 0,32 % mot VT:s 0,06 % gör detta till en tillfällig lösning tills vi har fler satelliter med tydlig tes.",
+      "fx": 10.3715,
+      "fx_source": "minutdata"
+    },
+    {
+      "date": "2026-12-08",
+      "time": "16:32",
+      "time_local": "10:32 New York",
+      "ticker": "LNTH",
+      "side": "buy",
+      "shares": 1.689,
+      "price": 102.07,
+      "currency": "USD",
+      "value_sek": 1788.06,
+      "fee_sek": 6.26,
+      "price_source": "minutdata",
+      "reason": "Fyra beats på 19–43 %, P/E framåt 15,4, ROE 21,8 %, fritt kassaflöde 0,4 mdr USD och 8 % under årshögsta. Omsättningen är bara +1,5 % och vinsten −19,5 %. Volatilitet 4 % och beta 0,03 ser ut som ett datafel, och AP:s vinst per aktie (0,33) strider mot tabellen (1,68), så positionen blir liten (ca 1 800 kr).",
+      "fx": 10.3721,
       "fx_source": "minutdata"
     }
   ],
@@ -463,7 +485,7 @@
       "action": "buy",
       "target_weight": 0.06,
       "reason": "Fyra beats i rad (3–11 %), omsättning +15,5 %, nettoresultat +98,9 % mot fjolåret, P/E framåt 15,5, PEG 0,6, fritt kassaflöde 7,45 mdr USD och skuld/eget kapital 0,4. Volatiliteten är 0,26, sektorn (kommunikation) är ny för oss och rapporten kommer först om 40 börsdagar. Kursen står på årshögsta och över riktkursen, så vi tar en normal startposition (ca 3 600 kr) och ökar inte.",
-      "status": "väntar"
+      "status": "fylld 2026-12-08 16:30 @ 133.2 USD"
     },
     {
       "date": "2026-12-08",
@@ -471,7 +493,7 @@
       "action": "buy",
       "target_weight": 0.03,
       "reason": "Fyra beats på 19–43 %, P/E framåt 15,4, ROE 21,8 %, fritt kassaflöde 0,4 mdr USD och 8 % under årshögsta. Omsättningen är bara +1,5 % och vinsten −19,5 %. Volatilitet 4 % och beta 0,03 ser ut som ett datafel, och AP:s vinst per aktie (0,33) strider mot tabellen (1,68), så positionen blir liten (ca 1 800 kr).",
-      "status": "väntar"
+      "status": "fylld 2026-12-08 16:32 @ 102.07 USD"
     },
     {
       "date": "2026-12-08",
@@ -479,7 +501,7 @@
       "action": "buy",
       "target_weight": 0.15,
       "reason": "Kassan på 44,5 % ligger över glidbanans tak på 30 %, och VT ligger nära ägarens tak på 25 %. ACWI är målindexet självt och ger ingen ny aktiv risk (ca +4 500 kr). Avgiften på 0,32 % mot VT:s 0,06 % gör detta till en tillfällig lösning tills vi har fler satelliter med tydlig tes.",
-      "status": "väntar"
+      "status": "fylld 2026-12-08 16:30 @ 150.065 USD"
     }
   ],
   "next_followup": "Följ AVGO-rapporten 9 dec (guidning, förklaring av nettoresultatet) och MU-rapporten 17 dec (guidning, minnespriser, beat-storlek, om status ska återgå till intakt eller bli bruten). Kontrollera kassan mot ca 28 % efter köpen och att ACWI+VT inte bromsar möjligheten att slå index. Följ CBSH (kreditsignaler, räntebesked) och banksektorn, INSW:s fraktpriser och oljan, GRNG.ST:s volymspik, kassaflöde och gaspris samt LNTH:s datakvalitet (vinst per aktie, volatilitet). Leta efter 1–2 nya satelliter med tydlig tes som kan ersätta ACWI-vikten, helst i nya sektorer eller valutor.",
@@ -492,5 +514,78 @@
   ],
   "meetings": 6,
   "total_cost_usd": 2.8445,
-  "unreported_fills": []
+  "unreported_fills": [
+    {
+      "ticker": "DIS",
+      "action": "buy",
+      "target_weight": 0.06,
+      "reason": "Fyra beats i rad (3–11 %), omsättning +15,5 %, nettoresultat +98,9 % mot fjolåret, P/E framåt 15,5, PEG 0,6, fritt kassaflöde 7,45 mdr USD och skuld/eget kapital 0,4. Volatiliteten är 0,26, sektorn (kommunikation) är ny för oss och rapporten kommer först om 40 börsdagar. Kursen står på årshögsta och över riktkursen, så vi tar en normal startposition (ca 3 600 kr) och ökar inte.",
+      "decided": "2026-12-08",
+      "decided_at": "2026-12-08T04:43:18.150459+00:00",
+      "data_date": "2026-12-07",
+      "nav_ref": 59727.29,
+      "plan": "Genomförs kl 16:30 svensk tid (10:30 i New York)",
+      "status": "fylld",
+      "date": "2026-12-08",
+      "time": "16:30",
+      "time_local": "10:30 New York",
+      "side": "buy",
+      "shares": 2.5981,
+      "price": 133.2,
+      "currency": "USD",
+      "value_sek": 3589.21,
+      "fee_sek": 12.56,
+      "price_source": "minutdata",
+      "fx": 10.3715,
+      "fx_source": "minutdata"
+    },
+    {
+      "ticker": "ACWI",
+      "action": "buy",
+      "target_weight": 0.15,
+      "reason": "Kassan på 44,5 % ligger över glidbanans tak på 30 %, och VT ligger nära ägarens tak på 25 %. ACWI är målindexet självt och ger ingen ny aktiv risk (ca +4 500 kr). Avgiften på 0,32 % mot VT:s 0,06 % gör detta till en tillfällig lösning tills vi har fler satelliter med tydlig tes.",
+      "decided": "2026-12-08",
+      "decided_at": "2026-12-08T04:43:18.150459+00:00",
+      "data_date": "2026-12-07",
+      "nav_ref": 59727.29,
+      "plan": "Genomförs kl 16:30 svensk tid (10:30 i New York)",
+      "status": "fylld",
+      "date": "2026-12-08",
+      "time": "16:30",
+      "time_local": "10:30 New York",
+      "side": "buy",
+      "shares": 2.8919,
+      "price": 150.065,
+      "currency": "USD",
+      "value_sek": 4500.97,
+      "fee_sek": 15.75,
+      "price_source": "minutdata",
+      "fx": 10.3715,
+      "fx_source": "minutdata"
+    },
+    {
+      "ticker": "LNTH",
+      "action": "buy",
+      "target_weight": 0.03,
+      "reason": "Fyra beats på 19–43 %, P/E framåt 15,4, ROE 21,8 %, fritt kassaflöde 0,4 mdr USD och 8 % under årshögsta. Omsättningen är bara +1,5 % och vinsten −19,5 %. Volatilitet 4 % och beta 0,03 ser ut som ett datafel, och AP:s vinst per aktie (0,33) strider mot tabellen (1,68), så positionen blir liten (ca 1 800 kr).",
+      "decided": "2026-12-08",
+      "decided_at": "2026-12-08T04:43:18.150459+00:00",
+      "data_date": "2026-12-07",
+      "nav_ref": 59727.29,
+      "plan": "Genomförs kl 16:30 svensk tid (10:30 i New York)",
+      "status": "fylld",
+      "date": "2026-12-08",
+      "time": "16:32",
+      "time_local": "10:32 New York",
+      "side": "buy",
+      "shares": 1.689,
+      "price": 102.07,
+      "currency": "USD",
+      "value_sek": 1788.06,
+      "fee_sek": 6.26,
+      "price_source": "minutdata",
+      "fx": 10.3721,
+      "fx_source": "minutdata"
+    }
+  ]
 }
