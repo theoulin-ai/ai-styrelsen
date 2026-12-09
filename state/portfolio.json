@@ -1,7 +1,7 @@
 {
   "start_date": "2026-12-01",
   "start_capital_sek": 60000,
-  "cash_sek": 16670.995181026334,
+  "cash_sek": 14857.77552918262,
   "positions": {
     "VT": {
       "shares": 9.157758482561889,
@@ -42,21 +42,13 @@
     "LNTH": {
       "shares": 1.6889511722907637,
       "cost_sek": 1794.3174248603593
+    },
+    "PLTR": {
+      "shares": 0.9393083161368487,
+      "cost_sek": 1813.2196518437142
     }
   },
-  "pending_orders": [
-    {
-      "ticker": "PLTR",
-      "action": "buy",
-      "target_weight": 0.03,
-      "reason": "Lönsam tillväxt: omsättning +96 %, nettoresultat +137 %, rörelsemarginal 45,6 %, skuld/eget kapital 0,02 och fyra beats i rad (8–19 %), med rapport först om 39 börsdagar. Värderingen (P/E framåt 71,9) och beta 1,64 gör att vi tar 3 % (ca 1 800 kr) i stället för Bullens 5 %. Det är det Bear och Risk landade i, och vid en rörelse på ±20 % kostar det ca 0,6 % av portföljen.",
-      "decided": "2026-12-09",
-      "decided_at": "2026-12-09T05:08:34.050820+00:00",
-      "data_date": "2026-12-08",
-      "nav_ref": 59597.85,
-      "plan": "Genomförs kl 16:30 svensk tid (10:30 i New York)"
-    }
-  ],
+  "pending_orders": [],
   "trades": [
     {
       "date": "2026-12-02",
@@ -244,6 +236,22 @@
       "price_source": "minutdata",
       "reason": "Fyra beats på 19–43 %, P/E framåt 15,4, ROE 21,8 %, fritt kassaflöde 0,4 mdr USD och 8 % under årshögsta. Omsättningen är bara +1,5 % och vinsten −19,5 %. Volatilitet 4 % och beta 0,03 ser ut som ett datafel, och AP:s vinst per aktie (0,33) strider mot tabellen (1,68), så positionen blir liten (ca 1 800 kr).",
       "fx": 10.3721,
+      "fx_source": "minutdata"
+    },
+    {
+      "date": "2026-12-09",
+      "time": "16:30",
+      "time_local": "10:30 New York",
+      "ticker": "PLTR",
+      "side": "buy",
+      "shares": 0.9393,
+      "price": 186.38,
+      "currency": "USD",
+      "value_sek": 1806.9,
+      "fee_sek": 6.32,
+      "price_source": "minutdata",
+      "reason": "Lönsam tillväxt: omsättning +96 %, nettoresultat +137 %, rörelsemarginal 45,6 %, skuld/eget kapital 0,02 och fyra beats i rad (8–19 %), med rapport först om 39 börsdagar. Värderingen (P/E framåt 71,9) och beta 1,64 gör att vi tar 3 % (ca 1 800 kr) i stället för Bullens 5 %. Det är det Bear och Risk landade i, och vid en rörelse på ±20 % kostar det ca 0,6 % av portföljen.",
+      "fx": 10.3211,
       "fx_source": "minutdata"
     }
   ],
@@ -537,7 +545,7 @@
       "action": "buy",
       "target_weight": 0.03,
       "reason": "Lönsam tillväxt: omsättning +96 %, nettoresultat +137 %, rörelsemarginal 45,6 %, skuld/eget kapital 0,02 och fyra beats i rad (8–19 %), med rapport först om 39 börsdagar. Värderingen (P/E framåt 71,9) och beta 1,64 gör att vi tar 3 % (ca 1 800 kr) i stället för Bullens 5 %. Det är det Bear och Risk landade i, och vid en rörelse på ±20 % kostar det ca 0,6 % av portföljen.",
-      "status": "väntar"
+      "status": "fylld 2026-12-09 16:30 @ 186.38 USD"
     }
   ],
   "next_followup": "Följ Fed-beskedet idag och hur PLTR reagerar. Följ AVGO-rapporten 9 dec (guidning, förklaring av nettoresultatet) och MU-rapporten 17 dec (guidning, minnespriser, kursen mot säljnivån 640 USD). Kontrollera kassan mot ca 25 % efter köpet och att VT+ACWI inte bromsar möjligheten att slå index. Följ CBSH och banksektorn, INSW:s fraktpriser, GRNG.ST:s kassaflöde och gaspris samt LNTH:s datakvalitet. Fortsätt leta efter 1–2 satelliter med tydlig tes i nya sektorer eller valutor, och följ USD-exponeringen.",
@@ -550,5 +558,30 @@
   ],
   "meetings": 7,
   "total_cost_usd": 3.4529,
-  "unreported_fills": []
+  "unreported_fills": [
+    {
+      "ticker": "PLTR",
+      "action": "buy",
+      "target_weight": 0.03,
+      "reason": "Lönsam tillväxt: omsättning +96 %, nettoresultat +137 %, rörelsemarginal 45,6 %, skuld/eget kapital 0,02 och fyra beats i rad (8–19 %), med rapport först om 39 börsdagar. Värderingen (P/E framåt 71,9) och beta 1,64 gör att vi tar 3 % (ca 1 800 kr) i stället för Bullens 5 %. Det är det Bear och Risk landade i, och vid en rörelse på ±20 % kostar det ca 0,6 % av portföljen.",
+      "decided": "2026-12-09",
+      "decided_at": "2026-12-09T05:08:34.050820+00:00",
+      "data_date": "2026-12-08",
+      "nav_ref": 59597.85,
+      "plan": "Genomförs kl 16:30 svensk tid (10:30 i New York)",
+      "status": "fylld",
+      "date": "2026-12-09",
+      "time": "16:30",
+      "time_local": "10:30 New York",
+      "side": "buy",
+      "shares": 0.9393,
+      "price": 186.38,
+      "currency": "USD",
+      "value_sek": 1806.9,
+      "fee_sek": 6.32,
+      "price_source": "minutdata",
+      "fx": 10.3211,
+      "fx_source": "minutdata"
+    }
+  ]
 }
