@@ -48,7 +48,30 @@
       "cost_sek": 1813.2196518437142
     }
   },
-  "pending_orders": [],
+  "pending_orders": [
+    {
+      "ticker": "HRB",
+      "action": "buy",
+      "target_weight": 0.03,
+      "reason": "Fundamentabaserad satellit: P/E framåt 7,6, omsättning +10,2 %, rörelsemarginal 22,5 %, fyra beats i rad, höjd guidning och återköp på 1,5 mdr USD. Vi köper 3 % (ca 1 800 kr), inte Bulls 5 %, eftersom aktien stigit 17,8 % på fem dagar och skuldnyckeltal saknas.",
+      "decided": "2026-12-10",
+      "decided_at": "2026-12-10T05:26:00.051782+00:00",
+      "data_date": "2026-12-09",
+      "nav_ref": 59816.61,
+      "plan": "Genomförs kl 16:30 svensk tid (10:30 i New York)"
+    },
+    {
+      "ticker": "STRL",
+      "action": "buy",
+      "target_weight": 0.02,
+      "reason": "Omsättning +127 %, vinst +133 %, P/E framåt 10,7, ROE 45 %, skuld/eget kapital 0,11 och fyra beats på 10–64 %. Orsaken till nedgången på 70 % är inte förklarad och volatiliteten är 0,94, så vi tar en liten position på 2 % (ca 1 200 kr).",
+      "decided": "2026-12-10",
+      "decided_at": "2026-12-10T05:26:00.051782+00:00",
+      "data_date": "2026-12-09",
+      "nav_ref": 59816.61,
+      "plan": "Genomförs kl 16:30 svensk tid (10:30 i New York)"
+    }
+  ],
   "trades": [
     {
       "date": "2026-12-02",
@@ -276,132 +299,146 @@
   "theses": {
     "VT": {
       "sedan": "2026-12-02",
-      "tes": "Kärninnehav: global aktieexponering (FTSE Global All Cap, ca 9 000 aktier) för 0,06 % i avgift mot ACWI:s 0,32 %. Ingen aktiv risk mot målet. Värdering och rapporter saknas i underlaget för fonder. Vikt ca 23,8 %, nära ägarens tak på 25 %. Kursen är 7 % under årshögsta.",
-      "sälj_om": "Vi minskar om vikten växer över 25 %, om en bättre kärnfond finns, om vi behöver kontanter för en tydligare tes eller om vi vill sänka marknadsrisken efter en tydlig försämring. Ingen kursgräns.",
+      "tes": "Kärninnehav: global aktieexponering (FTSE Global All Cap, ca 9 000 aktier) för 0,06 % i avgift mot ACWI:s 0,32 %. Ingen aktiv risk mot målet. Värdering och rapporter saknas för fonder. Vikt ca 23,8 %, nära ägarens tak på 25 %. Kursen är 7 % under årshögsta.",
+      "sälj_om": "Vi minskar om vikten växer över 25 %, om en bättre kärnfond finns, om vi behöver kontanter för en tydligare tes eller om vi vill sänka marknadsrisken efter en tydlig försämring.",
       "status": "intakt",
       "nästa_rapport": null
     },
     "MU": {
       "sedan": "2026-12-03",
-      "tes": "Minnestillverkare i AI-cykeln: omsättning +379 %, bruttomarginal 81 %, fritt kassaflöde 29 mdr USD, skuld/eget kapital 0,04, P/E framåt 3,3. Lågt P/E kan spegla toppvinster i en cykel, och beatet har krympt från +33 % till +5 %. Stifel och Bernstein har sänkt riktkurserna och rubrikerna ifrågasätter minnesaktierna, vilket träffar cykeltesen. Kursen är 665 USD mot inköp 753 (−12 %) och volatiliteten 1,22. Position ca 2,8 %. Riktkursen 1 462 USD är andras åsikt. Prisdata för minnesmarknaden saknas.",
-      "sälj_om": "Kursen faller till ca 640 USD (cirka 15 % under inköp) utan att tesen stärkts, rapporten 17 dec visar sänkt guidning, miss mot vinstförväntan eller tydligt fallande bruttomarginal, eller minnespriserna vänder ned. Efter en stark rapport kan vi bygga på till högst 3 % eftersom volatiliteten är över 0,8. Vi ökar inte före rapporten.",
+      "tes": "Minnestillverkare i AI-cykeln: omsättning +379 %, bruttomarginal 81 %, fritt kassaflöde 29 mdr USD, skuld/eget kapital 0,04, P/E framåt 3,6. Lågt P/E kan spegla toppvinster i en cykel. Beaten har krympt från +33 % till +5 %, och rubriker om att minnespriserna kan vara nära en topp (Bernstein) träffar cykeltesen. Kursen är 739 USD (+11 % idag på nyheten om återköp, inte på nya fundamenta), −2 % mot inköp 753. Volatilitet 1,28. Position ca 3 %. Riktkursen 1 451 USD är andras åsikt. Prisdata för minnesmarknaden saknas.",
+      "sälj_om": "Kursen faller till ca 640 USD (cirka 15 % under inköp) utan att tesen stärkts, rapporten 17 dec visar sänkt guidning, miss mot vinstförväntan eller tydligt fallande bruttomarginal, eller minnespriserna vänder ned. Efter en stark rapport kan vi bygga på till högst 3 %. Vi ökar inte före rapporten.",
       "status": "försvagad",
       "nästa_rapport": "2026-12-17"
     },
     "INSW": {
       "sedan": "2026-12-03",
-      "tes": "Tankerrederi med P/E bakåt 5,2, rörelsemarginal 60 %, skuld/eget kapital 0,3 och omsättning +147 %. Fälten för senaste kvartalet (1,46 och 3,88 mot fjol) tolkar vi som tillväxttal, +146 % och +388 %, i linje med övriga siffror. Svagheter: senaste beatet bara 0,9 %, P/E framåt 11,2 och fritt kassaflöde 0,17 mdr mot börsvärde 5,6 mdr. Tesen vilar på höga tankerpriser medan oljan faller (−9 % på en månad) och fraktprisdata saknas. Kursen är 110 USD (+6 % mot inköp) och estimaten revideras uppåt. Diversifierare bort från tech.",
+      "tes": "Tankerrederi med P/E bakåt 5,0, framåt 10,7, rörelsemarginal 60 %, skuld/eget kapital 0,3 och omsättning +147 %. Estimaten revideras uppåt. Svagheter: senaste beatet bara 0,9 %, P/E framåt är dubbelt så högt som bakåt (vinsten väntas sjunka), fritt kassaflöde 0,17 mdr mot börsvärde 5,4 mdr. Tesen vilar på höga tankerpriser, och fraktprisdata saknas. Kursen är 104,77 USD (+1 % mot inköp). Diversifierare bort från tech.",
       "sälj_om": "Kursen faller till ca 88 USD (cirka 15 % under inköp) utan att tesen stärkts, rapporten 25 feb visar vinst per aktie klart under tidigare nivå eller en miss, eller nyheter visar att tankerpriserna faller tydligt. Vi minskar om vikten växer över 10 %. Vi ökar inte.",
       "status": "försvagad",
       "nästa_rapport": "2027-02-25"
     },
     "HAE": {
       "sedan": "2026-12-04",
-      "tes": "Medicinteknikbolag (plasma, MedSurg, sjukhus). Fyra beats i rad (1,4–5,8 %), omsättning +9,3 % och nettoresultat +19,7 % mot fjolåret, rörelsemarginal 18,8 %, P/E framåt 20,3, fritt kassaflöde 0,3 mdr USD. Risker: skuld/eget kapital 1,25, P/E bakåt 56,4, PEG 1,86, kursen +52 % på ett år och på årshögsta. Riktkursen (+15 %) är andras åsikt. Vi ökar inte på toppen. Hälsovård är ca 8 % tillsammans med LNTH.",
-      "sälj_om": "Kursen faller cirka 15 % under inköpskursen (ca 106 USD) utan att tesen stärkts, rapporten 4 feb visar miss mot vinstförväntan eller sänkt guidning, tillväxten i plasma/MedSurg bromsar tydligt, eller skuldsättningen ökar. Vi minskar om vikten växer över 10 %.",
+      "tes": "Medicinteknikbolag (plasma, MedSurg, sjukhus). Fyra beats i rad (1,4–5,8 %), omsättning +9,3 %, nettoresultat +19,7 % mot fjolåret, rörelsemarginal 18,8 %, P/E framåt 20,1, fritt kassaflöde 0,3 mdr USD. Risker: skuld/eget kapital 1,25, P/E bakåt 55,6, PEG 1,86, +51 % på ett år och nära årshögsta. Riktkursen 147 USD är andras åsikt. Vi ökar inte på toppen.",
+      "sälj_om": "Kursen faller till ca 106 USD (cirka 15 % under inköp) utan att tesen stärkts, rapporten 4 feb visar miss eller sänkt guidning, tillväxten i plasma/MedSurg bromsar tydligt, eller skuldsättningen ökar. Vi minskar om vikten växer över 10 %.",
       "status": "intakt",
       "nästa_rapport": "2027-02-04"
     },
     "GRNG.ST": {
       "sedan": "2026-12-04",
-      "tes": "Tillverkare av valsade aluminiumprodukter. Fyra beats på 16–21 % (senast 3,998 mot 3,30 kr), omsättning +36,8 %, vinst +59,9 %, P/E 13,8, PEG 1,08, EV/EBITDA 8,8. SEK-exponering och spridning till material. Svagheter: fritt kassaflöde −1,08 mdr SEK, rörelsemarginal 5,8 %, volymspik utan förklaring i underlaget, jämförelse mot samma kvartal i fjol saknas. Högre gaspriser är en riskflagga för lönsamheten.",
+      "tes": "Tillverkare av valsade aluminiumprodukter. Fyra beats på 16–21 % (senast 3,998 mot 3,30 kr), omsättning +36,8 %, vinst +59,9 %, P/E 14,0, PEG 1,08, EV/EBITDA 8,7. SEK-exponering och spridning till material. Svagheter: fritt kassaflöde −1,08 mdr SEK, rörelsemarginal 5,8 %, volymspik utan förklaring. Högre gaspriser är en riskflagga för lönsamheten.",
       "sälj_om": "Kursen faller till ca 143 SEK (cirka 15 % under inköp) utan att tesen stärkts, rapporten 28 jan visar miss mot förväntan, fallande marginal eller fortsatt negativt kassaflöde utan förklaring, eller aluminium- och gaspriser slår tydligt mot lönsamheten. Vi minskar om vikten växer över 10 %.",
       "status": "intakt",
       "nästa_rapport": "2027-01-28"
     },
     "ACWI": {
       "sedan": "2026-12-05",
-      "tes": "Målindexet självt (iShares MSCI ACWI, avgift 0,32 %). Det håller kassan på glidbanan utan ny aktiv risk eftersom VT står nära taket. Fundamenta saknas för fonder. Tillsammans med VT är breda globala fonder ca 39 % av portföljen, vilket följer indexet men begränsar möjligheten att slå det.",
-      "sälj_om": "Vi byter mot VT eller en billigare bred fond när utrymme finns, och minskar när bättre satelliter med tydlig tes hittas eller om den kombinerade vikten i breda fonder bromsar möjligheten att slå index. Max 25 % per position.",
+      "tes": "Målindexet självt (iShares MSCI ACWI, avgift 0,32 %), en tillfällig lösning för att hålla kassan på glidbanan utan ny aktiv risk. Vikt 15 %. Tillsammans med VT är breda fonder ca 39 % av portföljen, vilket följer indexet men begränsar möjligheten att slå det. Fundamenta saknas för fonder.",
+      "sälj_om": "Vi byter mot VT eller minskar när bättre satelliter med tydlig tes hittas, eller om den kombinerade vikten i breda fonder bromsar möjligheten att slå index. Max 25 % per position.",
       "status": "intakt",
       "nästa_rapport": null
     },
     "XACT-OMXS30.ST": {
       "sedan": "2026-12-05",
-      "tes": "Billig SEK-exponering som sprider valutarisken. Volatilitet 0,20, kursen nära årshögsta (+21 % på 12 månader), så köpet bygger på spridning och inte på värdering. Fundamenta och nyheter saknas i underlaget. Totalt är mer än hälften av portföljen noterad i USD (inklusive VT och ACWI), så SEK-delen följs.",
-      "sälj_om": "Vikten växer över 10 %, vi hittar svenska satelliter med tydligare tes som tar över rollen, eller det svenska tiltet skadar resultatet mot ACWI över flera månader utan att spridningen behövs.",
+      "tes": "Billig SEK-exponering som sprider valutarisken. Volatilitet 0,20 och kursen nära årshögsta (+21 % på 12 månader), så köpet bygger på spridning och inte på värdering. Fundamenta och nyheter saknas i underlaget.",
+      "sälj_om": "Vikten växer över 10 %, svenska satelliter med tydligare tes tar över rollen, eller det svenska tiltet skadar resultatet mot ACWI över flera månader utan att spridningen behövs.",
       "status": "intakt",
       "nästa_rapport": null
     },
     "CBSH": {
       "sedan": "2026-12-05",
-      "tes": "Regionbank: ROE 15,1 %, P/E framåt 11,1, vinstmarginal 31 %, omsättning +11 % och nettoresultat 0,15 mot 0,095 mdr i fjol, beta 0,6. Fyra beats i rad, men det senaste var bara +0,5 %. Kursen har fallit ca 12 % på en månad i en sektorsförsäljning (räntehöjningsoro) utan egna dåliga nyheter i underlaget. Risker: kreditförluster och räntenetto saknas, PEG 4,65. Position 3 %, och vi ökar inte. Vi tar inte ECPG eller CUBI bredvid, eftersom det vore mer av samma bankrisk.",
-      "sälj_om": "Kursen faller till ca 41,5 USD (cirka 15 % under inköp) utan att tesen stärkts, rapporten 21 jan visar miss mot förväntan, fallande räntenetto eller stigande kreditförluster, eller bolagsspecifika kreditproblem dyker upp. Vi minskar om vikten växer över 10 %.",
+      "tes": "Regionbank: ROE 15,1 %, P/E framåt 10,9, vinstmarginal 31 %, omsättning +11 %, nettoresultat 0,15 mot 0,095 mdr i fjol, beta 0,6. Fyra beats i rad, men det senaste var bara +0,5 %. Kursen har fallit 13 % på en månad i en sektorförsäljning (räntehöjningsoro), utan bolagsspecifika varningar i underlaget. Risker: kreditförluster och räntenetto saknas, PEG 4,65. Vi ökar inte och tar inte ECPG eller CUBI bredvid.",
+      "sälj_om": "Kursen faller till ca 41,5 USD (cirka 15 % under inköp) utan att tesen stärkts, rapporten 21 jan visar miss, fallande räntenetto eller stigande kreditförluster, eller bolagsspecifika kreditproblem dyker upp. Vi minskar om vikten växer över 10 %.",
       "status": "intakt",
       "nästa_rapport": "2027-01-21"
     },
     "DIS": {
       "sedan": "2026-12-08",
-      "tes": "Underhållningsbolag (film/TV, sport, parker) med fyra beats i rad (3–11 %), omsättning +15,5 % och nettoresultat +98,9 % mot samma kvartal i fjol, P/E framåt 15,5, PEG 0,6, EV/EBITDA 12,2, fritt kassaflöde 7,45 mdr USD och skuld/eget kapital 0,4. Risker: kursen på årshögsta efter +28 % på tre månader, strax över analytikernas riktkurs 131 USD (andras åsikt), ROE bara 9 %, beta 1,35. Vi ökar inte på toppen.",
-      "sälj_om": "Kursen faller till ca 113 USD (cirka 15 % under inköp) utan att tesen stärkts, rapporten 1 feb visar miss mot vinstförväntan, sänkt guidning eller tydligt bromsande omsättning, eller skuldsättningen ökar markant. Vi minskar om vikten växer över 10 %.",
+      "tes": "Underhållningsbolag (film/TV, sport, parker) med fyra beats i rad (3–11 %), omsättning +15,5 %, nettoresultat +98,9 % mot samma kvartal i fjol, P/E framåt 15,5, PEG 0,62, fritt kassaflöde 7,45 mdr USD, skuld/eget kapital 0,4. Risker: kursen på årshögsta efter +26 % på tre månader, i nivå med analytikernas riktkurs 131 USD (andras åsikt), ROE 9 %, beta 1,35. Nyheterna i underlaget handlar mest om andra bolag. Vi ökar inte på toppen.",
+      "sälj_om": "Kursen faller till ca 113 USD (cirka 15 % under inköp) utan att tesen stärkts, rapporten 1 feb visar miss, sänkt guidning eller tydligt bromsande omsättning, eller skuldsättningen ökar markant. Vi minskar om vikten växer över 10 %.",
       "status": "intakt",
       "nästa_rapport": "2027-02-01"
     },
     "LNTH": {
       "sedan": "2026-12-08",
-      "tes": "Diagnostik- och läkemedelsbolag (bl.a. DEFINITY): fyra beats på 19–43 %, P/E framåt 15,4, ROE 21,8 %, rörelsemarginal 16,9 %, fritt kassaflöde 0,4 mdr USD, skuld/eget kapital 0,46. Svagheter: omsättning bara +1,5 %, vinst −19,5 % på helår, analytikerna ser bara ca 4 % uppsida (andras åsikt). Datakvalitet: volatilitet 4 % och beta 0,03 ser ut som datafel, och AP anger vinst per aktie 0,33 mot 1,68 i rapporttabellen (otydligt). Liten position på 3 %, och vi bygger inte på utan att tillväxten tar fart.",
-      "sälj_om": "Kursen faller till ca 87 USD (cirka 15 % under inköp) utan att tesen stärkts, rapporten 25 feb visar miss mot vinstförväntan eller fortsatt fallande vinst utan förbättrad omsättning, eller en granskning av vinstdefinitionen visar att beaten är svagare än de ser ut. Vi minskar om vikten växer över 10 %.",
-      "status": "intakt",
+      "tes": "Diagnostik- och läkemedelsbolag (bl.a. DEFINITY): fyra beats på 19–43 %, P/E framåt 15,3, ROE 21,8 %, fritt kassaflöde 0,4 mdr USD, skuld/eget kapital 0,46. Men omsättning bara +1,5 % och vinst −19,5 %. AP anger 0,33 kr per aktie (nettoresultat ca 0,02 mdr) mot 1,68 i rapporttabellen. Vår tolkning är att beaten gäller justerad vinst medan redovisad vinst är mycket lägre, så beaten är svagare än de ser ut. Volatilitet 4 % och beta 0,03 ser ut som datafel. Position 3 %, och vi bygger inte på.",
+      "sälj_om": "Kursen faller till ca 87 USD (cirka 15 % under inköp) utan att tesen stärkts, rapporten 25 feb visar miss eller fortsatt fallande vinst utan bättre omsättning, eller en granskning visar att skillnaden mellan justerad och redovisad vinst växer. Vi minskar om vikten växer över 10 %.",
+      "status": "försvagad",
       "nästa_rapport": "2027-02-25"
     },
     "PLTR": {
       "sedan": "2026-12-09",
-      "tes": "Mjukvaruplattformar för underrättelse- och försvarskunder. Omsättning +96 %, nettoresultat +137 % mot fjolåret, rörelsemarginal 45,6 %, bruttomarginal 85 %, skuld/eget kapital 0,02, fritt kassaflöde 2,65 mdr USD. Fyra beats i rad (8–19 %), men det senaste var 8 % efter 18 % två kvartal i rad. Kursen är 184 USD, 12 % under årshögsta och ca 17 % över 200-dagarssnittet. Risker: P/E framåt 71,9, EV/EBITDA 129, P/B 40, beta 1,64, volatilitet 0,63, ARK säljer och Fed-beskedet idag. Aktien är bara +1,5 % på 12 månader. Riktkursen 223 USD (+21 %) är andras åsikt. Position 3 % (ca 1 800 kr). Räknas som teknik/AI-sentiment men inte som chiprisk.",
-      "sälj_om": "Kursen faller till ca 157 USD (cirka 15 % under inköp) utan att tesen stärkts, rapporten 1 feb visar miss mot vinstförväntan, bromsande omsättningstillväxt eller sjunkande marginal, eller skuldsättningen ökar. Vi minskar om vikten växer över 10 %. Vi bygger på till högst 5 % först efter en stark rapport.",
+      "tes": "Mjukvaruplattformar för underrättelse- och försvarskunder. Omsättning +96 %, nettoresultat +137 %, rörelsemarginal 45,6 %, skuld/eget kapital 0,02, fritt kassaflöde 2,65 mdr USD. Fyra beats i rad (8–19 %), men det senaste bara 8 %. Kursen är 188 USD, 10 % under årshögsta. Risker: P/E framåt 74, EV/EBITDA 132, P/B 40, beta 1,64, volatilitet 0,63. Riktkursen 223 USD är andras åsikt. Position ca 3 %.",
+      "sälj_om": "Kursen faller till ca 157 USD (cirka 15 % under inköp) utan att tesen stärkts, rapporten 1 feb visar miss, bromsande omsättningstillväxt eller sjunkande marginal, eller skuldsättningen ökar. Vi minskar om vikten växer över 10 %. Vi bygger på till högst 5 % först efter en stark rapport.",
       "status": "intakt",
       "nästa_rapport": "2027-02-01"
+    },
+    "HRB": {
+      "sedan": "2026-12-10",
+      "tes": "Skatteberedning (assisterad och digital) i USA, Kanada och Australien. P/E framåt 7,6, EV/EBITDA 7,9, PEG 0,98, omsättning +10,2 %, rörelsemarginal 22,5 %, fritt kassaflöde 0,62 mdr USD, direktavkastning 3,35 %, beta 0,45. Fyra beats i rad (3–8 %, även i förlustkvartal). Höjd guidning (FY2027 omsättning +4–6 %) och nytt återköp på 1,5 mdr USD. Risker: +17,8 % på fem dagar och nära årshögsta, negativt P/B, skuldnyckeltal och nettoresultat mot fjol saknas, bara tre analytiker (hold, +5 % mot riktkursen, andras åsikt). Spridning bort från tech och AI. Liten position på 3 %.",
+      "sälj_om": "Kursen faller ca 15 % under inköpskursen (ca 44 USD räknat från 51,94) utan att tesen stärkts, rapporten 2 feb visar miss mot förväntan eller sänkt guidning, omsättningstillväxten bromsar tydligt, eller skuldsättningen visar sig hög. Vi minskar om vikten växer över 10 %. Vi bygger inte på utan en stark rapport.",
+      "status": "intakt",
+      "nästa_rapport": "2027-02-02"
+    },
+    "STRL": {
+      "sedan": "2026-12-10",
+      "tes": "Infrastrukturbolag (e-infrastruktur, transport, bygg) med AI-datacenter som drivkraft. Omsättning +127 %, vinst +133 %, P/E framåt 10,7, PEG 0,29, ROE 45 %, skuld/eget kapital 0,11, fritt kassaflöde 0,35 mdr USD. Fyra beats i rad (10–64 %). Stor risk: kursen är 70 % under årshögsta och 44 % under 200-dagarssnittet utan förklaring i underlaget. Beta 2,03 och volatilitet 0,94. Nyheterna är Zacks- och Fool-åsikter som själva nämner risk för förseningar i kraft och tillstånd. Korrelerar delvis med AI-risken i MU och PLTR. Riktkursen 666 USD är andras åsikt. Liten position på 2 %.",
+      "sälj_om": "Kursen faller till ca 254 USD (cirka 15 % under 299) utan att tesen stärkts, rapporten 24 feb visar miss, bromsande omsättning eller sänkt guidning, nyheter förklarar nedgången med något som bryter tesen (t.ex. förseningar i datacenterprojekt), eller vikten växer över 10 %. Vi bygger inte på före rapporten.",
+      "status": "intakt",
+      "nästa_rapport": "2027-02-24"
     }
   },
   "watch": [
     {
       "ticker": "AVGO",
-      "varför": "Rapport 9 dec. Köp högst 3 % efter rapporten om guidningen håller och nettoresultatet (13,09 mot 2,16 mdr) är förklarat. Räknas som samma AI-chiprisk som MU.",
+      "varför": "Rapporten 9 dec beskrivs som en beat med upbeat outlook, men siffror och guidning finns inte i underlaget och nettoresultatet (13,09 mot 2,16 mdr) är inte förklarat. Köp högst 3 % först när siffrorna finns i underlaget. Räknas som samma AI-chiprisk som MU.",
       "sedan": "2026-12-04"
     },
     {
+      "ticker": "HALO",
+      "varför": "Rättelse: nettoresultatet 0,25 mdr med 'mot fjol' 0,41 är tillväxt (+41 %), i linje med vinsttillväxten 40,6 %, och inget fall. Omsättning +39 %, rörelsemarginal 57 %, P/E framåt 9,6, nytt ENHANZE-avtal med AbbVie. Risker: negativt eget kapital, skuldsättning saknas, en stor miss i dec 2025 och beta 0,99. Ta upp som satellitkandidat nästa möte, men hälsovård är redan ca 8 %.",
+      "sedan": "2026-12-03"
+    },
+    {
+      "ticker": "NVDA",
+      "varför": "Den försenade 10-Q:n är nu inlämnad och visar flera värdepappersrättsliga stämningar kopplade till Megaspeed samt utredningar som riskfaktorer. Kursen är 44 % under årshögsta. Köps inte före klarare läge och räknas som samma risk som MU.",
+      "sedan": "2026-12-02"
+    },
+    {
       "ticker": "ECPG",
-      "varför": "P/E 6,6, ROE 34,5 % och beats på 41–99 %, men skuld/eget kapital 3,93, negativt fritt kassaflöde (−0,16 mdr) och −20 % sedan rapporten utan förklaring. Finansrisk bredvid CBSH. Kräver förklaring av fallet och kreditkvalitet före köp.",
+      "varför": "P/E 6,6 och beats på 41–99 %, men skuld/eget kapital 3,93, negativt fritt kassaflöde och −20 % sedan rapporten utan förklaring. Finansrisk bredvid CBSH. Kräver förklaring före köp.",
       "sedan": "2026-12-09"
     },
     {
       "ticker": "PTGX",
-      "varför": "Omsättning +5 700 % och rörelsemarginal 59 %, men framåt-P/E 411, negativt fritt kassaflöde och oförklarad intäktskälla (Icotyde tillskrivs J&J). Köps inte förrän intäkter och ägarbild är förklarade.",
+      "varför": "Omsättning +5 700 % men P/E framåt 429 och fritt kassaflöde −0,02 mdr. Fördelningen av Icotyde-intäkter mellan PTGX och J&J är oklar. Köps inte förrän den är förklarad.",
       "sedan": "2026-12-05"
     },
     {
-      "ticker": "NVDA",
-      "varför": "P/E framåt 7,8, men rättsliga problem och exportkontroll (nytt åtal om chipsmuggling) är olösta. Försenad SEC-rapport och kontrollbrister finns inte i dagens nyhetsunderlag och är inte verifierade. Köps inte före klarare läge, och räknas som samma risk som MU.",
-      "sedan": "2026-12-02"
+      "ticker": "CUBI",
+      "varför": "Regionbank med P/E framåt 7,3 och nytt återköp på 50 mn USD, men −16 % på en månad och överlappning med CBSH. Vänta på banksektorn inför rapporten 21 jan.",
+      "sedan": "2026-12-05"
     },
     {
-      "ticker": "HALO",
-      "varför": "Omsättning +39 % och P/E framåt 9,5, men nettoresultatet föll från 0,41 till 0,25 mdr USD och eget kapital är negativt. Bakslaget i Tyskland är inte verifierat i underlaget. Vänta på utredning.",
+      "ticker": "SNDK",
+      "varför": "P/E framåt 2,6 och starka rapporter, men 68 % under toppen och Bernstein ser minnespriserna nära en topp. Samma cykelrisk som MU. Bevaka efter MU-rapporten 17 dec.",
+      "sedan": "2026-12-08"
+    },
+    {
+      "ticker": "LPG",
+      "varför": "P/E 4,3 och rekordrapport, men fraktcykelrisk som INSW och fritt kassaflöde bara 0,03 mdr. Jämför med INSW efter nästa rapport.",
       "sedan": "2026-12-03"
     },
     {
       "ticker": "VTRS",
-      "varför": "P/E framåt 7,1 och fyra beats, men nettoförlusten (−0,33 mdr) och fallande omsättning (−5,6 %) är oförklarade. Kräver förklaring före köp.",
+      "varför": "P/E framåt 7,1 och fyra beats, men nettoförlust (−0,33 mdr) och fallande omsättning (−5,6 %) är oförklarade.",
       "sedan": "2026-12-01"
     },
     {
-      "ticker": "CUBI",
-      "varför": "Regionbank med fyra beats och P/E framåt 7,4, men sektorsäljning och överlappning med CBSH. Vänta tills vi sett banksektorn inför rapporterna i januari (CUBI 21 jan).",
-      "sedan": "2026-12-05"
-    },
-    {
-      "ticker": "LPG",
-      "varför": "P/E bakåt 4,5 och rekordrapport, men fraktcykelrisk som INSW och fritt kassaflöde bara 0,03 mdr. Jämför med INSW efter nästa rapport.",
-      "sedan": "2026-12-03"
-    },
-    {
-      "ticker": "SNDK",
-      "varför": "P/E framåt 2,5 och starka rapporter, men −69 % från toppen, insiderförsäljning och oro för minnesmarknaden. Samma cykelrisk som MU. Bevaka efter MU-rapporten 17 dec.",
-      "sedan": "2026-12-08"
-    },
-    {
-      "ticker": "BURE.ST",
-      "varför": "P/B 0,87 och SEK-exponering, men rapportutfall och riktkurs saknas och volymspiken (2,1×) är oförklarad. Ingen tes än.",
-      "sedan": "2026-12-03"
+      "ticker": "TMP",
+      "varför": "Regionbank med P/E framåt 11,0, ROE 20,9 % och fyra beats, men bara två analytiker och överlappning med CBSH. Rapport 29 jan.",
+      "sedan": "2026-12-10"
     }
   ],
   "lessons": [
@@ -432,6 +469,10 @@
     {
       "date": "2026-12-09",
       "text": "När kassan redan ligger inom glidbanan finns inget köptvång. Då handlar vi bara satelliter där siffrorna håller, och vi tar den lägsta storlek som Bear och Risk kan godkänna när värderingen är hög. Ett fallande pris trots starka beats (ECPG) är en fråga som måste besvaras före köp."
+    },
+    {
+      "date": "2026-12-10",
+      "text": "Fältet 'nettoresultat_mot_fjol' är oftast en tillväxtsiffra. Jämför alltid med vinsttillväxten innan vi kallar något ett fall, som vi gjorde med HALO. Beats kan gälla justerad vinst medan redovisad vinst är mycket lägre (LNTH), så kontrollera nettoresultatet mot vinst per aktie."
     }
   ],
   "decision_log": [
@@ -546,9 +587,25 @@
       "target_weight": 0.03,
       "reason": "Lönsam tillväxt: omsättning +96 %, nettoresultat +137 %, rörelsemarginal 45,6 %, skuld/eget kapital 0,02 och fyra beats i rad (8–19 %), med rapport först om 39 börsdagar. Värderingen (P/E framåt 71,9) och beta 1,64 gör att vi tar 3 % (ca 1 800 kr) i stället för Bullens 5 %. Det är det Bear och Risk landade i, och vid en rörelse på ±20 % kostar det ca 0,6 % av portföljen.",
       "status": "fylld 2026-12-09 16:30 @ 186.38 USD"
+    },
+    {
+      "date": "2026-12-10",
+      "ticker": "HRB",
+      "action": "buy",
+      "target_weight": 0.03,
+      "reason": "Fundamentabaserad satellit: P/E framåt 7,6, omsättning +10,2 %, rörelsemarginal 22,5 %, fyra beats i rad, höjd guidning och återköp på 1,5 mdr USD. Vi köper 3 % (ca 1 800 kr), inte Bulls 5 %, eftersom aktien stigit 17,8 % på fem dagar och skuldnyckeltal saknas.",
+      "status": "väntar"
+    },
+    {
+      "date": "2026-12-10",
+      "ticker": "STRL",
+      "action": "buy",
+      "target_weight": 0.02,
+      "reason": "Omsättning +127 %, vinst +133 %, P/E framåt 10,7, ROE 45 %, skuld/eget kapital 0,11 och fyra beats på 10–64 %. Orsaken till nedgången på 70 % är inte förklarad och volatiliteten är 0,94, så vi tar en liten position på 2 % (ca 1 200 kr).",
+      "status": "väntar"
     }
   ],
-  "next_followup": "Följ Fed-beskedet idag och hur PLTR reagerar. Följ AVGO-rapporten 9 dec (guidning, förklaring av nettoresultatet) och MU-rapporten 17 dec (guidning, minnespriser, kursen mot säljnivån 640 USD). Kontrollera kassan mot ca 25 % efter köpet och att VT+ACWI inte bromsar möjligheten att slå index. Följ CBSH och banksektorn, INSW:s fraktpriser, GRNG.ST:s kassaflöde och gaspris samt LNTH:s datakvalitet. Fortsätt leta efter 1–2 satelliter med tydlig tes i nya sektorer eller valutor, och följ USD-exponeringen.",
+  "next_followup": "Följ MU-rapporten 17 dec (guidning, minnespriser, kursen mot 640 USD) och om AVGO:s siffror och guidning dyker upp i underlaget. Följ HRB efter den snabba uppgången, om STRL:s nedgång får en förklaring och hur AI-korrelationen (MU, PLTR, STRL, ca 8 %) beter sig. Ta ställning till HALO som satellitkandidat. Kontrollera kassan (ca 20 %) och om VT och ACWI tillsammans (ca 39 %) bromsar möjligheten att slå index. Följ CBSH och banksektorn, INSW:s fraktpriser, GRNG.ST:s kassaflöde och LNTH:s datakvalitet.",
   "owner_qa": [
     {
       "date": "2026-12-03",
@@ -556,32 +613,7 @@
       "svar": "Kontanter: de går från 85 % till cirka 70 % idag (ca 9 000 kr köps: VT +5 400, MU 1 800, INSW 1 800). Det är inte tillräckligt, och vi har därför lagt in en glidbana i policyn: högst cirka 60 % efter möte 4, 45 % efter möte 5 och 30 % efter möte 6. Vi köper inte mer idag eftersom satellittesarna utöver MU är tunna och vi inte vill gissa. Fed-beskedet nästa vecka är en extra osäkerhet för de små positionerna, men en bred indexfond ändrar inte vår risk mot ACWI. Rapportregeln: vi har tagit bort den automatiska väntan på 15 börsdagar. MU köps nu en vecka och några dagar före rapporten 17 dec, som en liten position (3 %) som vi bygger på efter att utfallet är känt. Sedan start ligger portföljen på −0,05 % mot +0,19 % för ACWI, och den skillnaden är för liten för att dra slutsatser om styrelsen."
     }
   ],
-  "meetings": 7,
-  "total_cost_usd": 3.4529,
-  "unreported_fills": [
-    {
-      "ticker": "PLTR",
-      "action": "buy",
-      "target_weight": 0.03,
-      "reason": "Lönsam tillväxt: omsättning +96 %, nettoresultat +137 %, rörelsemarginal 45,6 %, skuld/eget kapital 0,02 och fyra beats i rad (8–19 %), med rapport först om 39 börsdagar. Värderingen (P/E framåt 71,9) och beta 1,64 gör att vi tar 3 % (ca 1 800 kr) i stället för Bullens 5 %. Det är det Bear och Risk landade i, och vid en rörelse på ±20 % kostar det ca 0,6 % av portföljen.",
-      "decided": "2026-12-09",
-      "decided_at": "2026-12-09T05:08:34.050820+00:00",
-      "data_date": "2026-12-08",
-      "nav_ref": 59597.85,
-      "plan": "Genomförs kl 16:30 svensk tid (10:30 i New York)",
-      "status": "fylld",
-      "date": "2026-12-09",
-      "time": "16:30",
-      "time_local": "10:30 New York",
-      "side": "buy",
-      "shares": 0.9393,
-      "price": 186.38,
-      "currency": "USD",
-      "value_sek": 1806.9,
-      "fee_sek": 6.32,
-      "price_source": "minutdata",
-      "fx": 10.3211,
-      "fx_source": "minutdata"
-    }
-  ]
+  "meetings": 8,
+  "total_cost_usd": 4.1451,
+  "unreported_fills": []
 }
