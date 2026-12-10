@@ -1,7 +1,7 @@
 {
   "start_date": "2026-12-01",
   "start_capital_sek": 60000,
-  "cash_sek": 14857.77552918262,
+  "cash_sek": 11928.647979075497,
   "positions": {
     "VT": {
       "shares": 9.157758482561889,
@@ -46,32 +46,17 @@
     "PLTR": {
       "shares": 0.9393083161368487,
       "cost_sek": 1813.2196518437142
+    },
+    "HRB": {
+      "shares": 3.3393693123016615,
+      "cost_sek": 1781.4968303179514
+    },
+    "STRL": {
+      "shares": 0.3868429412867434,
+      "cost_sek": 1147.6307197891701
     }
   },
-  "pending_orders": [
-    {
-      "ticker": "HRB",
-      "action": "buy",
-      "target_weight": 0.03,
-      "reason": "Fundamentabaserad satellit: P/E framåt 7,6, omsättning +10,2 %, rörelsemarginal 22,5 %, fyra beats i rad, höjd guidning och återköp på 1,5 mdr USD. Vi köper 3 % (ca 1 800 kr), inte Bulls 5 %, eftersom aktien stigit 17,8 % på fem dagar och skuldnyckeltal saknas.",
-      "decided": "2026-12-10",
-      "decided_at": "2026-12-10T05:26:00.051782+00:00",
-      "data_date": "2026-12-09",
-      "nav_ref": 59816.61,
-      "plan": "Genomförs kl 16:30 svensk tid (10:30 i New York)"
-    },
-    {
-      "ticker": "STRL",
-      "action": "buy",
-      "target_weight": 0.02,
-      "reason": "Omsättning +127 %, vinst +133 %, P/E framåt 10,7, ROE 45 %, skuld/eget kapital 0,11 och fyra beats på 10–64 %. Orsaken till nedgången på 70 % är inte förklarad och volatiliteten är 0,94, så vi tar en liten position på 2 % (ca 1 200 kr).",
-      "decided": "2026-12-10",
-      "decided_at": "2026-12-10T05:26:00.051782+00:00",
-      "data_date": "2026-12-09",
-      "nav_ref": 59816.61,
-      "plan": "Genomförs kl 16:30 svensk tid (10:30 i New York)"
-    }
-  ],
+  "pending_orders": [],
   "trades": [
     {
       "date": "2026-12-02",
@@ -275,6 +260,38 @@
       "price_source": "minutdata",
       "reason": "Lönsam tillväxt: omsättning +96 %, nettoresultat +137 %, rörelsemarginal 45,6 %, skuld/eget kapital 0,02 och fyra beats i rad (8–19 %), med rapport först om 39 börsdagar. Värderingen (P/E framåt 71,9) och beta 1,64 gör att vi tar 3 % (ca 1 800 kr) i stället för Bullens 5 %. Det är det Bear och Risk landade i, och vid en rörelse på ±20 % kostar det ca 0,6 % av portföljen.",
       "fx": 10.3211,
+      "fx_source": "minutdata"
+    },
+    {
+      "date": "2026-12-10",
+      "time": "16:30",
+      "time_local": "10:30 New York",
+      "ticker": "HRB",
+      "side": "buy",
+      "shares": 3.3394,
+      "price": 50.925,
+      "currency": "USD",
+      "value_sek": 1775.28,
+      "fee_sek": 6.21,
+      "price_source": "minutdata",
+      "reason": "Fundamentabaserad satellit: P/E framåt 7,6, omsättning +10,2 %, rörelsemarginal 22,5 %, fyra beats i rad, höjd guidning och återköp på 1,5 mdr USD. Vi köper 3 % (ca 1 800 kr), inte Bulls 5 %, eftersom aktien stigit 17,8 % på fem dagar och skuldnyckeltal saknas.",
+      "fx": 10.4393,
+      "fx_source": "minutdata"
+    },
+    {
+      "date": "2026-12-10",
+      "time": "16:30",
+      "time_local": "10:30 New York",
+      "ticker": "STRL",
+      "side": "buy",
+      "shares": 0.3868,
+      "price": 283.19,
+      "currency": "USD",
+      "value_sek": 1143.63,
+      "fee_sek": 4.0,
+      "price_source": "minutdata",
+      "reason": "Omsättning +127 %, vinst +133 %, P/E framåt 10,7, ROE 45 %, skuld/eget kapital 0,11 och fyra beats på 10–64 %. Orsaken till nedgången på 70 % är inte förklarad och volatiliteten är 0,94, så vi tar en liten position på 2 % (ca 1 200 kr).",
+      "fx": 10.4393,
       "fx_source": "minutdata"
     }
   ],
@@ -594,7 +611,7 @@
       "action": "buy",
       "target_weight": 0.03,
       "reason": "Fundamentabaserad satellit: P/E framåt 7,6, omsättning +10,2 %, rörelsemarginal 22,5 %, fyra beats i rad, höjd guidning och återköp på 1,5 mdr USD. Vi köper 3 % (ca 1 800 kr), inte Bulls 5 %, eftersom aktien stigit 17,8 % på fem dagar och skuldnyckeltal saknas.",
-      "status": "väntar"
+      "status": "fylld 2026-12-10 16:30 @ 50.925 USD"
     },
     {
       "date": "2026-12-10",
@@ -602,7 +619,7 @@
       "action": "buy",
       "target_weight": 0.02,
       "reason": "Omsättning +127 %, vinst +133 %, P/E framåt 10,7, ROE 45 %, skuld/eget kapital 0,11 och fyra beats på 10–64 %. Orsaken till nedgången på 70 % är inte förklarad och volatiliteten är 0,94, så vi tar en liten position på 2 % (ca 1 200 kr).",
-      "status": "väntar"
+      "status": "fylld 2026-12-10 16:30 @ 283.19 USD"
     }
   ],
   "next_followup": "Följ MU-rapporten 17 dec (guidning, minnespriser, kursen mot 640 USD) och om AVGO:s siffror och guidning dyker upp i underlaget. Följ HRB efter den snabba uppgången, om STRL:s nedgång får en förklaring och hur AI-korrelationen (MU, PLTR, STRL, ca 8 %) beter sig. Ta ställning till HALO som satellitkandidat. Kontrollera kassan (ca 20 %) och om VT och ACWI tillsammans (ca 39 %) bromsar möjligheten att slå index. Följ CBSH och banksektorn, INSW:s fraktpriser, GRNG.ST:s kassaflöde och LNTH:s datakvalitet.",
@@ -615,5 +632,54 @@
   ],
   "meetings": 8,
   "total_cost_usd": 4.1451,
-  "unreported_fills": []
+  "unreported_fills": [
+    {
+      "ticker": "HRB",
+      "action": "buy",
+      "target_weight": 0.03,
+      "reason": "Fundamentabaserad satellit: P/E framåt 7,6, omsättning +10,2 %, rörelsemarginal 22,5 %, fyra beats i rad, höjd guidning och återköp på 1,5 mdr USD. Vi köper 3 % (ca 1 800 kr), inte Bulls 5 %, eftersom aktien stigit 17,8 % på fem dagar och skuldnyckeltal saknas.",
+      "decided": "2026-12-10",
+      "decided_at": "2026-12-10T05:26:00.051782+00:00",
+      "data_date": "2026-12-09",
+      "nav_ref": 59816.61,
+      "plan": "Genomförs kl 16:30 svensk tid (10:30 i New York)",
+      "status": "fylld",
+      "date": "2026-12-10",
+      "time": "16:30",
+      "time_local": "10:30 New York",
+      "side": "buy",
+      "shares": 3.3394,
+      "price": 50.925,
+      "currency": "USD",
+      "value_sek": 1775.28,
+      "fee_sek": 6.21,
+      "price_source": "minutdata",
+      "fx": 10.4393,
+      "fx_source": "minutdata"
+    },
+    {
+      "ticker": "STRL",
+      "action": "buy",
+      "target_weight": 0.02,
+      "reason": "Omsättning +127 %, vinst +133 %, P/E framåt 10,7, ROE 45 %, skuld/eget kapital 0,11 och fyra beats på 10–64 %. Orsaken till nedgången på 70 % är inte förklarad och volatiliteten är 0,94, så vi tar en liten position på 2 % (ca 1 200 kr).",
+      "decided": "2026-12-10",
+      "decided_at": "2026-12-10T05:26:00.051782+00:00",
+      "data_date": "2026-12-09",
+      "nav_ref": 59816.61,
+      "plan": "Genomförs kl 16:30 svensk tid (10:30 i New York)",
+      "status": "fylld",
+      "date": "2026-12-10",
+      "time": "16:30",
+      "time_local": "10:30 New York",
+      "side": "buy",
+      "shares": 0.3868,
+      "price": 283.19,
+      "currency": "USD",
+      "value_sek": 1143.63,
+      "fee_sek": 4.0,
+      "price_source": "minutdata",
+      "fx": 10.4393,
+      "fx_source": "minutdata"
+    }
+  ]
 }
