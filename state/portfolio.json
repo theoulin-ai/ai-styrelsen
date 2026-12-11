@@ -1,7 +1,7 @@
 {
   "start_date": "2026-12-01",
   "start_capital_sek": 60000,
-  "cash_sek": 11928.647979075497,
+  "cash_sek": 10126.86649504766,
   "positions": {
     "VT": {
       "shares": 9.157758482561889,
@@ -54,21 +54,13 @@
     "STRL": {
       "shares": 0.3868429412867434,
       "cost_sek": 1147.6307197891701
+    },
+    "HALO": {
+      "shares": 1.6887356989159716,
+      "cost_sek": 1801.7814840278365
     }
   },
-  "pending_orders": [
-    {
-      "ticker": "HALO",
-      "action": "buy",
-      "target_weight": 0.03,
-      "reason": "Siffrebaserad satellit i en ny typ av bolag: omsättning +39 %, rörelsemarginal 57 %, P/E framåt 9,5, tre beats i rad, nytt ENHANZE-avtal med AbbVie, volatilitet 0,28 och rapport först om 48 börsdagar. Vi tar 3 % (ca 1 750 kr) i stället för Bulls 5 % eftersom skuldsättningen saknas, eget kapital är negativt, beatet krympt till +1,4 %, Q4 2025 var en stor miss och avtalsbeloppen är okända.",
-      "decided": "2026-12-11",
-      "decided_at": "2026-12-11T05:19:02.425243+00:00",
-      "data_date": "2026-12-10",
-      "nav_ref": 58616.44,
-      "plan": "Genomförs kl 16:30 svensk tid (10:30 i New York)"
-    }
-  ],
+  "pending_orders": [],
   "trades": [
     {
       "date": "2026-12-02",
@@ -304,6 +296,22 @@
       "price_source": "minutdata",
       "reason": "Omsättning +127 %, vinst +133 %, P/E framåt 10,7, ROE 45 %, skuld/eget kapital 0,11 och fyra beats på 10–64 %. Orsaken till nedgången på 70 % är inte förklarad och volatiliteten är 0,94, så vi tar en liten position på 2 % (ca 1 200 kr).",
       "fx": 10.4393,
+      "fx_source": "minutdata"
+    },
+    {
+      "date": "2026-12-11",
+      "time": "16:30",
+      "time_local": "10:30 New York",
+      "ticker": "HALO",
+      "side": "buy",
+      "shares": 1.6887,
+      "price": 101.86,
+      "currency": "USD",
+      "value_sek": 1795.5,
+      "fee_sek": 6.28,
+      "price_source": "minutdata",
+      "reason": "Siffrebaserad satellit i en ny typ av bolag: omsättning +39 %, rörelsemarginal 57 %, P/E framåt 9,5, tre beats i rad, nytt ENHANZE-avtal med AbbVie, volatilitet 0,28 och rapport först om 48 börsdagar. Vi tar 3 % (ca 1 750 kr) i stället för Bulls 5 % eftersom skuldsättningen saknas, eget kapital är negativt, beatet krympt till +1,4 %, Q4 2025 var en stor miss och avtalsbeloppen är okända.",
+      "fx": 10.4381,
       "fx_source": "minutdata"
     }
   ],
@@ -645,7 +653,7 @@
       "action": "buy",
       "target_weight": 0.03,
       "reason": "Siffrebaserad satellit i en ny typ av bolag: omsättning +39 %, rörelsemarginal 57 %, P/E framåt 9,5, tre beats i rad, nytt ENHANZE-avtal med AbbVie, volatilitet 0,28 och rapport först om 48 börsdagar. Vi tar 3 % (ca 1 750 kr) i stället för Bulls 5 % eftersom skuldsättningen saknas, eget kapital är negativt, beatet krympt till +1,4 %, Q4 2025 var en stor miss och avtalsbeloppen är okända.",
-      "status": "väntar"
+      "status": "fylld 2026-12-11 16:30 @ 101.86 USD"
     }
   ],
   "next_followup": "Följ MU-rapporten 17 dec (guidning, bruttomarginal, minnespriser, kursen mot 640 USD) och om AVGO:s siffror och guidning dyker upp. Följ STRL mot 254 USD och om nedgången får en förklaring, samt hur AI-korrelationen (MU, PLTR, STRL, ca 8 %) beter sig. Följ HALO:s AbbVie-villkor och skuldsättning, om livförsäkringssektorn (JXN) lugnar sig, CBSH och banksektorn inför Fed, INSW:s fraktpriser, GRNG.ST:s kassaflöde och LNTH:s datakvalitet. Kontrollera kassan (ca 17 %) och om VT och ACWI tillsammans (ca 38 %) bromsar möjligheten att slå index.",
@@ -658,5 +666,30 @@
   ],
   "meetings": 9,
   "total_cost_usd": 4.8652,
-  "unreported_fills": []
+  "unreported_fills": [
+    {
+      "ticker": "HALO",
+      "action": "buy",
+      "target_weight": 0.03,
+      "reason": "Siffrebaserad satellit i en ny typ av bolag: omsättning +39 %, rörelsemarginal 57 %, P/E framåt 9,5, tre beats i rad, nytt ENHANZE-avtal med AbbVie, volatilitet 0,28 och rapport först om 48 börsdagar. Vi tar 3 % (ca 1 750 kr) i stället för Bulls 5 % eftersom skuldsättningen saknas, eget kapital är negativt, beatet krympt till +1,4 %, Q4 2025 var en stor miss och avtalsbeloppen är okända.",
+      "decided": "2026-12-11",
+      "decided_at": "2026-12-11T05:19:02.425243+00:00",
+      "data_date": "2026-12-10",
+      "nav_ref": 58616.44,
+      "plan": "Genomförs kl 16:30 svensk tid (10:30 i New York)",
+      "status": "fylld",
+      "date": "2026-12-11",
+      "time": "16:30",
+      "time_local": "10:30 New York",
+      "side": "buy",
+      "shares": 1.6887,
+      "price": 101.86,
+      "currency": "USD",
+      "value_sek": 1795.5,
+      "fee_sek": 6.28,
+      "price_source": "minutdata",
+      "fx": 10.4381,
+      "fx_source": "minutdata"
+    }
+  ]
 }
