@@ -1,7 +1,7 @@
 {
   "start_date": "2026-12-01",
   "start_capital_sek": 60000,
-  "cash_sek": 8995.170184418621,
+  "cash_sek": 10698.624651886195,
   "positions": {
     "VT": {
       "shares": 9.157758482561889,
@@ -10,10 +10,6 @@
     "MU": {
       "shares": 0.24254357718631114,
       "cost_sek": 1900.339463227223
-    },
-    "INSW": {
-      "shares": 1.6447929698366375,
-      "cost_sek": 1767.358457671896
     },
     "GRNG.ST": {
       "shares": 17.492453948456628,
@@ -64,19 +60,7 @@
       "cost_sek": 1787.367782037756
     }
   },
-  "pending_orders": [
-    {
-      "ticker": "INSW",
-      "action": "sell",
-      "target_weight": 0.0,
-      "reason": "Tesen är försvagad: senaste beatet var bara +0,9 %, P/E framåt 9,6 mot 4,4 bakåt visar att vinsten väntas sjunka, fritt kassaflöde är 0,17 mdr mot börsvärde 4,8 mdr och fraktprisdata saknas. Vi säljer in i dagens studs (+4 %) i stället för att vänta på 88 USD, minskar antalet innehav (15 mot policyns 6–12) och frigör ca 1 600 kr.",
-      "decided": "2026-12-17",
-      "decided_at": "2026-12-17T04:25:00.054824+00:00",
-      "data_date": "2026-12-16",
-      "nav_ref": 58892.09,
-      "plan": "Genomförs kl 16:30 svensk tid (10:30 i New York)"
-    }
-  ],
+  "pending_orders": [],
   "trades": [
     {
       "date": "2026-12-02",
@@ -377,6 +361,22 @@
       "reason": "Tesen har aldrig varit stark: omsättning +1,5 %, vinst −19,5 % och beaten gäller justerad vinst (AP 0,33 USD mot 1,68 i tabellen). Datafel i volatilitet och beta gör bilden osäker, riktkursen ger bara ca 4 % uppsida, och kursen ligger nära inköpspriset så förlusten blir liten. Bear och Risk är överens, och kapitalet kan användas bättre.",
       "fx": 10.5434,
       "fx_source": "minutdata"
+    },
+    {
+      "date": "2026-12-17",
+      "time": "16:30",
+      "time_local": "10:30 New York",
+      "ticker": "INSW",
+      "side": "sell",
+      "shares": 1.6448,
+      "price": 98.24,
+      "currency": "USD",
+      "value_sek": 1709.44,
+      "fee_sek": 5.98,
+      "price_source": "minutdata",
+      "reason": "Tesen är försvagad: senaste beatet var bara +0,9 %, P/E framåt 9,6 mot 4,4 bakåt visar att vinsten väntas sjunka, fritt kassaflöde är 0,17 mdr mot börsvärde 4,8 mdr och fraktprisdata saknas. Vi säljer in i dagens studs (+4 %) i stället för att vänta på 88 USD, minskar antalet innehav (15 mot policyns 6–12) och frigör ca 1 600 kr.",
+      "fx": 10.5792,
+      "fx_source": "minutdata"
     }
   ],
   "policy": "MÅL: Slå MSCI ACWI (i SEK) efter avgifter över 3–6 månader och längre, med medelrisk. TIDSHORISONT: 6–12 månader eller längre; vi handlar sällan när vi är fullt investerade, men under uppbyggnaden handlar vi varje möte. KÄRNA OCH SATELLITER: En bred, billig global indexfond (idag VT) är portföljens kärna, upp till 25 % (ägarens tak per position), byggd stegvis. När det saknas satelliter med tydlig tes får ytterligare breda indexfonder användas för att sänka kontanterna (t.ex. en SEK-fond för valutaspridning), varje position max 25 % och med motivering mot ACWI-målet. Enskilda aktier och sektorfonder är satelliter. RISKNIVÅ: Medel; vi tål tillfälliga nedgångar men undviker stora enskilda förluster. URVAL: Satelliter köps bara med en uttalad tes bygd på bolagsdata och rapporter, samt konkreta säljkriterier. Enbart momentum eller hög 12-månadersavkastning räcker inte. Vi köper inte efter extrem kortsiktig uppgång (över 20 % på 5 dagar) utan att vänta in en lugnare nivå. RAPPORTER: Vi väntar inte automatiskt på rapporter. Inför en rapport (även inom 15 börsdagar) får vi köpa en halv standardposition, högst 3 % om volatiliteten är över 0,8 och annars högst 5 %, om tesen bygger på siffror och positionen är så liten att en rapportreaktion på ±15–20 % kostar högst cirka 1 % av portföljen. Vi bygger på efter rapporten när utfall och guidning är kända. Om siffrorna är svaga eller osäkra väntar vi. POSITIONSSTORLEK: Enskilda bolag normalt 5–10 %, högst 15 % för de mest övertygande. Instrument med årlig volatilitet över 0,8 får högst 5 %. Vi siktar på 6–12 innehav (kärnfonden inräknad) och sprider över sektorer och valutor. Hög korrelation (t.ex. flera AI-halvledare eller flera fartygsbolag) räknas som en gemensam risk. KONTANTER: Mål 10–30 %. Glidbana från uppbyggnaden: högst cirka 70 % efter möte 3, högst cirka 60 % efter möte 4, högst cirka 45 % efter möte 5 och högst 30 % efter möte 6. Avvikelser motiveras skriftligt, eftersom för mycket kontanter ger risk att halka efter index. SÄLJREGLER: Vi säljer eller minskar när tesen är bruten, när ett säljkriterium nås, eller när kursen faller cirka 15 % under inköpskursen utan att tesen stärkts (ny bedömning). Enskilda positioner över 15 % minskas, kärnfonder över 25 %. HANDEL: Högst 3–4 affärer per möte, minst 1 000 kr per affär. Att avvakta är ett fullgott beslut, men inte som standard när kontanterna ligger över glidbanan. DOKUMENTATION: Varje innehav har tes, säljkriterier och status (intakt/försvagad/bruten), och alla beslut motiveras. Kassaandelen efter ett förslag ska räknas om och kontrolleras av ordföranden.",
@@ -411,13 +411,6 @@
       "sälj_om": "Kursen faller till ca 640 USD utan att tesen stärkts, rapporten 17 dec visar sänkt guidning, miss mot vinstförväntan eller tydligt fallande bruttomarginal, eller minnespriserna vänder ned. Vi ökar inte före rapporten och bygger inte över ca 3 % totalt utan klart starkare siffror.",
       "status": "försvagad",
       "nästa_rapport": "2026-12-17"
-    },
-    "INSW": {
-      "sedan": "2026-12-03",
-      "tes": "SÅLD idag. Tankerrederi med P/E bakåt 4,4 men framåt 9,6, beat på bara 0,9 %, fritt kassaflöde 0,17 mdr mot börsvärde 4,8 mdr, fraktprisdata saknas och oljeöverskott väntas 2027. Resultat ca −7,9 % sedan köp. Vi säljer på dagens studs.",
-      "sälj_om": "Säljorder lagd. Vi köper inte tillbaka utan en ny tes och verifierad fraktprisdata.",
-      "status": "försvagad",
-      "nästa_rapport": null
     },
     "HAE": {
       "sedan": "2026-12-04",
@@ -770,7 +763,7 @@
       "action": "sell",
       "target_weight": 0.0,
       "reason": "Tesen är försvagad: senaste beatet var bara +0,9 %, P/E framåt 9,6 mot 4,4 bakåt visar att vinsten väntas sjunka, fritt kassaflöde är 0,17 mdr mot börsvärde 4,8 mdr och fraktprisdata saknas. Vi säljer in i dagens studs (+4 %) i stället för att vänta på 88 USD, minskar antalet innehav (15 mot policyns 6–12) och frigör ca 1 600 kr.",
-      "status": "väntar"
+      "status": "fylld 2026-12-17 16:30 @ 98.24 USD"
     }
   ],
   "next_followup": "MU-rapporten 17 dec (guidning, bruttomarginal, vinst per aktie mot förväntan, minnespriser, kurs mot 640 USD) och därefter AVGO och SNDK. Följ CBSH mot 41,5 USD, STRL mot 241 USD och APP mot 370 USD. Kontrollera kassan (ca 18 %) och att vi ligger inom glidbanan. Vi har 14 innehav mot policyns 6–12, så ingen ny satellit läggs till utan att en annan lämnar. Öppna frågor: GRNG.ST:s negativa kassaflöde, HRB:s overifierade guidning och återköp, PLTR:s och STRL:s motstridiga nettoresultat, och om VT och ACWI (ca 38 %) bromsar möjligheten att slå index.",
@@ -783,5 +776,30 @@
   ],
   "meetings": 13,
   "total_cost_usd": 7.8164,
-  "unreported_fills": []
+  "unreported_fills": [
+    {
+      "ticker": "INSW",
+      "action": "sell",
+      "target_weight": 0.0,
+      "reason": "Tesen är försvagad: senaste beatet var bara +0,9 %, P/E framåt 9,6 mot 4,4 bakåt visar att vinsten väntas sjunka, fritt kassaflöde är 0,17 mdr mot börsvärde 4,8 mdr och fraktprisdata saknas. Vi säljer in i dagens studs (+4 %) i stället för att vänta på 88 USD, minskar antalet innehav (15 mot policyns 6–12) och frigör ca 1 600 kr.",
+      "decided": "2026-12-17",
+      "decided_at": "2026-12-17T04:25:00.054824+00:00",
+      "data_date": "2026-12-16",
+      "nav_ref": 58892.09,
+      "plan": "Genomförs kl 16:30 svensk tid (10:30 i New York)",
+      "status": "fylld",
+      "date": "2026-12-17",
+      "time": "16:30",
+      "time_local": "10:30 New York",
+      "side": "sell",
+      "shares": 1.6448,
+      "price": 98.24,
+      "currency": "USD",
+      "value_sek": 1709.44,
+      "fee_sek": 5.98,
+      "price_source": "minutdata",
+      "fx": 10.5792,
+      "fx_source": "minutdata"
+    }
+  ]
 }
