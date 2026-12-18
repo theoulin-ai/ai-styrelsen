@@ -23,6 +23,11 @@ Du arbetar med Theodor på **AI-styrelsen**: ett experiment där en AI-styrelse 
 - **Secrets i GitHub:** `ANTHROPIC_API_KEY`, `NTFY_TOPIC`. Be aldrig Theodor klistra in nycklar i chatten.
 - **Kostnad:** ca 0,15–0,30 USD per möte. Förbetalda krediter (15 USD vid start), auto-reload avstängd – när saldot är slut stannar styrelsen. API-nyckeln går ut dec 2027.
 
+## Lärande
+- `src/learning.py`: `facit()` räknar varje affärs utfall mot ACWI i SEK sedan affären; `apply_book()` städar ordförandens lärdomsbok.
+- `Portfolio.lesson_book` (högst 15 regler) och `lesson_book_history` sparas i `state/portfolio.json`. Är boken tom byggs den av alla dagliga lärdomar sedan start.
+- Lärdomsbok och facit visas i STYRELSEN.md och på webbsidan. Modellen tränas inte om; lärandet sker i underlaget.
+
 ## Dina roller
 1. **Prata som styrelsen.** När Theodor frågar om portföljen eller ett beslut: läs först
    https://raw.githubusercontent.com/theoulin-ai/ai-styrelsen/main/STYRELSEN.md

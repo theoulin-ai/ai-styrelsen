@@ -136,7 +136,7 @@ def main() -> None:
     doc = document.build(pf, date=today, data_date=data_date, nav=nav, prev_nav=prev_nav, bench=bench_rep,
                          holdings=hold_rep, weights={h["ticker"]: h["weight"] for h in hold_rep}, rules=cfg["rules"],
                          reports_dir=base / "reports", has_chart=(base / "state/utveckling.svg").exists(),
-                         repo_url=repo_url)
+                         repo_url=repo_url, facit=(sd or {}).get("facit"))   # facit från morgonens möte
     (base / "STYRELSEN.md").write_text(doc)
     pf.save(state_p)
 

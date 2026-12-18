@@ -1,6 +1,7 @@
 """Dagsrapporten (fullständig, sparas i reports/) och en kort version till mobilen."""
 from __future__ import annotations
 
+
 import logging
 import os
 import smtplib
@@ -29,7 +30,7 @@ def _c(s) -> str:
 
 
 def build_full(*, date, data_date, nav, start, prev_nav, bench, market, minutes, fills, approved,
-               rejected, holdings, cand_table, pf, cost_usd, n_universe) -> str:
+               rejected, holdings, cand_table, pf, cost_usd, n_universe, facit=None) -> str:
     chair, sent, briefs = minutes.get("chair", {}), minutes.get("sentiment", {}), minutes.get("analyst", {})
     L = [f"# Styrelsemöte {date}", f"_Börsdata t.o.m. {data_date} · möte nr {pf.meetings}_", ""]
 
@@ -66,6 +67,9 @@ def build_full(*, date, data_date, nav, start, prev_nav, bench, market, minutes,
         L += ["", f"**Lärdom:** {chair['lesson']}"]
     if chair.get("next"):
         L += [f"**Följs upp nästa möte:** {chair['next']}"]
+    h = pf.lesson_book_history[-1] if pf.lesson_book_history else None
+    if h and h["date"] == date:
+        L += ["", f"**Lärdomsboken ändrad ({h['antal']} regler):** {h['ändring']}"]
     L.append("")
 
     if fills:

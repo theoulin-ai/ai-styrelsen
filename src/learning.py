@@ -1,0 +1,158 @@
+"""Styrelsens lärande: facit på gamla affärer och en lärdomsbok som följer med till varje möte.
+
+Modellen själv tränas aldrig om. Det som utvecklas är styrelsens eget underlag:
+- facit():   hur varje genomförd affär har gått sedan dess, i SEK och mot ACWI i SEK,
+             med innehavstid och en ärlig bedömning av hur mycket som är brus.
+- lärdomsboken: högst MAX_RULES regler som ordföranden själv underhåller (lägger till,
+             slår ihop, skärper, stryker). Inget faller bort bara för att det är gammalt.
+"""
+from __future__ import annotations
+
+import math
+import statistics as st
+
+import numpy as np
+import pandas as pd
+
+from .universe import currency_of
+
+MAX_RULES = 15
+MAX_TRADES_SHOWN = 40
+
+
+def _close_on(md, ticker: str, date: str) -> float | None:
+    """Stängningskurs på datumet (eller senaste stängning före)."""
+    if ticker not in md.close:
+        return None
+    s = md.close[ticker].dropna()
+    s = s[s.index <= pd.Timestamp(date)]
+    return float(s.iloc[-1]) if len(s) else None
+
+
+def _sek(md, ticker: str, price: float | None, date: str | None) -> float | None:
+    if price is None:
+        return None
+    if currency_of(ticker) == "SEK":
+        return price
+    fx = _close_on(md, "USDSEK=X", date) if date else md.last_price("USDSEK=X")
+    return price * fx if fx else None
+
+
+def _r(x, n=4):
+    return None if x is None or not math.isfinite(x) else round(x, n)
+
+
+def facit(trades: list[dict], md, bench: str = "ACWI", index_funds: set | None = None) -> dict:
+    """Utfall för varje genomförd affär sedan den gjordes, mot jämförelseindex (båda i SEK)."""
+    index_funds = index_funds or set()
+    last = md.last_date()
+    b_now = _sek(md, bench, md.last_price(bench), None)
+    rows = []
+    for t in trades:
+        tk, d = t["ticker"], t["date"]
+        p_now = _sek(md, tk, md.last_price(tk), None)
+        p_then = t["price"] * (t.get("fx") or 1) if currency_of(tk) != "SEK" else t["price"]
+        b_then = _sek(md, bench, _close_on(md, bench, d), d)
+        if not (p_now and p_then and b_now and b_then):
+            continue
+        ret, b_ret = p_now / p_then - 1, b_now / b_then - 1
+        days = int(np.busday_count(pd.Timestamp(d).date(), last.date()))
+        rows.append({
+            "datum": d, "ticker": tk, "affär": "köp" if t["side"] == "buy" else "sälj",
+            "typ": "indexfond" if tk in index_funds else "enskilt",
+            "börsdagar_sedan": days,
+            "kurs_sedan_sek": _r(ret), "acwi_sedan_sek": _r(b_ret),
+            # köp: >0 = slog index sedan köpet. sälj: >0 = aktien gick BÄTTRE än index efter att vi sålde.
+            "mot_acwi": _r(ret - b_ret),
+            "skäl": (t.get("reason") or "")[:220],
+        })
+
+    def summary(rs, sell=False):
+        if not rs:
+            return None
+        ex = [x["mot_acwi"] for x in rs]
+        return {
+            "antal": len(rs),
+            ("andel_där_aktien_sedan_gick_sämre_än_acwi" if sell else "andel_som_slagit_acwi"):
+                round(sum(e < 0 for e in ex) / len(rs), 2) if sell else round(sum(e > 0 for e in ex) / len(rs), 2),
+            "median_mot_acwi": _r(st.median(ex)),
+            "median_börsdagar": int(st.median(x["börsdagar_sedan"] for x in rs)),
+        }
+
+    buys = [x for x in rows if x["affär"] == "köp"]
+    sells = [x for x in rows if x["affär"] == "sälj"]
+    med_days = int(st.median(x["börsdagar_sedan"] for x in rows)) if rows else 0
+    n_single = sum(x["typ"] == "enskilt" for x in buys)
+    if med_days < 20 or n_single < 10:
+        note = ("Mycket kort tid och få affärer: utfallen är nästan bara brus. Lär er av processfel "
+                "(räknefel, datatolkning, regelbrott), inte av att enskilda aktier gått upp eller ned.")
+    elif med_days < 60 or n_single < 30:
+        note = ("Kort tid: utfallen är fortfarande till stor del brus. Dra bara slutsatser av mönster som "
+                "upprepas över många affärer, och jämför alltid mot ACWI.")
+    else:
+        note = ("Tillräckligt underlag för att börja se mönster, men behandla dem som hypoteser och "
+                "jämför alltid mot ACWI efter avgifter.")
+    return {
+        "jämförelse": f"{bench} i SEK, från stängningen affärsdagen till senaste stängning",
+        "tillförlitlighet": note,
+        "köp_enskilda": summary([x for x in buys if x["typ"] == "enskilt"]),
+        "köp_indexfonder": summary([x for x in buys if x["typ"] == "indexfond"]),
+        "sälj": summary(sells, sell=True),
+        "affärer": rows[-MAX_TRADES_SHOWN:],
+        "antal_affärer_totalt": len(rows),
+    }
+
+
+def apply_book(old: list[dict], new, date: str) -> list[dict] | None:
+    """Tar ordförandens nya lärdomsbok och returnerar den städad, eller None om den är ogiltig."""
+    rules = new.get("regler") if isinstance(new, dict) else new
+    if not isinstance(rules, list):
+        return None
+    since = {r["regel"]: r.get("sedan", date) for r in old}
+    out = []
+    for r in rules:
+        if isinstance(r, str):
+            r = {"regel": r}
+        if not isinstance(r, dict) or not str(r.get("regel", "")).strip():
+            continue
+        txt = str(r["regel"]).strip()
+        typ = r.get("typ") if r.get("typ") in ("process", "utfall", "marknad") else "process"
+        out.append({"regel": txt, "typ": typ, "belägg": str(r.get("belägg") or "")[:200],
+                    "sedan": since.get(txt, date)})
+    return out[:MAX_RULES] if out else None
+
+
+# ---------- text till rapport och levande dokument ----------
+def _pc(x) -> str:
+    return "–" if x is None else f"{x * 100:+.1f} %".replace(".", ",").replace("-", "−")
+
+
+def book_md(book: list[dict], history: list[dict]) -> list[str]:
+    if not book:
+        return ["_Lärdomsboken byggs vid nästa möte._", ""]
+    L = [f"{i}. **{r['regel']}** _({r['typ']}, sedan {r['sedan']}{', ' + r['belägg'] if r.get('belägg') else ''})_"
+         for i, r in enumerate(book, 1)]
+    if history:
+        h = history[-1]
+        L += ["", f"_Senast ändrad {h['date']}: {h['ändring']}_"]
+    return L + [""]
+
+
+def facit_md(f: dict | None) -> list[str]:
+    if not f or not f.get("affärer"):
+        return ["_Inga genomförda affärer att utvärdera än._", ""]
+    L = [f"_Jämförelse: {f['jämförelse']}. {f['tillförlitlighet']}_", ""]
+    for key, name in (("köp_enskilda", "Köp av enskilda aktier"), ("köp_indexfonder", "Köp av indexfonder")):
+        s = f.get(key)
+        if s:
+            L.append(f"- **{name}:** {s['antal']} st, {s['andel_som_slagit_acwi']:.0%} har slagit ACWI sedan köpet, "
+                     f"median {_pc(s['median_mot_acwi'])} mot ACWI efter {s['median_börsdagar']} börsdagar.")
+    s = f.get("sälj")
+    if s:
+        L.append(f"- **Sälj:** {s['antal']} st, i {s['andel_där_aktien_sedan_gick_sämre_än_acwi']:.0%} av fallen har "
+                 f"aktien sedan gått sämre än ACWI (bra sälj), median {_pc(s['median_mot_acwi'])} mot ACWI.")
+    L += ["", "| Datum | Affär | Börsdagar | Kurs sedan (SEK) | ACWI sedan | Mot ACWI |", "|---|---|---|---|---|---|"]
+    for x in reversed(f["affärer"]):
+        L.append(f"| {x['datum']} | {x['affär'].capitalize()} {x['ticker']} | {x['börsdagar_sedan']} | "
+                 f"{_pc(x['kurs_sedan_sek'])} | {_pc(x['acwi_sedan_sek'])} | {_pc(x['mot_acwi'])} |")
+    return L + ["", "_För sälj betyder plus att aktien gått bättre än ACWI efter att vi sålde._", ""]

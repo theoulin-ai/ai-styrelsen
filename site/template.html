@@ -226,6 +226,13 @@ details.acc .in{padding:0 16px 16px}
 .qa:first-child{border-top:0}
 .qa .q{color:var(--ink);font-weight:500}
 .qa .a{margin-top:8px;padding-left:12px;border-left:2px solid var(--acc)}
+.rule{display:flex;gap:10px;padding:11px 0;border-top:1px solid var(--hair)}.rule:first-child{border-top:0}
+.rule .n{color:var(--acc);font-weight:600;min-width:18px;font-variant-numeric:tabular-nums}
+.rule .m{margin-top:5px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.fct{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 0;border-top:1px solid var(--hair)}
+.fct .k{font-weight:600}.fct .x{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.fsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0 6px}
+.fsum>div{background:var(--s2);border-radius:10px;padding:10px 12px}.fsum b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
 
 .foot{margin-top:40px;color:var(--dim);font-size:12.5px;line-height:1.6}
 .foot a{color:var(--mute);text-decoration:underline}
@@ -592,11 +599,22 @@ function pageBoard(){const Ms=D.meetings||[];if(mIdx==null)mIdx=Ms.length-1;cons
   // policy, lärdomar, frågor
   h+=`<section class="sec"><div class="list">
     <details class="acc"><summary>Placeringspolicy <span class="xs mute" style="font-weight:500">${D.policy_history?.length?'ändrad '+dt(D.policy_history[D.policy_history.length-1].date):''}</span><span class="chev">${ico('chev',2)}</span></summary><div class="in">${policyHTML(D.policy)}<div class="xs mute" style="margin-top:12px">Ägarens ramar i kod: max ${pct(D.rules?.max_position_weight,0).replace('+','')} per innehav, max ${D.rules?.max_orders_per_day} ordrar per möte, max ${D.rules?.max_positions} innehav, ingen belåning eller blankning.</div></div></details>
-    <details class="acc"><summary>Lärdomar <span class="ct" style="font-size:12px;color:var(--mute);background:var(--s2);border-radius:6px;padding:1px 7px">${(D.lessons||[]).length}</span><span class="chev">${ico('chev',2)}</span></summary><div class="in prose">${(D.lessons||[]).slice().reverse().map(l=>`<p><span class="xs dim">${dt(l.date)}</span><br>${esc(l.text)}</p>`).join('')}</div></details>
+    <details class="acc"><summary>Lärdomsbok <span class="ct" style="font-size:12px;color:var(--mute);background:var(--s2);border-radius:6px;padding:1px 7px">${(D.lesson_book||[]).length}</span><span class="chev">${ico('chev',2)}</span></summary><div class="in">${bookHTML()}</div></details>
+    <details class="acc"><summary>Facit <span class="xs mute" style="font-weight:500">${D.facit?.antal_affärer_totalt?D.facit.antal_affärer_totalt+' affärer':''}</span><span class="chev">${ico('chev',2)}</span></summary><div class="in">${facitHTML()}</div></details>
+    <details class="acc"><summary>Dagliga lärdomar <span class="ct" style="font-size:12px;color:var(--mute);background:var(--s2);border-radius:6px;padding:1px 7px">${(D.lessons||[]).length}</span><span class="chev">${ico('chev',2)}</span></summary><div class="in prose">${(D.lessons||[]).slice().reverse().map(l=>`<p><span class="xs dim">${dt(l.date)}</span><br>${esc(l.text)}</p>`).join('')}</div></details>
     <details class="acc"><summary>Frågor från ägaren <span class="ct" style="font-size:12px;color:var(--mute);background:var(--s2);border-radius:6px;padding:1px 7px">${(D.qa||[]).length}</span><span class="chev">${ico('chev',2)}</span></summary><div class="in" style="padding:0">${(D.qa||[]).slice().reverse().map(q=>`<div class="qa"><div class="xs dim">${dt(q.date,1)}</div><div class="q">${clampBox(md(q['fråga']),3)}</div><div class="a">${clampBox(md(q.svar),4)}</div></div>`).join('')||'<div class="empty">Inga frågor än.</div>'}</div></details>
   </div><p class="xs mute">Ställ en fråga till styrelsen i <a href="${esc(M.repo)}/edit/main/FRAGOR_TILL_STYRELSEN.md">FRAGOR_TILL_STYRELSEN.md</a> – den besvaras vid nästa möte.</p></section>`;
   afterRender.push(()=>{$$('[data-m]').forEach(b=>b.onclick=()=>{mIdx=+b.dataset.m;render()});$$('[data-s]').forEach(b=>b.onclick=()=>{seat=b.dataset.s;render()})});
   return h}
+function bookHTML(){const B=D.lesson_book||[];if(!B.length)return'<div class="empty">Lärdomsboken byggs vid nästa möte av alla lärdomar sedan start.</div>';
+  const T={process:'t-acc',utfall:'t-up',marknad:'t-mute'};const H=D.lesson_book_history||[];const last=H[H.length-1];
+  return`<p class="xs mute" style="margin:0 0 6px">Styrelsens egna regler. De följer med till varje möte och skrivs om när styrelsen lärt sig något.</p>`+B.map((r,i)=>`<div class="rule"><span class="n">${i+1}</span><div><div>${esc(r.regel)}</div><div class="m"><span class="tag ${T[r.typ]||'t-mute'}">${esc(r.typ)}</span><span class="xs dim">sedan ${dt(r.sedan)}${r['belägg']?' · '+esc(r['belägg']):''}</span></div></div></div>`).join('')
+  +(last?`<p class="xs mute" style="margin:10px 0 0">Senast ändrad ${dt(last.date)}: ${esc(last['ändring'])}</p>`:'')}
+function facitHTML(){const F=D.facit;if(!F||!(F['affärer']||[]).length)return'<div class="empty">Inga genomförda affärer att utvärdera än.</div>';
+  const S=[['köp_enskilda','Köp, aktier','andel_som_slagit_acwi','slog ACWI'],['köp_indexfonder','Köp, indexfonder','andel_som_slagit_acwi','slog ACWI'],['sälj','Sälj','andel_där_aktien_sedan_gick_sämre_än_acwi','bra sälj']];
+  return`<p class="xs mute" style="margin:0">${esc(F['tillförlitlighet'])}</p><div class="fsum">${S.filter(s=>F[s[0]]).map(([k,n,a,al])=>{const s=F[k];return`<div><span class="xs mute">${n} · ${s.antal} st</span><b class="${cl(k==='sälj'?-s.median_mot_acwi:s.median_mot_acwi)}">${pct(s.median_mot_acwi,1)}</b><span class="xs mute">median mot ACWI · ${Math.round(s[a]*100)} % ${al}</span></div>`}).join('')}</div>`
+  +F['affärer'].slice().reverse().map(x=>`<div class="fct"><div><span class="k">${esc(x.ticker)}</span> <span class="tag ${x['affär']==='köp'?'t-up':'t-down'}">${esc(x['affär'])}</span></div><div class="x ${cl(x['affär']==='köp'?x.mot_acwi:-x.mot_acwi)}">${pct(x.mot_acwi,1)}</div><div class="xs dim">${dt(x.datum)} · ${x['börsdagar_sedan']} börsdagar</div><div class="xs mute" style="text-align:right">kurs ${pct(x.kurs_sedan_sek,1)} · ACWI ${pct(x.acwi_sedan_sek,1)}</div></div>`).join('')
+  +`<p class="xs mute" style="margin:10px 0 0">Mot ACWI i SEK sedan affären. För sälj är grönt bra: aktien gick sämre än index efter att vi sålde.</p>`}
 function policyHTML(t){t=String(t||'');const parts=t.split(/(?:^|\s)([A-ZÅÄÖ][A-ZÅÄÖ /&-]{2,}):\s/).filter(x=>x!=='');if(parts.length<3)return'<div class="prose">'+md(t)+'</div>';
   let h='<dl class="pol">';if(parts.length%2)h+=`<dd>${esc(parts.shift())}</dd>`;for(let i=0;i<parts.length;i+=2)h+=`<dt>${esc(parts[i])}</dt><dd>${esc(parts[i+1])}</dd>`;return h+'</dl>'}
 

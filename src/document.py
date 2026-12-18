@@ -5,6 +5,8 @@ lärdomar skriver styrelsen själv. GitHub visar dokumentet snyggt, även i mobi
 """
 from __future__ import annotations
 
+from .learning import book_md, facit_md
+
 import csv
 from pathlib import Path
 
@@ -59,7 +61,7 @@ def chart(history_csv: Path, out_svg: Path, bench_cols: list[tuple[str, str]], s
 
 def build(pf, *, date: str, data_date: str, nav: float, prev_nav: float | None, bench: list[dict],
           holdings: list[dict], weights: dict, rules: dict, reports_dir: Path, has_chart: bool,
-          repo_url: str | None) -> str:
+          repo_url: str | None, facit: dict | None = None) -> str:
     L = ["# 🏛️ AI-styrelsen – levande dokument", ""]
     L.append(f"_Uppdaterad efter möte {pf.meetings} den {date} (börsdata t.o.m. {data_date}). "
              f"Startade {pf.start_date} med {kr(pf.start_capital_sek)} i fiktiva pengar._")
@@ -140,7 +142,12 @@ def build(pf, *, date: str, data_date: str, nav: float, prev_nav: float | None, 
     L.append("")
 
     # ---------- Lärdomar ----------
-    L += ["## 💡 Styrelsens lärdomar", ""]
+    L += ["## 📘 Lärdomsbok", "", "_Styrelsens samlade regler. De följer med till varje möte och "
+          "ordföranden skriver om dem när styrelsen lärt sig något nytt._", ""]
+    L += book_md(pf.lesson_book, pf.lesson_book_history)
+    L += ["## 🎯 Facit – hur affärerna gått sedan dess", ""]
+    L += facit_md(facit)
+    L += ["## 💡 Dagliga lärdomar", ""]
     L += [f"- {x['date']}: {x['text']}" for x in reversed(pf.lessons[-20:])] or ["_Inga ännu._"]
     L.append("")
 

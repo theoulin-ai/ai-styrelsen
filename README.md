@@ -33,6 +33,10 @@ Den byggs om efter varje möte. Samma innehåll finns i textform i [STYRELSEN.md
 4. **Ordföranden måste dokumentera:** beslut med motivering, investeringstes + säljkriterier per
    innehav, bevakningslista, ändringar i placeringspolicyn, en lärdom och vad som ska följas upp.
    Vid första mötet skriver styrelsen sin egen placeringspolicy.
+   **Lärande:** ordföranden underhåller en *lärdomsbok* (högst 15 regler: process, utfall, marknad)
+   som följer med till varje möte, även till analytikern. Varje möte får styrelsen också *facit*:
+   hur varje genomförd affär har gått sedan dess mot ACWI i SEK, med en bedömning av hur mycket som
+   är brus. Modellen tränas inte om – det är styrelsens eget underlag som utvecklas (`src/learning.py`).
 5. **Ägarens ramar spärras i kod:** max 25 % per innehav, max 5 ordrar per möte, ingen belåning,
    ingen blankning och bara instrument styrelsen faktiskt har data på (inga gissningar ur minnet).
 6. **Rapportering:** pushnotis (ntfy) när något händer i portföljen, fullständig rapport i

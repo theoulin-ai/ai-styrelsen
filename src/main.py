@@ -16,7 +16,7 @@ from pathlib import Path
 import pandas as pd
 import yaml
 
-from . import board, data, document, execution, fundcache, report, screen, site
+from . import board, data, document, execution, fundcache, learning, report, screen, site
 from .portfolio import Portfolio
 from .universe import build_universe, currency_of, SWEDEN, ENERGY_AND_BROAD, US_FALLBACK
 
@@ -58,7 +58,8 @@ def main() -> None:
     pf = Portfolio.load_or_new(state_p, cfg["portfolio"]["start_capital_sek"], a.date)
     bench_t = [b["ticker"] for b in cfg["benchmarks"]]
     extra = (list(cfg["market_overview"]) + bench_t + ["USDSEK=X"] + list(pf.positions)
-             + [o["ticker"] for o in pf.pending_orders] + [w["ticker"] for w in pf.watch])
+             + [o["ticker"] for o in pf.pending_orders] + [w["ticker"] for w in pf.watch]
+             + [t["ticker"] for t in pf.trades])   # även sålda – för facit
     all_t = sorted(set(regions) | set(extra))
     md = data.synthetic(all_t, end=a.date) if a.offline else data.download(all_t)
     if not a.offline:
@@ -189,6 +190,7 @@ def main() -> None:
         p0 = float(first_row[b["ticker"]]) if first_row and first_row.get(b["ticker"]) not in (None, "") else None
         vs_index[b["name"]] = r(p_now / p0 - 1) if p_now and p0 else None
 
+    facit = learning.facit(pf.trades, md, cfg["benchmarks"][0]["ticker"], set(sc.get("core_funds", [])))
     memory = {
         "ägarens_mål": cfg.get("goal"),
         "sedan_start_i_sek": vs_index,
@@ -203,7 +205,12 @@ def main() -> None:
         "bevakningslista": pf.watch,
         "att_följa_upp": pf.next_followup,
         "senaste_beslut": pf.decision_log[-15:],
-        "lärdomar": [x["text"] for x in pf.lessons[-10:]],
+        # Lärdomsboken = styrelsens samlade regler (följer med till varje möte, inget faller bort).
+        # Är den tom byggs den av ALLA dagliga lärdomar sedan start.
+        "lärdomsbok": pf.lesson_book,
+        "dagliga_lärdomar": [{"datum": x["date"], "text": x["text"]}
+                             for x in (pf.lessons if not pf.lesson_book else pf.lessons[-10:])],
+        "facit": facit,
         "genomfört_sedan_förra_mötet": [{k: f.get(k) for k in ("ticker", "status", "side", "date", "time", "price", "value_sek")}
                                          for f in fills_all],
         "väntar_fortfarande": [{k: o.get(k) for k in ("ticker", "action", "target_weight", "decided")} for o in pf.pending_orders],
@@ -250,6 +257,12 @@ def main() -> None:
                 for w in (chair.get("watch") or []) if isinstance(w, dict) and w.get("ticker") in m.index][:10]
     if chair.get("lesson"):
         pf.lessons.append({"date": a.date, "text": chair["lesson"]})
+    book = learning.apply_book(pf.lesson_book, chair.get("lärdomsbok"), a.date) if chair.get("lärdomsbok") else None
+    if book is not None and book != pf.lesson_book:
+        lb = chair["lärdomsbok"]
+        pf.lesson_book = book
+        pf.lesson_book_history.append({"date": a.date, "antal": len(book),
+                                       "ändring": (lb.get("ändring") if isinstance(lb, dict) else None) or "–"})
     pf.next_followup = chair.get("next") or ""
     answered = bool(owner_q)
     if owner_q:
@@ -286,7 +299,7 @@ def main() -> None:
     full = report.build_full(date=a.date, data_date=data_date, nav=nav, start=pf.start_capital_sek,
                              prev_nav=prev_nav, bench=bench_rep, market=market, minutes=minutes, fills=fills_all,
                              approved=approved, rejected=rejected, holdings=holdings, cand_table=cand_table,
-                             pf=pf, cost_usd=llm.cost_usd(), n_universe=len(m))
+                             pf=pf, cost_usd=llm.cost_usd(), n_universe=len(m), facit=facit)
     (base / "reports").mkdir(parents=True, exist_ok=True)
     (base / "reports" / f"{a.date}.md").write_text(full)
     (base / "logs").mkdir(parents=True, exist_ok=True)
@@ -302,7 +315,7 @@ def main() -> None:
                                [(b["ticker"], b["name"]) for b in cfg["benchmarks"]], pf.start_capital_sek)
     doc = document.build(pf, date=a.date, data_date=data_date, nav=nav, prev_nav=prev_nav, bench=bench_rep,
                          holdings=hold_rep, weights=weights, rules=cfg["rules"], reports_dir=base / "reports",
-                         has_chart=has_chart, repo_url=repo_url)
+                         has_chart=has_chart, repo_url=repo_url, facit=facit)
     (base / "STYRELSEN.md").write_text(doc)
 
     # Webbsidan (det levande dokumentet i snygg form) – docs/index.html
@@ -314,7 +327,7 @@ def main() -> None:
     sdata = site.build_data(pf=pf, cfg=cfg, date=a.date, data_date=data_date, nav=nav, prev_nav=prev_nav,
                             bench_rep=bench_rep, history=history_all, market=market, minutes=minutes,
                             holdings_rep=hold_rep, cand_table=cand_table, metrics=m, regions=regions, md=md,
-                            meetings=meetings, repo_url=repo_url)
+                            meetings=meetings, repo_url=repo_url, facit=facit)
     # Instrumentsidor: kursgrafer, namn, nyckeltal och positioner (behåll namn/nyckeltal från förra mötet)
     sida_old = base / "state/sida.json"
     try:

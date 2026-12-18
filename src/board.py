@@ -33,7 +33,11 @@ GROUND_RULE = (
     "tillväxt). Indexfonderna är alltid valbara. Gå igenom ALLT som finns innan du drar slutsatser – kurs, "
     "bolagsdata, rapporter och nyheter. Står något under 'saknas' ska du säga det och väga in "
     "osäkerheten. Bedöm själv om en nyhet faktiskt handlar om bolaget. Analytikernas riktkurs är "
-    "andras åsikt, inte ett faktum."
+    "andras åsikt, inte ett faktum.\n"
+    "STYRELSENS MINNE: lärdomsbok = era egna regler från tidigare möten – följ dem, och säg uttryckligen "
+    "till om ni frångår en och varför. facit = hur varje genomförd affär har gått sedan dess mot ACWI i "
+    "SEK. Läs 'tillförlitlighet' i facit: kort tid och få affärer betyder mest brus, och då ska ni inte "
+    "dra slutsatser av att enskilda aktier gått upp eller ned."
 )
 
 ROLES = {
@@ -86,6 +90,14 @@ ROLES = {
         "säljkriterier, status (intakt|försvagad|bruten) och nästa rapportdatum om det finns.\n"
         "- policy: skriv bara ny text om policyn ska ändras (eller om ingen finns), annars null. Är "
         "nuvarande policy inte förenlig med ägarens mål ska ni skriva om den och motivera.\n"
+        "- lärdomsbok: styrelsens samlade regler, högst 15, som följer med till varje möte. Gå igenom den "
+        "varje möte mot dagens diskussion, dagliga_lärdomar och facit. Ska något läggas till, slås ihop, "
+        "skärpas eller strykas: skicka HELA den nya boken som "
+        '{"regler": [{"regel": "kort, konkret regel", "typ": "process|utfall|marknad", "belägg": "datum/ticker"}], '
+        '"ändring": "vad som ändrats och varför"}, annars null. Typ process = räknefel, datatolkning, '
+        "regelbrott – lär direkt av dem. Typ utfall = vad som fungerat i placeringarna – bara när facit visar "
+        "ett mönster över flera affärer och tillräcklig tid jämfört med ACWI; att en enskild aktie gått upp "
+        "eller ned är ingen lärdom. Stryk regler som facit visar är fel. Inga dubbletter.\n"
         "Svara ENDAST med JSON:\n"
         '{"decisions": [{"ticker": "...", "action": "buy|sell", "target_weight": 0.10, '
         '"reason": "1–2 meningar"}], '
@@ -94,6 +106,7 @@ ROLES = {
         '"watch": [{"ticker": "...", "varför": "..."}], '
         '"policy": null, "policy_motivering": null, '
         '"lesson": "en lärdom från dagens möte eller null", '
+        '"lärdomsbok": null, '
         '"next": "vad styrelsen vill följa upp vid nästa möte", '
         '"svar_till_ägaren": null}\n'
         "Om ägaren har skickat frågor eller önskemål (fältet ägarens_frågor): svara på svenska i "
@@ -101,6 +114,11 @@ ROLES = {
         "bestämmer själv, men om ni inte följer ett önskemål ska ni förklara varför."
     ),
 }
+
+BUILD_BOOK = (
+    "\n\nLÄRDOMSBOKEN ÄR TOM. Bygg den nu i fältet lärdomsbok av ALLA dagliga_lärdomar sedan start och "
+    "av facit: slå ihop dubbletter, behåll det som fortfarande gäller och skriv varje regel kort och konkret."
+)
 
 FIRST_MEETING = (
     "\n\nDETTA ÄR STYRELSENS FÖRSTA MÖTE. Innan ni handlar: skriv styrelsens placeringspolicy i "
@@ -180,10 +198,15 @@ def run_board(llm: LLM, models: dict, cand_table: list[dict], holdings: list[dic
     # 1) Analytiker – i omgångar om N instrument
     items = holdings + cand_table
     briefs: dict = {}
+    # Analytikern ser styrelsens lärdomar – många gäller just hur data ska tolkas.
+    rules_ = [r["regel"] for r in memory.get("lärdomsbok") or []] or \
+             [x["text"] for x in (memory.get("dagliga_lärdomar") or [])[-10:]]
+    book_txt = ("STYRELSENS LÄRDOMAR – följ de som gäller din analys:\n" + "\n".join(f"- {x}" for x in rules_)
+                + "\n\nINSTRUMENT:\n") if rules_ else ""
     bs = models.get("analyst_batch_size", 5)
     for i in range(0, len(items), bs):
         batch = items[i : i + bs]
-        txt = llm.ask(models["analyst"], "analyst", json.dumps(batch, ensure_ascii=False), 8000)
+        txt = llm.ask(models["analyst"], "analyst", book_txt + json.dumps(batch, ensure_ascii=False), 8000)
         try:
             briefs.update(parse_json(txt))
         except Exception as e:  # noqa: BLE001
@@ -217,6 +240,8 @@ def run_board(llm: LLM, models: dict, cand_table: list[dict], holdings: list[dic
 
     # 4) Ordförande
     first = FIRST_MEETING if not memory.get("placeringspolicy") else ""
+    if not memory.get("lärdomsbok") and memory.get("dagliga_lärdomar"):
+        first += BUILD_BOOK
     chair_txt = llm.ask(models["chair"], "chair",
                         sent + debate + "\n\nRISK:\n" + minutes["risk"] + first, 16000, shared=shared)
     try:
@@ -247,7 +272,7 @@ def _sig(c):
 def _fake_answer(role: str, user: str) -> str:
     if role == "analyst":
         out = {}
-        for c in json.loads(user):
+        for c in json.loads(user.split("INSTRUMENT:\n")[-1]):
             sig = _sig(c)
             txt = (f"{_p(c.get('ret_12m'))} på ett år och {_p(c.get('ret_1m'))} senaste månaden. "
                    f"Kursen ligger {_p(c.get('vs_sma200'))} mot 200-dagars snitt med en årlig volatilitet på "
@@ -256,7 +281,7 @@ def _fake_answer(role: str, user: str) -> str:
                       "neutral": "Ingen tydlig riktning."}[sig])
             out[c["ticker"]] = {"text": txt, "signal": sig}
         return json.dumps(out, ensure_ascii=False)
-    data = json.loads(user.split("\n\nBULL")[0].split("\n\nDETTA ÄR")[0])
+    data = json.loads(user.split("\n\nBULL")[0].split("\n\nDETTA ÄR")[0].split("\n\nLÄRDOMSBOKEN ÄR")[0])
     cands, held = data["kandidater_nyckeltal"], data["innehav_nyckeltal"]
     vix = (data["marknadsläge"].get("VIX (rädsloindex)") or {}).get("1d") or 0
     pos = sorted([c for c in cands if _sig(c) == "positiv"], key=lambda c: -(c.get("ret_3m") or 0))
@@ -304,7 +329,19 @@ def _fake_answer(role: str, user: str) -> str:
                    "på cirka 10–12 % vardera, blandat Stockholm, USA och råvaror. Kontanter när det saknas bra köp.") if first else None,
         "policy_motivering": "Styrelsens första policy." if first else None,
         "lesson": "Trendföljning ger få men tydliga beslut – vi handlar bara när siffrorna talar samma språk." if buys else None,
+        "lärdomsbok": _fake_book(data["styrelsens_minne"]),
         "next": "Kontrollera att nya innehav håller sin trend och om bevakade kandidater bekräftar.",
         "svar_till_ägaren": ("Tack för frågan. (Testskript-styrelse – den riktiga styrelsen svarar utförligt.)"
                              if data["styrelsens_minne"].get("ägarens_frågor") else None),
     }, ensure_ascii=False)
+
+
+def _fake_book(mem: dict):
+    """Testskript: bygger boken av de dagliga lärdomarna första gången, sedan oförändrad."""
+    if mem.get("lärdomsbok"):
+        return None
+    days = mem.get("dagliga_lärdomar") or []
+    if not days:
+        return None
+    return {"regler": [{"regel": x["text"][:160], "typ": "process", "belägg": x["datum"]} for x in days[-15:]],
+            "ändring": f"Boken byggd av {len(days)} dagliga lärdomar."}

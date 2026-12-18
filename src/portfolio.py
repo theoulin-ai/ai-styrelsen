@@ -32,7 +32,9 @@ class Portfolio:
     policy_history: list = field(default_factory=list)  # [{date, text, motivering}]
     theses: dict = field(default_factory=dict)           # ticker -> {tes, sälj_om, status, sedan}
     watch: list = field(default_factory=list)            # [{ticker, varför, sedan}]
-    lessons: list = field(default_factory=list)          # [{date, text}]
+    lessons: list = field(default_factory=list)          # [{date, text}] – en per möte
+    lesson_book: list = field(default_factory=list)      # [{regel, typ, belägg, sedan}] – styrelsens samlade regler
+    lesson_book_history: list = field(default_factory=list)  # [{date, antal, ändring}]
     decision_log: list = field(default_factory=list)     # [{date, ticker, action, target_weight, reason, status}]
     next_followup: str = ""
     owner_qa: list = field(default_factory=list)         # [{date, fråga, svar}]
