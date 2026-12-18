@@ -511,6 +511,16 @@ function pageInstr(t){
   // nyckeltal
   const rows=f.rows||[];
   const fmt=([l,v,t])=>t==='pct'?pct(v,1):t==='pct2'?sv(v*100,2)+' %':t==='mdr'?sv(v,1)+' mdr '+(f.valuta||cur):t==='mdrusd'?sv(v,1)+' mdr USD':t==='x'?sv(v,v>=100?0:1):esc(v);
+  const AM=(D.analys||{})[t];
+  if(AM&&(AM.piotroski_f||AM.altman_z||AM.greenblatt||AM['omvänd_dcf']||AM.faktorrank_percentil)){
+    const z=AM.altman_z,g=AM.greenblatt,dc=AM['omvänd_dcf'],fr=AM.faktorrank_percentil,pf_=AM.piotroski_f,zc={'säker':'t-up','gråzon':'t-warn','risk':'t-down'};
+    s+=`<section class="${p?'sec ':''}card pad"><div class="lbl" style="margin-bottom:8px">Analysmodeller <span class="xs dim">räknade i kod${AM['räkenskapsår']?' · bokslut '+esc(String(AM['räkenskapsår']).slice(0,4)):''}</span></div>
+      ${pf_?`<div class="fct"><div class="k">Piotroski F</div><div class="x">${esc(pf_['poäng'])}</div><div class="xs dim">${esc(pf_.tolkning)} ekonomi år mot år</div><div class="xs mute" style="text-align:right">${(pf_.brister||[]).length?'brister: '+esc(pf_.brister.join(', ')):''}</div></div>`:''}
+      ${z?`<div class="fct"><div class="k">Altman Z</div><div class="x">${sv(z.z,2)} <span class="tag ${zc[z.zon]||'t-mute'}">${esc(z.zon)}</span></div><div class="xs dim">konkursrisk · ${esc(z.modell)}</div><div></div></div>`:''}
+      ${g?`<div class="fct"><div class="k">Greenblatt</div><div class="x">${g.vinstavkastning_ebit_ev!=null?pct(g.vinstavkastning_ebit_ev,1).replace('+',''):'–'} · ${g['avkastning_på_kapital']!=null?pct(g['avkastning_på_kapital'],0).replace('+',''):'–'}</div><div class="xs dim">vinstavkastning · avkastning på kapital</div><div class="xs mute" style="text-align:right">${esc(g.tolkning||'')}</div></div>`:''}
+      ${dc&&dc['kräver_fcf_tillväxt_per_år_10_år']!=null?`<div class="fct"><div class="k">Omvänd DCF</div><div class="x">${pct(dc['kräver_fcf_tillväxt_per_år_10_år'],1)}/år</div><div class="xs dim">tillväxt som kursen kräver${dc['historisk_omsättningstillväxt_per_år']!=null?' · historiskt '+pct(dc['historisk_omsättningstillväxt_per_år'],1):''}</div><div class="xs mute" style="text-align:right">${esc(dc.tolkning||'')}</div></div>`:''}
+      ${fr?`<div class="fct"><div class="k">Faktorrank</div><div class="x">${['värde','kvalitet','momentum','låg_volatilitet'].filter(k=>fr[k]!=null).map(k=>fr[k]).join(' · ')}</div><div class="xs dim">${['värde','kvalitet','momentum','låg_volatilitet'].filter(k=>fr[k]!=null).map(k=>k.replace('_',' ')).join(' · ')}</div><div class="xs mute" style="text-align:right">percentil av ${fr.av_antal_aktier} aktier</div></div>`:''}
+      ${AM.obs||AM.obs_valuta?`<p class="xs mute" style="margin:8px 0 0">${esc(AM.obs||AM.obs_valuta)}</p>`:''}</section>`}
   if(rows.length||f.analyst||f.reports){s+=`<section class="${p?'sec ':''}card o5">`;
     if(f.next_report)s+=`<div class="blk"><h3>Nästa rapport</h3><div class="num" style="font-weight:600;font-size:16px">${dt(f.next_report,1)}</div></div>`;
     if(f.analyst&&f.analyst.riktkurs_snitt){const a=f.analyst,up=a.uppsida_mot_riktkurs;

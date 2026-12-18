@@ -47,6 +47,9 @@ Den byggs om efter varje möte. Samma innehåll finns i textform i [STYRELSEN.md
    **Ordföranden** läser dessutom hela arkivet (alla lärdomar sedan start) vid varje möte.
    **Revisorn** (Opus, söndagar, `src/revisor.py`) går igenom hela arkivet och facit och håller lärdomsboken
    (max 150 regler) ren. **Saldovakt:** skriv in API-saldot i `api_credit` – notis när det räcker < 14 dagar.
+   **Analysmodeller** (`src/analysis.py`, räknade i kod): Piotroski F-score, Altman Z, Greenblatt,
+   omvänd DCF och faktorrank mot universumet för varje granskad aktie. Analytikern är datagranskare som
+   tolkar poängen och flaggar datafel. Testa gratis: Actions → Testa bolagsdata → `--analys`.
    **Insättningar:** ägaren sätter in 15 000 kr den 23:e varje månad (`deposits` i `config.yaml`).
    Avkastningen mäts med andelsvärde, som en fond, så insättningar räknas aldrig som vinst.
 5. **Ägarens ramar spärras i kod:** max 25 % per innehav, max 5 ordrar per möte, ingen belåning,

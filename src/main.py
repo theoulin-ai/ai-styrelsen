@@ -16,7 +16,7 @@ from pathlib import Path
 import pandas as pd
 import yaml
 
-from . import board, costctl, data, document, execution, fundcache, learning, report, screen, site, world
+from . import analysis, board, costctl, data, document, execution, fundcache, learning, report, screen, site, world
 from .portfolio import Portfolio
 from .universe import build_universe, currency_of, region_of, EUROPE, SWEDEN, ENERGY_AND_BROAD, US_FALLBACK
 
@@ -117,6 +117,7 @@ def main() -> None:
     if tier_change:
         log.info("Kostnadssteg ändrat: %s", tier_change)
     regular = costctl.regular_due(pf, cfg, tier, a.date)
+    version = (os.getenv("GITHUB_SHA") or "lokal")[:7]   # kodversion – facit kan delas upp per version
     llm = board.LLM(cfg["prices_usd_per_mtok"], fake=a.fake_llm)
 
     # ---------- 2d. Omvärldsspanaren (varje körning – på vaktdagar kan den kalla till extramöte) ----------
@@ -237,11 +238,20 @@ def main() -> None:
         n_ok = sum(1 for v in extra_data.values() if "all bolagsdata" not in " ".join(v["bolagsdata"].get("saknas", [])))
         log.info("Bolagsdata hämtad för %d av %d instrument", n_ok, len(review))
 
+    # Beprövade analysmodeller (Piotroski, Altman, Greenblatt, omvänd DCF, faktorrank) – räknas i kod
+    try:
+        amodels = analysis.run(review, md, m, fund, base / "state/analys.json", data_date, offline=a.offline)
+    except Exception:  # noqa: BLE001
+        log.exception("Analysmodellerna gick inte att räkna – mötet fortsätter utan dem")
+        amodels = {}
+
     def row(t: str, extra_fields: dict) -> dict:
         d = {"ticker": t, "region": regions.get(t, "?"), "valuta": currency_of(t), **extra_fields}
         for k in METRIC_KEYS:
             d[k] = r(m.loc[t, k]) if t in m.index else None
         d.update(extra_data.get(t, {}))
+        if amodels.get(t):
+            d["analysmodeller"] = amodels[t]
         return d
 
     cand_table = [row(t, {"varför_vald": cands.loc[t, "why"]}) for t in cands.index]
@@ -280,8 +290,7 @@ def main() -> None:
     for t, p in pf.positions.items():
         val = pf.value_of(t, md)
         holdings.append(row(t, {"vikt": r(weights[t], 3), "värde_sek": round(val),
-                                "resultat": r(val / p["cost_sek"] - 1, 3),
-                                "investeringstes": pf.theses.get(t)}))
+                                "resultat": r(val / p["cost_sek"] - 1, 3)}))   # tesen står i styrelsens_minne
 
     market = {}
     for t, name in cfg["market_overview"].items():
@@ -344,7 +353,7 @@ def main() -> None:
                     "kandidater": proposals, "spärrade_kandidater": scout_notes or None,
                     "obs": "Bara kandidater med status 'presenteras' har klarat spanarens egen granskning "
                            "och finns bland kandidaterna. Pröva dem som vanligt."},
-        "lärdomsbok": pf.lesson_book,
+        "lärdomsbok": [{"nr": i, **x} for i, x in enumerate(pf.lesson_book, 1)],
         "revisorns_senaste": ({k: pf.audits[-1].get(k) for k in ("date", "till_styrelsen", "mönster")}
                               if pf.audits else None),
         "dagliga_lärdomar": [{"datum": x["date"], "text": x["text"]}
@@ -372,7 +381,8 @@ def main() -> None:
     new_t = {d["ticker"] for d in approved}
     pf.pending_orders = ([o for o in pf.pending_orders if o["ticker"] not in new_t]
                          + [{**d, "decided": a.date, "decided_at": now.isoformat(), "data_date": data_date, "nav_ref": round(nav, 2),
-                             "plan": execution.plan_text(d["ticker"], ex.get("delay_minutes", 60)), "steg": tier_name} for d in approved])
+                             "plan": execution.plan_text(d["ticker"], ex.get("delay_minutes", 60)), "steg": tier_name,
+                             "version": version} for d in approved])
 
     # ---------- 5. Styrelsens dokumentation ----------
     pf.meetings += 1
@@ -388,26 +398,31 @@ def main() -> None:
     for d in approved:
         pf.decision_log.append({"date": a.date, "ticker": d["ticker"], "action": d["action"],
                                 "target_weight": d["target_weight"], "reason": d.get("reason", ""),
-                                "status": "väntar", "steg": tier_name, "möte": meeting_kind})
+                                "status": "väntar", "steg": tier_name, "möte": meeting_kind, "version": version})
     for note in rejected:
         pf.decision_log.append({"date": a.date, "ticker": note.split(":")[0], "action": "spärrad",
                                 "target_weight": None, "reason": note, "status": "spärrad",
-                                "steg": tier_name, "möte": meeting_kind})
+                                "steg": tier_name, "möte": meeting_kind, "version": version})
     if not approved:
         pf.decision_log.append({"date": a.date, "ticker": "", "action": "hold", "target_weight": None,
                                 "reason": chair.get("summary", ""), "status": "–",
-                                "steg": tier_name, "möte": meeting_kind})
+                                "steg": tier_name, "möte": meeting_kind, "version": version})
     old_since = {w["ticker"]: w.get("sedan") for w in pf.watch}
     pf.watch = [{"ticker": w["ticker"], "varför": w.get("varför", ""), "sedan": old_since.get(w["ticker"], a.date)}
                 for w in (chair.get("watch") or []) if isinstance(w, dict) and w.get("ticker") in m.index][:10]
     if chair.get("lesson"):
         pf.lessons.append({"date": a.date, "text": chair["lesson"]})
-    book = learning.apply_book(pf.lesson_book, chair.get("lärdomsbok"), a.date,
-                                                          cfg["rules"].get("max_lessons", learning.MAX_RULES)) if chair.get("lärdomsbok") else None
-    if book is not None and book != pf.lesson_book:
-        lb = chair["lärdomsbok"]
-        learning.set_book(pf, book, a.date, "ordföranden",
-                          (lb.get("ändring") if isinstance(lb, dict) else None) or "–")
+    max_l = cfg["rules"].get("max_lessons", learning.MAX_RULES)
+    if not pf.lesson_book and chair.get("lärdomsbok"):          # första gången: hela boken byggs
+        book = learning.apply_book([], chair["lärdomsbok"], a.date, max_l)
+        if book:
+            lb = chair["lärdomsbok"]
+            learning.set_book(pf, book, a.date, "ordföranden",
+                              (lb.get("ändring") if isinstance(lb, dict) else None) or "Boken byggd")
+    else:                                                       # därefter: bara ändringar
+        book, done_ch = learning.apply_changes(pf.lesson_book, chair.get("lärdomsbok_ändringar"), a.date, max_l)
+        if book is not None:
+            learning.set_book(pf, book, a.date, "ordföranden", "; ".join(done_ch))
     pf.next_followup = chair.get("next") or ""
     if scfg.get("enabled"):
         pf.themes = world.merge_themes(pf.themes, scout.get("teman"), a.date)
@@ -450,60 +465,66 @@ def main() -> None:
             w.writeheader()
         w.writerow(new_row)
 
-    # ---------- 7. Rapport, protokoll och levande dokument ----------
-    minutes["möte"] = {"typ": meeting_kind, "steg": tier_name}
-    full = report.build_full(date=a.date, data_date=data_date, nav=nav, start=pf.start_capital_sek, deposits_now=deposits_now,
-                             shadow=shadow,
-                             prev_nav=prev_nav, bench=bench_rep, market=market, minutes=minutes, fills=fills_all,
-                             approved=approved, rejected=rejected, holdings=holdings, cand_table=cand_table,
-                             pf=pf, cost_usd=llm.cost_usd(), n_universe=len(m), facit=facit)
-    (base / "reports").mkdir(parents=True, exist_ok=True)
-    (base / "reports" / f"{a.date}.md").write_text(full)
-    (base / "logs").mkdir(parents=True, exist_ok=True)
-    (base / "logs" / f"{a.date}.json").write_text(json.dumps(
-        {"date": a.date, "data_date": data_date, "candidates": cand_table, "holdings": holdings,
-         "market": market, "memory_before": memory, "minutes": minutes, "approved": approved,
-         "rejected": rejected, "fills": fills_all, "usage": llm.usage, "calls": llm.calls,
-         "bolagsdata_uppdatering": fstats, "kandidater_per_lins": {k: int(v) for k, v in cands.why.value_counts().items()}}, ensure_ascii=False, indent=2, default=str))
-
-    hold_rep = [{"ticker": t, "value_sek": pf.value_of(t, md), "weight": pf.value_of(t, md) / nav,
-                 "pnl": pf.value_of(t, md) / p["cost_sek"] - 1} for t, p in pf.positions.items()]
-    has_chart = document.chart(hist_p, base / "state/utveckling.svg",
-                               [(b["ticker"], b["name"]) for b in cfg["benchmarks"]], pf.start_capital_sek)
-    # (grafen räknar med andelsvärde – kolumnen units i history.csv)
-    doc = document.build(pf, date=a.date, data_date=data_date, nav=nav, prev_nav=prev_nav, bench=bench_rep,
-                         holdings=hold_rep, weights=weights, rules=cfg["rules"], reports_dir=base / "reports",
-                         has_chart=has_chart, repo_url=repo_url, facit=facit, shadow=shadow)
-    (base / "STYRELSEN.md").write_text(doc)
-
-    # Webbsidan (det levande dokumentet i snygg form) – docs/index.html
-    meet_p = base / "state/meetings.json"
-    meetings = json.loads(meet_p.read_text()) if meet_p.exists() else []
-    meetings.append(site.meeting_record(a.date, data_date, minutes, approved, rejected, fills_all, llm.cost_usd()))
-    meet_p.write_text(json.dumps(meetings[-120:], ensure_ascii=False, indent=1, default=str))
-    history_all = list(csv.DictReader(hist_p.open()))
-    sdata = site.build_data(pf=pf, cfg=cfg, date=a.date, data_date=data_date, nav=nav, prev_nav=prev_nav,
-                            bench_rep=bench_rep, history=history_all, market=market, minutes=minutes,
-                            holdings_rep=hold_rep, cand_table=cand_table, metrics=m, regions=regions, md=md,
-                            meetings=meetings, repo_url=repo_url, facit=facit, shadow=shadow)
-    # Instrumentsidor: kursgrafer, namn, nyckeltal och positioner (behåll namn/nyckeltal från förra mötet)
-    sida_old = base / "state/sida.json"
+    pf.save(state_p)   # beslut och historik sparas först – kraschar rapporten körs inte mötet om (dubbel kostnad)
+    full = ""
     try:
-        old = json.loads(sida_old.read_text()) if sida_old.exists() else {}
+        # ---------- 7. Rapport, protokoll och levande dokument ----------
+        minutes["möte"] = {"typ": meeting_kind, "steg": tier_name}
+        full = report.build_full(date=a.date, data_date=data_date, nav=nav, start=pf.start_capital_sek, deposits_now=deposits_now,
+                                 shadow=shadow,
+                                 prev_nav=prev_nav, bench=bench_rep, market=market, minutes=minutes, fills=fills_all,
+                                 approved=approved, rejected=rejected, holdings=holdings, cand_table=cand_table,
+                                 pf=pf, cost_usd=llm.cost_usd(), n_universe=len(m), facit=facit)
+        (base / "reports").mkdir(parents=True, exist_ok=True)
+        (base / "reports" / f"{a.date}.md").write_text(full)
+        (base / "logs").mkdir(parents=True, exist_ok=True)
+        (base / "logs" / f"{a.date}.json").write_text(json.dumps(
+            {"date": a.date, "data_date": data_date, "candidates": cand_table, "holdings": holdings,
+             "market": market, "memory_before": memory, "minutes": minutes, "approved": approved,
+             "rejected": rejected, "fills": fills_all, "usage": llm.usage, "calls": llm.calls,
+             "bolagsdata_uppdatering": fstats, "kandidater_per_lins": {k: int(v) for k, v in cands.why.value_counts().items()}}, ensure_ascii=False, indent=2, default=str))
+
+        hold_rep = [{"ticker": t, "value_sek": pf.value_of(t, md), "weight": pf.value_of(t, md) / nav,
+                     "pnl": pf.value_of(t, md) / p["cost_sek"] - 1} for t, p in pf.positions.items()]
+        has_chart = document.chart(hist_p, base / "state/utveckling.svg",
+                                   [(b["ticker"], b["name"]) for b in cfg["benchmarks"]], pf.start_capital_sek)
+        # (grafen räknar med andelsvärde – kolumnen units i history.csv)
+        doc = document.build(pf, date=a.date, data_date=data_date, nav=nav, prev_nav=prev_nav, bench=bench_rep,
+                             holdings=hold_rep, weights=weights, rules=cfg["rules"], reports_dir=base / "reports",
+                             has_chart=has_chart, repo_url=repo_url, facit=facit, shadow=shadow)
+        (base / "STYRELSEN.md").write_text(doc)
+
+        # Webbsidan (det levande dokumentet i snygg form) – docs/index.html
+        meet_p = base / "state/meetings.json"
+        meetings = json.loads(meet_p.read_text()) if meet_p.exists() else []
+        meetings.append(site.meeting_record(a.date, data_date, minutes, approved, rejected, fills_all, llm.cost_usd()))
+        meet_p.write_text(json.dumps(meetings[-120:], ensure_ascii=False, indent=1, default=str))
+        history_all = list(csv.DictReader(hist_p.open()))
+        sdata = site.build_data(pf=pf, cfg=cfg, date=a.date, data_date=data_date, nav=nav, prev_nav=prev_nav,
+                                bench_rep=bench_rep, history=history_all, market=market, minutes=minutes,
+                                holdings_rep=hold_rep, cand_table=cand_table, metrics=m, regions=regions, md=md,
+                                meetings=meetings, repo_url=repo_url, facit=facit, shadow=shadow)
+        # Instrumentsidor: kursgrafer, namn, nyckeltal och positioner (behåll namn/nyckeltal från förra mötet)
+        sida_old = base / "state/sida.json"
+        try:
+            old = json.loads(sida_old.read_text()) if sida_old.exists() else {}
+        except Exception:  # noqa: BLE001
+            old = {}
+        sdata["names"], sdata["fund"] = old.get("names", {}), old.get("fund", {})
+        bd = {t: (v.get("bolagsdata") or {}) for t, v in extra_data.items()}
+        site.enrich(sdata, pf, md, offline=a.offline, names={t: f.get("namn") for t, f in bd.items()},
+                    fund={"live": bd, "cache": {t: fcache[t] for t in site.chart_tickers(pf) if t in fcache}})
+        sdata["tier"] = tier_info(cfg, pf, tier, a.date)
+        sdata["analys"] = amodels
+        sdata["kpi"]["credit"] = credit
+        sdata["audit"] = pf.audits[-1] if pf.audits else None
+        sdata["vakt"] = {"date": a.date, "typ": meeting_kind, "alerts": alerts, "held_back": held_back}
+        site.render(sdata, base / "docs/index.html")
+        # sparas så att kvällskörningen (src/fill.py) kan uppdatera sidan efter affärer utan nytt möte
+        (base / "state/sida.json").write_text(json.dumps(sdata, ensure_ascii=False, default=str))
+        (base / "docs/.nojekyll").write_text("")
     except Exception:  # noqa: BLE001
-        old = {}
-    sdata["names"], sdata["fund"] = old.get("names", {}), old.get("fund", {})
-    bd = {t: (v.get("bolagsdata") or {}) for t, v in extra_data.items()}
-    site.enrich(sdata, pf, md, offline=a.offline, names={t: f.get("namn") for t, f in bd.items()},
-                fund={"live": bd, "cache": {t: fcache[t] for t in site.chart_tickers(pf) if t in fcache}})
-    sdata["tier"] = tier_info(cfg, pf, tier, a.date)
-    sdata["kpi"]["credit"] = credit
-    sdata["audit"] = pf.audits[-1] if pf.audits else None
-    sdata["vakt"] = {"date": a.date, "typ": meeting_kind, "alerts": alerts, "held_back": held_back}
-    site.render(sdata, base / "docs/index.html")
-    # sparas så att kvällskörningen (src/fill.py) kan uppdatera sidan efter affärer utan nytt möte
-    (base / "state/sida.json").write_text(json.dumps(sdata, ensure_ascii=False, default=str))
-    (base / "docs/.nojekyll").write_text("")
+        log.exception("Rapport/sida/dokument gick inte att bygga – mötets beslut är ändå sparade")
     pf.save(state_p)
 
     short = report.build_short(date=a.date, nav=nav, ret=pf.total_return(nav), deposits_now=deposits_now, prev_nav=prev_nav,

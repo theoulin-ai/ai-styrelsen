@@ -67,7 +67,7 @@ def facit(trades: list[dict], md, bench: str = "ACWI", index_funds: set | None =
             # köp: >0 = slog index sedan köpet. sälj: >0 = aktien gick BÄTTRE än index efter att vi sålde.
             "mot_acwi": _r(ret - b_ret),
             "skäl": (t.get("reason") or "")[:220],
-            "steg": t.get("steg"),
+            "steg": t.get("steg"), "version": t.get("version"),
         })
 
     def summary(rs, sell=False):
@@ -180,3 +180,41 @@ def set_book(pf, new_book: list[dict], date: str, by: str, change: str) -> None:
             pf.lesson_archive.append({**r, "struken": date, "av": by})
     pf.lesson_book = new_book
     pf.lesson_book_history.append({"date": date, "antal": len(new_book), "ändring": change or "–", "av": by})
+
+
+def apply_changes(book: list[dict], changes, date: str, max_rules: int = MAX_RULES,
+                  max_changes: int = 5) -> tuple[list[dict] | None, list[str]]:
+    """Ordförandens ändringar i boken: lägg_till / ändra nr / stryk nr. Högst max_changes per möte.
+    Returnerar (ny bok eller None om inget ändrats, beskrivningar)."""
+    if not isinstance(changes, list) or not changes:
+        return None, []
+    new = [dict(r) for r in book]
+    drop, done = set(), []
+    for c in changes[:max_changes]:
+        if not isinstance(c, dict):
+            continue
+        op = str(c.get("gör") or "").replace("_", " ").strip()
+        try:
+            nr = int(c.get("nr")) if c.get("nr") not in (None, "") else None
+        except (TypeError, ValueError):
+            nr = None
+        typ = c.get("typ") if c.get("typ") in ("process", "utfall", "marknad") else None
+        txt = str(c.get("regel") or "").strip()
+        if op.startswith("lägg") and txt:
+            if txt not in {r["regel"] for r in new}:
+                new.append({"regel": txt, "typ": typ or "process", "belägg": str(c.get("belägg") or "")[:200], "sedan": date})
+                done.append(f"ny: {txt[:80]}")
+        elif op.startswith("ändra") and nr and 1 <= nr <= len(book) and txt:
+            old = new[nr - 1]
+            new[nr - 1] = {**old, "regel": txt, "typ": typ or old["typ"],
+                           "belägg": str(c.get("belägg") or old.get("belägg") or "")[:200]}
+            done.append(f"ändrad nr {nr}")
+        elif op.startswith("stryk") and nr and 1 <= nr <= len(book):
+            drop.add(nr - 1)
+            done.append(f"struken nr {nr}" + (f" ({str(c.get('skäl'))[:80]})" if c.get("skäl") else ""))
+    if not done:
+        return None, []
+    new = [r for i, r in enumerate(new) if i not in drop]
+    order = {"process": 0, "marknad": 1, "utfall": 2}
+    new = sorted(new, key=lambda r: order.get(r["typ"], 0))[:max_rules]
+    return new, done

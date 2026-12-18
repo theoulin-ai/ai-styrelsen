@@ -124,7 +124,7 @@ cost_control:
   tiers:
     - name: Steg 1
       meetings: tis_fre           # ordinarie möte tisdag och fredag, vakt + spanare övriga börsdagar
-      euro_screening: false
+      euro_screening: true        # euro-börserna konkurrerar om samma 18 kandidatplatser – ingen extra AI-kostnad
       cost_kr_per_year: 2400
       models: {analyst: haiku, sentiment: sonnet, bull: sonnet, bear: opus, risk: sonnet, chair: opus, scout: opus}
     - name: Steg 2

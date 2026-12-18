@@ -27,6 +27,19 @@ def check_universe() -> None:
 
 
 def main() -> None:
+    if sys.argv[1:2] == ["--analys"]:
+        # Analysmodellerna mot riktiga årsredovisningar – gratis, inga AI-anrop
+        from . import analysis
+        tickers = sys.argv[2:] or ["AAPL", "MU", "VOLV-B.ST", "SAP.DE", "NOKIA.HE", "JPM"]
+        md = data.download(tickers + ["USDSEK=X"], period="1mo")
+        for t in tickers:
+            try:
+                f = analysis.fetch_facts(t)
+                res = analysis.evaluate(f, md.last_price(t)) if f else "inte en aktie"
+            except Exception as e:  # noqa: BLE001
+                res = f"FEL: {e}"
+            print(f"\n=== {t}\n" + json.dumps(res, ensure_ascii=False, indent=1, default=str))
+        return
     if sys.argv[1:2] == ["--universe"]:
         check_universe()
         return

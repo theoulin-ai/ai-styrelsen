@@ -42,6 +42,9 @@ Du arbetar med Theodor på **AI-styrelsen**: ett experiment där en AI-styrelse 
 - `src/revisor.py` + `.github/workflows/revisor.yml` (söndag): Opus läser arkiv + facit + beslutslogg, skriver om lärdomsboken (strukna regler → `lesson_archive`), rapport i `pf.audits`.
 - Theses har `säljnivå` (numeriskt) som vakten bevakar.
 
+## Analysmodeller
+- `src/analysis.py`: Piotroski F (9 test, räknas på tillgängliga), Altman Z (original för Industrials/Basic Materials/Energy/Consumer Cyclical, annars Z''; ej finans), Greenblatt (EBIT/EV, EBIT/(NWC+Net PPE)), omvänd DCF (r 9 %, evig 2,5 %, FCF-snitt 3 år), faktorrank (percentil i universumet). Årsredovisningar cachas i `state/analys.json` (30 dagar). Får aldrig stoppa mötet. Läggs som `analysmodeller` på varje rad i underlaget och visas på instrumentsidan.
+
 ## Valutor
 - SEK, USD och EUR (`universe.currency_of`, `FX_TICKER`). Euro-börser (.DE, .PA, .AS, .MI, .MC, .HE, .BR, .VI, .LS, .IR) handlas 10:00 svensk tid (marknad "EU" i execution.py) med valutaavgift 0,25 %. Screeningen omfattar fortfarande bara Stockholm och USA; euro-bolag kommer in via spanaren.
 
