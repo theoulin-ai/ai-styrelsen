@@ -1,7 +1,7 @@
 {
   "start_date": "2026-12-01",
   "start_capital_sek": 60000,
-  "cash_sek": 10698.624651886195,
+  "cash_sek": 12381.185603619095,
   "positions": {
     "VT": {
       "shares": 9.157758482561889,
@@ -39,10 +39,6 @@
       "shares": 0.9393083161368487,
       "cost_sek": 1813.2196518437142
     },
-    "HRB": {
-      "shares": 3.3393693123016615,
-      "cost_sek": 1781.4968303179514
-    },
     "STRL": {
       "shares": 0.3868429412867434,
       "cost_sek": 1147.6307197891701
@@ -60,19 +56,7 @@
       "cost_sek": 1787.367782037756
     }
   },
-  "pending_orders": [
-    {
-      "ticker": "HRB",
-      "action": "sell",
-      "target_weight": 0.0,
-      "reason": "Positionen är svagast i portföljen: −8,0 % mot fyllnadspris i USD (−6,5 % i SEK), −3,3 % idag mot en marknad på +3 % och en förlikningsrubrik. Tesen vilade delvis på höjd guidning och återköp, som underlaget inte bekräftar, och skuld och ROE saknas. Vi har 14 innehav mot policyns 6–12, och försäljningen (ca 1 667 kr) ger 13.",
-      "decided": "2026-12-18",
-      "decided_at": "2026-12-18T04:28:02.359503+00:00",
-      "data_date": "2026-12-17",
-      "nav_ref": 60340.02,
-      "plan": "Genomförs kl 16:30 svensk tid (10:30 i New York)"
-    }
-  ],
+  "pending_orders": [],
   "trades": [
     {
       "date": "2026-12-02",
@@ -389,6 +373,26 @@
       "reason": "Tesen är försvagad: senaste beatet var bara +0,9 %, P/E framåt 9,6 mot 4,4 bakåt visar att vinsten väntas sjunka, fritt kassaflöde är 0,17 mdr mot börsvärde 4,8 mdr och fraktprisdata saknas. Vi säljer in i dagens studs (+4 %) i stället för att vänta på 88 USD, minskar antalet innehav (15 mot policyns 6–12) och frigör ca 1 600 kr.",
       "fx": 10.5792,
       "fx_source": "minutdata"
+    },
+    {
+      "date": "2026-12-18",
+      "time": "16:30",
+      "time_local": "10:30 New York",
+      "ticker": "HRB",
+      "side": "sell",
+      "shares": 3.3394,
+      "price": 47.86,
+      "currency": "USD",
+      "value_sek": 1688.47,
+      "fee_sek": 5.91,
+      "price_source": "minutdata",
+      "reason": "Positionen är svagast i portföljen: −8,0 % mot fyllnadspris i USD (−6,5 % i SEK), −3,3 % idag mot en marknad på +3 % och en förlikningsrubrik. Tesen vilade delvis på höjd guidning och återköp, som underlaget inte bekräftar, och skuld och ROE saknas. Vi har 14 innehav mot policyns 6–12, och försäljningen (ca 1 667 kr) ger 13.",
+      "decided": "2026-12-18",
+      "steg": null,
+      "version": null,
+      "modeller": null,
+      "fx": 10.5647,
+      "fx_source": "minutdata"
     }
   ],
   "policy": "MÅL: Slå MSCI ACWI (i SEK) efter avgifter över 3–6 månader och längre, med medelrisk. TIDSHORISONT: 6–12 månader eller längre; vi handlar sällan när vi är fullt investerade, men under uppbyggnaden handlar vi varje möte. KÄRNA OCH SATELLITER: En bred, billig global indexfond (idag VT) är portföljens kärna, upp till 25 % (ägarens tak per position), byggd stegvis. När det saknas satelliter med tydlig tes får ytterligare breda indexfonder användas för att sänka kontanterna (t.ex. en SEK-fond för valutaspridning), varje position max 25 % och med motivering mot ACWI-målet. Enskilda aktier och sektorfonder är satelliter. RISKNIVÅ: Medel; vi tål tillfälliga nedgångar men undviker stora enskilda förluster. URVAL: Satelliter köps bara med en uttalad tes bygd på bolagsdata och rapporter, samt konkreta säljkriterier. Enbart momentum eller hög 12-månadersavkastning räcker inte. Vi köper inte efter extrem kortsiktig uppgång (över 20 % på 5 dagar) utan att vänta in en lugnare nivå. RAPPORTER: Vi väntar inte automatiskt på rapporter. Inför en rapport (även inom 15 börsdagar) får vi köpa en halv standardposition, högst 3 % om volatiliteten är över 0,8 och annars högst 5 %, om tesen bygger på siffror och positionen är så liten att en rapportreaktion på ±15–20 % kostar högst cirka 1 % av portföljen. Vi bygger på efter rapporten när utfall och guidning är kända. Om siffrorna är svaga eller osäkra väntar vi. POSITIONSSTORLEK: Enskilda bolag normalt 5–10 %, högst 15 % för de mest övertygande. Instrument med årlig volatilitet över 0,8 får högst 5 %. Vi siktar på 6–12 innehav (kärnfonden inräknad) och sprider över sektorer och valutor. Hög korrelation (t.ex. flera AI-halvledare eller flera fartygsbolag) räknas som en gemensam risk. KONTANTER: Mål 10–30 %. Glidbana från uppbyggnaden: högst cirka 70 % efter möte 3, högst cirka 60 % efter möte 4, högst cirka 45 % efter möte 5 och högst 30 % efter möte 6. Avvikelser motiveras skriftligt, eftersom för mycket kontanter ger risk att halka efter index. SÄLJREGLER: Vi säljer eller minskar när tesen är bruten, när ett säljkriterium nås, eller när kursen faller cirka 15 % under inköpskursen utan att tesen stärkts (ny bedömning). Enskilda positioner över 15 % minskas, kärnfonder över 25 %. HANDEL: Högst 3–4 affärer per möte, minst 1 000 kr per affär. Att avvakta är ett fullgott beslut, men inte som standard när kontanterna ligger över glidbanan. DOKUMENTATION: Varje innehav har tes, säljkriterier och status (intakt/försvagad/bruten), och alla beslut motiveras. Kassaandelen efter ett förslag ska räknas om och kontrolleras av ordföranden.",
@@ -472,13 +476,6 @@
       "sälj_om": "Kursen faller till ca 158 USD utan att tesen stärkts, rapporten 1 feb visar miss, bromsande omsättningstillväxt eller sjunkande marginal, eller skuldsättningen ökar. Vi minskar om vikten växer över 10 %. Vi bygger på till högst 5 % först efter en stark rapport.",
       "status": "intakt",
       "nästa_rapport": "2027-02-01"
-    },
-    "HRB": {
-      "sedan": "2026-12-10",
-      "tes": "Skatteberedning i USA, Kanada och Australien. P/E framåt 6,9, EV/EBITDA 7,5, PEG 0,96, omsättning +10,2 %, rörelsemarginal 22,5 %, fritt kassaflöde 0,62 mdr USD, direktavkastning 3,7 %, beta 0,45. Fyra beats i rad (2,8–7,7 %). Höjd guidning och återköp på 1,5 mdr USD bekräftas inte av underlaget och är overifierade. Risker: negativt P/B, skuld och ROE saknas, säsongsförlust senaste kvartalet, bara tre analytiker (hold). Kursen 48,46 USD är −4,8 % mot inköp 50,925. Spridning bort från tech och AI.",
-      "sälj_om": "Kursen faller till ca 43,5 USD, rapporten 2 feb visar miss mot förväntan eller sänkt guidning, omsättningstillväxten bromsar tydligt, eller skuldsättningen visar sig hög. Vi minskar om vikten växer över 10 %. Vi bygger inte på utan en stark rapport.",
-      "status": "intakt",
-      "nästa_rapport": "2027-02-02"
     },
     "STRL": {
       "sedan": "2026-12-10",
@@ -614,6 +611,8 @@
       "text": "Resultatfälten är i SEK medan kurser och säljnivåer är i USD. Jämför därför alltid mot fyllnadspriset i lokal valuta (HRB är −8,0 % i USD men −6,5 % i SEK). När vi har fler innehav än policyn tillåter och en tes delvis vilar på overifierade uppgifter bör den svagaste positionen trimmas i stället för att ytterligare en satellit läggs till."
     }
   ],
+  "lesson_book": [],
+  "lesson_book_history": [],
   "decision_log": [
     {
       "date": "2026-12-01",
@@ -797,7 +796,7 @@
       "action": "sell",
       "target_weight": 0.0,
       "reason": "Positionen är svagast i portföljen: −8,0 % mot fyllnadspris i USD (−6,5 % i SEK), −3,3 % idag mot en marknad på +3 % och en förlikningsrubrik. Tesen vilade delvis på höjd guidning och återköp, som underlaget inte bekräftar, och skuld och ROE saknas. Vi har 14 innehav mot policyns 6–12, och försäljningen (ca 1 667 kr) ger 13.",
-      "status": "väntar"
+      "status": "fylld 2026-12-18 16:30 @ 47.86 USD"
     }
   ],
   "next_followup": "Följ MU:s kursreaktion den 18 dec (kurs mot 640 USD, vikten 3,7 % mot tesens tak på ca 3 %) och leta efter siffror om bruttomarginal och guidning. Följ CBSH mot 41,5 USD, STRL mot 241 USD och APP mot 370 USD (Criteo-villkor). Kontrollera kassan (ca 20,5 % efter försäljningen) och att antalet innehav (13) närmar sig policyns 12. Öppna frågor: GRNG.ST:s negativa kassaflöde, PLTR:s och STRL:s motstridiga nettoresultat, och om VT och ACWI (ca 39 %) bromsar möjligheten att slå index.",
@@ -810,5 +809,45 @@
   ],
   "meetings": 14,
   "total_cost_usd": 8.5116,
-  "unreported_fills": []
+  "unreported_fills": [
+    {
+      "ticker": "HRB",
+      "action": "sell",
+      "target_weight": 0.0,
+      "reason": "Positionen är svagast i portföljen: −8,0 % mot fyllnadspris i USD (−6,5 % i SEK), −3,3 % idag mot en marknad på +3 % och en förlikningsrubrik. Tesen vilade delvis på höjd guidning och återköp, som underlaget inte bekräftar, och skuld och ROE saknas. Vi har 14 innehav mot policyns 6–12, och försäljningen (ca 1 667 kr) ger 13.",
+      "decided": "2026-12-18",
+      "decided_at": "2026-12-18T04:28:02.359503+00:00",
+      "data_date": "2026-12-17",
+      "nav_ref": 60340.02,
+      "plan": "Genomförs kl 16:30 svensk tid (10:30 i New York)",
+      "status": "fylld",
+      "date": "2026-12-18",
+      "time": "16:30",
+      "time_local": "10:30 New York",
+      "side": "sell",
+      "shares": 3.3394,
+      "price": 47.86,
+      "currency": "USD",
+      "value_sek": 1688.47,
+      "fee_sek": 5.91,
+      "price_source": "minutdata",
+      "steg": null,
+      "version": null,
+      "modeller": null,
+      "fx": 10.5647,
+      "fx_source": "minutdata"
+    }
+  ],
+  "units": 600.0,
+  "deposits": [],
+  "themes": [],
+  "lesson_archive": [],
+  "audits": [],
+  "tier": 0,
+  "tier_streak": {},
+  "tier_history": [],
+  "cost_log": [],
+  "extra_meetings": [],
+  "last_meeting_date": "",
+  "credit_warned": ""
 }
