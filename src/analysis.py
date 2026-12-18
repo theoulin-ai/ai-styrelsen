@@ -319,3 +319,28 @@ def run(tickers: list[str], md, m: pd.DataFrame, fund: pd.DataFrame, cache_path:
     log.info("Analysmodeller: %d av %d med årsredovisning, %d med faktorrank (%.0f s)",
              n, len(tickers), len(ranks), time.time() - t0)
     return out
+
+
+def snapshot(res: dict | None) -> dict | None:
+    """Kort sammanfattning av poängen vid beslutet – sparas på affären så att facit kan pröva modellerna."""
+    if not res:
+        return None
+    out = {}
+    if res.get("piotroski_f"):
+        out["f"] = res["piotroski_f"]["poäng"]
+        out["f_nivå"] = res["piotroski_f"]["tolkning"]
+    if res.get("altman_z"):
+        out["z_zon"] = res["altman_z"]["zon"]
+    g = res.get("greenblatt") or {}
+    if g.get("vinstavkastning_ebit_ev") is not None:
+        out["ey"] = g["vinstavkastning_ebit_ev"]
+    if g.get("avkastning_på_kapital") is not None:
+        out["roc"] = g["avkastning_på_kapital"]
+    d = res.get("omvänd_dcf") or {}
+    if d.get("kräver_fcf_tillväxt_per_år_10_år") is not None:
+        out["dcf_krav"] = d["kräver_fcf_tillväxt_per_år_10_år"]
+    fr = res.get("faktorrank_percentil") or {}
+    for k in ("värde", "kvalitet", "momentum"):
+        if fr.get(k) is not None:
+            out[f"rank_{k}"] = fr[k]
+    return out or None

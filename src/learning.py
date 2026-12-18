@@ -67,7 +67,7 @@ def facit(trades: list[dict], md, bench: str = "ACWI", index_funds: set | None =
             # köp: >0 = slog index sedan köpet. sälj: >0 = aktien gick BÄTTRE än index efter att vi sålde.
             "mot_acwi": _r(ret - b_ret),
             "skäl": (t.get("reason") or "")[:220],
-            "steg": t.get("steg"), "version": t.get("version"),
+            "steg": t.get("steg"), "version": t.get("version"), "modeller_vid_köp": t.get("modeller"),
         })
 
     def summary(rs, sell=False):
@@ -83,6 +83,16 @@ def facit(trades: list[dict], md, bench: str = "ACWI", index_funds: set | None =
         }
 
     buys = [x for x in rows if x["affär"] == "köp"]
+
+    def by(key, groups):
+        """Prövar analysmodellerna: hur har köp i varje grupp gått mot ACWI?"""
+        res = {}
+        for name, test in groups:
+            g = [x for x in buys if x["typ"] == "enskilt" and (x.get("modeller_vid_köp") or {}).get(key) is not None
+                 and test((x["modeller_vid_köp"])[key])]
+            if g:
+                res[name] = {"antal": len(g), "median_mot_acwi": _r(st.median(x["mot_acwi"] for x in g))}
+        return res or None
     sells = [x for x in rows if x["affär"] == "sälj"]
     med_days = int(st.median(x["börsdagar_sedan"] for x in rows)) if rows else 0
     n_single = sum(x["typ"] == "enskilt" for x in buys)
@@ -101,6 +111,12 @@ def facit(trades: list[dict], md, bench: str = "ACWI", index_funds: set | None =
         "köp_enskilda": summary([x for x in buys if x["typ"] == "enskilt"]),
         "köp_indexfonder": summary([x for x in buys if x["typ"] == "indexfond"]),
         "sälj": summary(sells, sell=True),
+        "modellerna_prövade": {k: v for k, v in {
+            "piotroski_f": by("f_nivå", [("stark", lambda v: v == "stark"), ("medel", lambda v: v == "medel"),
+                                          ("svag", lambda v: v == "svag")]),
+            "altman_z": by("z_zon", [("säker", lambda v: v == "säker"), ("gråzon/risk", lambda v: v != "säker")]),
+            "värderank": by("rank_värde", [("billigast hälften", lambda v: v >= 50), ("dyrast hälften", lambda v: v < 50)]),
+        }.items() if v} or None,
         "affärer": rows[-max_rows:],
         "antal_affärer_totalt": len(rows),
     }

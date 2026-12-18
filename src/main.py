@@ -382,7 +382,8 @@ def main() -> None:
     pf.pending_orders = ([o for o in pf.pending_orders if o["ticker"] not in new_t]
                          + [{**d, "decided": a.date, "decided_at": now.isoformat(), "data_date": data_date, "nav_ref": round(nav, 2),
                              "plan": execution.plan_text(d["ticker"], ex.get("delay_minutes", 60)), "steg": tier_name,
-                             "version": version} for d in approved])
+                             "version": version, "modeller": analysis.snapshot(amodels.get(d["ticker"]))}
+                            for d in approved])
 
     # ---------- 5. Styrelsens dokumentation ----------
     pf.meetings += 1
