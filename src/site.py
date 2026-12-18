@@ -10,6 +10,7 @@ import math
 from pathlib import Path
 
 import pandas as pd
+from .universe import currency_of
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -261,7 +262,7 @@ def price_history(tickers: list[str], md=None, offline: bool = False) -> dict:
                 continue
             s = md.close[t].dropna().iloc[-22:]
             pts, prev = [], None
-            stockholm = t.endswith(".ST")
+            stockholm = currency_of(t) in ("SEK", "EUR")   # europeiska börstider
             for d, v in s.items():
                 p0 = prev if prev is not None else v
                 tz, h0 = ("Europe/Stockholm", 9) if stockholm else ("America/New_York", 9.5)

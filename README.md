@@ -38,7 +38,8 @@ Den byggs om efter varje möte. Samma innehåll finns i textform i [STYRELSEN.md
    hur varje genomförd affär har gått sedan dess mot ACWI i SEK, med en bedömning av hur mycket som
    är brus. Modellen tränas inte om – det är styrelsens eget underlag som utvecklas (`src/learning.py`).
    **Omvärldsspanaren** (`src/world.py`) läser världsnyheter (RSS i `config.yaml`) före screeningen, för en
-   temabok över behov som växer fram och föreslår högst 5 tickers (USA eller .ST) som koden hämtar data för.
+   temabok över behov som växer fram och hittar kandidater (USA, Stockholm eller euro-börser). Koden hämtar
+   data, spanaren gör en översiktlig analys och presenterar högst 3 som håller – kvalitet före kvantitet.
    **Insättningar:** ägaren sätter in 15 000 kr den 23:e varje månad (`deposits` i `config.yaml`).
    Avkastningen mäts med andelsvärde, som en fond, så insättningar räknas aldrig som vinst.
 5. **Ägarens ramar spärras i kod:** max 25 % per innehav, max 5 ordrar per möte, ingen belåning,

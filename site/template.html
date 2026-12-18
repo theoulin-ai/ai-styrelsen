@@ -288,8 +288,9 @@ const lastMeet=(D.meetings||[])[D.meetings.length-1]||{};
 const name=t=>NM[t]||t;
 const short=t=>{const n=NM[t];if(!n)return t;return n.replace(/,? (Inc\.?|Corporation|Corp\.?|Ltd\.?|AB \(publ\)|Holdings?|plc|N\.V\.|S\.A\.)$/i,'').replace(/ Index Fund ETF Shares$/,'').replace(/ ETF$/,' ETF')};
 const logoTxt=t=>t.replace(/\.ST$/,'').replace(/^\^/,'').replace(/-.*/,'').slice(0,4);
-const curOf=t=>(CH[t]&&CH[t].cur)||(POS[t]&&POS[t].cur)||(t.endsWith('.ST')?'SEK':'USD');
-const market=t=>t.endsWith('.ST')?'Stockholm':'USA';
+const EUSFX=['.DE','.F','.PA','.AS','.MI','.MC','.HE','.BR','.VI','.LS','.IR'],isEU=t=>EUSFX.some(x=>t.endsWith(x));
+const curOf=t=>(CH[t]&&CH[t].cur)||(POS[t]&&POS[t].cur)||(t.endsWith('.ST')?'SEK':isEU(t)?'EUR':'USD');
+const market=t=>t.endsWith('.ST')?'Stockholm':isEU(t)?'Europa':'USA';
 const PAL=['#3ad1f0','#a78bfa','#f2b84b','#22c983','#ff8a65','#60a5fa','#f472b6','#94a3b8','#2dd4bf','#facc15'];
 const colorOf={};HOLD.forEach((h,i)=>colorOf[h.t]=PAL[i%PAL.length]);
 const _dc={},_ic={};
@@ -593,7 +594,9 @@ function pageBoard(){const Ms=D.meetings||[];if(mIdx==null)mIdx=Ms.length-1;cons
     ${F.length?`<div class="xs mute" style="margin-top:8px">Bokfört vid mötet: ${F.map(f=>`${esc(f.ticker)} ${esc(f.status)}${f.price?` à ${px(f.price,f.currency)}`:''}`).join(' · ')}</div>`:''}</section>`;
   // ledamöterna
   const said=k=>{if(k==='spanare'){const sp=m.spanare||{};if(sp['läge']==null)return'<p class="mute">Spanaren var inte med på det här mötet.</p>';
-      return md(sp['läge'])+((sp['förslag']||[]).length?'<h4>Förslag</h4>'+(sp['förslag']).map(p=>`<p><span class="tk">${esc(p.ticker)}</span> <span class="tag ${/^med/.test(p.status||'')?'t-acc':'t-mute'}">${esc(p.tema)}</span> ${esc(p['varför'])}${/^med/.test(p.status||'')?'':` <span class="xs dim">(${esc(p.status||'')})</span>`}</p>`).join(''):'<p class="mute">Inga nya förslag idag.</p>')}
+      const F=sp['förslag']||[],P=F.filter(p=>p.status==='presenteras'),R=F.filter(p=>p.status!=='presenteras');
+      return md(sp['läge'])+(P.length?'<h4>Presenteras för styrelsen</h4>'+P.map(p=>`<p><a class="tk" href="#/i/${encodeURIComponent(p.ticker)}">${esc(p.ticker)}</a> <span class="tag t-acc">${esc(p.tema)}</span> ${esc(p.presentation||'')}</p>`).join(''):'<p class="mute">Ingen kandidat presenterad idag – kvalitet före kvantitet.</p>')
+        +(R.length?'<h4>Granskade, inte presenterade</h4>'+R.map(p=>`<p class="small"><span class="tk">${esc(p.ticker)}</span> <span class="mute">${esc(p.tema)} · ${esc(p.status||'')}</span></p>`).join(''):'')}
     if(k==='analyst'){const c=m.analyst?.counts||{};return`<p><strong>${c.positiv||0} positiva, ${c.neutral||0} neutrala, ${c.negativ||0} negativa</strong> signaler.</p>`+(m.analyst?.notes||[]).map(([t,sg,x])=>`<p><span class="tk">${esc(t)}</span> <span class="tag ${sg==='positiv'?'t-up':sg==='negativ'?'t-down':'t-mute'}">${esc(sg)}</span> ${esc(x)}</p>`).join('')}
     if(k==='sentiment'){const s=m.sentiment||{};return(s['läge']?`<p><span class="tag t-acc">${esc(s['läge'])}</span></p>`:'')+md(s.marknad)+Object.entries(s.instrument||{}).map(([t,x])=>`<p><span class="tk">${esc(t)}</span> ${esc(x)}</p>`).join('')}
     if(k==='chair')return md(ch.summary)+(ch.lesson?`<h4>Lärdom</h4>`+md(ch.lesson):'')+(ch.next?`<h4>Följs upp</h4>`+md(ch.next):'')+(ch.policy?`<h4>Ändrad policy</h4>`+md(ch.policy_motivering||''):'');

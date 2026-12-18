@@ -15,7 +15,7 @@ from email.utils import parsedate_to_datetime
 
 log = logging.getLogger(__name__)
 
-TICKER_RE = re.compile(r"^[A-Z0-9][A-Z0-9\-]{0,9}(\.ST)?$")
+TICKER_RE = re.compile(r"^[A-Z0-9][A-Z0-9\-]{0,9}(\.(ST|DE|F|PA|AS|MI|MC|HE|BR|VI|LS|IR))?$")
 MAX_THEMES = 25
 
 
@@ -99,14 +99,14 @@ def headlines(feeds: dict, max_total: int = 90, per_feed: int = 12, days: int = 
 
 
 def clean_proposals(raw, max_n: int) -> tuple[list[dict], list[str]]:
-    """Godtar bara tickers i Yahoo-format som portföljen kan handla: USA (utan suffix) eller Stockholm (.ST)."""
+    """Godtar bara tickers i Yahoo-format som portföljen kan handla: USA, Stockholm (.ST) eller euro-börser."""
     ok, notes = [], []
     for p in raw or []:
         if not isinstance(p, dict):
             continue
         t = str(p.get("ticker", "")).strip().upper()
         if not TICKER_RE.match(t):
-            notes.append(f"{t or '?'}: bara amerikanska tickers eller Stockholm (.ST) kan handlas")
+            notes.append(f"{t or '?'}: bara USA, Stockholm (.ST) och euro-börser (.DE, .PA, .AS, .HE m.fl.) kan handlas")
             continue
         if t in {x["ticker"] for x in ok}:
             continue

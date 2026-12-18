@@ -37,7 +37,7 @@ def main() -> None:
         return
     sd = json.loads(sida_p.read_text())
     pf = Portfolio.load_or_new(state_p, cfg["portfolio"]["start_capital_sek"], "")
-    tickers = sorted(set(site.chart_tickers(pf)) | {"USDSEK=X"})
+    tickers = sorted(set(site.chart_tickers(pf)) | {"USDSEK=X", "EURSEK=X"})
     today = str(pd.Timestamp.now(tz="Europe/Stockholm").date())
     md = data.synthetic(tickers, end=today) if a.offline else data.download(tickers, period="6mo")
     site.enrich(sd, pf, md, offline=a.offline)

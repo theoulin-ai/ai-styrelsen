@@ -27,13 +27,17 @@ STHLM = "Europe/Stockholm"
 MARKETS = {
     "SE": ("Europe/Stockholm", (9, 0), (17, 30), "Stockholm"),
     "US": ("America/New_York", (9, 30), (16, 0), "New York"),
+    "EU": ("Europe/Berlin", (9, 0), (17, 30), "Europa"),   # Xetra, Paris, Amsterdam m.fl. öppnar 09:00 CET
 }
 WAIT = "vänta"          # tidpunkten har inte passerat än – ordern ligger kvar
 MAX_DAYS = 10           # ger upp en order som inte gått att genomföra på så här många dagar
 
 
 def market_of(ticker: str) -> str:
-    return "SE" if ticker.endswith(".ST") else "US"
+    from .universe import region_of
+    if ticker.endswith("=X"):           # valutakurser handlas dygnet runt – räknas som Stockholm
+        return "SE"
+    return region_of(ticker)
 
 
 def _at(market: str, day: Date, hm: tuple[int, int], minutes: int = 0) -> pd.Timestamp:
@@ -58,6 +62,8 @@ def plan_text(ticker: str, delay: int) -> str:
     se = t.tz_convert(STHLM).strftime("%H:%M")
     if m == "SE":
         return f"Genomförs kl {se} i Stockholm"
+    if m == "EU":
+        return f"Genomförs kl {se} svensk tid (Europa)"
     return f"Genomförs kl {se} svensk tid ({t.strftime('%H:%M')} i New York)"
 
 
@@ -112,7 +118,7 @@ def synthetic_intraday(daily: pd.DataFrame) -> Callable[[str, Date, Date], pd.Se
         if ticker not in daily:
             return pd.Series(dtype=float)
         s = daily[ticker].dropna()
-        m = market_of(ticker) if ticker != "USDSEK=X" else "SE"
+        m = market_of(ticker)
         parts = []
         for i in range(1, len(s)):
             day = s.index[i].date()
@@ -185,18 +191,21 @@ class Quoter:
         return None
 
     def _with_fx(self, ticker: str, q: Quote) -> Quote:
-        if ticker.endswith(".ST"):
+        from .universe import FX_TICKER, currency_of
+        cur = currency_of(ticker)
+        if cur == "SEK":
             return q
+        fxt = FX_TICKER[cur]
         day = q.time.tz_convert(STHLM).date()
-        s = self._series("USDSEK=X", day)
+        s = self._series(fxt, day)
         if s is not None and len(s):
             near = s[(s.index <= q.time) & (s.index >= q.time - pd.Timedelta(hours=2))]
             if len(near):
                 q.fx, q.fx_source = float(near.iloc[-1]), "minutdata"
                 return q
-        d = self._daily("USDSEK=X")
+        d = self._daily(fxt)
         d = d[d.index <= day]
         if len(d):
             q.fx, q.fx_source = float(d.iloc[-1]), f"dagskurs {d.index[-1]}"
             return q
-        raise RuntimeError("Saknar växelkurs USD/SEK – avbryter hellre än gissar.")
+        raise RuntimeError(f"Saknar växelkurs {cur}/SEK – avbryter hellre än gissar.")

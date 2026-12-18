@@ -14,7 +14,7 @@ import statistics as st
 import numpy as np
 import pandas as pd
 
-from .universe import currency_of
+from .universe import FX_TICKER, currency_of
 
 MAX_RULES = 60   # standard om config saknar rules.max_lessons
 MAX_TRADES_SHOWN = 40
@@ -34,7 +34,8 @@ def _sek(md, ticker: str, price: float | None, date: str | None) -> float | None
         return None
     if currency_of(ticker) == "SEK":
         return price
-    fx = _close_on(md, "USDSEK=X", date) if date else md.last_price("USDSEK=X")
+    fxt = FX_TICKER[currency_of(ticker)]
+    fx = _close_on(md, fxt, date) if date else md.last_price(fxt)
     return price * fx if fx else None
 
 

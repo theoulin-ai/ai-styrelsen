@@ -16,7 +16,7 @@ from dataclasses import dataclass, field, asdict
 from pathlib import Path
 
 from .data import MarketData
-from .universe import currency_of
+from .universe import FX_TICKER, currency_of
 
 
 @dataclass
@@ -138,9 +138,9 @@ class Portfolio:
     def fx(md: MarketData, currency: str) -> float:
         if currency == "SEK":
             return 1.0
-        rate = md.last_price("USDSEK=X")
+        rate = md.last_price(FX_TICKER[currency])
         if rate is None or not math.isfinite(rate):
-            raise RuntimeError("Saknar växelkurs USD/SEK – avbryter hellre än gissar.")
+            raise RuntimeError(f"Saknar växelkurs {currency}/SEK – avbryter hellre än gissar.")
         return rate
 
     def value_of(self, ticker: str, md: MarketData) -> float:
@@ -233,7 +233,7 @@ class Portfolio:
             px = self._ref_price(md, t, upto)
             if px is None:
                 return None
-            fx = 1.0 if currency_of(t) == "SEK" else self._ref_price(md, "USDSEK=X", upto)
+            fx = 1.0 if currency_of(t) == "SEK" else self._ref_price(md, FX_TICKER[currency_of(t)], upto)
             return px * fx if fx else None
 
         for o, _ in ready:

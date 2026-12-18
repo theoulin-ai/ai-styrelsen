@@ -120,8 +120,18 @@ def build_full(*, date, data_date, nav, start, prev_nav, bench, market, minutes,
     sp = minutes.get("spanare") or {}
     if sp.get("läge") is not None:
         L += ["## 8. 🔭 Omvärldsspanaren", "", str(sp.get("läge") or ""), ""]
-        for p in sp.get("förslag") or []:
-            L.append(f"- **{p['ticker']}** ({p['tema']}): {p['varför']} _[{p.get('status', '')}]_")
+        pres = [p for p in sp.get("förslag") or [] if p.get("status") == "presenteras"]
+        rest = [p for p in sp.get("förslag") or [] if p.get("status") != "presenteras"]
+        if pres:
+            L += ["**Presenteras för styrelsen:**", ""]
+            L += [f"- **{p['ticker']}** – {p['tema']}. {p.get('presentation', '')}" for p in pres]
+            L.append("")
+        if rest:
+            L += ["**Granskade men inte presenterade:**", ""]
+            L += [f"- {p['ticker']} ({p['tema']}): {p.get('status', '')}" for p in rest]
+            L.append("")
+        if not pres and not rest:
+            L += ["_Inga kandidater idag._", ""]
         for n in sp.get("spärrade") or []:
             L.append(f"- ⛔ {n}")
         th = [t for t in (sp.get("teman") or []) if isinstance(t, dict)]

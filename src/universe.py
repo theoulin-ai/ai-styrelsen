@@ -124,5 +124,19 @@ def build_universe() -> dict[str, str]:
     return uni
 
 
+# Euro-börser (Yahoo-suffix): Xetra/Frankfurt, Paris, Amsterdam, Milano, Madrid, Helsingfors,
+# Bryssel, Wien, Lissabon, Dublin. Handlas bara via spanarens förslag (inte i screeningen).
+EUR_SUFFIXES = (".DE", ".F", ".PA", ".AS", ".MI", ".MC", ".HE", ".BR", ".VI", ".LS", ".IR")
+FX_TICKER = {"USD": "USDSEK=X", "EUR": "EURSEK=X"}
+
+
 def currency_of(ticker: str) -> str:
-    return "SEK" if ticker.endswith(".ST") else "USD"
+    if ticker.endswith(".ST"):
+        return "SEK"
+    if ticker.endswith(EUR_SUFFIXES):
+        return "EUR"
+    return "USD"
+
+
+def region_of(ticker: str) -> str:
+    return {"SEK": "SE", "EUR": "EU"}.get(currency_of(ticker), "US")

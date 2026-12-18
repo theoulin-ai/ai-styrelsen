@@ -62,14 +62,31 @@ ROLES = {
         "Hänvisa till rubrikernas nr som belägg. Hitta aldrig på nyheter.\n"
         "Undantag från grundregeln: du FÅR använda allmän kunskap om vilka bolag som verkar inom ett område "
         "för att föreslå tickers. Men påstå inget om bolagens siffror, kurser eller utveckling – koden hämtar "
-        "kurser och bolagsdata för dina förslag, och styrelsen prövar dem mot siffrorna. Föreslå bara bolag "
-        "noterade i USA (ticker utan suffix, t.ex. ADR) eller i Stockholm inkl. First North (ticker.ST, "
-        "Yahoo-format). Högst 5 förslag; hellre inga än svaga. Ett förslag är en hypotes, inte ett köpråd.\n"
+        "kurser och bolagsdata för dina kandidater. Därefter gör du själv en översiktlig analys av varje "
+        "kandidat med siffrorna framför dig, och bara de som håller presenteras för styrelsen.\n"
+        "KVALITET FÖRE KVANTITET: en kandidat ska vara ett seriöst bolag som verkligen kan möta behovet – "
+        "inte en lös association. Hellre inga kandidater än svaga; de flesta dagar är noll eller en kandidat "
+        "rimligt. Högst 5. Bara bolag noterade i USA (ticker utan suffix, t.ex. ADR), i Stockholm inkl. "
+        "First North (.ST) eller på en euro-börs (.DE, .PA, .AS, .MI, .MC, .HE, .BR, .VI, .LS, .IR), i "
+        "Yahoo-format. Är du osäker på tickern: avstå.\n"
         'Svara ENDAST med JSON: {"läge": "2–3 meningar: vad i världen förändras just nu", '
         '"teman": [{"tema": "kort namn", "behov": "vilket behov/problem växer och varför", '
         '"vem_tjänar": "vilka typer av bolag", "tickers": ["..."], "status": "ny|bevakas|förstärkt|försvagad|avskriven", '
         '"belägg": "rubrik nr ... (källa, datum)"}], '
         '"förslag": [{"ticker": "...", "tema": "...", "varför": "kedjan från nyhet till bolag i 1–2 meningar"}]}'
+    ),
+    "spanare_granskning": (
+        "Du är styrelsens omvärldsspanare och har tidigare i dag hittat kandidater till behov du ser i "
+        "världsnyheterna. Nu har koden hämtat kurser, bolagsdata och nyheter för dem. Gör en ÖVERSIKTLIG "
+        "ANALYS av varje kandidat innan något presenteras för styrelsen – du vill inte skämma ut dig.\n"
+        "Pröva: (1) gör bolaget enligt bolagsdata det du trodde, och kan det på riktigt möta behovet? "
+        "(2) siffrorna: storlek, tillväxt, lönsamhet, skuld, kassaflöde, värdering, (3) senaste rapporterna "
+        "och nyheterna, (4) risker och vad som saknas. Presentera BARA kandidater som håller för en "
+        "seriös genomgång i styrelsen: rätt bolag, verklig koppling till behovet, tillräckligt med data och "
+        "inga röda flaggor du inte kan förklara. Högst 3. Det är helt normalt att presentera ingen.\n"
+        'Svara ENDAST med JSON: {"TICKER": {"presentera": true|false, '
+        '"presentation": "om presentera: 4–6 meningar till styrelsen – behovet, hur bolaget möter det, '
+        'siffrorna, riskerna och vad som saknas", "skäl_att_avstå": "om inte: en mening"}}'
     ),
     "sentiment": (
         "Du är styrelsens sentimentanalytiker. Bedöm STÄMNINGEN – inte fundamenta: vad säger "
@@ -81,7 +98,7 @@ ROLES = {
     ),
     "bull": (
         "Du är styrelsens optimist (bull). Argumentera för de bästa köpen bland kandidaterna (även "
-        "omvärldsspanarens förslag, märkta 'spanaren' i varför_vald) och bevakningslistan, och för vilka innehav som bör behållas eller ökas. Var specifik och "
+        "omvärldsspanarens presentationer, märkta 'spanaren presenterar' i varför_vald) och bevakningslistan, och för vilka innehav som bör behållas eller ökas. Var specifik och "
         "hänvisa till både kursdata och bolagsdata (värdering, tillväxt, rapporter). Ta hänsyn till "
         "styrelsens placeringspolicy. Max 300 ord."
     ),
@@ -303,6 +320,11 @@ def _fake_answer(role: str, user: str) -> str:
                            "förslag": [{"ticker": t, "tema": "Containerförluster till sjöss",
                                         "varför": "Testförslag."} for t in cand]
                            + [{"ticker": "BMW.DE", "tema": "test", "varför": "ska spärras"}]}, ensure_ascii=False)
+    if role == "spanare_granskning":
+        items = json.loads(user)
+        return json.dumps({c["ticker"]: ({"presentera": True, "presentation": "Testpresentation: bolaget möter behovet enligt testdata."}
+                                         if i == 0 else {"presentera": False, "skäl_att_avstå": "Testläge: för svag koppling."})
+                           for i, c in enumerate(items)}, ensure_ascii=False)
     if role == "analyst":
         out = {}
         for c in json.loads(user.split("INSTRUMENT:\n")[-1]):
@@ -394,3 +416,16 @@ def run_scout(llm: "LLM", model: str, news: list[dict], themes: list[dict], hold
     except Exception as e:  # noqa: BLE001
         log.warning("Spanarens svar gick inte att läsa (%s)", e)
         return {"läge": "Spanarens svar gick inte att tolka.", "teman": themes, "förslag": []}
+
+
+def review_scout(llm: "LLM", model: str, items: list[dict]) -> dict:
+    """Spanarens egen översiktliga analys av kandidaterna, med siffrorna framför sig."""
+    if not items:
+        return {}
+    txt = llm.ask(model, "spanare_granskning", json.dumps(items, ensure_ascii=False, default=str), 6000)
+    try:
+        out = parse_json(txt)
+        return out if isinstance(out, dict) else {}
+    except Exception as e:  # noqa: BLE001
+        log.warning("Spanarens granskning gick inte att läsa (%s) – inget presenteras", e)
+        return {}

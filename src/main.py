@@ -18,7 +18,7 @@ import yaml
 
 from . import board, data, document, execution, fundcache, learning, report, screen, site, world
 from .portfolio import Portfolio
-from .universe import build_universe, currency_of, SWEDEN, ENERGY_AND_BROAD, US_FALLBACK
+from .universe import build_universe, currency_of, region_of, SWEDEN, ENERGY_AND_BROAD, US_FALLBACK
 
 ROOT = Path(__file__).resolve().parent.parent
 log = logging.getLogger("styrelsen")
@@ -57,7 +57,7 @@ def main() -> None:
                if a.offline else build_universe())
     pf = Portfolio.load_or_new(state_p, cfg["portfolio"]["start_capital_sek"], a.date)
     bench_t = [b["ticker"] for b in cfg["benchmarks"]]
-    extra = (list(cfg["market_overview"]) + bench_t + ["USDSEK=X"] + list(pf.positions)
+    extra = (list(cfg["market_overview"]) + bench_t + ["USDSEK=X", "EURSEK=X"] + list(pf.positions)
              + [o["ticker"] for o in pf.pending_orders] + [w["ticker"] for w in pf.watch]
              + [t["ticker"] for t in pf.trades])   # även sålda – för facit
     all_t = sorted(set(regions) | set(extra))
@@ -103,7 +103,7 @@ def main() -> None:
             except Exception as e:  # noqa: BLE001
                 log.warning("Kurser för spanarens förslag gick inte att hämta: %s", e)
         for p in proposals:
-            regions.setdefault(p["ticker"], "SE" if p["ticker"].endswith(".ST") else "US")
+            regions.setdefault(p["ticker"], region_of(p["ticker"]))
         log.info("Spanaren föreslår: %s", ", ".join(p["ticker"] for p in proposals) or "inget")
 
     # ---------- 2. Genomför förra mötets beslut (om kvällskörningen inte redan gjort det) ----------
@@ -137,7 +137,7 @@ def main() -> None:
     fstats = {}
     if not a.offline:
         fcfg = cfg.get("fundamentals", {})
-        stocks = [t for t in m.index if regions.get(t) in ("SE", "US")]
+        stocks = [t for t in m.index if regions.get(t) in ("SE", "US", "EU")]
         fstats = fundcache.refresh(fcache, stocks, data_date, fcfg.get("max_age_days", 7),
                                    max_n=fcfg.get("max_per_meeting", 400),
                                    time_budget_s=fcfg.get("time_budget_s", 300))
@@ -201,10 +201,25 @@ def main() -> None:
     cand_table = [row(t, {"varför_vald": cands.loc[t, "why"]}) for t in cands.index]
     cand_table += [row(w["ticker"], {"varför_vald": f"bevakningslistan: {w.get('varför', '')}"})
                    for w in pf.watch if w["ticker"] in m.index and w["ticker"] not in pf.positions]
-    have = {c["ticker"] for c in cand_table} | set(pf.positions)
+    # Spanaren gör en översiktlig analys av sina kandidater med siffrorna framför sig.
+    # Bara de som håller presenteras för styrelsen – resten redovisas med skäl.
+    to_review = [{**row(p["ticker"], {}), "tema": p["tema"], "spanarens_idé": p["varför"]}
+                 for p in proposals if p["ticker"] in m.index and p["ticker"] not in pf.positions]
+    verdict = board.review_scout(llm, cfg["models"].get("scout", cfg["models"]["board"]), to_review)
+    presented = []
     for p in proposals:
-        why = f"spanaren – {p['tema']}: {p['varför']}"
-        if p["ticker"] not in m.index or p["ticker"] in pf.positions:
+        v = verdict.get(p["ticker"]) if isinstance(verdict.get(p["ticker"]), dict) else None
+        if p["ticker"] in m.index and v is None and p["ticker"] not in pf.positions:
+            p["status"] = "avstod: ingen granskning"
+        elif v is not None and v.get("presentera") and len(presented) < 3:
+            p["status"], p["presentation"] = "presenteras", v.get("presentation", "")
+            presented.append(p)
+        elif v is not None:
+            p["status"] = "avstod: " + (v.get("skäl_att_avstå") or "höll inte vid granskning")
+    have = {c["ticker"] for c in cand_table} | set(pf.positions)
+    for p in presented:
+        why = f"spanaren presenterar – {p['tema']}: {p['presentation']}"
+        if p["ticker"] in pf.positions:
             continue
         if p["ticker"] in have:   # redan på bevakningslistan e.d. – lägg till spanarens skäl
             for c in cand_table:
@@ -273,7 +288,9 @@ def main() -> None:
             "tidigare": pf.deposits[-12:],
         },
         "omvärld": {"läge": scout.get("läge"), "temabok": scout.get("teman") or pf.themes,
-                    "förslag": proposals, "spärrade_förslag": scout_notes or None},
+                    "kandidater": proposals, "spärrade_kandidater": scout_notes or None,
+                    "obs": "Bara kandidater med status 'presenteras' har klarat spanarens egen granskning "
+                           "och finns bland kandidaterna. Pröva dem som vanligt."},
         "lärdomsbok": pf.lesson_book,
         "dagliga_lärdomar": [{"datum": x["date"], "text": x["text"]}
                              for x in (pf.lessons if not pf.lesson_book else pf.lessons[-10:])],

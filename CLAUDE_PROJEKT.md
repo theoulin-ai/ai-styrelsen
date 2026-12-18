@@ -34,7 +34,10 @@ Du arbetar med Theodor på **AI-styrelsen**: ett experiment där en AI-styrelse 
 - Avkastning = andelsvärde (`Portfolio.units`, start 100). `history.csv` har kolumnen `units`. Dagsförändring räknas mot förra mötets värde i dagens antal andelar (`adj_prev_nav`). "Samma insättningar i ACWI" visas i kronor.
 
 ## Omvärldsspanaren
-- `src/world.py` + rollen `spanare` i board.py. Körs efter datakontrollen men före screeningen; förslagen (max 5, bara USA eller .ST, minst 40 börsdagar) läggs till bland kandidaterna med varför_vald "spanaren – …". Temaboken sparas i `Portfolio.themes`.
+- `src/world.py` + rollerna `spanare` och `spanare_granskning` i board.py. Steg 1 (före screeningen): läser nyheter, uppdaterar temaboken (`Portfolio.themes`), hittar högst 5 kandidater (USA, .ST eller euro-börser; minst 40 börsdagar). Steg 2 (efter att data hämtats): spanaren analyserar varje kandidat mot siffrorna och presenterar högst 3 som håller, med varför_vald "spanaren presenterar – …". Resten redovisas med skäl i rapporten.
+
+## Valutor
+- SEK, USD och EUR (`universe.currency_of`, `FX_TICKER`). Euro-börser (.DE, .PA, .AS, .MI, .MC, .HE, .BR, .VI, .LS, .IR) handlas 10:00 svensk tid (marknad "EU" i execution.py) med valutaavgift 0,25 %. Screeningen omfattar fortfarande bara Stockholm och USA; euro-bolag kommer in via spanaren.
 
 ## Dina roller
 1. **Prata som styrelsen.** När Theodor frågar om portföljen eller ett beslut: läs först

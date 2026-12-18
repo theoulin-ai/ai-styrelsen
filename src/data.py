@@ -270,8 +270,8 @@ def synthetic(tickers: list[str], end: str, days: int = 300, seed: int = 1) -> M
         rng = np.random.default_rng(seed * 1_000_003 + zlib.crc32(t.encode()))
         drift = rng.normal(0.0003, 0.0008)
         sigma = rng.uniform(0.008, 0.03)
-        start = 10.0 if t == "USDSEK=X" else rng.uniform(20, 400)
-        if t == "USDSEK=X":
+        start = {"USDSEK=X": 10.0, "EURSEK=X": 11.0}.get(t) or rng.uniform(20, 400)
+        if t.endswith("SEK=X"):
             sigma, drift = 0.004, 0.0
         r = rng.normal(drift, sigma, days)
         close[t] = start * np.exp(np.cumsum(r))

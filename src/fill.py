@@ -22,6 +22,7 @@ import yaml
 
 from . import data, document, execution, report, site
 from .portfolio import Portfolio
+from .universe import region_of
 
 ROOT = Path(__file__).resolve().parent.parent
 log = logging.getLogger("styrelsen.kväll")
@@ -63,7 +64,7 @@ def main() -> None:
     if now.tzinfo is None:
         now = now.tz_localize("UTC")
     bench = cfg["benchmarks"]
-    tickers = sorted({o["ticker"] for o in pf.pending_orders} | set(pf.positions) | {"USDSEK=X"}
+    tickers = sorted({o["ticker"] for o in pf.pending_orders} | set(pf.positions) | {"USDSEK=X", "EURSEK=X"}
                      | {b["ticker"] for b in bench})
     if a.offline:
         md = data.synthetic(tickers, end=str(now.tz_convert(execution.STHLM).date()))
@@ -108,7 +109,7 @@ def main() -> None:
         s = md.close[t].dropna() if t in md.close else pd.Series(dtype=float)
         o = old.get(t, {})
         holdings.append({
-            "t": t, "region": o.get("region") or ("SE" if t.endswith(".ST") else "US"),
+            "t": t, "region": o.get("region") or region_of(t),
             "w": _f(v / nav), "v": round(v), "pnl": _f(v / p["cost_sek"] - 1),
             "d1": _f(s.iloc[-1] / s.iloc[-2] - 1) if len(s) > 1 else None,
             "m1": _f(s.iloc[-1] / s.iloc[-22] - 1) if len(s) > 22 else None,
