@@ -16,7 +16,7 @@ from pathlib import Path
 import pandas as pd
 import yaml
 
-from . import board, data, document, execution, fundcache, learning, report, screen, site
+from . import board, data, document, execution, fundcache, learning, report, screen, site, world
 from .portfolio import Portfolio
 from .universe import build_universe, currency_of, SWEDEN, ENERGY_AND_BROAD, US_FALLBACK
 
@@ -72,6 +72,7 @@ def main() -> None:
             log.info("Börserna är inte stängda än – använder stängningskurser t.o.m. %s", md.last_date().date())
     data_date = str(md.last_date().date())
 
+    Portfolio.migrate_history(hist_p, pf.start_capital_sek)
     history = list(csv.DictReader(hist_p.open())) if hist_p.exists() else []
     if history and history[-1]["data_date"] >= data_date:
         # Undantag: ett möte som hölls samma dag som sin börsdata (manuell körning på dagen,
@@ -81,6 +82,29 @@ def main() -> None:
             log.info("Ingen ny börsdata sedan %s – inget möte idag.", history[-1]["data_date"])
             return
         log.info("Förra mötet hölls under börsdagen %s – nu finns stängningskurser, mötet hålls.", data_date)
+
+    # ---------- 1b. Omvärldsspanaren (före screeningen, så att förslagen får kurser och bolagsdata) ----------
+    llm = board.LLM(cfg["prices_usd_per_mtok"], fake=a.fake_llm)
+    scfg = cfg.get("spanaren") or {}
+    scout, proposals, scout_notes, news_stats = {"läge": None, "teman": pf.themes, "förslag": []}, [], [], {}
+    if scfg.get("enabled"):
+        news, news_stats = world.headlines(scfg.get("feeds") or {}, scfg.get("max_headlines", 90), offline=a.offline)
+        scout = board.run_scout(llm, cfg["models"].get("scout", cfg["models"]["board"]), news, pf.themes,
+                                list(pf.positions), [w["ticker"] for w in pf.watch], a.date,
+                                test_tickers=sorted(t for t, rg in regions.items() if rg == "US")[:2])
+        proposals, scout_notes = world.clean_proposals(scout.get("förslag"), scfg.get("max_proposals", 5))
+        new_t = [p["ticker"] for p in proposals if p["ticker"] not in md.close]
+        if new_t:
+            try:
+                md2 = data.synthetic(new_t, end=a.date) if a.offline else data.download(new_t)
+                cols = [c for c in md2.close.columns if c not in md.close]
+                md = data.MarketData(close=md.close.join(md2.close[cols], how="left"),
+                                     volume=md.volume.join(md2.volume[cols], how="left"))
+            except Exception as e:  # noqa: BLE001
+                log.warning("Kurser för spanarens förslag gick inte att hämta: %s", e)
+        for p in proposals:
+            regions.setdefault(p["ticker"], "SE" if p["ticker"].endswith(".ST") else "US")
+        log.info("Spanaren föreslår: %s", ", ".join(p["ticker"] for p in proposals) or "inget")
 
     # ---------- 2. Genomför förra mötets beslut (om kvällskörningen inte redan gjort det) ----------
     now = (pd.Timestamp(a.now) if a.now else pd.Timestamp(f"{a.date}T05:00:00+00:00") if a.offline
@@ -93,6 +117,17 @@ def main() -> None:
     fills_all = pf.unreported_fills + fills
     pf.unreported_fills = []
     nav = pf.nav(md)
+
+    # ---------- 2b. Ägarens månadsinsättning (köper andelar till dagens andelsvärde – ingen vinst) ----------
+    deposits_now = []
+    b0 = cfg["benchmarks"][0]
+    for ym in pf.due_deposits(cfg.get("deposits") or {}, a.date):
+        bp = md.last_price(b0["ticker"])
+        bench_sek = bp * (pf.fx(md, "USD") if b0["currency"] == "USD" else 1) if bp else None
+        d = pf.deposit(float(cfg["deposits"]["amount_sek"]), a.date, nav, round(bench_sek, 4) if bench_sek else None)
+        deposits_now.append(d)
+        nav = pf.nav(md)
+        log.info("Insättning för %s: %.0f kr till andelsvärde %.2f", ym, d["amount_sek"], d["unit_value"])
 
     # ---------- 3. Screening (kurs + bolagsdata för hela universumet) ----------
     sc = cfg["screening"]
@@ -109,15 +144,25 @@ def main() -> None:
         fundcache.save(fc_path, fcache)
     usdsek = md.last_price("USDSEK=X")
     fund = screen.fundamentals_frame(fcache, m.index, usdsek, data_date)
+    # Spanarens förslag kan vara nynoterade – räcker med 40 börsdagars kurshistorik
+    sp_t = [p["ticker"] for p in proposals if p["ticker"] not in m.index]
+    if sp_t:
+        m_sp = screen.metrics(md, sp_t, 40)
+        if len(m_sp):
+            m = pd.concat([m, m_sp])
+    for p in proposals:
+        p["status"] = "med i underlaget" if p["ticker"] in m.index else "spärrad: kurshistorik saknas (under 40 börsdagar)"
     core = [t for t in sc.get("core_funds", []) if t in m.index]
     cands = screen.pick_candidates(m, regions, sc["candidates"], sc["min_swedish"],
-                                   exclude=set(pf.positions) | {w["ticker"] for w in pf.watch} | set(core),
+                                   exclude=set(pf.positions) | {w["ticker"] for w in pf.watch} | set(core)
+                                   | {p["ticker"] for p in proposals},
                                    fund=fund, lenses=sc.get("lenses"))
     log.info("%d instrument granskade (%d med bolagsdata), %d kandidater: %s", len(m), len(fund), len(cands),
              {k: int(v) for k, v in cands.why.value_counts().items()})
 
     # Nyheter och bolagsdata för alla som styrelsen granskar (kandidater, bevakning, innehav)
-    review = list(dict.fromkeys(list(cands.index) + [w["ticker"] for w in pf.watch] + list(pf.positions) + core))
+    scout_t = [p["ticker"] for p in proposals if p["ticker"] in m.index]
+    review = list(dict.fromkeys(list(cands.index) + [w["ticker"] for w in pf.watch] + list(pf.positions) + core + scout_t))
     if a.offline:
         extra_data = {t: {"nyheter": [], "bolagsdata": {"saknas": ["all bolagsdata (testläge utan internet)"]}}
                       for t in review}
@@ -157,6 +202,17 @@ def main() -> None:
     cand_table += [row(w["ticker"], {"varför_vald": f"bevakningslistan: {w.get('varför', '')}"})
                    for w in pf.watch if w["ticker"] in m.index and w["ticker"] not in pf.positions]
     have = {c["ticker"] for c in cand_table} | set(pf.positions)
+    for p in proposals:
+        why = f"spanaren – {p['tema']}: {p['varför']}"
+        if p["ticker"] not in m.index or p["ticker"] in pf.positions:
+            continue
+        if p["ticker"] in have:   # redan på bevakningslistan e.d. – lägg till spanarens skäl
+            for c in cand_table:
+                if c["ticker"] == p["ticker"]:
+                    c["varför_vald"] += f" · {why}"
+        else:
+            cand_table.append(row(p["ticker"], {"varför_vald": why}))
+    have = {c["ticker"] for c in cand_table} | set(pf.positions)
     cand_table += [row(t, {"varför_vald": "indexfond – alltid valbar"}) for t in core if t not in have]
     weights = pf.weights(md) if pf.positions else {}
     holdings = []
@@ -183,7 +239,7 @@ def main() -> None:
     # Hur går det mot index? (samma beräkning som i rapporten, men före mötet)
     fx_now = pf.fx(md, "USD")
     first_row = history[0] if history else None
-    vs_index = {"portföljen": r(nav / pf.start_capital_sek - 1)}
+    vs_index = {"portföljen": r(pf.total_return(nav))}
     for b in cfg["benchmarks"]:
         p_now = md.last_price(b["ticker"])
         p_now = p_now * (fx_now if b["currency"] == "USD" else 1) if p_now else None
@@ -198,7 +254,8 @@ def main() -> None:
         "tidigare_frågor_och_svar": pf.owner_qa[-5:],
         "portfölj": {"värde_sek": round(nav), "kontanter_sek": round(pf.cash_sek),
                      "kontantandel": r(pf.cash_sek / nav, 3), "antal_innehav": len(pf.positions),
-                     "sedan_start": r(nav / pf.start_capital_sek - 1), "startdatum": pf.start_date,
+                     "sedan_start": r(pf.total_return(nav)), "startdatum": pf.start_date,
+                     "insatt_totalt_sek": round(pf.invested_sek()),
                      "möte_nr": pf.meetings + 1},
         "placeringspolicy": pf.policy,
         "investeringsteser": pf.theses,
@@ -207,6 +264,16 @@ def main() -> None:
         "senaste_beslut": pf.decision_log[-15:],
         # Lärdomsboken = styrelsens samlade regler (följer med till varje möte, inget faller bort).
         # Är den tom byggs den av ALLA dagliga lärdomar sedan start.
+        "ägarens_insättningar": {
+            "regel": (f"Ägaren sätter in {cfg['deposits']['amount_sek']:.0f} kr i kassan den "
+                      f"{cfg['deposits']['day_of_month']}:e varje månad (vid första mötet den dagen eller senare). "
+                      "Avkastningen mäts med andelsvärde, som en fond, så insättningar räknas inte som vinst.")
+            if (cfg.get("deposits") or {}).get("amount_sek") else "Inga insättningar planerade.",
+            "insatt_idag_sek": sum(d["amount_sek"] for d in deposits_now) or None,
+            "tidigare": pf.deposits[-12:],
+        },
+        "omvärld": {"läge": scout.get("läge"), "temabok": scout.get("teman") or pf.themes,
+                    "förslag": proposals, "spärrade_förslag": scout_notes or None},
         "lärdomsbok": pf.lesson_book,
         "dagliga_lärdomar": [{"datum": x["date"], "text": x["text"]}
                              for x in (pf.lessons if not pf.lesson_book else pf.lessons[-10:])],
@@ -221,9 +288,10 @@ def main() -> None:
     }
 
     # ---------- 4. Styrelsemötet ----------
-    llm = board.LLM(cfg["prices_usd_per_mtok"], fake=a.fake_llm)
     minutes = board.run_board(llm, cfg["models"], cand_table, holdings, memory, market, cfg["rules"])
     chair = minutes["chair"]
+    minutes["spanare"] = {"läge": scout.get("läge"), "teman": scout.get("teman"), "förslag": proposals,
+                          "spärrade": scout_notes, "nyhetskällor": news_stats}
     allowed = {c["ticker"] for c in cand_table} | set(pf.positions)
     approved, rejected = pf.validate(chair.get("decisions", []), md, cfg["rules"], allowed)
     new_t = {d["ticker"] for d in approved}
@@ -257,13 +325,16 @@ def main() -> None:
                 for w in (chair.get("watch") or []) if isinstance(w, dict) and w.get("ticker") in m.index][:10]
     if chair.get("lesson"):
         pf.lessons.append({"date": a.date, "text": chair["lesson"]})
-    book = learning.apply_book(pf.lesson_book, chair.get("lärdomsbok"), a.date) if chair.get("lärdomsbok") else None
+    book = learning.apply_book(pf.lesson_book, chair.get("lärdomsbok"), a.date,
+                                                          cfg["rules"].get("max_lessons", learning.MAX_RULES)) if chair.get("lärdomsbok") else None
     if book is not None and book != pf.lesson_book:
         lb = chair["lärdomsbok"]
         pf.lesson_book = book
         pf.lesson_book_history.append({"date": a.date, "antal": len(book),
                                        "ändring": (lb.get("ändring") if isinstance(lb, dict) else None) or "–"})
     pf.next_followup = chair.get("next") or ""
+    if scfg.get("enabled"):
+        pf.themes = world.merge_themes(pf.themes, scout.get("teman"), a.date)
     answered = bool(owner_q)
     if owner_q:
         pf.owner_qa.append({"date": a.date, "fråga": owner_q,
@@ -283,10 +354,15 @@ def main() -> None:
         start = float(first[b["ticker"]]) if first and first.get(b["ticker"]) not in (None, "") else now
         bench_rep.append({"name": b["name"], "since_start": (now / start - 1) if now and start else None})
 
-    prev_nav = float(history[-1]["nav_sek"]) if history else None
+    prev_nav = Portfolio.adj_prev_nav(history[-1] if history else None, pf.units)
     new_row = {"date": a.date, "data_date": data_date, "nav_sek": round(nav, 2),
                "cash_sek": round(pf.cash_sek, 2), "cost_usd": round(llm.cost_usd(), 4),
-               **{k: (round(v, 4) if v else "") for k, v in bench_now.items()}}
+               **{k: (round(v, 4) if v else "") for k, v in bench_now.items()},
+               "units": round(pf.units, 6)}
+    b0t = cfg["benchmarks"][0]["ticker"]
+    shadow = {"insatt_sek": round(pf.invested_sek()), "index": cfg["benchmarks"][0]["name"],
+              "samma_insättningar_i_index_sek": r(pf.shadow_bench_sek(
+                  bench_now.get(b0t), float(first[b0t]) if first and first.get(b0t) not in (None, "") else bench_now.get(b0t)), 0)}
     hist_p.parent.mkdir(parents=True, exist_ok=True)
     write_header = not hist_p.exists()
     with hist_p.open("a", newline="") as f:
@@ -296,7 +372,8 @@ def main() -> None:
         w.writerow(new_row)
 
     # ---------- 7. Rapport, protokoll och levande dokument ----------
-    full = report.build_full(date=a.date, data_date=data_date, nav=nav, start=pf.start_capital_sek,
+    full = report.build_full(date=a.date, data_date=data_date, nav=nav, start=pf.start_capital_sek, deposits_now=deposits_now,
+                             shadow=shadow,
                              prev_nav=prev_nav, bench=bench_rep, market=market, minutes=minutes, fills=fills_all,
                              approved=approved, rejected=rejected, holdings=holdings, cand_table=cand_table,
                              pf=pf, cost_usd=llm.cost_usd(), n_universe=len(m), facit=facit)
@@ -313,9 +390,10 @@ def main() -> None:
                  "pnl": pf.value_of(t, md) / p["cost_sek"] - 1} for t, p in pf.positions.items()]
     has_chart = document.chart(hist_p, base / "state/utveckling.svg",
                                [(b["ticker"], b["name"]) for b in cfg["benchmarks"]], pf.start_capital_sek)
+    # (grafen räknar med andelsvärde – kolumnen units i history.csv)
     doc = document.build(pf, date=a.date, data_date=data_date, nav=nav, prev_nav=prev_nav, bench=bench_rep,
                          holdings=hold_rep, weights=weights, rules=cfg["rules"], reports_dir=base / "reports",
-                         has_chart=has_chart, repo_url=repo_url, facit=facit)
+                         has_chart=has_chart, repo_url=repo_url, facit=facit, shadow=shadow)
     (base / "STYRELSEN.md").write_text(doc)
 
     # Webbsidan (det levande dokumentet i snygg form) – docs/index.html
@@ -327,7 +405,7 @@ def main() -> None:
     sdata = site.build_data(pf=pf, cfg=cfg, date=a.date, data_date=data_date, nav=nav, prev_nav=prev_nav,
                             bench_rep=bench_rep, history=history_all, market=market, minutes=minutes,
                             holdings_rep=hold_rep, cand_table=cand_table, metrics=m, regions=regions, md=md,
-                            meetings=meetings, repo_url=repo_url, facit=facit)
+                            meetings=meetings, repo_url=repo_url, facit=facit, shadow=shadow)
     # Instrumentsidor: kursgrafer, namn, nyckeltal och positioner (behåll namn/nyckeltal från förra mötet)
     sida_old = base / "state/sida.json"
     try:
@@ -344,12 +422,12 @@ def main() -> None:
     (base / "docs/.nojekyll").write_text("")
     pf.save(state_p)
 
-    short = report.build_short(date=a.date, nav=nav, start=pf.start_capital_sek, prev_nav=prev_nav,
+    short = report.build_short(date=a.date, nav=nav, ret=pf.total_return(nav), deposits_now=deposits_now, prev_nav=prev_nav,
                                bench=bench_rep, approved=approved, fills=fills_all, chair=chair, repo_url=repo_url, site_url=site_url)
     # Notis bara när något händer i portföljen (eller varje dag om notify: daily i config.yaml)
     done = [f for f in fills if f.get("status") == "fylld"]
     broken = [t for t, th in pf.theses.items() if th.get("status") == "bruten"]
-    changed = bool(done or approved or broken or chair.get("policy") or answered)
+    changed = bool(done or approved or broken or chair.get("policy") or answered or deposits_now)
     if not a.offline:
         if changed or cfg.get("notify", "changes") == "daily":
             parts = []
@@ -361,6 +439,8 @@ def main() -> None:
                 parts.append("tes bruten: " + ", ".join(broken))
             if answered:
                 parts.append("styrelsen har svarat dig")
+            if deposits_now:
+                parts.append(f"insättning {kr_plain(sum(d['amount_sek'] for d in deposits_now))}")
             title = "AI-styrelsen: " + (", ".join(parts) if parts else f"{kr_plain(nav)}")
             report.push(title, short, site_url, important=bool(broken))
             report.send(short, full, f"AI-styrelsen {a.date}: {kr_plain(nav)}")

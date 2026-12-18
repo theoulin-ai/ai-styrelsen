@@ -32,7 +32,8 @@ def chart(history_csv: Path, out_svg: Path, bench_cols: list[tuple[str, str]], s
 
     dates = [_d.fromisoformat(r["data_date"]) for r in rows]
     fig, ax = plt.subplots(figsize=(8, 3.6), dpi=100)
-    ax.plot(dates, [float(r["nav_sek"]) / start_capital * 100 for r in rows],
+    # andelsvärde (nav per andel) – insättningar syns inte som uppgång
+    ax.plot(dates, [float(r["nav_sek"]) / float(r.get("units") or start_capital / 100) for r in rows],
             lw=2.4, color="#1f6feb", label="Styrelsen")
     colors = ["#8b949e", "#d29922", "#a371f7"]
     for (col, name), c in zip(bench_cols, colors):
@@ -61,21 +62,27 @@ def chart(history_csv: Path, out_svg: Path, bench_cols: list[tuple[str, str]], s
 
 def build(pf, *, date: str, data_date: str, nav: float, prev_nav: float | None, bench: list[dict],
           holdings: list[dict], weights: dict, rules: dict, reports_dir: Path, has_chart: bool,
-          repo_url: str | None, facit: dict | None = None) -> str:
+          repo_url: str | None, facit: dict | None = None, shadow: dict | None = None) -> str:
     L = ["# 🏛️ AI-styrelsen – levande dokument", ""]
     L.append(f"_Uppdaterad efter möte {pf.meetings} den {date} (börsdata t.o.m. {data_date}). "
-             f"Startade {pf.start_date} med {kr(pf.start_capital_sek)} i fiktiva pengar._")
+             f"Startade {pf.start_date} med {kr(pf.start_capital_sek)} i fiktiva pengar"
+             + (f", därefter {len(pf.deposits)} insättningar – totalt insatt {kr(pf.invested_sek())}" if pf.deposits else "")
+             + ". Avkastningen mäts med andelsvärde, som en fond, så insättningar räknas inte som vinst._")
     L.append("")
 
     # ---------- Läget ----------
     L += ["## 📊 Läget just nu", "", "| | |", "|---|---|",
           f"| **Portföljvärde** | **{kr(nav)}** |",
           f"| Idag | {pct(nav / prev_nav - 1 if prev_nav else None)} |",
-          f"| Sedan start | {pct(nav / pf.start_capital_sek - 1)} |"]
+          f"| Sedan start | {pct(pf.total_return(nav))} |"]
     for b in bench:
         L.append(f"| {b['name']} sedan start | {pct(b['since_start'])} |")
     if bench and bench[0]["since_start"] is not None:
-        L.append(f"| **Styrelsen mot {bench[0]['name']}** | **{pct((nav / pf.start_capital_sek - 1) - bench[0]['since_start'])}** |")
+        L.append(f"| **Styrelsen mot {bench[0]['name']}** | **{pct(pf.total_return(nav) - bench[0]['since_start'])}** |")
+    if pf.deposits:
+        L.append(f"| Insatt totalt | {kr(pf.invested_sek())} |")
+        if shadow and shadow.get("samma_insättningar_i_index_sek"):
+            L.append(f"| Samma insättningar i {shadow['index']} | {kr(shadow['samma_insättningar_i_index_sek'])} |")
     L += [f"| Kontanter | {kr(pf.cash_sek)} ({pf.cash_sek / nav:.0%}) |",
           f"| Antal innehav | {len(pf.positions)} |",
           f"| Antal affärer totalt | {len(pf.trades)} (avgifter {kr(sum(t['fee_sek'] for t in pf.trades))}) |",

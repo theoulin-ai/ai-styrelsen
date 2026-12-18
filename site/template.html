@@ -277,7 +277,7 @@ const IC={
  back:'<path d="M15 18l-6-6 6-6"/>',chev:'<path d="M6 9l6 6 6-6"/>',
  analyst:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.3-4.3"/>',sentiment:'<path d="M3 12c2.5-5 5-5 7.5 0s5 5 7.5 0 3-3 3-3"/>',
  bull:'<path d="M5 5c0 4 3 6 7 6s7-2 7-6"/><path d="M8 13v3a4 4 0 0 0 8 0v-3"/>',bear:'<circle cx="7" cy="6.5" r="2.5"/><circle cx="17" cy="6.5" r="2.5"/><circle cx="12" cy="14" r="6"/>',
- risk:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/>',chair:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>'};
+ risk:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/>',chair:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',spanare:'<path d="M4 17l6-6M14 7l3-3 3 3-3 3z"/><path d="M9 12l3 3"/><circle cx="6" cy="18" r="2"/>'};
 const ico=(k,w=1.8)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
 
 /* ================== data ================== */
@@ -297,7 +297,7 @@ const daily=t=>_dc[t]||(_dc[t]=(()=>{const c=CH[t];if(!c||!c.do)return[];const t
 const intra=t=>_ic[t]||(_ic[t]=(()=>{const c=CH[t];if(!c||!c.io)return[];return c.io.map((o,k)=>({t:(c.i0+o*60)*1000,v:c.iv[k]}))})());
 const dayChg=t=>{const s=daily(t);if(s.length<2)return null;return s[s.length-1].v/s[s.length-2].v-1};
 const lastPx=t=>{const i=intra(t),d=daily(t);const a=i.length?i[i.length-1]:null,b=d.length?d[d.length-1]:null;return(a&&(!b||a.t>b.t))?a.v:b?.v??POS[t]?.last};
-const total=K.nav/M.start-1, bs=(D.bench_since||[])[0], vs=bs==null?null:total-bs, day=K.prev?K.nav/K.prev-1:null;
+const total=K.ret!=null?K.ret:K.nav/M.start-1, bs=(D.bench_since||[])[0], vs=bs==null?null:total-bs, day=K.prev?K.nav/K.prev-1:null;
 
 /* ================== graf ================== */
 const tip=$('#tip');
@@ -401,9 +401,11 @@ function pageHome(){
   h+=`<section class="card pad"><div class="ch-head"><div class="chips" id="pchips"></div><span class="sp" style="flex:1"></span><div class="ch-read" id="pread"></div></div>
     <div class="chart" id="pchart"></div><div class="legend" id="pleg"></div></section>`;
   h+=`<section class="sec"><div class="stats">
-    <div class="stat"><div class="lbl">Sedan start</div><div class="v num ${cl(total)}">${pct(total)}</div><div class="s num">${krS(K.nav-M.start)}</div></div>
+    <div class="stat"><div class="lbl">Sedan start</div><div class="v num ${cl(total)}">${pct(total)}</div><div class="s num">${krS(K.nav-(K.invested||M.start))}</div></div>
     <div class="stat"><div class="lbl">MSCI ACWI</div><div class="v num ${cl(bs)}">${pct(bs)}</div><div class="s">samma period i kr</div></div>
     <div class="stat"><div class="lbl">Kassa</div><div class="v num">${kr(cash)}</div><div class="s num">${pct(cash/K.nav,1).replace('+','')} av portföljen</div></div>
+    ${(D.deposits||[]).length?`<div class="stat"><div class="lbl">Insatt</div><div class="v num">${kr(K.invested)}</div><div class="s">${D.deposits.length} insättning${D.deposits.length>1?'ar':''} à ${kr(D.deposits[D.deposits.length-1].amount_sek)}</div></div>`:''}
+    ${K.shadow?`<div class="stat"><div class="lbl">Samma pengar i ACWI</div><div class="v num">${kr(K.shadow)}</div><div class="s num ${cl(K.nav-K.shadow)}">styrelsen ${krS(K.nav-K.shadow)}</div></div>`:''}
     <div class="stat"><div class="lbl">Avgifter</div><div class="v num">${kr(K.fees)}</div><div class="s">${K.trades} affärer</div></div>
     <div class="stat"><div class="lbl">AI-kostnad</div><div class="v num">${sv(K.ai_cost,2)} USD</div><div class="s">${M.meeting} möten</div></div></div></section>`;
   // innehav
@@ -569,6 +571,8 @@ function pageTrades(){const P=D.pending||[];const byDate={};TR.slice().reverse()
   let h=`<div class="sec-h"><h2 style="font-size:22px">Affärer</h2></div>
   <div class="stats" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div class="stat"><div class="lbl">Affärer</div><div class="v num">${TR.length}</div></div>
     <div class="stat"><div class="lbl">Köpt för</div><div class="v num">${kr(buys)}</div></div><div class="stat"><div class="lbl">Sålt för</div><div class="v num">${kr(sells)}</div></div>
+    ${(D.deposits||[]).length?`<div class="stat"><div class="lbl">Insatt</div><div class="v num">${kr(K.invested)}</div><div class="s">${D.deposits.length} insättning${D.deposits.length>1?'ar':''} à ${kr(D.deposits[D.deposits.length-1].amount_sek)}</div></div>`:''}
+    ${K.shadow?`<div class="stat"><div class="lbl">Samma pengar i ACWI</div><div class="v num">${kr(K.shadow)}</div><div class="s num ${cl(K.nav-K.shadow)}">styrelsen ${krS(K.nav-K.shadow)}</div></div>`:''}
     <div class="stat"><div class="lbl">Avgifter</div><div class="v num">${kr(K.fees)}</div><div class="s">courtage 0,10 % + valuta 0,25 %</div></div></div>`;
   h+=`<section class="sec"><div class="sec-h"><h2>Lagda ordrar</h2><span class="ct">${P.length}</span></div><div class="list">${P.length?P.map(orderRow).join(''):'<div class="empty">Inga ordrar väntar.</div>'}</div>
     <p class="xs mute">Ordrar läggs på mötet på morgonen och genomförs samma dag en timme efter börsens öppning – Stockholm 10:00, New York 10:30 (16:30 svensk tid) – till verklig kurs.</p></section>`;
@@ -576,7 +580,7 @@ function pageTrades(){const P=D.pending||[];const byDate={};TR.slice().reverse()
   return h}
 
 /* ================== Styrelsen ================== */
-const ROLES=[['analyst','Analytikern','#60a5fa','Läser kurser, bolagsdata och nyheter för varje kandidat.'],['sentiment','Sentiment','#2dd4bf','Läser av stämningen på marknaden.'],
+const ROLES=[['spanare','Spanaren','#f472b6','Läser världsnyheterna och letar efter behov som håller på att uppstå.'],['analyst','Analytikern','#60a5fa','Läser kurser, bolagsdata och nyheter för varje kandidat.'],['sentiment','Sentiment','#2dd4bf','Läser av stämningen på marknaden.'],
   ['bull','Bull','#22c983','Argumenterar för att köpa.'],['bear','Bear','#ff5a5f','Argumenterar emot.'],['risk','Riskansvarig','#f2b84b','Prövar storlek, spridning och regler.'],['chair','Ordföranden','#e7c86b','Fattar beslut och skriver dokumentationen.']];
 let mIdx=null,seat='analyst';
 function pageBoard(){const Ms=D.meetings||[];if(mIdx==null)mIdx=Ms.length-1;const m=Ms[mIdx]||{};
@@ -588,7 +592,9 @@ function pageBoard(){const Ms=D.meetings||[];if(mIdx==null)mIdx=Ms.length-1;cons
     ${R.map(d=>`<div class="dec"><span class="side" style="color:var(--mute);background:var(--s3)">STOPP</span><div><div style="font-weight:600">${esc(d.ticker||'')} – spärrat av reglerna</div><div class="small mute">${esc(d.why||d.reason||'')}</div></div><span></span></div>`).join('')}</div>
     ${F.length?`<div class="xs mute" style="margin-top:8px">Bokfört vid mötet: ${F.map(f=>`${esc(f.ticker)} ${esc(f.status)}${f.price?` à ${px(f.price,f.currency)}`:''}`).join(' · ')}</div>`:''}</section>`;
   // ledamöterna
-  const said=k=>{if(k==='analyst'){const c=m.analyst?.counts||{};return`<p><strong>${c.positiv||0} positiva, ${c.neutral||0} neutrala, ${c.negativ||0} negativa</strong> signaler.</p>`+(m.analyst?.notes||[]).map(([t,sg,x])=>`<p><span class="tk">${esc(t)}</span> <span class="tag ${sg==='positiv'?'t-up':sg==='negativ'?'t-down':'t-mute'}">${esc(sg)}</span> ${esc(x)}</p>`).join('')}
+  const said=k=>{if(k==='spanare'){const sp=m.spanare||{};if(sp['läge']==null)return'<p class="mute">Spanaren var inte med på det här mötet.</p>';
+      return md(sp['läge'])+((sp['förslag']||[]).length?'<h4>Förslag</h4>'+(sp['förslag']).map(p=>`<p><span class="tk">${esc(p.ticker)}</span> <span class="tag ${/^med/.test(p.status||'')?'t-acc':'t-mute'}">${esc(p.tema)}</span> ${esc(p['varför'])}${/^med/.test(p.status||'')?'':` <span class="xs dim">(${esc(p.status||'')})</span>`}</p>`).join(''):'<p class="mute">Inga nya förslag idag.</p>')}
+    if(k==='analyst'){const c=m.analyst?.counts||{};return`<p><strong>${c.positiv||0} positiva, ${c.neutral||0} neutrala, ${c.negativ||0} negativa</strong> signaler.</p>`+(m.analyst?.notes||[]).map(([t,sg,x])=>`<p><span class="tk">${esc(t)}</span> <span class="tag ${sg==='positiv'?'t-up':sg==='negativ'?'t-down':'t-mute'}">${esc(sg)}</span> ${esc(x)}</p>`).join('')}
     if(k==='sentiment'){const s=m.sentiment||{};return(s['läge']?`<p><span class="tag t-acc">${esc(s['läge'])}</span></p>`:'')+md(s.marknad)+Object.entries(s.instrument||{}).map(([t,x])=>`<p><span class="tk">${esc(t)}</span> ${esc(x)}</p>`).join('')}
     if(k==='chair')return md(ch.summary)+(ch.lesson?`<h4>Lärdom</h4>`+md(ch.lesson):'')+(ch.next?`<h4>Följs upp</h4>`+md(ch.next):'')+(ch.policy?`<h4>Ändrad policy</h4>`+md(ch.policy_motivering||''):'');
     return md(m[k])};
@@ -599,6 +605,7 @@ function pageBoard(){const Ms=D.meetings||[];if(mIdx==null)mIdx=Ms.length-1;cons
   // policy, lärdomar, frågor
   h+=`<section class="sec"><div class="list">
     <details class="acc"><summary>Placeringspolicy <span class="xs mute" style="font-weight:500">${D.policy_history?.length?'ändrad '+dt(D.policy_history[D.policy_history.length-1].date):''}</span><span class="chev">${ico('chev',2)}</span></summary><div class="in">${policyHTML(D.policy)}<div class="xs mute" style="margin-top:12px">Ägarens ramar i kod: max ${pct(D.rules?.max_position_weight,0).replace('+','')} per innehav, max ${D.rules?.max_orders_per_day} ordrar per möte, max ${D.rules?.max_positions} innehav, ingen belåning eller blankning.</div></div></details>
+    <details class="acc"><summary>Spanarens temabok <span class="ct" style="font-size:12px;color:var(--mute);background:var(--s2);border-radius:6px;padding:1px 7px">${(D.themes||[]).filter(t=>t.status!=='avskriven').length}</span><span class="chev">${ico('chev',2)}</span></summary><div class="in">${themesHTML()}</div></details>
     <details class="acc"><summary>Lärdomsbok <span class="ct" style="font-size:12px;color:var(--mute);background:var(--s2);border-radius:6px;padding:1px 7px">${(D.lesson_book||[]).length}</span><span class="chev">${ico('chev',2)}</span></summary><div class="in">${bookHTML()}</div></details>
     <details class="acc"><summary>Facit <span class="xs mute" style="font-weight:500">${D.facit?.antal_affärer_totalt?D.facit.antal_affärer_totalt+' affärer':''}</span><span class="chev">${ico('chev',2)}</span></summary><div class="in">${facitHTML()}</div></details>
     <details class="acc"><summary>Dagliga lärdomar <span class="ct" style="font-size:12px;color:var(--mute);background:var(--s2);border-radius:6px;padding:1px 7px">${(D.lessons||[]).length}</span><span class="chev">${ico('chev',2)}</span></summary><div class="in prose">${(D.lessons||[]).slice().reverse().map(l=>`<p><span class="xs dim">${dt(l.date)}</span><br>${esc(l.text)}</p>`).join('')}</div></details>
@@ -606,6 +613,9 @@ function pageBoard(){const Ms=D.meetings||[];if(mIdx==null)mIdx=Ms.length-1;cons
   </div><p class="xs mute">Ställ en fråga till styrelsen i <a href="${esc(M.repo)}/edit/main/FRAGOR_TILL_STYRELSEN.md">FRAGOR_TILL_STYRELSEN.md</a> – den besvaras vid nästa möte.</p></section>`;
   afterRender.push(()=>{$$('[data-m]').forEach(b=>b.onclick=()=>{mIdx=+b.dataset.m;render()});$$('[data-s]').forEach(b=>b.onclick=()=>{seat=b.dataset.s;render()})});
   return h}
+function themesHTML(){const T=(D.themes||[]).slice().sort((a,b)=>(a.status==='avskriven')-(b.status==='avskriven'));if(!T.length)return'<div class="empty">Spanaren bygger sin temabok vid nästa möte.</div>';
+  const C={ny:'t-acc','förstärkt':'t-up','försvagad':'t-warn',avskriven:'t-mute',bevakas:'t-mute'};
+  return`<p class="xs mute" style="margin:0 0 6px">Behov som spanaren ser växa fram i världsnyheterna. Hypoteser – styrelsen prövar bolagen mot siffrorna.</p>`+T.map(t=>`<div class="rule" style="${t.status==='avskriven'?'opacity:.55':''}"><div style="flex:1"><div style="font-weight:600">${esc(t.tema)}</div><div class="small" style="margin-top:3px">${esc(t.behov)}</div>${t['vem_tjänar']?`<div class="xs mute" style="margin-top:3px">${esc(t['vem_tjänar'])}</div>`:''}<div class="m"><span class="tag ${C[t.status]||'t-mute'}">${esc(t.status)}</span>${(t.tickers||[]).map(x=>`<a class="tk" href="#/i/${encodeURIComponent(x)}">${esc(x)}</a>`).join(' ')}<span class="xs dim">sedan ${dt(t.sedan)}</span></div></div></div>`).join('')}
 function bookHTML(){const B=D.lesson_book||[];if(!B.length)return'<div class="empty">Lärdomsboken byggs vid nästa möte av alla lärdomar sedan start.</div>';
   const T={process:'t-acc',utfall:'t-up',marknad:'t-mute'};const H=D.lesson_book_history||[];const last=H[H.length-1];
   return`<p class="xs mute" style="margin:0 0 6px">Styrelsens egna regler. De följer med till varje möte och skrivs om när styrelsen lärt sig något.</p>`+B.map((r,i)=>`<div class="rule"><span class="n">${i+1}</span><div><div>${esc(r.regel)}</div><div class="m"><span class="tag ${T[r.typ]||'t-mute'}">${esc(r.typ)}</span><span class="xs dim">sedan ${dt(r.sedan)}${r['belägg']?' · '+esc(r['belägg']):''}</span></div></div></div>`).join('')
@@ -629,7 +639,7 @@ function pageWatch(){const W=D.watch||[],C=D.candidates||[];
     ${C.map(c=>`<details class="acc"><summary style="display:grid;grid-template-columns:minmax(0,1.4fr) 80px 80px 70px;gap:12px;font-weight:500"><span class="nm"><span class="tk">${esc(c.t)}</span><span class="small mute" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.why)}</span></span><span class="r num ${cl(c.m1)}">${pct(c.m1,1)}</span><span class="r num ${cl(c.y1)}">${pct(c.y1,0)}</span><span class="r"><span class="tag ${c.signal==='positiv'?'t-up':c.signal==='negativ'?'t-down':'t-mute'}">${esc(c.signal||'–')}</span></span></summary><div class="in prose">${esc(c.note||'Ingen anteckning.')}${c.mood?`<p class="small mute">Sentiment: ${esc(c.mood)}</p>`:''}</div></details>`).join('')}</div></section>`;
   return h}
 
-function foot(){return`<footer class="foot">Ett experiment: en AI-styrelse förvaltar en pappersportfölj på ${kr(M.start)} fiktiva kronor sedan ${dt(M.start_date,1)}. Inga riktiga pengar och inget investeringsråd.
+function foot(){return`<footer class="foot">Ett experiment: en AI-styrelse förvaltar en pappersportfölj som startade med ${kr(M.start)} fiktiva kronor ${dt(M.start_date,1)}${D.deposit_plan?.amount_sek?`, plus ${kr(D.deposit_plan.amount_sek)} den ${D.deposit_plan.day_of_month}:e varje månad`:''}. Avkastningen mäts med andelsvärde, så insättningar räknas inte som vinst. Inga riktiga pengar och inget investeringsråd.
   Kurser från Yahoo Finance. Affärer till verklig kurs en timme efter börsens öppning, med courtage 0,10 % och valutaväxling 0,25 %.<br>
   Allt som görs och varför finns i <a href="${esc(M.repo)}">repot</a>. Möte ${M.meeting} · ${dt(M.date,1)}${M.updated?' · '+esc(M.updated):''}.</footer>`}
 

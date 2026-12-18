@@ -41,13 +41,93 @@ class Portfolio:
     meetings: int = 0
     total_cost_usd: float = 0.0
     unreported_fills: list = field(default_factory=list)  # bokförda på kvällen, rapporteras vid nästa möte
+    # ---- insättningar och andelsvärde (som en fond: insättningar köper andelar, de är ingen vinst) ----
+    units: float = 0.0                                    # andelar; andelsvärde = nav / units (start 100)
+    deposits: list = field(default_factory=list)          # [{date, amount_sek, unit_value, units, bench_sek}]
+    themes: list = field(default_factory=list)            # omvärldsspanarens temabok
 
     # ---------- lagring ----------
     @classmethod
     def load_or_new(cls, path: Path, start_capital: float, today: str) -> "Portfolio":
         if path.exists():
-            return cls(**json.loads(path.read_text()))
-        return cls(start_date=today, start_capital_sek=start_capital, cash_sek=start_capital)
+            pf = cls(**json.loads(path.read_text()))
+        else:
+            pf = cls(start_date=today, start_capital_sek=start_capital, cash_sek=start_capital)
+        if not pf.units:                       # före insättningar fanns: startkapitalet = andelar à 100 kr
+            pf.units = pf.start_capital_sek / 100
+        return pf
+
+    # ---------- insättningar och avkastning ----------
+    def unit_value(self, nav: float) -> float:
+        return nav / self.units
+
+    def total_return(self, nav: float) -> float:
+        """Avkastning sedan start oberoende av insättningar (tidsviktad, som en fond)."""
+        return self.unit_value(nav) / 100 - 1
+
+    def invested_sek(self) -> float:
+        return self.start_capital_sek + sum(d["amount_sek"] for d in self.deposits)
+
+    def deposit(self, amount: float, date: str, nav: float, bench_sek: float | None) -> dict:
+        """Insättning till aktuellt andelsvärde (nav före insättningen)."""
+        uv = self.unit_value(nav)
+        new_units = amount / uv
+        self.units += new_units
+        self.cash_sek += amount
+        d = {"date": date, "amount_sek": amount, "unit_value": round(uv, 6), "units": round(new_units, 6),
+             "bench_sek": bench_sek}
+        self.deposits.append(d)
+        return d
+
+    def due_deposits(self, cfg: dict, today: str) -> list[str]:
+        """Månader (ÅÅÅÅ-MM) vars insättning är förfallen men inte gjord: dagen har passerats."""
+        if not cfg or not cfg.get("amount_sek"):
+            return []
+        done = {d["date"][:7] for d in self.deposits}
+        y, mo = map(int, cfg["first_month"].split("-"))
+        out = []
+        while f"{y:04d}-{mo:02d}" <= today[:7]:
+            ym = f"{y:04d}-{mo:02d}"
+            if ym not in done and today >= f"{ym}-{int(cfg['day_of_month']):02d}":
+                out.append(ym)
+            y, mo = (y + 1, 1) if mo == 12 else (y, mo + 1)
+        return out
+
+    def shadow_bench_sek(self, bench_now: float | None, bench_start: float | None) -> float | None:
+        """Vad samma insättningar hade varit värda i jämförelseindex (köpt samma dagar, inga avgifter)."""
+        if not bench_now or not bench_start:
+            return None
+        v = self.start_capital_sek * bench_now / bench_start
+        for d in self.deposits:
+            if not d.get("bench_sek"):
+                return None
+            v += d["amount_sek"] * bench_now / d["bench_sek"]
+        return v
+
+    @staticmethod
+    def migrate_history(path: Path, start_capital: float) -> None:
+        """Lägger till kolumnen 'units' i state/history.csv (fanns inte före insättningarna)."""
+        import csv
+        if not path.exists():
+            return
+        rows = list(csv.DictReader(path.open()))
+        if not rows or "units" in rows[0]:
+            return
+        fields = list(rows[0]) + ["units"]
+        with path.open("w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=fields)
+            w.writeheader()
+            for r in rows:
+                w.writerow({**r, "units": round(start_capital / 100, 6)})
+
+    @staticmethod
+    def adj_prev_nav(row: dict | None, units_now: float) -> float | None:
+        """Förra mötets värde uttryckt i dagens antal andelar – så att en insättning inte syns som
+        en uppgång. nav / adj_prev_nav - 1 = andelsvärdets förändring."""
+        if not row:
+            return None
+        u = float(row.get("units") or 0)
+        return float(row["nav_sek"]) / u * units_now if u else float(row["nav_sek"])
 
     def save(self, path: Path) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)

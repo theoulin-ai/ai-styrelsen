@@ -23,7 +23,7 @@ def _f(x, n=4):
 
 
 def build_data(*, pf, cfg, date, data_date, nav, prev_nav, bench_rep, history, market, minutes,
-               holdings_rep, cand_table, metrics, regions, md, meetings, repo_url, facit=None) -> dict:
+               holdings_rep, cand_table, metrics, regions, md, meetings, repo_url, facit=None, shadow=None) -> dict:
     briefs = minutes.get("analyst", {})
     sent = minutes.get("sentiment", {})
 
@@ -59,7 +59,8 @@ def build_data(*, pf, cfg, date, data_date, nav, prev_nav, bench_rep, history, m
               "note": (briefs.get(c["ticker"]) or {}).get("text"),
               "mood": (sent.get("instrument") or {}).get(c["ticker"])} for c in cand_table]
 
-    hist = [{"d": r["data_date"], "nav": float(r["nav_sek"]),
+    # "nav" i historiken = andelsvärde (start 100), så att insättningar inte syns som uppgång
+    hist = [{"d": r["data_date"], "nav": float(r["nav_sek"]) / float(r.get("units") or pf.start_capital_sek / 100),
              "b": {b["ticker"]: (float(r[b["ticker"]]) if r.get(b["ticker"]) not in (None, "") else None)
                    for b in cfg["benchmarks"]}} for r in history]
 
@@ -69,7 +70,11 @@ def build_data(*, pf, cfg, date, data_date, nav, prev_nav, bench_rep, history, m
                  "repo": repo_url, "models": cfg["models"]},
         "kpi": {"nav": round(nav, 2), "prev": prev_nav, "cash": round(pf.cash_sek, 2),
                 "fees": round(sum(t["fee_sek"] for t in pf.trades), 2), "trades": len(pf.trades),
-                "ai_cost": pf.total_cost_usd, "positions": len(pf.positions)},
+                "ai_cost": pf.total_cost_usd, "positions": len(pf.positions),
+                "ret": _f(pf.total_return(nav)), "invested": round(pf.invested_sek(), 2),
+                "shadow": (shadow or {}).get("samma_insättningar_i_index_sek")},
+        "deposits": pf.deposits,
+        "deposit_plan": cfg.get("deposits"),
         "bench": [{"t": b["ticker"], "name": b["name"]} for b in cfg["benchmarks"]],
         "bench_since": [_f(b["since_start"]) for b in bench_rep],
         "history": hist,
@@ -85,6 +90,7 @@ def build_data(*, pf, cfg, date, data_date, nav, prev_nav, bench_rep, history, m
         "trades": pf.trades[-60:],
         "lessons": pf.lessons[-30:],
         "lesson_book": pf.lesson_book,
+        "themes": pf.themes,
         "lesson_book_history": pf.lesson_book_history[-20:],
         "facit": facit,
         "next": pf.next_followup,
@@ -109,6 +115,7 @@ def meeting_record(date, data_date, minutes, approved, rejected, fills, cost_usd
         "sentiment": minutes.get("sentiment", {}),
         "bull": minutes.get("bull", ""), "bear": minutes.get("bear", ""), "risk": minutes.get("risk", ""),
         "chair": {k: chair.get(k) for k in ("summary", "lesson", "next", "policy", "policy_motivering")},
+        "spanare": {k: (minutes.get("spanare") or {}).get(k) for k in ("läge", "förslag", "spärrade")},
         "approved": approved, "rejected": rejected,
         "fills": [{k: f.get(k) for k in ("ticker", "status", "side", "price", "currency", "value_sek")} for f in fills],
         "cost": round(cost_usd, 4),

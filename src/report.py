@@ -30,16 +30,22 @@ def _c(s) -> str:
 
 
 def build_full(*, date, data_date, nav, start, prev_nav, bench, market, minutes, fills, approved,
-               rejected, holdings, cand_table, pf, cost_usd, n_universe, facit=None) -> str:
+               rejected, holdings, cand_table, pf, cost_usd, n_universe, facit=None, deposits_now=(), shadow=None) -> str:
     chair, sent, briefs = minutes.get("chair", {}), minutes.get("sentiment", {}), minutes.get("analyst", {})
     L = [f"# Styrelsemöte {date}", f"_Börsdata t.o.m. {data_date} · möte nr {pf.meetings}_", ""]
 
     L += ["## 1. Läget", "", "| | |", "|---|---|",
           f"| Portföljvärde | **{kr(nav)}** |",
           f"| Idag | {pct(nav / prev_nav - 1 if prev_nav else None)} |",
-          f"| Sedan start | {pct(nav / start - 1)} |"]
+          f"| Sedan start (andelsvärde) | {pct(pf.total_return(nav))} |"]
     for b in bench:
         L.append(f"| {b['name']} sedan start | {pct(b['since_start'])} |")
+    for d in deposits_now:
+        L.append(f"| 💰 Insättning idag | +{kr(d['amount_sek'])} (andelsvärde {d['unit_value']:.2f}) |")
+    if shadow and shadow.get("insatt_sek") != round(start):
+        L.append(f"| Insatt totalt | {kr(shadow['insatt_sek'])} |")
+        if shadow.get("samma_insättningar_i_index_sek"):
+            L.append(f"| Samma insättningar i {shadow['index']} | {kr(shadow['samma_insättningar_i_index_sek'])} |")
     L += [f"| Kontanter | {kr(pf.cash_sek)} ({pf.cash_sek / nav:.0%}) |", ""]
 
     L += ["## 2. Marknaden", "", "| | Senast | 1 dag | 1 mån |", "|---|---|---|---|"]
@@ -111,18 +117,36 @@ def build_full(*, date, data_date, nav, start, prev_nav, bench, market, minutes,
     if inst:
         L += ["### Stämning per instrument", ""] + [f"- **{k}:** {v}" for k, v in inst.items()] + [""]
 
-    L += ["## 8. Styrelsediskussionen", ""]
+    sp = minutes.get("spanare") or {}
+    if sp.get("läge") is not None:
+        L += ["## 8. 🔭 Omvärldsspanaren", "", str(sp.get("läge") or ""), ""]
+        for p in sp.get("förslag") or []:
+            L.append(f"- **{p['ticker']}** ({p['tema']}): {p['varför']} _[{p.get('status', '')}]_")
+        for n in sp.get("spärrade") or []:
+            L.append(f"- ⛔ {n}")
+        th = [t for t in (sp.get("teman") or []) if isinstance(t, dict)]
+        if th:
+            L += ["", "| Tema | Behov | Status | Tickers |", "|---|---|---|---|"]
+            L += [f"| {_c(t.get('tema'))} | {_c(t.get('behov'))} | {_c(t.get('status'))} | {_c(', '.join(t.get('tickers') or []))} |"
+                  for t in th]
+        src = sp.get("nyhetskällor") or {}
+        if src:
+            L += ["", "_Nyhetskällor: " + ", ".join(f"{k} {v}" for k, v in src.items()) + "_"]
+        L.append("")
+    L += ["## 9. Styrelsediskussionen", ""]
     for role, label in (("bull", "🐂 Bull"), ("bear", "🐻 Bear"), ("risk", "🛡️ Riskansvarig")):
         L += [f"### {label}", "", str(minutes.get(role, "")), ""]
     L += ["---", f"_Kostnad för mötet: ca {cost_usd:.2f} USD. Fullständigt protokoll i JSON: logs/{date}.json_"]
     return "\n".join(L)
 
 
-def build_short(*, date, nav, start, prev_nav, bench, approved, fills, chair, repo_url, site_url=None) -> str:
+def build_short(*, date, nav, ret, prev_nav, bench, approved, fills, chair, repo_url, site_url=None, deposits_now=()) -> str:
     L = [f"🏛️ AI-styrelsen {date}",
-         f"Portfölj: {kr(nav)} ({pct(nav / prev_nav - 1 if prev_nav else None)} idag, {pct(nav / start - 1)} totalt)"]
+         f"Portfölj: {kr(nav)} ({pct(nav / prev_nav - 1 if prev_nav else None)} idag, {pct(ret)} totalt)"]
+    for d in deposits_now:
+        L.append(f"💰 Insättning: +{kr(d['amount_sek'])} till kassan")
     if bench and bench[0]["since_start"] is not None:
-        L.append(f"Mot {bench[0]['name']}: {pct((nav / start - 1) - bench[0]['since_start'])}")
+        L.append(f"Mot {bench[0]['name']}: {pct(ret - bench[0]['since_start'])}")
     done = [f for f in fills if f.get("status") == "fylld"]
     if done:
         L.append("Genomfört: " + ", ".join(f"{ACTION[f['side']]} {f['ticker']}" for f in done))

@@ -27,6 +27,14 @@ Du arbetar med Theodor på **AI-styrelsen**: ett experiment där en AI-styrelse 
 - `src/learning.py`: `facit()` räknar varje affärs utfall mot ACWI i SEK sedan affären; `apply_book()` städar ordförandens lärdomsbok.
 - `Portfolio.lesson_book` (högst 15 regler) och `lesson_book_history` sparas i `state/portfolio.json`. Är boken tom byggs den av alla dagliga lärdomar sedan start.
 - Lärdomsbok och facit visas i STYRELSEN.md och på webbsidan. Modellen tränas inte om; lärandet sker i underlaget.
+- Taket för lärdomsboken: `rules.max_lessons` (60).
+
+## Insättningar och andelsvärde
+- `deposits` i config.yaml: 15 000 kr vid första mötet den 23:e eller senare varje månad (missade månader tas igen).
+- Avkastning = andelsvärde (`Portfolio.units`, start 100). `history.csv` har kolumnen `units`. Dagsförändring räknas mot förra mötets värde i dagens antal andelar (`adj_prev_nav`). "Samma insättningar i ACWI" visas i kronor.
+
+## Omvärldsspanaren
+- `src/world.py` + rollen `spanare` i board.py. Körs efter datakontrollen men före screeningen; förslagen (max 5, bara USA eller .ST, minst 40 börsdagar) läggs till bland kandidaterna med varför_vald "spanaren – …". Temaboken sparas i `Portfolio.themes`.
 
 ## Dina roller
 1. **Prata som styrelsen.** När Theodor frågar om portföljen eller ett beslut: läs först

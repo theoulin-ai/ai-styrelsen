@@ -87,6 +87,7 @@ def main() -> None:
     sida_p = base / "state/sida.json"
     sd = json.loads(sida_p.read_text()) if sida_p.exists() else None
     hist_p = base / "state/history.csv"
+    Portfolio.migrate_history(hist_p, pf.start_capital_sek)
     history = list(csv.DictReader(hist_p.open())) if hist_p.exists() else []
     fx = pf.fx(md, "USD")
     bench_rep = []
@@ -95,7 +96,7 @@ def main() -> None:
         now_v = p * (fx if b["currency"] == "USD" else 1) if p else None
         p0 = float(history[0][b["ticker"]]) if history and history[0].get(b["ticker"]) not in (None, "") else None
         bench_rep.append({"name": b["name"], "since_start": (now_v / p0 - 1) if now_v and p0 else None})
-    prev_nav = float(history[-1]["nav_sek"]) if history else None
+    prev_nav = Portfolio.adj_prev_nav(history[-1] if history else None, pf.units)
     data_date = str(md.last_date().date())
     today = str(now.tz_convert(execution.STHLM).date())
 
@@ -117,7 +118,7 @@ def main() -> None:
 
     # ---------- webbsidan ----------
     if sd:
-        sd["kpi"].update({"nav": round(nav, 2), "cash": round(pf.cash_sek, 2),
+        sd["kpi"].update({"nav": round(nav, 2), "cash": round(pf.cash_sek, 2), "ret": _f(pf.total_return(nav)),
                           "fees": round(sum(t["fee_sek"] for t in pf.trades), 2), "trades": len(pf.trades),
                           "positions": len(pf.positions)})
         sd["meta"]["updated"] = f"{today} – affärer bokförda efter möte {pf.meetings}"
@@ -136,7 +137,9 @@ def main() -> None:
     doc = document.build(pf, date=today, data_date=data_date, nav=nav, prev_nav=prev_nav, bench=bench_rep,
                          holdings=hold_rep, weights={h["ticker"]: h["weight"] for h in hold_rep}, rules=cfg["rules"],
                          reports_dir=base / "reports", has_chart=(base / "state/utveckling.svg").exists(),
-                         repo_url=repo_url, facit=(sd or {}).get("facit"))   # facit från morgonens möte
+                         repo_url=repo_url, facit=(sd or {}).get("facit"),   # facit från morgonens möte
+                         shadow={"index": bench[0]["name"],
+                                 "samma_insättningar_i_index_sek": ((sd or {}).get("kpi") or {}).get("shadow")})
     (base / "STYRELSEN.md").write_text(doc)
     pf.save(state_p)
 

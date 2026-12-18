@@ -37,7 +37,8 @@ GROUND_RULE = (
     "STYRELSENS MINNE: lärdomsbok = era egna regler från tidigare möten – följ dem, och säg uttryckligen "
     "till om ni frångår en och varför. facit = hur varje genomförd affär har gått sedan dess mot ACWI i "
     "SEK. Läs 'tillförlitlighet' i facit: kort tid och få affärer betyder mest brus, och då ska ni inte "
-    "dra slutsatser av att enskilda aktier gått upp eller ned."
+    "dra slutsatser av att enskilda aktier gått upp eller ned. omvärld = omvärldsspanarens läge, temabok och "
+    "förslag: idéer om framtida behov som ska prövas mot siffrorna i underlaget, inte tas för sanna."
 )
 
 ROLES = {
@@ -49,6 +50,27 @@ ROLES = {
         "neutral eller negativ. "
         'Svara ENDAST med JSON: {"TICKER": {"text": "...", "signal": "positiv|neutral|negativ"}, ...}'
     ),
+    "spanare": (
+        "Du är styrelsens OMVÄRLDSSPANARE. Du letar inte efter aktier som redan gått bra, utan efter BEHOV "
+        "som håller på att uppstå. Läs världsnyheterna i underlaget och följ kedjan: något förändras i världen "
+        "(väder, lagar, teknik, demografi, konflikter, handel, energi, hälsa) → ett nytt problem eller behov → "
+        "vem löser det → vilket börsnoterat bolag tjänar på det, gärna mindre bolag som marknaden inte "
+        "upptäckt. Tänk i andra ledet: inte 'AI växer' utan 'AI-datacenter behöver el och kylning → vem "
+        "levererar transformatorer?'.\n"
+        "Du för en TEMABOK som följer med till varje möte (temabok i underlaget). Gå igenom den: förstärks "
+        "eller försvagas teman av dagens nyheter? Lägg till nya, stryk det som inte håller. Max 25 teman. "
+        "Hänvisa till rubrikernas nr som belägg. Hitta aldrig på nyheter.\n"
+        "Undantag från grundregeln: du FÅR använda allmän kunskap om vilka bolag som verkar inom ett område "
+        "för att föreslå tickers. Men påstå inget om bolagens siffror, kurser eller utveckling – koden hämtar "
+        "kurser och bolagsdata för dina förslag, och styrelsen prövar dem mot siffrorna. Föreslå bara bolag "
+        "noterade i USA (ticker utan suffix, t.ex. ADR) eller i Stockholm inkl. First North (ticker.ST, "
+        "Yahoo-format). Högst 5 förslag; hellre inga än svaga. Ett förslag är en hypotes, inte ett köpråd.\n"
+        'Svara ENDAST med JSON: {"läge": "2–3 meningar: vad i världen förändras just nu", '
+        '"teman": [{"tema": "kort namn", "behov": "vilket behov/problem växer och varför", '
+        '"vem_tjänar": "vilka typer av bolag", "tickers": ["..."], "status": "ny|bevakas|förstärkt|försvagad|avskriven", '
+        '"belägg": "rubrik nr ... (källa, datum)"}], '
+        '"förslag": [{"ticker": "...", "tema": "...", "varför": "kedjan från nyhet till bolag i 1–2 meningar"}]}'
+    ),
     "sentiment": (
         "Du är styrelsens sentimentanalytiker. Bedöm STÄMNINGEN – inte fundamenta: vad säger "
         "nyhetsrubrikerna, rädsloindex (VIX), räntor, olja och de senaste rörelserna om hur "
@@ -58,8 +80,8 @@ ROLES = {
         'optimistisk|eufori", "instrument": {"TICKER": "en mening om stämningen"}}'
     ),
     "bull": (
-        "Du är styrelsens optimist (bull). Argumentera för de bästa köpen bland kandidaterna och "
-        "bevakningslistan, och för vilka innehav som bör behållas eller ökas. Var specifik och "
+        "Du är styrelsens optimist (bull). Argumentera för de bästa köpen bland kandidaterna (även "
+        "omvärldsspanarens förslag, märkta 'spanaren' i varför_vald) och bevakningslistan, och för vilka innehav som bör behållas eller ökas. Var specifik och "
         "hänvisa till både kursdata och bolagsdata (värdering, tillväxt, rapporter). Ta hänsyn till "
         "styrelsens placeringspolicy. Max 300 ord."
     ),
@@ -90,14 +112,15 @@ ROLES = {
         "säljkriterier, status (intakt|försvagad|bruten) och nästa rapportdatum om det finns.\n"
         "- policy: skriv bara ny text om policyn ska ändras (eller om ingen finns), annars null. Är "
         "nuvarande policy inte förenlig med ägarens mål ska ni skriva om den och motivera.\n"
-        "- lärdomsbok: styrelsens samlade regler, högst 15, som följer med till varje möte. Gå igenom den "
+        "- lärdomsbok: styrelsens samlade regler (högst ägarens_ramar.max_lessons) som följer med till varje möte. Gå igenom den "
         "varje möte mot dagens diskussion, dagliga_lärdomar och facit. Ska något läggas till, slås ihop, "
         "skärpas eller strykas: skicka HELA den nya boken som "
         '{"regler": [{"regel": "kort, konkret regel", "typ": "process|utfall|marknad", "belägg": "datum/ticker"}], '
         '"ändring": "vad som ändrats och varför"}, annars null. Typ process = räknefel, datatolkning, '
         "regelbrott – lär direkt av dem. Typ utfall = vad som fungerat i placeringarna – bara när facit visar "
         "ett mönster över flera affärer och tillräcklig tid jämfört med ACWI; att en enskild aktie gått upp "
-        "eller ned är ingen lärdom. Stryk regler som facit visar är fel. Inga dubbletter.\n"
+        "eller ned är ingen lärdom. Stryk regler som facit visar är fel. Inga dubbletter – men stryk inte en "
+        "lärdom som fortfarande gäller bara för att hålla boken kort.\n"
         "Svara ENDAST med JSON:\n"
         '{"decisions": [{"ticker": "...", "action": "buy|sell", "target_weight": 0.10, '
         '"reason": "1–2 meningar"}], '
@@ -199,7 +222,7 @@ def run_board(llm: LLM, models: dict, cand_table: list[dict], holdings: list[dic
     items = holdings + cand_table
     briefs: dict = {}
     # Analytikern ser styrelsens lärdomar – många gäller just hur data ska tolkas.
-    rules_ = [r["regel"] for r in memory.get("lärdomsbok") or []] or \
+    rules_ = [r["regel"] for r in memory.get("lärdomsbok") or [] if r.get("typ") == "process"] or \
              [x["text"] for x in (memory.get("dagliga_lärdomar") or [])[-10:]]
     book_txt = ("STYRELSENS LÄRDOMAR – följ de som gäller din analys:\n" + "\n".join(f"- {x}" for x in rules_)
                 + "\n\nINSTRUMENT:\n") if rules_ else ""
@@ -270,6 +293,16 @@ def _sig(c):
 
 
 def _fake_answer(role: str, user: str) -> str:
+    if role == "spanare":
+        d = json.loads(user)
+        cand = [t for t in d.get("testtickers", []) if t not in d.get("innehav", [])][:1]
+        return json.dumps({"läge": "Testläge: tre rubriker om sjöfart, batterier och elnät.",
+                           "teman": [{"tema": "Containerförluster till sjöss", "behov": "Säkrare lastsäkring",
+                                      "vem_tjänar": "Leverantörer av lastsäkring och sjöförsäkring",
+                                      "tickers": cand, "status": "ny", "belägg": "rubrik nr 0 (Test)"}],
+                           "förslag": [{"ticker": t, "tema": "Containerförluster till sjöss",
+                                        "varför": "Testförslag."} for t in cand]
+                           + [{"ticker": "BMW.DE", "tema": "test", "varför": "ska spärras"}]}, ensure_ascii=False)
     if role == "analyst":
         out = {}
         for c in json.loads(user.split("INSTRUMENT:\n")[-1]):
@@ -345,3 +378,19 @@ def _fake_book(mem: dict):
         return None
     return {"regler": [{"regel": x["text"][:160], "typ": "process", "belägg": x["datum"]} for x in days[-15:]],
             "ändring": f"Boken byggd av {len(days)} dagliga lärdomar."}
+
+
+def run_scout(llm: "LLM", model: str, news: list[dict], themes: list[dict], holdings: list[str],
+              watch: list[str], date: str, test_tickers: list[str] | None = None) -> dict:
+    """Omvärldsspanaren – körs före screeningen så att dess förslag får kurser och bolagsdata."""
+    payload = {"datum": date, "världsnyheter": news, "temabok": themes, "innehav": holdings, "bevakning": watch}
+    if llm.fake:
+        payload["testtickers"] = test_tickers or []
+    if not news:
+        return {"läge": "Inga världsnyheter kunde hämtas idag – spanaren avstår.", "teman": themes, "förslag": []}
+    txt = llm.ask(model, "spanare", json.dumps(payload, ensure_ascii=False), 8000)
+    try:
+        return parse_json(txt)
+    except Exception as e:  # noqa: BLE001
+        log.warning("Spanarens svar gick inte att läsa (%s)", e)
+        return {"läge": "Spanarens svar gick inte att tolka.", "teman": themes, "förslag": []}

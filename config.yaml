@@ -9,6 +9,11 @@ portfolio:
   start_capital_sek: 60000       # fiktiva pengar
   base_currency: SEK
 
+deposits:                         # ägarens månadsinsättning (lön) till styrelsens kassa
+  amount_sek: 15000
+  day_of_month: 23                # sätts in vid första mötet den dagen eller senare
+  first_month: "2026-12"          # 0 eller ta bort raden amount_sek för att stoppa
+
 # Styrelsen bestämmer själv sin strategi och skriver sin egen placeringspolicy.
 # Koden spärrar bara det omöjliga: lån (belåning), blankning, påhittade instrument
 # och instrument styrelsen inte har data på. Gränserna nedan är ägarens (dina) ramar –
@@ -19,6 +24,7 @@ rules:
   max_orders_per_day: 5           # max antal köp/sälj-beslut per möte
   max_positions: 20
   min_trade_sek: 1000             # ignorera pyttesmå justeringar
+  max_lessons: 60                 # så många regler får styrelsens lärdomsbok ha
 
 execution:                        # när besluten genomförs (verklig kurs, Yahoos minutdata)
   delay_minutes: 60               # minuter efter börsens öppning: Stockholm 09:00 → 10:00, New York 09:30 → 10:30 (16:30 svensk tid)
@@ -74,9 +80,27 @@ market_overview:                  # visas för styrelsen som sammanhang, handlas
   "NG=F": "Naturgas (terminskontrakt)"
   "GC=F": "Guld (terminskontrakt)"
 
+spanaren:                         # omvärldsspanaren: läser världsnyheter och letar framtida behov
+  enabled: true
+  max_proposals: 5                # högst så många nya tickers per möte (USA eller .ST)
+  max_headlines: 90
+  feeds:                          # RSS – lägg till eller ta bort fritt; ett trasigt flöde stoppar inget
+    BBC Business: https://feeds.bbci.co.uk/news/business/rss.xml
+    BBC World: https://feeds.bbci.co.uk/news/world/rss.xml
+    BBC Science: https://feeds.bbci.co.uk/news/science_and_environment/rss.xml
+    BBC Technology: https://feeds.bbci.co.uk/news/technology/rss.xml
+    Google News Business: https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-US&gl=US&ceid=US:en
+    Google News Science: https://news.google.com/rss/headlines/section/topic/SCIENCE?hl=en-US&gl=US&ceid=US:en
+    Google News Technology: https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-US&gl=US&ceid=US:en
+    gCaptain (sjöfart): https://gcaptain.com/feed/
+    OilPrice (energi): https://oilprice.com/rss/main
+    STAT (hälsa): https://www.statnews.com/feed/
+    SVT Ekonomi: https://www.svt.se/nyheter/ekonomi/rss.xml
+
 models:
   analyst: claude-haiku-5-5       # billig, granskar varje kandidat
   board: claude-sonnet-5-5        # sentiment, bull, bear, risk
+  scout: claude-sonnet-5-5        # omvärldsspanaren
   chair: claude-sonnet-5-5        # byt till claude-opus-5-5 för en "tyngre" ordförande
   analyst_batch_size: 4
 

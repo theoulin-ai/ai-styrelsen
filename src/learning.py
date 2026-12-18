@@ -3,7 +3,7 @@
 Modellen själv tränas aldrig om. Det som utvecklas är styrelsens eget underlag:
 - facit():   hur varje genomförd affär har gått sedan dess, i SEK och mot ACWI i SEK,
              med innehavstid och en ärlig bedömning av hur mycket som är brus.
-- lärdomsboken: högst MAX_RULES regler som ordföranden själv underhåller (lägger till,
+- lärdomsboken: högst rules.max_lessons regler som ordföranden själv underhåller (lägger till,
              slår ihop, skärper, stryker). Inget faller bort bara för att det är gammalt.
 """
 from __future__ import annotations
@@ -16,7 +16,7 @@ import pandas as pd
 
 from .universe import currency_of
 
-MAX_RULES = 15
+MAX_RULES = 60   # standard om config saknar rules.max_lessons
 MAX_TRADES_SHOWN = 40
 
 
@@ -103,7 +103,7 @@ def facit(trades: list[dict], md, bench: str = "ACWI", index_funds: set | None =
     }
 
 
-def apply_book(old: list[dict], new, date: str) -> list[dict] | None:
+def apply_book(old: list[dict], new, date: str, max_rules: int = MAX_RULES) -> list[dict] | None:
     """Tar ordförandens nya lärdomsbok och returnerar den städad, eller None om den är ogiltig."""
     rules = new.get("regler") if isinstance(new, dict) else new
     if not isinstance(rules, list):
@@ -119,7 +119,9 @@ def apply_book(old: list[dict], new, date: str) -> list[dict] | None:
         typ = r.get("typ") if r.get("typ") in ("process", "utfall", "marknad") else "process"
         out.append({"regel": txt, "typ": typ, "belägg": str(r.get("belägg") or "")[:200],
                     "sedan": since.get(txt, date)})
-    return out[:MAX_RULES] if out else None
+    order = {"process": 0, "marknad": 1, "utfall": 2}
+    out = sorted(out[:max_rules], key=lambda r: order[r["typ"]])   # stabil: behåller ordningen inom typ
+    return out or None
 
 
 # ---------- text till rapport och levande dokument ----------
@@ -130,8 +132,17 @@ def _pc(x) -> str:
 def book_md(book: list[dict], history: list[dict]) -> list[str]:
     if not book:
         return ["_Lärdomsboken byggs vid nästa möte._", ""]
-    L = [f"{i}. **{r['regel']}** _({r['typ']}, sedan {r['sedan']}{', ' + r['belägg'] if r.get('belägg') else ''})_"
-         for i, r in enumerate(book, 1)]
+    L, i = [], 0
+    for typ, name in (("process", "Process – räkning, data, regler"), ("marknad", "Marknad"),
+                      ("utfall", "Utfall – vad som fungerat")):
+        rs = [r for r in book if r["typ"] == typ]
+        if not rs:
+            continue
+        L += [f"**{name}**", ""]
+        for r in rs:
+            i += 1
+            L.append(f"{i}. {r['regel']} _(sedan {r['sedan']}{', ' + r['belägg'] if r.get('belägg') else ''})_")
+        L.append("")
     if history:
         h = history[-1]
         L += ["", f"_Senast ändrad {h['date']}: {h['ändring']}_"]
