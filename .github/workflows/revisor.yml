@@ -1,0 +1,41 @@
+name: Revisorn
+
+# Varje söndag: revisorn (Opus) går igenom hela historiken – alla lärdomar, facit, beslut och
+# extramöten – håller lärdomsboken ren och skickar en ärlig veckorapport. Ca 0,30 USD per gång.
+on:
+  schedule:
+    - cron: "17 9 * * 0"      # söndag 09:17 UTC (10:17 svensk vintertid) – inga möten då
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: styrelsen             # körs aldrig samtidigt som ett möte
+  cancel-in-progress: false
+
+jobs:
+  revisor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Revisorn går igenom veckan
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python -m src.revisor
+      - name: Spara
+        run: |
+          git config user.name "ai-styrelsen"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs state logs
+          git diff --cached --quiet && exit 0
+          git commit -m "Revisorn $(date -u +%F)"
+          git pull --rebase -q
+          git push

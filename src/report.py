@@ -32,7 +32,12 @@ def _c(s) -> str:
 def build_full(*, date, data_date, nav, start, prev_nav, bench, market, minutes, fills, approved,
                rejected, holdings, cand_table, pf, cost_usd, n_universe, facit=None, deposits_now=(), shadow=None) -> str:
     chair, sent, briefs = minutes.get("chair", {}), minutes.get("sentiment", {}), minutes.get("analyst", {})
-    L = [f"# Styrelsemöte {date}", f"_Börsdata t.o.m. {data_date} · möte nr {pf.meetings}_", ""]
+    mt = minutes.get("möte") or {}
+    kind = mt.get("typ") or "ordinarie"
+    L = [f"# {'Styrelsemöte' if kind == 'ordinarie' else 'Extramöte'} {date}",
+         f"_Börsdata t.o.m. {data_date} · möte nr {pf.meetings} · {mt.get('steg', '')}_", ""]
+    if kind != "ordinarie":
+        L += [f"**Varför extramöte:** {kind.replace('extra – ', '')}", ""]
 
     L += ["## 1. Läget", "", "| | |", "|---|---|",
           f"| Portföljvärde | **{kr(nav)}** |",

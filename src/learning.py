@@ -43,7 +43,8 @@ def _r(x, n=4):
     return None if x is None or not math.isfinite(x) else round(x, n)
 
 
-def facit(trades: list[dict], md, bench: str = "ACWI", index_funds: set | None = None) -> dict:
+def facit(trades: list[dict], md, bench: str = "ACWI", index_funds: set | None = None,
+          max_rows: int = MAX_TRADES_SHOWN) -> dict:
     """Utfall för varje genomförd affär sedan den gjordes, mot jämförelseindex (båda i SEK)."""
     index_funds = index_funds or set()
     last = md.last_date()
@@ -66,6 +67,7 @@ def facit(trades: list[dict], md, bench: str = "ACWI", index_funds: set | None =
             # köp: >0 = slog index sedan köpet. sälj: >0 = aktien gick BÄTTRE än index efter att vi sålde.
             "mot_acwi": _r(ret - b_ret),
             "skäl": (t.get("reason") or "")[:220],
+            "steg": t.get("steg"),
         })
 
     def summary(rs, sell=False):
@@ -99,7 +101,7 @@ def facit(trades: list[dict], md, bench: str = "ACWI", index_funds: set | None =
         "köp_enskilda": summary([x for x in buys if x["typ"] == "enskilt"]),
         "köp_indexfonder": summary([x for x in buys if x["typ"] == "indexfond"]),
         "sälj": summary(sells, sell=True),
-        "affärer": rows[-MAX_TRADES_SHOWN:],
+        "affärer": rows[-max_rows:],
         "antal_affärer_totalt": len(rows),
     }
 
@@ -168,3 +170,13 @@ def facit_md(f: dict | None) -> list[str]:
         L.append(f"| {x['datum']} | {x['affär'].capitalize()} {x['ticker']} | {x['börsdagar_sedan']} | "
                  f"{_pc(x['kurs_sedan_sek'])} | {_pc(x['acwi_sedan_sek'])} | {_pc(x['mot_acwi'])} |")
     return L + ["", "_För sälj betyder plus att aktien gått bättre än ACWI efter att vi sålde._", ""]
+
+
+def set_book(pf, new_book: list[dict], date: str, by: str, change: str) -> None:
+    """Byter lärdomsbok och flyttar strukna regler till arkivet – inget försvinner."""
+    keep = {r["regel"] for r in new_book}
+    for r in pf.lesson_book:
+        if r["regel"] not in keep:
+            pf.lesson_archive.append({**r, "struken": date, "av": by})
+    pf.lesson_book = new_book
+    pf.lesson_book_history.append({"date": date, "antal": len(new_book), "ändring": change or "–", "av": by})

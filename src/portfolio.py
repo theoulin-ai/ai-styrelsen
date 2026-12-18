@@ -45,6 +45,16 @@ class Portfolio:
     units: float = 0.0                                    # andelar; andelsvärde = nav / units (start 100)
     deposits: list = field(default_factory=list)          # [{date, amount_sek, unit_value, units, bench_sek}]
     themes: list = field(default_factory=list)            # omvärldsspanarens temabok
+    lesson_archive: list = field(default_factory=list)    # regler som strukits ur boken [{regel, typ, sedan, struken, av}]
+    audits: list = field(default_factory=list)            # revisorns veckorapporter
+    # ---- kostnadsstyrning ----
+    tier: int = 0                                         # index i cost_control.tiers
+    tier_streak: dict = field(default_factory=dict)       # {"target": i, "days": n}
+    tier_history: list = field(default_factory=list)      # [{date, from, to, nav, skäl}]
+    cost_log: list = field(default_factory=list)          # [{date, usd, typ, steg}] – varje körning med AI
+    extra_meetings: list = field(default_factory=list)    # [{date, källa, skäl}]
+    last_meeting_date: str = ""                           # senaste fullständiga styrelsemöte
+    credit_warned: str = ""                               # datum för senaste saldovarning
 
     # ---------- lagring ----------
     @classmethod
@@ -295,7 +305,8 @@ class Portfolio:
                    "time_local": f"{local.strftime('%H:%M')} {MARKETS[m][3]}",
                    "ticker": t, "side": side, "shares": round(shares, 4),
                    "price": round(q.price, 4), "currency": cur, "value_sek": round(value, 2),
-                   "fee_sek": round(fee, 2), "price_source": q.source, "reason": o.get("reason", "")}
+                   "fee_sek": round(fee, 2), "price_source": q.source, "reason": o.get("reason", ""),
+                   "decided": o.get("decided"), "steg": o.get("steg")}
             if cur != "SEK":
                 rec["fx"] = round(q.fx, 4)
                 rec["fx_source"] = q.fx_source

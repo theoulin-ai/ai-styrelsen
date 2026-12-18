@@ -111,7 +111,7 @@ def fill(path: Path, batch: int = 300, pause_s: int = 120, rounds: int = 8) -> N
 
     today = str(date.today())
     cache = load(path)
-    stocks = [t for t, rg in build_universe().items() if rg in ("SE", "US")]
+    stocks = [t for t, rg in build_universe(europe=True).items() if rg in ("SE", "US", "EU")]
     for i in range(rounds):
         st = refresh(cache, stocks, today, max_n=batch, time_budget_s=600)
         save(path, cache)

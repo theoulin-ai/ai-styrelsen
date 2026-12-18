@@ -73,7 +73,33 @@ ROLES = {
         '"teman": [{"tema": "kort namn", "behov": "vilket behov/problem växer och varför", '
         '"vem_tjänar": "vilka typer av bolag", "tickers": ["..."], "status": "ny|bevakas|förstärkt|försvagad|avskriven", '
         '"belägg": "rubrik nr ... (källa, datum)"}], '
-        '"förslag": [{"ticker": "...", "tema": "...", "varför": "kedjan från nyhet till bolag i 1–2 meningar"}]}'
+        '"förslag": [{"ticker": "...", "tema": "...", "varför": "kedjan från nyhet till bolag i 1–2 meningar"}], '
+        '"kalla_möte": {"ja": false, "skäl": null}}\n'
+        "kalla_möte: läs fältet idag. Är det en VAKTDAG (inget ordinarie möte) får du kalla till extramöte – "
+        "bara om något i nyheterna (världsnyheter eller nyheter om innehaven) kan ändra ett beslut om ett "
+        "innehav, eller om du har en kandidat av ovanligt hög kvalitet som inte bör vänta till nästa "
+        "ordinarie möte. Allmänna marknadsnyheter räcker inte. Kvoten är begränsad, och facit visar senare "
+        "om extramötet var värt det."
+    ),
+    "revisor": (
+        "Du är styrelsens REVISOR och går en gång i veckan igenom hela styrelsens historik. Du fattar inga "
+        "affärsbeslut. Ditt uppdrag är att styrelsen ska bli bättre över tid.\n"
+        "Underlaget: lärdomsboken (aktiv), arkivet (alla dagliga lärdomar sedan start och regler som "
+        "strukits), facit (varje affär mot ACWI i SEK), beslutsloggen, extramöten, policy, ägarens mål, "
+        "hur det går mot index och vad AI:n kostar. Gör så här:\n"
+        "1. Gå igenom arkivet och boken: vad har styrelsen lärt sig som fortfarande gäller? Lyft in viktiga "
+        "lärdomar som fallit bort, slå ihop dubbletter, skärp vaga regler, stryk det som visat sig fel. "
+        "Varje regel ska vara kort, konkret och gå att följa. Typ: process|marknad|utfall.\n"
+        "2. Facit: finns MÖNSTER över flera affärer (t.ex. en urvalsväg, sektor, köp nära rapport, sälj för "
+        "tidigt)? Läs 'tillförlitlighet' – vid kort tid och få affärer är nästan allt brus, säg det rakt ut "
+        "och dra inga slutsatser om aktieval, bara om process.\n"
+        "3. Extramöten: var de motiverade i efterhand?\n"
+        "4. Skriv en ärlig rapport till ägaren: går styrelsen åt rätt håll, slår den index efter avgifter och "
+        "AI-kostnad, vad är svagast just nu? Smickra aldrig.\n"
+        'Svara ENDAST med JSON: {"lärdomsbok": {"regler": [{"regel": "...", "typ": "process|marknad|utfall", '
+        '"belägg": "datum/ticker"}], "ändring": "vad du ändrat och varför"} eller null om boken ska vara '
+        'oförändrad, "mönster": ["kort iakttagelse med belägg"], "rapport": "6–10 meningar till ägaren", '
+        '"till_styrelsen": "1–3 meningar som styrelsen ska ha med sig nästa vecka"}'
     ),
     "spanare_granskning": (
         "Du är styrelsens omvärldsspanare och har tidigare i dag hittat kandidater till behov du ser i "
@@ -126,7 +152,9 @@ ROLES = {
         "Följ upp nästa rapportdatum för varje innehav.\n"
         "- target_weight = önskad andel av hela portföljen efter affären (0 = sälj allt).\n"
         "- theses: för VARJE innehav och varje nytt köp: varför vi äger det, konkreta "
-        "säljkriterier, status (intakt|försvagad|bruten) och nästa rapportdatum om det finns.\n"
+        "säljkriterier, status (intakt|försvagad|bruten) och nästa rapportdatum om det finns. säljnivå = "
+        "kursen i instrumentets egen valuta där tesen ska omprövas (eller null) – vakten kallar till "
+        "extramöte om kursen når den.\n"
         "- policy: skriv bara ny text om policyn ska ändras (eller om ingen finns), annars null. Är "
         "nuvarande policy inte förenlig med ägarens mål ska ni skriva om den och motivera.\n"
         "- lärdomsbok: styrelsens samlade regler (högst ägarens_ramar.max_lessons) som följer med till varje möte. Gå igenom den "
@@ -142,7 +170,7 @@ ROLES = {
         '{"decisions": [{"ticker": "...", "action": "buy|sell", "target_weight": 0.10, '
         '"reason": "1–2 meningar"}], '
         '"summary": "3–5 meningar: läget och varför ni gjorde/inte gjorde något", '
-        '"theses": {"TICKER": {"tes": "...", "sälj_om": "...", "status": "intakt", "nästa_rapport": "ÅÅÅÅ-MM-DD eller null"}}, '
+        '"theses": {"TICKER": {"tes": "...", "sälj_om": "...", "säljnivå": 123.4, "status": "intakt", "nästa_rapport": "ÅÅÅÅ-MM-DD eller null"}}, '
         '"watch": [{"ticker": "...", "varför": "..."}], '
         '"policy": null, "policy_motivering": null, '
         '"lesson": "en lärdom från dagens möte eller null", '
@@ -230,7 +258,7 @@ def parse_json(text: str) -> dict:
 
 
 def run_board(llm: LLM, models: dict, cand_table: list[dict], holdings: list[dict],
-              memory: dict, market: dict, rules: dict) -> dict:
+              memory: dict, market: dict, rules: dict, archive: dict | None = None) -> dict:
     """memory = styrelsens eget arbetsminne: portföljläge, policy, teser, bevakning,
     senaste beslut, lärdomar, väntande ordrar."""
     minutes: dict = {}
@@ -265,7 +293,8 @@ def run_board(llm: LLM, models: dict, cand_table: list[dict], holdings: list[dic
     shared = json.dumps(base, ensure_ascii=False)   # samma underlag för alla – cachas
 
     # 2) Sentiment
-    s_txt = llm.ask(models["board"], "sentiment", "", 6000, shared=shared)
+    M = lambda role: models.get(role) or models.get("board")   # noqa: E731 – modell per ledamot (kostnadssteg)
+    s_txt = llm.ask(M("sentiment"), "sentiment", "", 6000, shared=shared)
     try:
         minutes["sentiment"] = parse_json(s_txt)
     except Exception:  # noqa: BLE001
@@ -273,17 +302,21 @@ def run_board(llm: LLM, models: dict, cand_table: list[dict], holdings: list[dic
     sent = "SENTIMENT:\n" + json.dumps(minutes["sentiment"], ensure_ascii=False)
 
     # 3) Bull, bear, risk
-    minutes["bull"] = llm.ask(models["board"], "bull", sent, 6000, shared=shared)
-    minutes["bear"] = llm.ask(models["board"], "bear", sent + "\n\nBULL SA:\n" + minutes["bull"], 6000, shared=shared)
+    minutes["bull"] = llm.ask(M("bull"), "bull", sent, 6000, shared=shared)
+    minutes["bear"] = llm.ask(M("bear"), "bear", sent + "\n\nBULL SA:\n" + minutes["bull"], 6000, shared=shared)
     debate = "\n\nBULL:\n" + minutes["bull"] + "\n\nBEAR:\n" + minutes["bear"]
-    minutes["risk"] = llm.ask(models["board"], "risk", sent + debate, 5000, shared=shared)
+    minutes["risk"] = llm.ask(M("risk"), "risk", sent + debate, 5000, shared=shared)
 
     # 4) Ordförande
     first = FIRST_MEETING if not memory.get("placeringspolicy") else ""
     if not memory.get("lärdomsbok") and memory.get("dagliga_lärdomar"):
         first += BUILD_BOOK
-    chair_txt = llm.ask(models["chair"], "chair",
-                        sent + debate + "\n\nRISK:\n" + minutes["risk"] + first, 16000, shared=shared)
+    # Bara ordföranden läser hela arkivet (alla lärdomar sedan start + strukna regler) vid varje möte.
+    arch = ("\n\nSTYRELSENS ARKIV – allt styrelsen lärt sig sedan start, även strukna regler. Väg in det "
+            "som gäller dagens beslut, och lyft tillbaka viktiga lärdomar i lärdomsboken om de fallit bort:\n"
+            + json.dumps(archive, ensure_ascii=False)) if archive else ""
+    chair_txt = llm.ask(M("chair"), "chair",
+                        sent + debate + "\n\nRISK:\n" + minutes["risk"] + arch + first, 16000, shared=shared)
     try:
         minutes["chair"] = parse_json(chair_txt)
     except Exception as e:  # noqa: BLE001
@@ -319,7 +352,18 @@ def _fake_answer(role: str, user: str) -> str:
                                       "tickers": cand, "status": "ny", "belägg": "rubrik nr 0 (Test)"}],
                            "förslag": [{"ticker": t, "tema": "Containerförluster till sjöss",
                                         "varför": "Testförslag."} for t in cand]
-                           + [{"ticker": "BMW.DE", "tema": "test", "varför": "ska spärras"}]}, ensure_ascii=False)
+                           + [{"ticker": "BMW.DE", "tema": "test", "varför": "ska spärras"}],
+                           "kalla_möte": {"ja": bool(os.getenv("FAKE_SCOUT_CALL")) and "vaktdag" in str(d.get("idag")),
+                                          "skäl": "Testläge: spanaren kallar till extramöte."}}, ensure_ascii=False)
+    if role == "revisor":
+        d = json.loads(user)
+        book = d.get("lärdomsbok") or []
+        return json.dumps({"lärdomsbok": {"regler": book + [{"regel": "Testregel från revisorn: kontrollera kassan efter varje köpförslag.",
+                                                             "typ": "process", "belägg": "test"}],
+                                          "ändring": "Testläge: en regel tillagd."},
+                           "mönster": ["Testläge: för få affärer för mönster."],
+                           "rapport": "Testrapport från revisorn. För kort tid för slutsatser.",
+                           "till_styrelsen": "Fortsätt dokumentera säljnivåer."}, ensure_ascii=False)
     if role == "spanare_granskning":
         items = json.loads(user)
         return json.dumps({c["ticker"]: ({"presentera": True, "presentation": "Testpresentation: bolaget möter behovet enligt testdata."}
@@ -403,9 +447,11 @@ def _fake_book(mem: dict):
 
 
 def run_scout(llm: "LLM", model: str, news: list[dict], themes: list[dict], holdings: list[str],
-              watch: list[str], date: str, test_tickers: list[str] | None = None) -> dict:
+              watch: list[str], date: str, test_tickers: list[str] | None = None,
+              holding_news: dict | None = None, today: str | None = None) -> dict:
     """Omvärldsspanaren – körs före screeningen så att dess förslag får kurser och bolagsdata."""
-    payload = {"datum": date, "världsnyheter": news, "temabok": themes, "innehav": holdings, "bevakning": watch}
+    payload = {"datum": date, "idag": today or "ordinarie möte", "världsnyheter": news, "nyheter_om_innehaven": holding_news or {},
+               "temabok": themes, "innehav": holdings, "bevakning": watch}
     if llm.fake:
         payload["testtickers"] = test_tickers or []
     if not news:

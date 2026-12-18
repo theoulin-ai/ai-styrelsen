@@ -110,7 +110,7 @@ def meeting_record(date, data_date, minutes, approved, rejected, fills, cost_usd
         if isinstance(b, dict) and b.get("signal") in sig:
             sig[b["signal"]] += 1
     return {
-        "date": date, "data_date": data_date,
+        "date": date, "data_date": data_date, "möte": minutes.get("möte"),
         "analyst": {"counts": sig, "notes": [[t, b.get("signal"), b.get("text")] for t, b in list(briefs.items())[:40]
                                              if isinstance(b, dict)]},
         "sentiment": minutes.get("sentiment", {}),

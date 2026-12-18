@@ -152,6 +152,13 @@ def build(pf, *, date: str, data_date: str, nav: float, prev_nav: float | None, 
     L += ["## 📘 Lärdomsbok", "", "_Styrelsens samlade regler. De följer med till varje möte och "
           "ordföranden skriver om dem när styrelsen lärt sig något nytt._", ""]
     L += book_md(pf.lesson_book, pf.lesson_book_history)
+    if pf.audits:
+        au = pf.audits[-1]
+        L += [f"## 📋 Revisorns senaste rapport ({au['date']})", "", au.get("rapport", ""), ""]
+        L += [f"- {x}" for x in au.get("mönster") or []]
+        if au.get("till_styrelsen"):
+            L += ["", f"**Till styrelsen:** {au['till_styrelsen']}"]
+        L.append("")
     L += ["## 🎯 Facit – hur affärerna gått sedan dess", ""]
     L += facit_md(facit)
     L += ["## 💡 Dagliga lärdomar", ""]

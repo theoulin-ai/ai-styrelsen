@@ -47,7 +47,7 @@ def metrics(md: MarketData, tickers: list[str], min_days: int) -> pd.DataFrame:
 DEFAULT_LENSES = {"trend": 0.45, "stor rörelse": 0.25, "volymspik": 0.15, "möjlig vändning": 0.15}
 
 
-def fundamentals_frame(cache: dict, tickers, usdsek: float | None, today: str) -> pd.DataFrame:
+def fundamentals_frame(cache: dict, tickers, usdsek: float | None, today: str, eursek: float | None = None) -> pd.DataFrame:
     """Bolagsdata (från fundcache) som tabell, bara aktier. Börsvärde räknas om till USD."""
     rows = {}
     for t in tickers:
@@ -57,6 +57,8 @@ def fundamentals_frame(cache: dict, tickers, usdsek: float | None, today: str) -
         mcap = f.get("mcap")
         if mcap is not None and f.get("valuta") == "SEK" and usdsek:
             mcap = mcap / usdsek
+        elif mcap is not None and f.get("valuta") == "EUR" and usdsek and eursek:
+            mcap = mcap * eursek / usdsek
         elif f.get("valuta") not in (None, "USD", "SEK"):
             mcap = None
         rows[t] = {**{k: f.get(k) for k in ("pe", "pe_f", "rev_g", "earn_g", "gm", "om", "pm", "roe",

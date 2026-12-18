@@ -36,6 +36,12 @@ Du arbetar med Theodor på **AI-styrelsen**: ett experiment där en AI-styrelse 
 ## Omvärldsspanaren
 - `src/world.py` + rollerna `spanare` och `spanare_granskning` i board.py. Steg 1 (före screeningen): läser nyheter, uppdaterar temaboken (`Portfolio.themes`), hittar högst 5 kandidater (USA, .ST eller euro-börser; minst 40 börsdagar). Steg 2 (efter att data hämtats): spanaren analyserar varje kandidat mot siffrorna och presenterar högst 3 som håller, med varför_vald "spanaren presenterar – …". Resten redovisas med skäl i rapporten.
 
+## Kostnadssteg, vakt och revisor
+- `src/costctl.py`: steg väljs efter portföljvärde (gräns = årskostnad / budget 2 %, kalibreras mot verklig kostnad, byte efter 5 körningar i rad). `regular_due`: tis/fre-takt i steg 1. `watch`: vaktens larm (±7 %/dag, ±10 % sedan möte, säljnivå, rapport, portfölj −5 %). Kvot extramöten per vecka. `credit`: API-saldo minus loggad kostnad.
+- main.py: varje körning: fyllnad → insättning → steg → spanaren → ordinarie/extra/vaktdag. Vaktdag (`vakt_day`) skriver historikrad, temabok, sida, logg `logs/DATUM-vakt.json` – inget möte.
+- `src/revisor.py` + `.github/workflows/revisor.yml` (söndag): Opus läser arkiv + facit + beslutslogg, skriver om lärdomsboken (strukna regler → `lesson_archive`), rapport i `pf.audits`.
+- Theses har `säljnivå` (numeriskt) som vakten bevakar.
+
 ## Valutor
 - SEK, USD och EUR (`universe.currency_of`, `FX_TICKER`). Euro-börser (.DE, .PA, .AS, .MI, .MC, .HE, .BR, .VI, .LS, .IR) handlas 10:00 svensk tid (marknad "EU" i execution.py) med valutaavgift 0,25 %. Screeningen omfattar fortfarande bara Stockholm och USA; euro-bolag kommer in via spanaren.
 

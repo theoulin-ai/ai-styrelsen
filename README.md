@@ -40,6 +40,13 @@ Den byggs om efter varje möte. Samma innehåll finns i textform i [STYRELSEN.md
    **Omvärldsspanaren** (`src/world.py`) läser världsnyheter (RSS i `config.yaml`) före screeningen, för en
    temabok över behov som växer fram och hittar kandidater (USA, Stockholm eller euro-börser). Koden hämtar
    data, spanaren gör en översiktlig analys och presenterar högst 3 som håller – kvalitet före kvantitet.
+   **Kostnadssteg:** AI:n får kosta högst 2 % av portföljvärdet per år (`cost_control` i `config.yaml`).
+   Steg 1: ordinarie möte tis + fre, övriga börsdagar vakt (kod) och spanaren som kan kalla till extramöte
+   (max 2/vecka var). Ordförande, bear och spanare på Opus. Steg 2 (~240 000 kr): möte varje börsdag och
+   euro i screeningen. Steg 3 (~395 000 kr): Opus på alla bedömningar. Bytet sker automatiskt.
+   **Ordföranden** läser dessutom hela arkivet (alla lärdomar sedan start) vid varje möte.
+   **Revisorn** (Opus, söndagar, `src/revisor.py`) går igenom hela arkivet och facit och håller lärdomsboken
+   (max 150 regler) ren. **Saldovakt:** skriv in API-saldot i `api_credit` – notis när det räcker < 14 dagar.
    **Insättningar:** ägaren sätter in 15 000 kr den 23:e varje månad (`deposits` i `config.yaml`).
    Avkastningen mäts med andelsvärde, som en fond, så insättningar räknas aldrig som vinst.
 5. **Ägarens ramar spärras i kod:** max 25 % per innehav, max 5 ordrar per möte, ingen belåning,

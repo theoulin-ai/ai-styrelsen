@@ -110,9 +110,27 @@ def us_tickers() -> list[str]:
     return sorted(set(out) | set(NASDAQ_EXTRA))
 
 
-def build_universe() -> dict[str, str]:
-    """ticker -> region ('SE', 'US', 'ETF')"""
+# Euro-börsernas största bolag (i huvudsak Euro Stoxx 50 + några till). Screenas från steg 2.
+# Felaktiga/avnoterade tickers hoppas över automatiskt (de får ingen kursdata).
+EUROPE = [
+    "ADS.DE", "ADYEN.AS", "AD.AS", "AI.PA", "AIR.PA", "ALV.DE", "ABI.BR", "ASML.AS", "CS.PA", "BAS.DE",
+    "BAYN.DE", "BBVA.MC", "SAN.MC", "BMW.DE", "BNP.PA", "BN.PA", "DB1.DE", "DHL.DE", "DTE.DE", "ENEL.MI",
+    "ENI.MI", "EL.PA", "RACE.MI", "IBE.MC", "ITX.MC", "IFX.DE", "INGA.AS", "ISP.MI", "KER.PA", "OR.PA",
+    "MC.PA", "MBG.DE", "MUV2.DE", "NOKIA.HE", "PRX.AS", "RMS.PA", "SAF.PA", "SAN.PA", "SAP.DE", "SU.PA",
+    "SIE.DE", "STLAM.MI", "TTE.PA", "DG.PA", "UCG.MI", "VOW3.DE", "WKL.AS", "RHM.DE", "ENR.DE", "HEI.DE",
+    "MTX.DE", "SY1.DE", "ZAL.DE", "KNEBV.HE", "NESTE.HE", "SAMPO.HE", "UPM.HE", "WRT1V.HE", "CAP.PA",
+    "DSY.PA", "HO.PA", "ENGI.PA", "ORA.PA", "PUB.PA", "STMPA.PA", "HEIA.AS", "PHIA.AS", "ASM.AS",
+    "BESI.AS", "UMG.AS", "PRY.MI", "LDO.MI", "G.MI", "AMS.MC", "REP.MC", "KBC.BR", "UCB.BR",
+    "VER.VI", "EDP.LS", "KRZ.IR",
+]
+
+
+def build_universe(europe: bool = False) -> dict[str, str]:
+    """ticker -> region ('SE', 'US', 'EU', 'ETF'). Europa tas med först när kostnadssteget tillåter."""
     uni: dict[str, str] = {}
+    if europe:
+        for t in EUROPE:
+            uni[t] = "EU"
     for t in us_tickers():
         uni[t] = "US"
     for t in ENERGY_AND_BROAD:

@@ -24,7 +24,7 @@ rules:
   max_orders_per_day: 5           # max antal köp/sälj-beslut per möte
   max_positions: 20
   min_trade_sek: 1000             # ignorera pyttesmå justeringar
-  max_lessons: 60                 # så många regler får styrelsens lärdomsbok ha
+  max_lessons: 150                # så många regler får den aktiva lärdomsboken ha (arkivet har inget tak)
 
 execution:                        # när besluten genomförs (verklig kurs, Yahoos minutdata)
   delay_minutes: 60               # minuter efter börsens öppning: Stockholm 09:00 → 10:00, New York 09:30 → 10:30 (16:30 svensk tid)
@@ -97,12 +97,54 @@ spanaren:                         # omvärldsspanaren: läser världsnyheter och
     STAT (hälsa): https://www.statnews.com/feed/
     SVT Ekonomi: https://www.svt.se/nyheter/ekonomi/rss.xml
 
-models:
-  analyst: claude-haiku-5-5       # billig, granskar varje kandidat
-  board: claude-sonnet-5-5        # sentiment, bull, bear, risk
-  scout: claude-sonnet-5-5        # omvärldsspanaren
-  chair: claude-sonnet-5-5        # byt till claude-opus-5-5 för en "tyngre" ordförande
+models:                           # standard – kostnadsstegen nedan bestämmer vilken modell varje ledamot får
+  analyst: claude-haiku-5-5
+  board: claude-sonnet-5-5
+  scout: claude-sonnet-5-5
+  chair: claude-sonnet-5-5
+  revisor: claude-opus-5-5
   analyst_batch_size: 4
+
+model_names: {haiku: claude-haiku-5-5, sonnet: claude-sonnet-5-5, opus: claude-opus-5-5}
+
+# ------------------------------------------------------------
+# Kostnadsstyrning: AI:n får kosta högst budget_pct av portföljvärdet per år.
+# Koden väljer själv det högsta steg som ryms (steg 1 körs alltid – lärandet är vitalt).
+# Gränsen för ett steg = beräknad årskostnad / budget_pct. Uppskattningarna kalibreras
+# mot verklig kostnad efter hand. Steget byts först efter hysteresis_days dagar i rad.
+# ------------------------------------------------------------
+cost_control:
+  budget_pct_per_year: 0.02
+  hysteresis_days: 5
+  extra_meetings_per_week: {vakt: 2, spanaren: 2}
+  watch:                          # vakten (kod, gratis) kallar till extramöte om något av detta händer
+    move_1d: 0.07                 # ett innehav rör sig ±7 % på en dag
+    move_since_meeting: 0.10      # eller ±10 % sedan förra mötet
+    portfolio_drop: 0.05          # portföljen −5 % sedan förra mötet
+  tiers:
+    - name: Steg 1
+      meetings: tis_fre           # ordinarie möte tisdag och fredag, vakt + spanare övriga börsdagar
+      euro_screening: false
+      cost_kr_per_year: 2400
+      models: {analyst: haiku, sentiment: sonnet, bull: sonnet, bear: opus, risk: sonnet, chair: opus, scout: opus}
+    - name: Steg 2
+      meetings: daglig            # möte varje börsdag
+      euro_screening: true
+      cost_kr_per_year: 4800
+      models: {analyst: haiku, sentiment: sonnet, bull: sonnet, bear: opus, risk: sonnet, chair: opus, scout: opus}
+    - name: Steg 3
+      meetings: daglig
+      euro_screening: true
+      cost_kr_per_year: 7900
+      models: {analyst: sonnet, sentiment: opus, bull: opus, bear: opus, risk: opus, chair: opus, scout: opus}
+
+revisor:                          # går igenom hela historiken varje söndag och håller lärdomsboken ren
+  model: opus
+
+api_credit:                       # ditt saldo hos Anthropic – skriv in när du fyller på (Console → Billing)
+  usd: 7.03
+  as_of: "2026-12-18"             # saldot gäller efter alla körningar t.o.m. detta datum
+  warn_days: 14                   # notis när saldot räcker kortare tid än så
 
 prices_usd_per_mtok:              # för kostnadsloggen – kolla platform.claude.com/docs/en/about-claude/pricing
   claude-haiku-5-5: {in: 0.10, out: 0.50}
