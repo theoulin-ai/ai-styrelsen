@@ -46,10 +46,34 @@ def main() -> None:
     if sys.argv[1:2] == ["--torrmote"]:
         # Hela mötet med riktiga data men fejkad styrelse, i en tom mapp. Inga AI-anrop,
         # ingen notis (testjobbet har inga hemligheter), inget sparas i repot.
+        import csv
+        import shutil
         import subprocess
+        from pathlib import Path
 
-        subprocess.run([sys.executable, "-m", "src.main", "--fake-llm", "--root", "/tmp/torrmote"], check=True)
-        lg = json.loads(next(__import__("pathlib").Path("/tmp/torrmote/logs").glob("*.json")).read_text())
+        # Kopia av den riktiga portföljen (sista historikraden bort, så att ett möte hålls)
+        root = Path("/tmp/torrmote")
+        shutil.rmtree(root, ignore_errors=True)
+        shutil.copytree(Path(__file__).resolve().parent.parent / "state", root / "state")
+        hp = root / "state/history.csv"
+        rows = list(csv.DictReader(hp.open()))
+        if rows:
+            with hp.open("w", newline="") as f:
+                w = csv.DictWriter(f, fieldnames=list(rows[0]))
+                w.writeheader()
+                w.writerows(rows[:-1])
+        subprocess.run([sys.executable, "-m", "src.main", "--fake-llm", "--root", str(root)], check=True)
+        lg = json.loads(max((root / "logs").glob("*.json"), key=lambda p: p.stat().st_mtime).read_text())
+        am = [c for c in lg["candidates"] + lg["holdings"] if c.get("analysmodeller")]
+        print("\nANALYSMODELLER:", sum(1 for c in am if "piotroski_f" in c["analysmodeller"]), "med F-score,",
+              sum(1 for c in am if "altman_z" in c["analysmodeller"]), "med Z,",
+              sum(1 for c in am if "omvänd_dcf" in c["analysmodeller"]), "med DCF, av", len(lg["candidates"]) + len(lg["holdings"]))
+        for c in am[:4]:
+            print("  ", c["ticker"], json.dumps(c["analysmodeller"], ensure_ascii=False)[:300])
+        sp = lg["minutes"].get("spanare") or {}
+        print("NYHETSKÄLLOR:", sp.get("nyhetskällor"))
+        print("EURO-KANDIDATER:", [c["ticker"] for c in lg["candidates"] if c.get("region") == "EU"])
+        print("MÖTE:", lg["minutes"].get("möte"))
         print("Bolagsdata:", lg.get("bolagsdata_uppdatering"))
         print("Kandidater per lins:", lg.get("kandidater_per_lins"))
         for c in lg["candidates"]:
