@@ -35,6 +35,7 @@ Du arbetar med Theodor på **AI-styrelsen**: ett experiment där en AI-styrelse 
 
 ## Omvärldsspanaren
 - `src/world.py` + rollerna `spanare` och `spanare_granskning` i board.py. Steg 1 (före screeningen): läser nyheter, uppdaterar temaboken (`Portfolio.themes`), hittar högst 5 kandidater (USA, .ST eller euro-börser; minst 40 börsdagar). Steg 2 (efter att data hämtats): spanaren analyserar varje kandidat mot siffrorna och presenterar högst 3 som håller, med varför_vald "spanaren presenterar – …". Resten redovisas med skäl i rapporten.
+- Steg 3 (på mötet): bull, bear och risk MÅSTE ta ställning till varje presenterad kandidat (rad `SPANAREN TICKER: köp|avstå|bevaka – …`), och ordföranden fyller i `spanarens_förslag` i sitt JSON. `board.collect_stances` samlar det i `minutes["spanarens_förslag"]`; saknad ställning syns som "tog inte ställning". Visas som tabell i rapportens avsnitt 8 och som taggar under spanaren på webbsidan (ägarens önskemål 2026-12-19).
 
 ## Kostnadssteg, vakt och revisor
 - `src/costctl.py`: steg väljs efter portföljvärde (gräns = årskostnad / budget 2 %, kalibreras mot verklig kostnad, byte efter 5 körningar i rad). `regular_due`: tis/fre-takt i steg 1. `watch`: vaktens larm (±7 %/dag, ±10 % sedan möte, säljnivå, rapport, portfölj −5 %). Kvot extramöten per vecka. `credit`: API-saldo minus loggad kostnad.

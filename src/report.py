@@ -131,6 +131,22 @@ def build_full(*, date, data_date, nav, start, prev_nav, bench, market, minutes,
             L += ["**Presenteras för styrelsen:**", ""]
             L += [f"- **{p['ticker']}** – {p['tema']}. {p.get('presentation', '')}" for p in pres]
             L.append("")
+        st = minutes.get("spanarens_förslag") or {}
+        if st:
+            W = {"köp": "🟢 köp", "avstå": "🔴 avstå", "bevaka": "👀 bevaka"}
+            cell = lambda v: W.get(v.get("ställning"), "⚠️ " + str(v.get("ställning") or "–"))   # noqa: E731
+            L += ["**Styrelsens ställningstaganden:**", "",
+                  "| Kandidat | 🐂 Bull | 🐻 Bear | 🛡️ Risk | Ordföranden |", "|---|---|---|---|---|"]
+            L += [f"| **{t}** | {cell(r['bull'])} | {cell(r['bear'])} | {cell(r['risk'])} | **{cell(r['ordförande'])}** |"
+                  for t, r in st.items()]
+            L.append("")
+            for t, r in st.items():
+                why = [f"{n}: {_c(r[k].get('motivering'))}" for k, n in
+                       (("ordförande", "Ordföranden"), ("bull", "Bull"), ("bear", "Bear"), ("risk", "Risk"))
+                       if r[k].get("motivering")]
+                if why:
+                    L.append(f"- **{t}** – " + " · ".join(why))
+            L.append("")
         if rest:
             L += ["**Granskade men inte presenterade:**", ""]
             L += [f"- {p['ticker']} ({p['tema']}): {p.get('status', '')}" for p in rest]

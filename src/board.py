@@ -184,6 +184,7 @@ ROLES = {
         '"summary": "3–5 meningar: läget och varför ni gjorde/inte gjorde något", '
         '"theses": {"TICKER": {"tes": "...", "sälj_om": "...", "säljnivå": 123.4, "status": "intakt", "nästa_rapport": "ÅÅÅÅ-MM-DD eller null"}}, '
         '"watch": [{"ticker": "...", "varför": "..."}], '
+        '"spanarens_förslag": {"TICKER": {"beslut": "köp|avstå|bevaka", "motivering": "..."}} eller {} om spanaren inte presenterat något, '
         '"policy": null, "policy_motivering": null, '
         '"lesson": "en lärdom från dagens möte eller null", '
         '"lärdomsbok_ändringar": [], '
@@ -315,11 +316,15 @@ def run_board(llm: LLM, models: dict, cand_table: list[dict], holdings: list[dic
         minutes["sentiment"] = {"marknad": s_txt, "läge": "okänt", "instrument": {}}
     sent = "SENTIMENT:\n" + json.dumps(minutes["sentiment"], ensure_ascii=False)
 
+    # Spanarens presentationer: varje ledamot måste ta ställning till var och en.
+    scout_t = scout_tickers(cand_table)
+    req = scout_request(scout_t)
+
     # 3) Bull, bear, risk
-    minutes["bull"] = llm.ask(M("bull"), "bull", sent, 6000, shared=shared)
-    minutes["bear"] = llm.ask(M("bear"), "bear", sent + "\n\nBULL SA:\n" + minutes["bull"], 6000, shared=shared)
+    minutes["bull"] = llm.ask(M("bull"), "bull", sent + req, 6000, shared=shared)
+    minutes["bear"] = llm.ask(M("bear"), "bear", sent + "\n\nBULL SA:\n" + minutes["bull"] + req, 6000, shared=shared)
     debate = "\n\nBULL:\n" + minutes["bull"] + "\n\nBEAR:\n" + minutes["bear"]
-    minutes["risk"] = llm.ask(M("risk"), "risk", sent + debate, 5000, shared=shared)
+    minutes["risk"] = llm.ask(M("risk"), "risk", sent + debate + req, 5000, shared=shared)
 
     # 4) Ordförande
     first = FIRST_MEETING if not memory.get("placeringspolicy") else ""
@@ -329,15 +334,76 @@ def run_board(llm: LLM, models: dict, cand_table: list[dict], holdings: list[dic
     arch = ("\n\nSTYRELSENS ARKIV – allt styrelsen lärt sig sedan start, även strukna regler. Väg in det "
             "som gäller dagens beslut, och lyft tillbaka viktiga lärdomar i lärdomsboken om de fallit bort:\n"
             + json.dumps(archive, ensure_ascii=False)) if archive else ""
+    chair_req = scout_request(scout_t, chair=True)
     chair_txt = llm.ask(M("chair"), "chair",
-                        sent + debate + "\n\nRISK:\n" + minutes["risk"] + arch + first, 16000, shared=shared)
+                        sent + debate + "\n\nRISK:\n" + minutes["risk"] + arch + first + chair_req, 16000, shared=shared)
     try:
         minutes["chair"] = parse_json(chair_txt)
     except Exception as e:  # noqa: BLE001
         log.error("Ordförandens svar gick inte att läsa – inga beslut idag (%s)", e)
         minutes["chair"] = {"decisions": [], "summary": "Beslutet kunde inte tolkas – ingen åtgärd.",
                             "theses": {}, "watch": [], "raw": chair_txt}
+    if scout_t:
+        minutes["spanarens_förslag"] = collect_stances(scout_t, minutes)
     return minutes
+
+
+# ---------- spanarens presentationer: alla ledamöter tar ställning ----------
+STANCES = ("köp", "avstå", "bevaka")
+
+
+def scout_tickers(cand_table: list[dict]) -> list[str]:
+    return [c["ticker"] for c in cand_table if "spanaren presenterar" in str(c.get("varför_vald") or "")]
+
+
+def scout_request(tickers: list[str], chair: bool = False) -> str:
+    if not tickers:
+        return ""
+    lst = ", ".join(tickers)
+    if chair:
+        return ("\n\nSPANARENS PRESENTERADE KANDIDATER: " + lst + ". Ägaren vill att styrelsen tar ställning "
+                "till VARJE kandidat som spanaren presenterar. Fyll därför i fältet spanarens_förslag i ditt JSON: "
+                '{"TICKER": {"beslut": "köp|avstå|bevaka", "motivering": "1–2 meningar som väger in vad bull, '
+                'bear och risk sagt"}} för var och en. Köp ska också stå i decisions och bevaka i watch.')
+    return ("\n\nSPANARENS PRESENTERADE KANDIDATER: " + lst + ". Ägaren vill att varje ledamot tar ställning "
+            "till VARJE kandidat som spanaren presenterar – även om du tycker att de är ointressanta. Avsluta "
+            "ditt inlägg med exakt en rad per kandidat, i formatet:\n"
+            "SPANAREN TICKER: köp|avstå|bevaka – en mening varför")
+
+
+_LINE = re.compile(r"^\s*[-•]?\s*SPANAREN\s+([A-Za-z0-9.\-^=]+)\s*:\s*(köp|avstå|bevaka)\b\s*[–—:-]?\s*(.*)$",
+                   re.I | re.M)
+
+
+def parse_stances(text: str, tickers: list[str]) -> dict:
+    want = {t.upper(): t for t in tickers}
+    out: dict = {}
+    for m in _LINE.finditer(re.sub(r"[*`_]", "", str(text or ""))):
+        t = want.get(m.group(1).upper())
+        if t:
+            out[t] = {"ställning": m.group(2).lower(), "motivering": m.group(3).strip()}
+    return out
+
+
+def collect_stances(tickers: list[str], minutes: dict) -> dict:
+    """Ledamöternas och ordförandens ställning till varje presenterad kandidat. Saknas en ställning
+    står det 'tog inte ställning' – så syns det i rapporten om någon hoppat över."""
+    members = {r: parse_stances(minutes.get(r), tickers) for r in ("bull", "bear", "risk")}
+    chair_sp = (minutes.get("chair") or {}).get("spanarens_förslag") or {}
+    chair_sp = {str(k).upper(): v for k, v in chair_sp.items() if isinstance(v, dict)}
+    missing = {"ställning": "tog inte ställning", "motivering": ""}
+    out = {}
+    for t in tickers:
+        row = {r: members[r].get(t, missing) for r in members}
+        c = chair_sp.get(t.upper()) or {}
+        beslut = str(c.get("beslut") or "").lower()
+        row["ordförande"] = ({"ställning": beslut, "motivering": str(c.get("motivering") or "")}
+                             if beslut in STANCES else missing)
+        out[t] = row
+    gaps = [f"{t}/{r}" for t, row in out.items() for r, v in row.items() if v["ställning"] not in STANCES]
+    if gaps:
+        log.warning("Ställning saknas till spanarens förslag: %s", ", ".join(gaps))
+    return out
 
 
 # ---------- fejkad styrelse för test/demo utan API-nyckel ----------
@@ -399,6 +465,9 @@ def _fake_answer(role: str, user: str) -> str:
     vix = (data["marknadsläge"].get("VIX (rädsloindex)") or {}).get("1d") or 0
     pos = sorted([c for c in cands if _sig(c) == "positiv"], key=lambda c: -(c.get("ret_3m") or 0))
     weak = [h for h in held if _sig(h) == "negativ"]
+    sc = scout_tickers(cands)
+    fake_st = {"bull": "köp", "bear": "avstå", "risk": "bevaka"}
+    sc_lines = "".join(f"\n\nSPANAREN {t}: {fake_st.get(role, 'bevaka')} – Testläge: ställning från {role}." for t in sc)
     if role == "sentiment":
         lage = "försiktig" if vix > 0.03 else "optimistisk" if vix < -0.03 else "neutral"
         return json.dumps({"marknad": f"Rädsloindex rörde sig {_p(vix)} under dagen. {len(pos)} av {len(cands)} "
@@ -408,15 +477,15 @@ def _fake_answer(role: str, user: str) -> str:
     if role == "bull":
         return ("Starkast just nu: " + ", ".join(f"{c['ticker']} ({_p(c.get('ret_3m'))} på tre månader)" for c in pos[:3])
                 + ". Alla handlas över sitt 200-dagars snitt och senaste månaden är positiv. "
-                "Behåll innehaven där trenden håller." if pos else "Inga övertygande köp idag.")
+                "Behåll innehaven där trenden håller." if pos else "Inga övertygande köp idag.") + sc_lines
     if role == "bear":
         return ("Momentum kan vända snabbt, och flera kandidater har hög volatilitet. "
                 + (f"Sälj eller minska {', '.join(h['ticker'] for h in weak)} – under 200-dagars snitt, testen är bruten. "
                    if weak else "Inga innehav har brutit sina säljkriterier. ")
-                + "Var försiktig med att jaga det som redan stigit mest.")
+                + "Var försiktig med att jaga det som redan stigit mest.") + sc_lines
     if role == "risk":
         return ("Håll varje nytt innehav kring 10–12 % så att inget enskilt bolag avgör utfallet. "
-                "Undvik att lägga allt i samma marknad och valuta – blanda Stockholm och USA.")
+                "Undvik att lägga allt i samma marknad och valuta – blanda Stockholm och USA.") + sc_lines
     # ordförande
     held_t = {h["ticker"] for h in held}
     room = max(0, 8 - len(held_t))
@@ -437,6 +506,7 @@ def _fake_answer(role: str, user: str) -> str:
     return json.dumps({
         "decisions": dec, "summary": summary, "theses": theses,
         "watch": [{"ticker": c["ticker"], "varför": "Positiv trend men vill se att den håller en vecka till."} for c in pos[2:5]],
+        "spanarens_förslag": {t: {"beslut": "bevaka", "motivering": "Testläge: ordföranden bevakar."} for t in sc},
         "policy": ("Mål: slå ett globalt index över 6 månader efter avgifter. Vi följer trender: köper instrument som "
                    "handlas över sitt 200-dagars snitt med stigande kurs, och säljer när trenden bryts. 8–10 innehav "
                    "på cirka 10–12 % vardera, blandat Stockholm, USA och råvaror. Kontanter när det saknas bra köp.") if first else None,
