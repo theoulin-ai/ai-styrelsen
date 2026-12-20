@@ -658,26 +658,38 @@
     {
       "regel": "Handla inte när fundamenta saknas och analyserna är tunna. Ett köp vore då en gissning.",
       "typ": "process",
-      "belägg": "2026-12-01",
+      "belägg": "2026-12-01, 2026-12-16 BURE.ST",
       "sedan": "2026-12-19"
     },
     {
-      "regel": "Räkna om kassaandelen efter varje förslag, med marginal eftersom kurserna rör sig innan affärerna fylls.",
+      "regel": "Ligger kassan över glidbanan och satelliterna är tunna: sänk den med breda indexfonder i stället för att tvinga fram gissningar. Ligger kassan inom policyn finns inget köptvång. Köp då bara där siffrorna håller.",
+      "typ": "process",
+      "belägg": "2026-12-02, 2026-12-05, 2026-12-08, 2026-12-09, 2026-12-16",
+      "sedan": "2026-12-20"
+    },
+    {
+      "regel": "Räkna om kassaandelen och antalet innehav efter varje förslag. Lämna marginal under taken, eftersom kurserna rör sig innan affärerna fylls.",
       "typ": "process",
       "belägg": "2026-12-03, 2026-12-05",
-      "sedan": "2026-12-19"
+      "sedan": "2026-12-20"
     },
     {
-      "regel": "När kassan ligger över glidbanan och satelliterna är tunna: använd breda indexfonder plus små siffrebaserade satelliter i stället för att tvinga fram gissningar. 100 % kontanter är i sig en risk mot ett indexmål.",
+      "regel": "Om köpmotiveringen innehåller lika många dokumenterade varningsflaggor som argument (datafel, overifierad guidning, krympande beat, oförklarad rörelse) köper vi inte. 'Liten position' är ingen ersättning för en tes.",
       "typ": "process",
-      "belägg": "2026-12-02, 2026-12-04, 2026-12-08",
-      "sedan": "2026-12-19"
+      "belägg": "LNTH 12-08→12-15, INSW 12-03→12-17, HRB 12-10→12-18, CBSH 12-07→12-19",
+      "sedan": "2026-12-20"
     },
     {
-      "regel": "När kassan ligger inom policyn finns inget köptvång. Köp bara där siffrorna håller, och ta den lägsta storlek som Bear och Risk godkänner.",
+      "regel": "Köp ingen ny satellit som tar antalet innehav över 12. Vill vi in i något nytt säljer vi det svagaste i samma möte.",
       "typ": "process",
-      "belägg": "2026-12-09, 2026-12-12, 2026-12-16",
-      "sedan": "2026-12-19"
+      "belägg": "2026-12-17 till 2026-12-19: 15 innehav krävde tre trimningar i rad",
+      "sedan": "2026-12-20"
+    },
+    {
+      "regel": "En stoppnivå är ett golv, inte ett skäl att behålla. Sälj före stoppet när tesen försvagats, helst in i en studs.",
+      "typ": "process",
+      "belägg": "2026-12-17 INSW, 2026-12-19 CBSH",
+      "sedan": "2026-12-20"
     },
     {
       "regel": "Sprid över sektorer och valutor. Flera AI-namn (MU, PLTR, STRL, APP), flera banker eller flera rederier räknas som en gemensam risk.",
@@ -686,70 +698,58 @@
       "sedan": "2026-12-19"
     },
     {
-      "regel": "Säljnivåer och kursuppgifter räknas från faktiskt fyllnadspris och aktuell kurs i lokal valuta. Resultatfälten är i SEK.",
+      "regel": "Säljnivåer och kursuppgifter räknas från faktiskt fyllnadspris och aktuell kurs i lokal valuta. Resultatfälten i facit är i SEK.",
       "typ": "process",
-      "belägg": "2026-12-11, 2026-12-18 HRB",
-      "sedan": "2026-12-19"
+      "belägg": "2026-12-11 MU/HRB/STRL, 2026-12-18 HRB",
+      "sedan": "2026-12-20"
     },
     {
-      "regel": "nettoresultat_mot_fjol är ett tillväxttal: jämför det med vinsttillväxten innan något kallas fall eller motsägelse. Kontrollera också justerad vinst per aktie mot redovisat nettoresultat.",
+      "regel": "nettoresultat_mot_fjol är ett tillväxttal och ska jämföras med vinsttillväxten. Kontrollera justerad vinst per aktie mot redovisat nettoresultat innan beats används som argument.",
       "typ": "process",
       "belägg": "2026-12-10 HALO, 2026-12-15 LNTH, 2026-12-19 PLTR/STRL/DIS",
-      "sedan": "2026-12-19"
+      "sedan": "2026-12-20"
     },
     {
-      "regel": "Är en nyckeltalssiffra osannolik ska positionen hållas liten tills datan verifierats.",
+      "regel": "Kontrollera alla siffror från tidigare teser och bevakningslistan mot dagens underlag. Är en siffra osannolik (t.ex. volatilitet 4 %) handlar vi inte på den förrän den verifierats.",
       "typ": "process",
-      "belägg": "2026-12-08 LNTH",
-      "sedan": "2026-12-19"
+      "belägg": "2026-12-08 LNTH, 2026-12-19 SPNT",
+      "sedan": "2026-12-20"
     },
     {
-      "regel": "Ett fallande pris trots starka beats måste förklaras före köp.",
+      "regel": "Avvikelser ska förklaras före köp: fallande kurs trots starka beats, extrem omsättningstillväxt med negativt kassaflöde, eller P/E framåt långt över bakåt.",
       "typ": "process",
-      "belägg": "2026-12-09 ECPG",
-      "sedan": "2026-12-19"
+      "belägg": "2026-12-09 ECPG, 2026-12-16 PTGX",
+      "sedan": "2026-12-20"
     },
     {
-      "regel": "Extrem omsättningstillväxt med negativt kassaflöde och P/E framåt långt över bakåt kräver att vi förstår intäktskällan innan köp.",
-      "typ": "process",
-      "belägg": "2026-12-16 PTGX",
-      "sedan": "2026-12-19"
-    },
-    {
-      "regel": "En AI-chipkandidat utan guidningssiffror, eller i en sektor som säljs ned, får vänta även om värderingen ser låg ut. Köp inte efter över 20 % uppgång på fem dagar.",
+      "regel": "En AI-chipkandidat utan guidningssiffror, eller i en sektor som säljs ned, får vänta även om värderingen ser låg ut.",
       "typ": "process",
       "belägg": "2026-12-11, 2026-12-04 AVGO",
-      "sedan": "2026-12-19"
+      "sedan": "2026-12-20"
     },
     {
-      "regel": "En stoppnivå är ett golv, inte ett skäl att behålla en försvagad position. Sälj före stoppet när tesen försvagats och antalet innehav är för högt, helst in i en studs.",
+      "regel": "En halv position köpt före rapport ska ha ett uttryckligt beslut senast mötet efter rapporten: bygg på, behåll eller sälj, med utfall och guidning som skäl.",
       "typ": "process",
-      "belägg": "2026-12-17 INSW, 2026-12-19 CBSH",
-      "sedan": "2026-12-19"
+      "belägg": "MU köpt 12-03 inför rapport 12-17; inget beslut efter rapporten i loggen",
+      "sedan": "2026-12-20"
     },
     {
-      "regel": "Köp som vilar på justerade beats utan underliggande tillväxt säljs hellre nära inköpspriset än att vi väntar på bevis.",
-      "typ": "process",
-      "belägg": "2026-12-15 LNTH",
-      "sedan": "2026-12-19"
-    },
-    {
-      "regel": "När antalet innehav ligger över policyn trimmar vi det svagaste i stället för att lägga till en ny satellit.",
-      "typ": "process",
-      "belägg": "2026-12-18 HRB, 2026-12-19 CBSH",
-      "sedan": "2026-12-19"
-    },
-    {
-      "regel": "Att hålla en position oförändrad inför rapport är rätt när en rapportreaktion ryms inom ca 1 % av portföljen.",
+      "regel": "Att hålla en position oförändrad inför rapport är rätt när en rapportreaktion ryms inom cirka 1 % av portföljen.",
       "typ": "process",
       "belägg": "2026-12-17",
-      "sedan": "2026-12-19"
+      "sedan": "2026-12-20"
     },
     {
-      "regel": "Kontrollera siffror från bevakningslistan och tidigare teser mot dagens underlag innan de används som argument.",
+      "regel": "Notera analysmodellernas poäng (Piotroski, Altman, Greenblatt, omvänd DCF, faktorrank) i varje köpbeslut, så att facit kan pröva dem.",
       "typ": "process",
-      "belägg": "2026-12-19 SPNT",
-      "sedan": "2026-12-19"
+      "belägg": "facit: modeller_vid_köp = null för alla 18 köp",
+      "sedan": "2026-12-20"
+    },
+    {
+      "regel": "Skillnader mot ACWI under cirka 1 procentenhet över några veckor är mätbrus. Även vårt eget ACWI-köp visar −0,5 till −0,8 % mot ACWI i facit. Dra inga slutsatser av sådana skillnader.",
+      "typ": "utfall",
+      "belägg": "ACWI 12-07 −0,48 %, ACWI 12-08 −0,76 %",
+      "sedan": "2026-12-20"
     }
   ],
   "lesson_book_history": [
@@ -758,6 +758,12 @@
       "antal": 16,
       "ändring": "Lärdomsboken byggs för första gången av samtliga dagliga lärdomar 1–18 dec. Dubbletter om kassaberäkning, köptvång och trimning är sammanslagna, och dagens lärdom om tolkning av nettoresultat och inaktuella bevakningssiffror är tillagd. Inga utfallsregler än: facit omfattar 0–12 börsdagar och är enligt tillförlitlighetsfältet nästan bara brus.",
       "av": "ordföranden"
+    },
+    {
+      "date": "2026-12-20",
+      "antal": 16,
+      "ändring": "Jag har slagit ihop sex regler till tre: kassa över och inom glidbanan, siffror som ska verifieras, samt avvikelser som måste förklaras. 20 %-på-5-dagar-regeln är struken eftersom den redan står i policyn. Fem regler är nya. (1) Inga köp när varningsflaggorna väger lika tungt som argumenten, eftersom alla fyra försäljningar var köp med dokumenterade svagheter som såldes inom 7–14 dagar. (2) Ett tak på 12 innehav redan vid köp, för att slippa trimningar i efterhand. (3) Ett tvingande beslut efter rapport för halva positioner. (4) Modellpoäng ska registreras vid köp. (5) En brusgräns för facit.",
+      "av": "revisorn"
     }
   ],
   "decision_log": [
@@ -966,7 +972,7 @@
     }
   ],
   "meetings": 15,
-  "total_cost_usd": 10.3241,
+  "total_cost_usd": 10.5105,
   "unreported_fills": [],
   "units": 600.0,
   "deposits": [],
@@ -1059,8 +1065,140 @@
       "uppdaterad": "2026-12-19"
     }
   ],
-  "lesson_archive": [],
-  "audits": [],
+  "lesson_archive": [
+    {
+      "regel": "Räkna om kassaandelen efter varje förslag, med marginal eftersom kurserna rör sig innan affärerna fylls.",
+      "typ": "process",
+      "belägg": "2026-12-03, 2026-12-05",
+      "sedan": "2026-12-19",
+      "struken": "2026-12-20",
+      "av": "revisorn"
+    },
+    {
+      "regel": "När kassan ligger över glidbanan och satelliterna är tunna: använd breda indexfonder plus små siffrebaserade satelliter i stället för att tvinga fram gissningar. 100 % kontanter är i sig en risk mot ett indexmål.",
+      "typ": "process",
+      "belägg": "2026-12-02, 2026-12-04, 2026-12-08",
+      "sedan": "2026-12-19",
+      "struken": "2026-12-20",
+      "av": "revisorn"
+    },
+    {
+      "regel": "När kassan ligger inom policyn finns inget köptvång. Köp bara där siffrorna håller, och ta den lägsta storlek som Bear och Risk godkänner.",
+      "typ": "process",
+      "belägg": "2026-12-09, 2026-12-12, 2026-12-16",
+      "sedan": "2026-12-19",
+      "struken": "2026-12-20",
+      "av": "revisorn"
+    },
+    {
+      "regel": "Säljnivåer och kursuppgifter räknas från faktiskt fyllnadspris och aktuell kurs i lokal valuta. Resultatfälten är i SEK.",
+      "typ": "process",
+      "belägg": "2026-12-11, 2026-12-18 HRB",
+      "sedan": "2026-12-19",
+      "struken": "2026-12-20",
+      "av": "revisorn"
+    },
+    {
+      "regel": "nettoresultat_mot_fjol är ett tillväxttal: jämför det med vinsttillväxten innan något kallas fall eller motsägelse. Kontrollera också justerad vinst per aktie mot redovisat nettoresultat.",
+      "typ": "process",
+      "belägg": "2026-12-10 HALO, 2026-12-15 LNTH, 2026-12-19 PLTR/STRL/DIS",
+      "sedan": "2026-12-19",
+      "struken": "2026-12-20",
+      "av": "revisorn"
+    },
+    {
+      "regel": "Är en nyckeltalssiffra osannolik ska positionen hållas liten tills datan verifierats.",
+      "typ": "process",
+      "belägg": "2026-12-08 LNTH",
+      "sedan": "2026-12-19",
+      "struken": "2026-12-20",
+      "av": "revisorn"
+    },
+    {
+      "regel": "Ett fallande pris trots starka beats måste förklaras före köp.",
+      "typ": "process",
+      "belägg": "2026-12-09 ECPG",
+      "sedan": "2026-12-19",
+      "struken": "2026-12-20",
+      "av": "revisorn"
+    },
+    {
+      "regel": "Extrem omsättningstillväxt med negativt kassaflöde och P/E framåt långt över bakåt kräver att vi förstår intäktskällan innan köp.",
+      "typ": "process",
+      "belägg": "2026-12-16 PTGX",
+      "sedan": "2026-12-19",
+      "struken": "2026-12-20",
+      "av": "revisorn"
+    },
+    {
+      "regel": "En AI-chipkandidat utan guidningssiffror, eller i en sektor som säljs ned, får vänta även om värderingen ser låg ut. Köp inte efter över 20 % uppgång på fem dagar.",
+      "typ": "process",
+      "belägg": "2026-12-11, 2026-12-04 AVGO",
+      "sedan": "2026-12-19",
+      "struken": "2026-12-20",
+      "av": "revisorn"
+    },
+    {
+      "regel": "En stoppnivå är ett golv, inte ett skäl att behålla en försvagad position. Sälj före stoppet när tesen försvagats och antalet innehav är för högt, helst in i en studs.",
+      "typ": "process",
+      "belägg": "2026-12-17 INSW, 2026-12-19 CBSH",
+      "sedan": "2026-12-19",
+      "struken": "2026-12-20",
+      "av": "revisorn"
+    },
+    {
+      "regel": "Köp som vilar på justerade beats utan underliggande tillväxt säljs hellre nära inköpspriset än att vi väntar på bevis.",
+      "typ": "process",
+      "belägg": "2026-12-15 LNTH",
+      "sedan": "2026-12-19",
+      "struken": "2026-12-20",
+      "av": "revisorn"
+    },
+    {
+      "regel": "När antalet innehav ligger över policyn trimmar vi det svagaste i stället för att lägga till en ny satellit.",
+      "typ": "process",
+      "belägg": "2026-12-18 HRB, 2026-12-19 CBSH",
+      "sedan": "2026-12-19",
+      "struken": "2026-12-20",
+      "av": "revisorn"
+    },
+    {
+      "regel": "Att hålla en position oförändrad inför rapport är rätt när en rapportreaktion ryms inom ca 1 % av portföljen.",
+      "typ": "process",
+      "belägg": "2026-12-17",
+      "sedan": "2026-12-19",
+      "struken": "2026-12-20",
+      "av": "revisorn"
+    },
+    {
+      "regel": "Kontrollera siffror från bevakningslistan och tidigare teser mot dagens underlag innan de används som argument.",
+      "typ": "process",
+      "belägg": "2026-12-19 SPNT",
+      "sedan": "2026-12-19",
+      "struken": "2026-12-20",
+      "av": "revisorn"
+    }
+  ],
+  "audits": [
+    {
+      "date": "2026-12-20",
+      "rapport": "Portföljen är värd 60 363 kr mot insatta 60 000 kr, alltså +0,6 % efter 15 möten. Underlaget anger tre indexsiffror sedan start (−0,3 %, −0,9 % och +0,9 %) utan att säga vilken som är ACWI i SEK. Mot de två första ligger ni före, mot den tredje något efter. AI-kostnaden är hittills 10,32 USD och ska dras från resultatet. Underlaget saknar växelkurs, så jag kan inte räkna om den till kronor, men den är inte försumbar mot en vinst på 363 kr. Tiden är för kort för att säga om styrelsen slår index, och facit är nästan bara brus. Det svagaste just nu är processen, inte aktievalen. Styrelsen har köpt små positioner trots kända varningsflaggor, och fyra av dem såldes inom två veckor. Antalet innehav sköt över policyn och krävde tre trimningar i rad. Det ger courtage och arbete utan någon tydlig förväntad avkastning. MU köptes som en halv position inför rapporten 17 december, men något beslut efter rapporten finns inte i loggen. Positivt är att kassan nu ligger inom policyn, att kärnan är billig och bred och att styrelsen upptäcker och rättar sina egna räknefel. Riktningen är rätt, men disciplinen vid köp måste skärpas innan facit kan säga något om förmågan att slå index.",
+      "mönster": [
+        "Köp och sedan sälj inom två veckor: LNTH (7 dagar), HRB (8), CBSH (12) och INSW (14). I alla fyra fall stod svagheterna redan i köpmotiveringen. Det är ett processfel, inte otur.",
+        "Antalet innehav nådde 15 mot policyns 6–12. Tre möten i rad (12-17 till 12-19) gick sedan åt till att trimma i stället för att förbättra portföljen.",
+        "Indexfondköpen ligger 0 av 5 före ACWI, men även köpen av ACWI-fonden själv visar −0,5 till −0,8 %. Det tyder på mätskillnad (fyllnad 16:30 mot stängning) och visar ungefär hur stort bruset är.",
+        "XACT-OMXS30 (−3,85 % mot ACWI) är en aktiv SEK-bet och ingen neutral spridning. Utfallet är brus, men den bör motiveras som en aktiv position.",
+        "Enskilda köp: 54 % slog ACWI, med en median på +0,13 % efter 9 börsdagar. Det är brus. Ingen slutsats om aktieval går att dra.",
+        "Analysmodellerna kan inte prövas: modeller_vid_köp saknas för samtliga köp.",
+        "Inga extramöten har hållits.",
+        "Satelliterna är mestadels 2–3 %. Ensamma kan de inte påverka utfallet mot index nämnvärt, vilket gör portföljen till index plus brus."
+      ],
+      "till_styrelsen": "Köp bara satelliter där argumenten tydligt väger tyngre än varningsflaggorna, och byt ut i stället för att lägga till över 12 innehav. Fatta och dokumentera nästa möte ett beslut om MU efter rapporten, och registrera modellpoängen vid varje köp så att de kan utvärderas.",
+      "ändring": "Jag har slagit ihop sex regler till tre: kassa över och inom glidbanan, siffror som ska verifieras, samt avvikelser som måste förklaras. 20 %-på-5-dagar-regeln är struken eftersom den redan står i policyn. Fem regler är nya. (1) Inga köp när varningsflaggorna väger lika tungt som argumenten, eftersom alla fyra försäljningar var köp med dokumenterade svagheter som såldes inom 7–14 dagar. (2) Ett tak på 12 innehav redan vid köp, för att slippa trimningar i efterhand. (3) Ett tvingande beslut efter rapport för halva positioner. (4) Modellpoäng ska registreras vid köp. (5) En brusgräns för facit.",
+      "antal_regler": 16,
+      "kostnad_usd": 0.1864
+    }
+  ],
   "tier": 0,
   "tier_streak": {},
   "tier_history": [],
@@ -1153,6 +1291,12 @@
       "date": "2026-12-19",
       "usd": 1.8125,
       "typ": "möte",
+      "steg": 0
+    },
+    {
+      "date": "2026-12-20",
+      "usd": 0.1864,
+      "typ": "revisor",
       "steg": 0
     }
   ],
