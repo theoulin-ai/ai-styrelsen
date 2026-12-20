@@ -125,8 +125,10 @@ def meeting_record(date, data_date, minutes, approved, rejected, fills, cost_usd
 
 
 def render(data: dict, out: Path, sample_note: str = "", pf=None) -> None:
-    _render_old(data, out, sample_note)
-    # Nya sidan (docs/next/, GPT:s design) läser docs/data/. Får aldrig stoppa ett möte.
+    """out = docs/index.html. Huvudsidan är den nya klienten (statiska filer i docs/, design av GPT) som
+    läser docs/data/. Gamla sidan byggs som reserv i docs/gammal/ och skriver aldrig över huvudsidan."""
+    _render_old(data, out.parent / "gammal" / "index.html", sample_note)
+    # Nya sidan läser docs/data/. Får aldrig stoppa ett möte.
     try:
         from . import webdata
         webdata.write(data, pf, webdata.read_history(out.parent.parent), out.parent / "data")

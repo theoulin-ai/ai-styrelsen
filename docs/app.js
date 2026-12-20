@@ -115,7 +115,7 @@
       const controller = new AbortController(),
         timeout = setTimeout(() => controller.abort(), 12000);
       try {
-        const response = await fetch('../data/' + path + (hash ? '?v=' + hash : ''), {
+        const response = await fetch('data/' + path + (hash ? '?v=' + hash : ''), {
           signal: controller.signal,
           cache: hash ? 'default' : 'no-cache',
           credentials: 'omit',
@@ -220,7 +220,7 @@
         repo +
         '" target="_blank" rel="noopener noreferrer">Källkod ' +
         icon('up', 14) +
-        '</a>'
+        '</a><a href="gammal/">Gamla sidan</a>'
       : legal;
   }
   function closeDialog() {
