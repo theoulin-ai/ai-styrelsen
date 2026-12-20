@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><title>AI-styrelsen · visuell kontroll</title>
+<style>body{margin:0;background:#252830;font:15px system-ui;color:white}iframe{flex:none;border:0;display:block;position:relative}section{display:flex;gap:14px}a{display:inline-block;padding:12px;color:#99c9ff}button{margin:10px}</style>
+<section></section><nav></nav>
+<script>
+const pages=['','i/MU','portfolj','affarer','marknad','i/VT','i/PLTR'];
+const args=new URLSearchParams(location.search);
+const page=pages[Number(args.get("p"))||0];
+const entries=[['mobil','390'],['smal','320'],['desktop','1440'],['bred','1920'],['platta','768']];
+const widths=args.has("w")?[+args.get("w")]:[390,320,390];
+widths.forEach((w,i)=>{
+  const iframe=document.createElement('iframe');
+  iframe.onload=()=>{const css=iframe.contentDocument.createElement('style');css.textContent=':root{scrollbar-width:none}::-webkit-scrollbar{display:none}';iframe.contentDocument.head.append(css)};
+  iframe.width=w;iframe.height=+args.get("h")||(w===390?844:w===320?672:w===1440?1050:1024);
+  iframe.src=(args.has("offline")?'preview.html':'next/')+'#/'+(widths.length>1&&i===2?'i/MU':page);
+  document.querySelector('section').append(iframe);
+});
+const nav=document.querySelector('nav');
+const urls=pages.flatMap((p,i)=>entries.map(([key,w])=>'<a href="?w='+w+'&p='+i+'">'+(p||'Översikt')+' '+key+'</a>'));
+nav.innerHTML='<a href="./">Kombination</a> <a href="performance.html">Tidmätning</a> <a href="test.html">Tester</a> <a href="next/">Öppna sidan</a> <a href="?offline">Fristående</a><br>'+urls.join(' ');
+</script>

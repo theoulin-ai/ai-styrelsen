@@ -1,0 +1,144 @@
+<!doctype html><meta charset="utf-8"><title>AI-styrelsen · regression</title>
+<style>body{background:#080d15;color:#d0f0ee;font:15px/1.45 monospace}iframe{position:absolute;top:88px;left:540px;border:none}pre{white-space:pre-wrap;max-width:510px}a{color:lightblue}</style>
+<h1>AI-styrelsen · test</h1><a href="./">Visuell kontroll</a> <a href="./next/">Webbapp</a>
+<pre id="report"></pre><iframe title="Test"></iframe>
+<script>
+'use strict';
+const frame=document.querySelector('iframe'),log=document.querySelector('pre');
+const doc=()=>frame.contentDocument,w=()=>frame.contentWindow,q=s=>doc().querySelector(s),many=s=>Array.from(doc().querySelectorAll(s));
+let checks=0,fails=0;
+function note(msg){log.textContent+=msg+'\n'}
+function verify(cond,name){checks++;if(!cond){fails++;note('FEL '+name)}}
+const onframe=()=>new Promise(r=>requestAnimationFrame(r));
+async function wait(condition,desc='timeout'){
+  const time=performance.now();while(!condition()){await onframe();if(performance.now()-time>6000)throw Error(desc)}
+}
+async function ready(select){
+  await wait(()=>q(select)||q('.bad'),select);await doc().fonts.ready;await onframe();
+}
+async function go(path,select){
+  w().location.hash='#/'+path;
+  await ready(select);
+}
+function click(selector){if(!q(selector))throw Error('Saknar '+selector);q(selector).click()}
+function input(sel,val){const e=q(sel);e.value=val;e.dispatchEvent(new Event('input',{bubbles:true}))}
+const close=()=>click('dialog [data-act="close"]');
+async function load(src){
+  await new Promise(resolve=>{frame.onload=resolve;frame.src=src});
+  await ready('#mainchart .plot');
+}
+function sizing(px,name){
+  const scroll=doc().documentElement.scrollWidth;
+  verify(scroll<=px,px+' '+name+' sidbredd '+scroll);
+  const clipped=many('.panel,.line,.plot,.markets,.facts,.filters,.order,.trade-row,.ranges,.keyrow,.segments-ui,.quote,.changes,.chart-tools,.alloc-list,dialog[open]').filter(el=>el.clientWidth>0&&el.scrollWidth>el.clientWidth+2);
+  verify(!clipped.length,px+' '+name+' överflöde '+clipped.map(el=>el.className+':'+el.scrollWidth+'/'+el.clientWidth).slice(0,3));
+  verify(q('.disclaimer')?.textContent.includes('Pappersportfölj – inga riktiga pengar – inte investeringsråd'),px+' '+name+' friskrivning');
+  verify(!q('.bad')&&!/NaN|undefined|Infinity|\[object Object\]/.test(doc().body.innerText),px+' '+name+' ogiltigt värde');
+  if(px<=430){
+    const small=many('a,button,input').filter(e=>e.clientHeight>0&&!e.classList.contains('skip')&&(e.getBoundingClientRect().height<43.9||e.getBoundingClientRect().width<43.9)&&!e.closest('label'));
+    verify(!small.length,px+' '+name+' små mål '+small.slice(0,4).map(b=>b.className+':'+b.innerText+'('+b.clientWidth+'x'+b.clientHeight+')'));
+  }
+}
+function key(el,k){el.dispatchEvent(new (w().KeyboardEvent)('keydown',{key:k,bubbles:true,cancelable:true}))}
+async function cases(){
+  frame.width=390;frame.height=844;
+  await load('next/');
+  const resources=w().performance.getEntriesByType('resource').map(e=>e.name);
+  note('Lokal rendering klar vid första bildrutan. Resurser '+resources.length);
+  verify(resources.filter(p=>p.includes('/data/manifest.json')).length===1,'manifestet hämtas en gång');
+  verify(!resources.some(url=>url.includes('trades.json')||url.includes('instruments/')),'lat laddning');
+  verify(resources.every(url=>url.startsWith(location.origin)),'endast lokala resurser');
+  const errors=[];
+  w().addEventListener('error',e=>errors.push(e.message));
+  w().addEventListener('unhandledrejection',e=>errors.push(String(e.reason)));
+  verify(q('.value').textContent.replace(/\s+/g,'')==='60386,84kr','värde');
+  verify(q('.ret').textContent.replace(/\s+/g,'').includes('+0,64%'),'avkastning');
+  const range=(name)=>click('#mainchart [data-range="'+name+'"]');
+  range('1w');verify(q('.hit').getAttribute('aria-valuemax')==='6','period 1v');
+  range('start');verify(q('.hit').getAttribute('aria-valuemax')==='15','alla 15 punkter');
+  key(q('.hit'),'Home');verify(q('.tip').textContent.includes('start'),'startpunkt');
+  key(q('.hit'),'ArrowRight');verify(q('.tip').textContent.includes('körning'),'andra basdagen');
+  key(q('.hit'),'End');verify(q('.tip').textContent.includes('18 dec'),'slutpunkt');
+  key(q('.hit'),'Escape');verify(q('.tip').hidden,'stäng avläsning');
+  click('[data-act=compare]');click('[data-bench="^OMX"]');verify(q('.legend').textContent.includes('OMXS30'),'index');
+  click('[data-act=compare]');click('[data-bench=""]');verify(many('.legend .key').length===1,'ta bort index');
+  click('[data-act=compare]');click('[data-bench="ACWI"]');
+  click('[data-act=expand]');await onframe();
+  input('.select-window input',4);
+  verify(q('#wideplot .hit').getAttribute('aria-valuemax')==='11','zoom');
+  click('[data-act=table]');verify(many('dialog tbody tr').length===11,'tabell följer urval');
+  click('dialog [data-act=return]');close();
+  click('[data-act=history]');await wait(()=>q('#booked .trade-row'),'dagvy');
+  verify(q('#booked').textContent.includes('HRB'),'bokfört den 18 december');
+  click('#booked .trade-row');verify(q('dialog').textContent.includes('47,86'),'affärsdetalj');
+  click('dialog [data-act=return]');click('dialog [data-act=earlier]');
+  verify(q('dialog .stepper').textContent.includes('17 dec'),'historik bakåt');close();
+  click('[data-group="0"]');verify(many('dialog a.choice').length===2,'fördelning global ETF');close();
+  click('[data-order]');verify(q('dialog').textContent.includes('Väntar på'),'väntande order');close();
+  click('[data-act=notices]');verify(q('dialog').textContent.includes('5,03'),'saldo');close();
+  click('[data-act=meeting]');verify(q('dialog').textContent.includes('CBSH'),'möte');close();
+  click('[data-act=privacy]');verify(doc().body.classList.contains('private'),'dolda belopp');click('[data-act=privacy]');
+  click('[data-act=search]');input('#seek','granges');verify(many('#matches a').length===1,'sök utan diakritik');input('#seek','xyzxyz');verify(!!q('#matches .empty'),'tom sökning');close();
+  await go('portfolj','#holdrows');verify(many('#holdrows .item').length===13,'13 innehav');
+  click('[data-filter=ETF]');verify(many('#holdrows .item').length===3,'3 ETF:er');
+  click('[data-filter=""]');click('#sortLabel');click('dialog [data-sort=pnl]');verify(q('.item').hash==='#/i/APP','sortering');
+  input('#holdingSearch','Micron');verify(many('.item').length===1,'filter');input('#holdingSearch','');
+  await go('affarer','#txs .trade-row');verify(many('#txs button').length===21,'21 affärer');
+  click('[data-side=sell]');verify(many('#txs button').length===3,'sälj');
+  click('[data-side=""]');input('#txsearch','HRB');verify(many('#txs button').length===2,'affärssök');input('#txsearch','');
+  await go('marknad','#universeList');verify(many('#universeList a').length===26,'alla instrument');
+  const routes=many('#universeList a').map(a=>a.hash.slice(2));
+  for(const path of routes){
+    await go(path,'.instrument-layout');
+    // Wait for this symbol, even if the previous route was also an instrument.
+    await wait(()=>q('.instrument-top p')?.textContent.startsWith(path.slice(2)+' · '),'instrument '+path);
+    verify(q('.art svg')&&q('.hit').getAttribute('aria-valuemax')>0,path+' kurser');
+    for(const k of ['fund','models','tes']){click('[data-pane='+k+']');verify(q('#reading').innerText.trim().length>0,path+' '+k)}
+    sizing(390,path);
+  }
+  await go('i/MU','.instrument-layout');await wait(()=>q('.instrument-top p')?.textContent.startsWith('MU · '));
+  range('5y');verify(+q('.hit').getAttribute('aria-valuemax')>1200,'5 år');
+  range('1m');click('.fill-marker');verify(q('dialog').textContent.includes('753,45'),'affärsmarkör');close();
+  note('26 instrument, transaktioner, diagram, filter och dialoger genomgångna.');
+  for(const px of [320,360,375,390,430,650,768,850,900,1024,1280,1440,1920]){
+    frame.width=px;frame.height=px<500?844:980;await onframe();
+    for(const [path,sel] of [['','.overview'],['portfolj','#holdrows'],['marknad','#universeList'],['affarer','#txs .trade-row'],['i/MU','.instrument-layout']]){
+      await go(path,sel);await onframe();sizing(px,path||'start');
+    }
+    note('Bredd '+px+' klar.');
+  }
+  verify(errors.length===0,'JS '+errors.join('; '));
+  frame.width=390;
+  await load('preview.html');
+  verify(q('.overview')&&many('.line.item').length===5,'fristående översikt');
+  await go('i/VT','.instrument-layout');
+  verify(q('.quote').textContent.includes('148,24'),'fristående VT');
+  verify(w().performance.getEntriesByType('resource').filter(x=>x.name.startsWith('http')).length===0,'offline utan nät');
+  note('Fristående fil kontrollerad.');
+}
+async function faults(){
+  const markup=await (await fetch('next/')).text();
+  const data=await (await fetch('data/overview.json')).json();
+  const manifest=await (await fetch('data/manifest.json')).json();
+  for(const mode of ['version','json','404','hash','blandad','saknas','tom','lucka','laddar']){
+    const m=structuredClone(manifest),o=structuredClone(data);
+    if(mode==='version')m.schema_version='2.0.0';
+    if(mode==='blandad')o.snapshot_id='annat';
+    if(mode==='saknas'){o.kpi.nav=null;o.kpi.ret=null;o.bench_since[0]=null}
+    if(mode==='tom'){o.holdings=[];o.pending=[];o.performance.points=[];o.market=[];o.allocation=[]}
+    if(mode==='lucka')o.performance.points[6].v.nav=null;
+    const body=JSON.stringify(o);
+    m.files['overview.json']=mode==='hash'?'0'.repeat(64):Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(body))),x=>x.toString(16).padStart(2,'0')).join('');
+    const mock='window.fetch=async (url)=>{if(url.includes("manifest.json")){if('+JSON.stringify(mode)+'==="laddar")return new Promise(()=>{});return new Response('+JSON.stringify(mode==='json'?'[':JSON.stringify(m))+')}return new Response('+JSON.stringify(body)+',{status:'+(mode==='404'?404:200)+'})}';
+    await new Promise(resolve=>{frame.onload=resolve;frame.srcdoc=markup.replace('<head>','<head><base href="'+new URL('next/',location.href)+'"><script>'+mock.replace(/</g,'\\u003c')+'<\/script>')});
+    await onframe();
+    if(mode==='laddar')verify(!!q('.loader'),'laddning');
+    else if(mode==='saknas')verify(q('.value')?.textContent.includes('—')&&q('.ret')?.textContent.includes('—'),'null som streck');
+    else if(mode==='tom')verify(many('.empty').length>=4,'tomma tillstånd');
+    else if(mode==='lucka')verify(many('.art path[stroke="#55acff"]').length===2,'lucka utan interpolering');
+    else verify(!!q('.bad button')&&!q('.value'),mode+' ska ge fel med nytt försök');
+  }
+  note('9 datatillstånd kontrollerade.');
+}
+(async()=>{try{await cases();await faults()}catch(e){note('AVBROTT '+e.stack);fails++}note('SLUT '+checks+' kontroller, '+fails+' fel');document.title='Test klart · '+fails+' fel'})()
+</script>

@@ -93,7 +93,7 @@ def main() -> None:
         sd["lesson_book_history"] = pf.lesson_book_history[-20:]
         sd["kpi"]["ai_cost"] = pf.total_cost_usd
         sd["kpi"]["credit"] = costctl.credit(pf, cfg, a.date)
-        site.render(sd, base / "docs/index.html")
+        site.render(sd, base / "docs/index.html", pf=pf)
         sida_p.write_text(json.dumps(sd, ensure_ascii=False, default=str))
     (base / "logs").mkdir(parents=True, exist_ok=True)
     (base / "logs" / f"{a.date}-revisor.json").write_text(json.dumps(

@@ -1,0 +1,54 @@
+<!doctype html><meta charset="utf-8"><title>AI-styrelsen · tidmätning</title>
+<style>body{display:flex;gap:26px;margin:14px;color:#c9e6ff;background:#080d15;font:14px/1.7 monospace}iframe{border:none}pre{white-space:pre-wrap;max-width:780px}a{color:lightblue}</style>
+<iframe title="Test" width="390" height="844"></iframe>
+<section><h1>Lokalt laddnings- och gestprov</h1><a href="./">Visuell kontroll</a><pre></pre></section>
+<script>
+const frame=document.querySelector('iframe'),out=document.querySelector('pre');
+const log=v=>out.textContent+=v+'\n';
+let t;
+frame.onload=async()=>{
+  const doc=frame.contentDocument,w=frame.contentWindow;
+  const tick=()=>new Promise(r=>requestAnimationFrame(r));
+  const until=async(fn)=>{while(!fn()){if(performance.now()-t>25000)throw Error('timeout');await tick()}};
+  try{
+    await until(()=>doc.querySelector('#mainchart .art svg')&&doc.querySelector('.value'));
+    await tick();
+    const rendered=Math.round(performance.now()-t);
+    log('Översikt med kurva efter '+rendered+' ms i lokal testmiljö.');
+    log('Bredd på testyta '+w.innerWidth+' px.');
+    const endpoints=w.performance.getEntriesByType('resource').map(e=>new URL(e.name).pathname);
+    log('Laddade JSON-filer '+endpoints.filter(p=>p.endsWith('.json')).join(', '));
+    log('Alla statiska resursanrop '+endpoints.join(', '));
+    const hit=doc.querySelector('.hit'),b=hit.getBoundingClientRect();
+    function pointer(type,x){
+      hit.dispatchEvent(new w.PointerEvent(type,{bubbles:true,clientX:b.x+x,clientY:b.y+82,pointerType:'mouse'}));
+    }
+    log('Synlighet vid start '+document.visibilityState);
+    const idle=[];
+    let before=await tick();
+    for(let i=0;i<8;i++){const stamp=await tick();idle.push(stamp-before);before=stamp}
+    log('Median i vila '+idle.sort((a,b)=>a-b)[3].toFixed(1)+' ms.');
+    const sync=[];
+    for(let i=0;i<120;i++){
+      const now=performance.now();
+      pointer('pointermove', ((i*11)%97)/96*b.width);
+      void hit.querySelector('.tip').offsetWidth;
+      sync.push(performance.now()-now);
+    }
+    sync.sort((a,b)=>a-b);
+    log('Synkron uppdatering inklusive layout, median '+sync[59].toFixed(2)+' ms, p95 '+sync[113].toFixed(2)+' ms.');
+    const deltas=[];let last=await tick();const values=new Set();
+    for(let i=0;i<120;i++){
+      pointer('pointermove',(i%60)/59*b.width);
+      values.add(hit.getAttribute('aria-valuenow'));
+      const now=await tick();deltas.push(now-last);last=now;
+    }
+    const sorted=deltas.slice().sort((a,b)=>a-b);
+    log('120 syntetiska pekarförflyttningar, '+values.size+' unika punkter.');
+    log('Bildintervall median '+sorted[59].toFixed(1)+' ms, p95 '+sorted[113].toFixed(1)+' ms.');
+    log('Synlighet vid slut '+document.visibilityState);log('Klar. Värdena gäller enbart testmiljön.');
+  }catch(e){log(String(e))}
+};
+t=performance.now();
+frame.src='next/';
+</script>

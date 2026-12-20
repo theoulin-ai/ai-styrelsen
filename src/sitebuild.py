@@ -41,7 +41,7 @@ def main() -> None:
     today = str(pd.Timestamp.now(tz="Europe/Stockholm").date())
     md = data.synthetic(tickers, end=today) if a.offline else data.download(tickers, period="6mo")
     site.enrich(sd, pf, md, offline=a.offline)
-    site.render(sd, base / "docs/index.html")
+    site.render(sd, base / "docs/index.html", pf=pf)
     sida_p.write_text(json.dumps(sd, ensure_ascii=False, default=str))
     n = sum(1 for c in sd["charts"].values() if c.get("do"))
     log.info("Sidan byggd: %d instrument med kursgraf av %d.", n, len(sd["charts"]))

@@ -520,7 +520,7 @@ def main() -> None:
         sdata["kpi"]["credit"] = credit
         sdata["audit"] = pf.audits[-1] if pf.audits else None
         sdata["vakt"] = {"date": a.date, "typ": meeting_kind, "alerts": alerts, "held_back": held_back}
-        site.render(sdata, base / "docs/index.html")
+        site.render(sdata, base / "docs/index.html", pf=pf)
         # sparas så att kvällskörningen (src/fill.py) kan uppdatera sidan efter affärer utan nytt möte
         (base / "state/sida.json").write_text(json.dumps(sdata, ensure_ascii=False, default=str))
         (base / "docs/.nojekyll").write_text("")
@@ -621,7 +621,12 @@ def vakt_day(a, cfg, pf, md, base, hist_p, history, nav, data_date, llm, scout, 
         sd["vakt"] = vakt
         sd["meta"]["updated"] = f"{a.date} – vaktdag ({tier_name})"
         site.enrich(sd, pf, md, offline=a.offline)
-        site.render(sd, base / "docs/index.html")
+        try:   # innehaven i takt med kassan även på vaktdagar (affärer kan ha bokförts sedan mötet)
+            from . import webdata
+            sd["holdings"] = webdata.current_holdings(sd, pf)
+        except Exception:  # noqa: BLE001
+            log.exception("Innehaven kunde inte räknas om – sidan visar mötets innehav")
+        site.render(sd, base / "docs/index.html", pf=pf)
         sida_p.write_text(json.dumps(sd, ensure_ascii=False, default=str))
     (base / "logs").mkdir(parents=True, exist_ok=True)
     (base / "logs" / f"{a.date}-vakt.json").write_text(json.dumps(

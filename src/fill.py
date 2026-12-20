@@ -126,7 +126,7 @@ def main() -> None:
         sd["bench_since"] = [_f(b["since_start"]) for b in bench_rep]
         sd.update({"holdings": holdings, "pending": pf.pending_orders, "decisions": pf.decision_log[-80:]})
         site.enrich(sd, pf, md, offline=a.offline)
-        site.render(sd, base / "docs/index.html")
+        site.render(sd, base / "docs/index.html", pf=pf)
         sida_p.write_text(json.dumps(sd, ensure_ascii=False, default=str))
     else:
         log.warning("state/sida.json saknas – sidan uppdateras vid nästa möte.")

@@ -23,6 +23,13 @@ Du arbetar med Theodor på **AI-styrelsen**: ett experiment där en AI-styrelse 
 - **Secrets i GitHub:** `ANTHROPIC_API_KEY`, `NTFY_TOPIC`. Be aldrig Theodor klistra in nycklar i chatten.
 - **Kostnad:** ca 0,15–0,30 USD per möte. Förbetalda krediter (15 USD vid start), auto-reload avstängd – när saldot är slut stannar styrelsen. API-nyckeln går ut dec 2027.
 
+## Nya webbsidan (förhandsvisning, design av GPT)
+- `docs/next/` = GPT:s klient (etapp 1: översikt, portfölj, affärer, marknad, instrument). Statiska filer, inget byggsteg, inga externa anrop. Live olänkad på theoulin-ai.github.io/ai-styrelsen/next/ tills Theodor godkänt bytet. Gamla `docs/index.html` byggs som förut.
+- `src/webdata.py` bygger `docs/data/` (schema 1.0.0): `manifest.json` (skrivs sist, SHA-256 per fil, `snapshot_id`), `overview.json`, `trades.json`, `instruments/T.json`. Anropas från `site.render(..., pf=pf)` i try/except – får aldrig stoppa ett möte. All räkning här, aldrig i webbläsaren: kurva sedan start på oavrundade värden (bas = första historikraden), mot ACWI i procentenheter, avkastning efter AI-kostnad (kontrafaktisk, `cost_log` × USD/SEK), riskmått med n (volatilitet/Sharpe först vid 60 börsdagar), fördelning per typ och handelsvaluta, drift och nästa möte.
+- `webdata.current_holdings` räknar om innehaven ur positionerna när sida.json är inaktuell (vaktdagar) – används även av gamla sidan.
+- Kontroll utan nät: `python -m src.webdata --check`. GPT:s webbläsartester och designdokument: `design/gpt-etapp1/`.
+- Samarbetsregler: samarbetsprotokollet 1.1 avsnitt 14 (i Claude-projektet). GPT får aldrig skrivrätt till repot; GPT levererar filer, Claude granskar, testar och pushar.
+
 ## Lärande
 - `src/learning.py`: `facit()` räknar varje affärs utfall mot ACWI i SEK sedan affären; `apply_book()` städar ordförandens lärdomsbok.
 - `Portfolio.lesson_book` (högst 15 regler) och `lesson_book_history` sparas i `state/portfolio.json`. Är boken tom byggs den av alla dagliga lärdomar sedan start.

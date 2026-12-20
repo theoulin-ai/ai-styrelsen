@@ -124,7 +124,17 @@ def meeting_record(date, data_date, minutes, approved, rejected, fills, cost_usd
     }
 
 
-def render(data: dict, out: Path, sample_note: str = "") -> None:
+def render(data: dict, out: Path, sample_note: str = "", pf=None) -> None:
+    _render_old(data, out, sample_note)
+    # Nya sidan (docs/next/, GPT:s design) läser docs/data/. Får aldrig stoppa ett möte.
+    try:
+        from . import webdata
+        webdata.write(data, pf, webdata.read_history(out.parent.parent), out.parent / "data")
+    except Exception:  # noqa: BLE001
+        log.exception("docs/data kunde inte byggas – gamla sidan påverkas inte")
+
+
+def _render_old(data: dict, out: Path, sample_note: str = "") -> None:
     tpl = (ROOT / "site" / "template.html").read_text()
     # Radarns hela universum och gamla protokoll behövs inte på sidan (finns kvar i state/)
     page = {**data, "universe": [], "meetings": (data.get("meetings") or [])[-30:]}
