@@ -131,7 +131,8 @@ def render(data: dict, out: Path, sample_note: str = "", pf=None) -> None:
     # Nya sidan läser docs/data/. Får aldrig stoppa ett möte.
     try:
         from . import webdata
-        webdata.write(data, pf, webdata.read_history(out.parent.parent), out.parent / "data")
+        webdata.write(data, pf, webdata.read_history(out.parent.parent), out.parent / "data",
+                      base=out.parent.parent)
     except Exception:  # noqa: BLE001
         log.exception("docs/data kunde inte byggas – gamla sidan påverkas inte")
 

@@ -6,6 +6,12 @@ All räkning sker här, i testad Python. Webbläsaren visar bara siffrorna.
     docs/data/manifest.json          skrivs sist: version, id, börsdatum, SHA-256 per fil
     docs/data/overview.json          startsidan: nyckeltal, kurva sedan start, fördelning, risk, drift
     docs/data/trades.json            alla bokförda affärer
+    docs/data/board.json             mötesregister (etapp 2)
+    docs/data/meetings/DATUM.json    ett protokoll per mötesdag, ordagrant
+    docs/data/decisions.json         beslut med id, bokförd affär och utfall
+    docs/data/memory.json            lärdomsbok, dagbok, arkiv, revisioner, teman (etapp 3)
+    docs/data/system.json            kostnadssteg, ramar, avgifter, policy, kostnadslogg
+    docs/data/experiment.json        Claude och GPT – "unavailable" tills piloten har data
     docs/data/instruments/T.json     kursgraf, position, tes, nyckeltal och analys per ticker
 
 Får aldrig stoppa ett möte: anropas från site.render() inom try/except.
@@ -27,10 +33,12 @@ from decimal import Decimal
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import yaml
+
 from .universe import ENERGY_AND_BROAD, currency_of, region_of
 
 log = logging.getLogger(__name__)
-SCHEMA = "1.0.0"
+SCHEMA = "1.1.0"      # 1.1: möten, beslut, minne, system och experiment
 STHLM = ZoneInfo("Europe/Stockholm")
 TICKER_OK = re.compile(r"^[A-Z0-9.^=-]{1,32}$")   # samma regel som webbappen
 MIN_N_RISK = 60          # börsdagar innan volatilitet och Sharpe visas (ungefär ett kvartal)
@@ -245,9 +253,104 @@ def status(sd: dict, now: datetime) -> dict:
 
 
 # ---------------------------------------------------------------------------
+# Etapp 2 och 3: möten, beslut, minne, system
+# ---------------------------------------------------------------------------
+ROLES = ("spanare", "analyst", "sentiment", "bull", "bear", "risk", "chair")
+SIDES = {"buy": "köp", "sell": "sälj"}
+
+
+def _read(p: Path, default):
+    try:
+        return json.loads(p.read_text())
+    except (OSError, ValueError):
+        return default
+
+
+def board_files(sd: dict, pf, trades: list[dict], base: Path) -> dict[str, dict]:
+    """Protokoll och beslut återges ordagrant. Saknas en uppgift blir den null – aldrig en gissning."""
+    raw = _read(base / "state/meetings.json", [])
+    offset = max(int(sd["meta"].get("meeting") or 0) - len(raw), 0)      # filen behåller de senaste 120 mötena
+    meets = {m["date"]: (offset + i, m) for i, m in enumerate(raw, 1)}    # ett protokoll per dag, senaste gäller
+    names, facit = sd.get("names") or {}, sd.get("facit") or {}
+    # Utfallen räknas vid mötet. På vaktdagar är kursdagen nyare än facit – därför ett eget datum.
+    outcome_date = raw[-1]["data_date"] if raw else None
+
+    # Beslut: id = mötesdag + löpnummer. Loggen skrivs bara på, så ett id ändras aldrig.
+    items, per_day, used = [], {}, set()
+    for d in pf.decision_log:
+        if d.get("action") not in ("buy", "sell", "hold"):               # spärrade förslag står i protokollet
+            continue
+        per_day[d["date"]] = per_day.get(d["date"], 0) + 1
+        if d["date"] not in meets:
+            continue
+        it = {**{k: d.get(k) for k in ("date", "ticker", "action", "target_weight", "status")},
+              "reason": d.get("reason") or "", "ticker": d.get("ticker") or "",
+              "id": f"{d['date']}-{per_day[d['date']]}", "number": meets[d["date"]][0],
+              "name": names.get(d.get("ticker"))}
+        if str(d.get("status") or "").startswith("fylld"):
+            hit = [t for t in trades if t["trade_id"] not in used and t["ticker"] == d["ticker"]
+                   and t["side"] == d["action"] and t.get("reason") == d.get("reason")
+                   and t.get("decided") in (None, d["date"])]
+            if len(hit) == 1:
+                t = hit[0]
+                used.add(t["trade_id"])
+                it["trade_id"] = t["trade_id"]
+                same = [x for x in trades if (x["date"], x["ticker"], x["side"]) == (t["date"], t["ticker"], t["side"])]
+                out = [x for x in facit.get("affärer") or [] if x["ticker"] == t["ticker"]
+                       and x["datum"] == t["date"] and x["affär"] == SIDES[t["side"]]]
+                if len(out) == len(same) == 1:
+                    it["outcome"] = {k: v for k, v in out[0].items() if k not in ("skäl", "modeller_vid_köp")}
+        items.append(it)
+
+    files, index = {}, []
+    for day, (nr, m) in sorted(meets.items()):
+        lg = _read(base / "logs" / f"{day}.json", {})
+        mins = lg.get("minutes") or {}
+        models: dict = {}
+        for c in lg.get("calls") or []:
+            if c.get("roll") in ROLES:
+                models[c["roll"]] = c.get("modell")
+        mine = [i for i in items if i["date"] == day]
+        scout = m.get("spanare") if (m.get("spanare") or {}).get("läge") else None
+        head = {"number": nr, "date": day, "market_date": m.get("data_date"), "cost": m.get("cost"), "models": models,
+                "type": (m.get("möte") or {}).get("typ"), "has_scout": bool(scout), "decisions": [i["id"] for i in mine]}
+        index.append(head)
+        before = (lg.get("memory_before") or {}).get("investeringsteser") or {}
+        after = (mins.get("chair") or {}).get("theses") or {}
+        notes = [[t, b.get("signal"), b["text"]] for t, b in (mins.get("analyst") or {}).items()
+                 if isinstance(b, dict) and b.get("text")] or (m.get("analyst") or {}).get("notes") or []
+        files[f"meetings/{day}.json"] = {
+            "meeting": head, "notes": notes, "counts": (m.get("analyst") or {}).get("counts"),
+            **{k: m.get(k) for k in ("sentiment", "bull", "bear", "risk")}, "chair": m.get("chair") or {},
+            "scout": scout, "stances": mins.get("spanarens_förslag"), "rejected": m.get("rejected") or [],
+            "theses": {i["ticker"]: {"before": before.get(i["ticker"]), "at_meeting": after.get(i["ticker"])}
+                       for i in mine if i["ticker"]}}
+    files["board.json"] = {"meetings": index, "revision_date": (sd.get("audit") or {}).get("date"),
+                           "stage": (sd.get("tier") or {}).get("name")}
+    files["decisions.json"] = {"items": items, "reliability": facit.get("tillförlitlighet"),
+                               "outcome_date": outcome_date}
+
+    cfg = yaml.safe_load((Path(__file__).resolve().parent.parent / "config.yaml").read_text())
+    usage = _read(base / "logs" / f"{pf.audits[-1]['date']}-revisor.json", {}).get("usage") if pf.audits else None
+    files["memory.json"] = {
+        "lessons": pf.lessons, "book": pf.lesson_book, "history": pf.lesson_book_history,
+        "archive": pf.lesson_archive, "audits": pf.audits, "themes": pf.themes, "qa": pf.owner_qa,
+        "reviewer": next(iter(usage)) if usage and len(usage) == 1 else None, "evidence": cfg.get("lessons")}
+    files["system.json"] = {
+        "tier": sd.get("tier") or {}, "rules": cfg["rules"], "policy": pf.policy, "policies": pf.policy_history,
+        "vakt": sd.get("vakt"), "costs": pf.cost_log, "universe": sd["meta"].get("universe_n"),
+        "candidates": sd["meta"].get("cand_n"), "fees": cfg.get("costs"),
+        "execution": {k: (cfg.get("execution") or {}).get(k) for k in ("delay_minutes", "window_minutes")}}
+    files["experiment.json"] = {"status": "unavailable", **dict.fromkeys(
+        ("period", "manager", "reviewer", "disagreements", "forecasts", "reservations", "series"))}
+    return files
+
+
+# ---------------------------------------------------------------------------
 # Export
 # ---------------------------------------------------------------------------
-def build(sd: dict, pf, history_rows: list[dict], now: datetime | None = None) -> dict[str, dict]:
+def build(sd: dict, pf, history_rows: list[dict], now: datetime | None = None,
+          base: Path | None = None) -> dict[str, dict]:
     """Returnerar {sökväg: objekt utan versionsstämpel}."""
     now = now or datetime.now(STHLM)
     sd = {**sd, "holdings": current_holdings(sd, pf)}
@@ -297,13 +400,19 @@ def build(sd: dict, pf, history_rows: list[dict], now: datetime | None = None) -
             "note": h.get("note") or (c or {}).get("note"), "signal": h.get("signal") or (c or {}).get("signal"),
             "candidate": c,
         }
+    if pf and base:
+        try:
+            files.update(board_files(sd, pf, trades, base))
+        except Exception:  # noqa: BLE001
+            log.exception("Möten, beslut och minne kunde inte exporteras – övriga sidor påverkas inte")
     return files
 
 
-def write(sd: dict, pf, history_rows: list[dict], out: Path, now: datetime | None = None) -> dict:
+def write(sd: dict, pf, history_rows: list[dict], out: Path, now: datetime | None = None,
+          base: Path | None = None) -> dict:
     """Skriver alla filer till en ny katalog och byter sedan ut docs/data i ett steg. Manifestet skrivs sist."""
     now = now or datetime.now(STHLM)
-    files = build(sd, pf, history_rows, now)
+    files = build(sd, pf, history_rows, now, base)
     data_date = sd["meta"]["data_date"]
     snap = hashlib.sha256(b"".join(_dumps({k: files[k]}) for k in sorted(files))).hexdigest()[:16]
     stamp = {"schema_version": SCHEMA, "snapshot_id": f"{data_date}-{snap}", "data_date": data_date}
@@ -340,7 +449,7 @@ def check(base: Path, out: Path) -> None:
     sd = json.loads((base / "state/sida.json").read_text())
     pf = Portfolio.load_or_new(base / "state/portfolio.json", 60000, "")
     rows = read_history(base)
-    man = write(sd, pf, rows, out)
+    man = write(sd, pf, rows, out, base=base)
     files = {k: json.loads((out / k).read_bytes()) for k in man["files"]}
     for k, digest in man["files"].items():
         assert hashlib.sha256((out / k).read_bytes()).hexdigest() == digest, k
@@ -349,16 +458,29 @@ def check(base: Path, out: Path) -> None:
     ov = files["overview.json"]
     pts = ov["performance"]["points"]
     assert len(pts) == len(rows) and all(v == 0 for k, v in pts[0]["v"].items() if k != "nav_after_ai")
-    assert round(pts[-1]["v"]["nav"], 4) == round(sd["kpi"]["ret"], 4), (pts[-1]["v"]["nav"], sd["kpi"]["ret"])
+    if "bokförda" not in str(sd["meta"].get("updated")):   # efter kvällsbokföring har avgifter dragits, kurvan väntar
+        assert abs(pts[-1]["v"]["nav"] - sd["kpi"]["ret"]) < 1e-4, (pts[-1]["v"]["nav"], sd["kpi"]["ret"])
     for b, ret in zip(sd["bench"], sd["bench_since"]):
         if ret is not None:
             assert abs(pts[-1]["v"][b["t"]] - ret) < 6e-5, (b, pts[-1]["v"][b["t"]], ret)
     al = ov["allocation"]
-    assert abs(sum(a["w"] for a in al) - 1) < 1e-3 and abs(sum(a["v"] for a in al) - sd["kpi"]["nav"]) < 2
+    assert abs(sum(a["w"] for a in al) - 1) < 1e-3 and abs(sum(a["v"] for a in al) - sd["kpi"]["nav"]) < len(pf.positions) + 1   # avrundat per innehav
     assert sorted(t for a in al for t in a["tickers"]) == sorted(pf.positions)
     assert len(files["trades.json"]["trades"]) == len(pf.trades)
     assert all(f"instruments/{t}.json" in man["files"] for t in ov["instruments"])
     assert all(f"instruments/{h['t']}.json" in man["files"] for h in ov["holdings"])
+    bd, dc = files["board.json"]["meetings"], files["decisions.json"]["items"]
+    assert len({i["id"] for i in dc}) == len(dc) and [m["date"] for m in bd] == sorted({m["date"] for m in bd})
+    assert {i["id"] for i in dc} == {i for m in bd for i in m["decisions"]}
+    tid = {t["trade_id"]: t for t in files["trades.json"]["trades"]}
+    for i in dc:
+        if i.get("trade_id"):
+            assert (tid[i["trade_id"]]["ticker"], tid[i["trade_id"]]["side"]) == (i["ticker"], i["action"]), i["id"]
+        assert not i.get("outcome") or i["outcome"]["datum"] == tid[i["trade_id"]]["date"], i["id"]
+    for m in bd:
+        assert files[f"meetings/{m['date']}.json"]["meeting"] == m
+    print(f"{len(bd)} möten, {len(dc)} beslut, {sum('trade_id' in i for i in dc)} med affär av {len(tid)}, "
+          f"{sum('outcome' in i for i in dc)} med utfall, {len(files['memory.json']['book'])} regler")
     mt = ov["metrics"]
     if mt["after_ai_cost_ret"] is not None:
         assert mt["after_ai_cost_ret"] < pts[-1]["v"]["nav"]

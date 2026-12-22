@@ -1,0 +1,215 @@
+<!doctype html><meta charset="utf-8"><title>AI-styrelsen · regression</title>
+<style>body{background:#080d15;color:#d0f0ee;font:15px/1.45 monospace}iframe{position:absolute;top:88px;left:540px;border:none}pre{white-space:pre-wrap;max-width:510px}a{color:lightblue}</style>
+<h1>AI-styrelsen · test</h1><a href="./">Visuell kontroll</a> <a href="./next/">Webbapp</a>
+<pre id="report"></pre><iframe title="Test"></iframe>
+<script>
+'use strict';
+const frame=document.querySelector('iframe'),log=document.querySelector('pre');
+const doc=()=>frame.contentDocument,w=()=>frame.contentWindow,q=s=>doc().querySelector(s),many=s=>Array.from(doc().querySelectorAll(s));
+let checks=0,fails=0;
+function note(msg){log.textContent+=msg+'\n'}
+function verify(cond,name){checks++;if(!cond){fails++;note('FEL '+name)}}
+// The normal run waits for frame callbacks. In background tabs the optional
+// bounded run also allows task progress while a layout is forcibly read.
+const options=new URLSearchParams(location.search);
+const onframe=()=>new Promise(resolve=>{
+ if(!options.has('bounded'))return requestAnimationFrame(resolve);
+ const id=requestAnimationFrame(()=>{clearTimeout(timer);resolve()});
+ const timer=setTimeout(()=>{cancelAnimationFrame(id);resolve()},42);
+});
+async function wait(condition,desc='timeout'){
+  const time=performance.now();while(!condition()){await onframe();if(performance.now()-time>6000)throw Error(desc)}
+}
+async function ready(select){
+  await wait(()=>q(select)||q('.bad'),select);await doc().fonts.ready;await onframe();
+}
+async function go(path,select){
+  const prev=w().location.hash;
+  if(prev!=='#/'+path){
+    await new Promise(resolve=>{w().addEventListener('hashchange',resolve,{once:true});w().location.hash='#/'+path});
+  }
+  await ready(select);
+}
+function click(selector){if(!q(selector))throw Error('Saknar '+selector);q(selector).click()}
+function input(sel,val){const e=q(sel);e.value=val;e.dispatchEvent(new Event('input',{bubbles:true}))}
+const close=()=>click('dialog [data-act="close"]');
+async function load(src){
+  await new Promise(resolve=>{frame.onload=resolve;frame.src=src});
+  await ready('.aroom');
+}
+function sizing(px,name){
+  verify(w().innerWidth===px,name+' fel vybredd '+w().innerWidth+' / '+px);
+  const scroll=doc().documentElement.scrollWidth;
+  verify(scroll<=px,px+' '+name+' sidbredd '+scroll);
+  const clipped=many('.panel,.line,.plot,.markets,.facts,.filters,.order,.trade-row,.ranges,.keyrow,.segments-ui,.quote,.changes,.chart-tools,.alloc-list,dialog[open],.aroom,.arolehero,.amemnav,.aledger,.alname,.albar,.aresnav,.atools,.astudy,.anav,.ahead,.apick,.amemhead,.apath,.acircuit,.acase,.avoice,.adebate,.apairs,.adoc,.arow,.ameta,.aoutbar,.acasebody,.aswitch,.arulebody,.astudy>div,.asec,.apicklist,.aoutline').filter(el=>el.clientWidth>0&&el.scrollWidth>el.clientWidth+2);
+  verify(!clipped.length,px+' '+name+' överflöde '+clipped.map(el=>el.className+':'+el.scrollWidth+'/'+el.clientWidth).slice(0,3));
+  verify(q('.disclaimer')?.textContent.includes('Pappersportfölj – inga riktiga pengar – inte investeringsråd'),px+' '+name+' friskrivning');
+  verify(!q('.bad')&&!/NaN|undefined|Infinity|\[object Object\]/.test(doc().body.innerText),px+' '+name+' ogiltigt värde');
+  const hd=q('.ahead h1'),action=q('.ahead>.aoutline,.ahead>.apick');
+  if(hd&&action&&px<=640){
+    const t=doc().createRange();t.selectNodeContents(hd);
+    verify(t.getBoundingClientRect().right<=action.getBoundingClientRect().left+1,px+' '+name+' överlapp rubrik');
+  }
+  if(px<=430){
+    const small=many('a,button,input,summary').filter(e=>e.clientHeight>0&&!e.classList.contains('skip')&&(e.getBoundingClientRect().height<43.9||e.getBoundingClientRect().width<43.9)&&!e.closest('label'));
+    verify(!small.length,px+' '+name+' små mål '+small.slice(0,4).map(b=>b.className+':'+b.innerText.slice(0,10)+'('+b.clientWidth+'x'+b.clientHeight+')'));
+  }
+}
+function key(el,k){el.dispatchEvent(new (w().KeyboardEvent)('keydown',{key:k,bubbles:true,cancelable:true}))}
+
+async function cases(){
+ frame.width=390;frame.height=844;
+ await load('next/');
+ const errors=[];
+ w().addEventListener('error',e=>errors.push(e.message));
+ w().addEventListener('unhandledrejection',e=>errors.push(String(e.reason)));
+ const resources=w().performance.getEntriesByType('resource').map(e=>e.name);
+ const json=resources.filter(u=>u.includes('/data/'));
+ verify(json.length===5&&json.filter(u=>u.includes('/meetings/')).length===1,'laddning av endast ett protokoll');
+ verify(resources.every(u=>u.startsWith(location.origin)),'endast lokala anrop');
+ note('Första vy '+json.map(u=>u.split('/').pop().split('?')[0]).join(' '));
+ const actions=(s)=>click('[data-a='+s+']');
+ function dialogCheck(title){
+   verify(q('#sheet').open&&q('#sheet').innerText.includes(title)&&!q('#sheet').innerText.match(/undefined|NaN|\[object Object\]/),title);
+   verify(q('#sheet').innerText.includes('Pappersportfölj'),title+' märkning');
+ }
+ const F=async f=>(await fetch('data/'+f+'.json')).json();
+ const board=await F('board'),ds=await F('decisions');
+ for(const m of board.meetings){
+  await go('styrelsen/'+m.date,'.aspace');
+  const n=m.has_scout?7:6;
+  verify(many('.aseat').length===n&&q('.ahub b').innerText==='Möte '+m.number,'möte '+m.number);
+  for(const seat of many('.aseat')){
+   if(seat.getAttribute('aria-pressed')!=='true')seat.click();
+   verify(q('#rolepane h2').innerText===seat.innerText&&q('.aseat[aria-pressed=true]')===seat,'roll '+seat.innerText);
+   actions('read');dialogCheck(seat.innerText);
+   if(m.number===15)sizing(390,'dialog '+seat.innerText);
+   close();
+  }
+ }
+ note('15 möten och alla deltagande roller lästa.');
+ actions('mandate');dialogCheck('Mandat');close();
+ actions('debate');dialogCheck('Bull och Bear');actions('readRisk');dialogCheck('Riskansvarig');click('[data-act=return]');dialogCheck('Bull och Bear');close();
+ click('[data-a=vis][data-value=flow]');verify(many('.apath button').length===7,'arbetsgång');
+ actions('prevRole');verify(q('#rolepane h2').innerText==='Riskansvarig','bakåt');
+ actions('nextRole');verify(q('#rolepane h2').innerText==='Ordföranden','framåt');
+ click('.apath [data-r=spanare]');actions('picker');dialogCheck('Välj möte');
+ click('.apicklist button:nth-child(2)');await ready('.apath');
+ verify(many('.apath button').length===6&&q('#rolepane h2').innerText==='Ordföranden','tidigare möte utan Spanare');
+ await go('beslut','.aledger');
+ verify(many('a.aledgerrow').length===24,'antal beslut');
+ input('[data-find=archive]','cbsh');verify(many('a.aledgerrow').length===2,'sök CBSH');
+ click('[data-a=df][data-value=sell]');verify(many('a.aledgerrow').length===1,'sålt');
+ input('[data-find=archive]','zzEjTräff');verify(!!q('#aledger .axempty'),'inga träffar');actions('clear');
+ for(const d of ds.items){
+  await go('beslut/'+d.id,'.acase');
+  verify(!!q('.acase')&&many('details.astep').length===5,'beslut '+d.id);
+  if(!q('.acase'))throw Error(q('main').innerText);
+  verify(!!q('.aoutcome')===!!d.outcome,'facit '+d.id);
+  if(d.action==='hold')verify(q('aside').innerText.includes('inte till en affär'),'avvakta');
+  if(d.id==='2026-12-19-1')verify(q('aside').innerText.includes('efter senaste kursdagen'),'sent bokförd');
+  verify(!q('.acase').innerText.match(/undefined|NaN|\[object Object\]/),'beslutstext '+d.id);
+ }
+ actions('voice');verify(q('dialog').open,'röst');close();
+ await go('beslut/T0022','.acase');verify(q('.acase h2').textContent.includes('CBSH'),'länk från affär');
+ note('24 beslut granskade, med och utan affär samt med och utan facit.');
+ await go('minne','#mrows');
+ verify(many('.arule').length===16,'aktiva regler');
+ const filter=q('#dateFilter');filter.value='2026-12-19';filter.dispatchEvent(new Event('change',{bubbles:true}));
+ verify(many('.arule').length>0&&many('.arule').every(e=>e.textContent.includes('2026-12-19')),'minneskarta');
+ input('[data-find=memory]','zZzz-Inget');verify(!!q('#mrows .axempty'),'tom sökning');actions('mclear');
+ click('summary');verify(!!q('details[open]'),'expansion');
+ await go('minne/arkiv','#mrows');verify(many('.arule').length===14,'strukna regler');
+ await go('minne/teman','#mrows');verify(many('.arule').length===7,'temabok');
+ await go('minne/revision','.arevision');actions('audit');dialogCheck('Revision');close();
+ await go('minne/dagbok/2026-12-01','.adates');verify(q('.adates [aria-current]').textContent.includes('Möte 1'),'dagbok');
+ await go('forskning','#rchart .plot');click('[data-a=fee][data-value=on]');
+ verify(q('#rchart .legend').textContent.includes('Efter AI-kostnad'),'kostnadsval');
+ key(q('#rchart .hit'),'End');verify(!q('#rchart .tip').hidden,'tangentbord i graf');
+ actions('zoomResearch');await ready('#rzoom .plot');verify(many('#rzoom input').length===2,'intervall');
+ click('#rzoom [data-a=obs]');dialogCheck('Rapportserien');verify(many('.aseries>div').length===(await F('overview')).performance.points.length+1,'alla observationer');close();
+ actions('riskMath');dialogCheck('Definitioner');close();
+ await go('jamforelse','.astudy');verify(many('.astudy>div:not(:first-child) b').every(e=>e.textContent==='—')&&q('.aqblock').innerText.toLowerCase().includes('inga pilotdata'),'pilot utan värden');
+ actions('pilot');dialogCheck('Pilotens metod');close();
+ await go('system','.acircuit');
+ for(let i=0;i<9;i++){
+   const sel='[data-a=stage][data-value="'+i+'"]';click(sel);
+   verify(q('#stagepane h2').textContent===q(sel).innerText&&!!q('#stagepane a[href*=github]'),'system '+i);
+ }
+ input('#aCostSlider',0);click('#aCostDetail button');dialogCheck('Körning');close();
+ actions('tiers');dialogCheck('Kostnadssteg');close();
+ note('Minne, forskning, studie och system genomgångna.');
+ await go('','.overview');
+ verify(/21 dec.*18 dec/.test(q('.booking-note')?.textContent),'bokföring och grafdatum');
+ click('.changes button');verify(q('dialog').innerText.includes('Två datum'),'förklaring till skillnad mellan värden');close();
+ click('[data-act=compare]');
+ const normalized=s=>s.replace(/\s/g,'');
+ verify(normalized(q('[data-bench="ACWI"]').innerText).includes('0,28%'),'indexväljaren följer grafen');close();
+ const views=[['styrelsen','.aspace'],['styrelsen/2026-12-19/bull/flode','.apath'],['beslut','.aledger'],['beslut/T0001','.acase'],['minne','#mrows'],['minne/dagbok','.adiary'],['minne/revision','.arevision'],['minne/arkiv','#mrows'],['minne/teman','#mrows'],['forskning','#rchart .plot'],['metod','.amethod'],['jamforelse','.astudy'],['system','.acircuit'],['','.overview'],['portfolj','#holdrows'],['affarer','#txs .trade-row'],['marknad','#universeList'],['i/MU','.instrument-layout']];
+ const widths=[320,360,375,390,430,640,650,768,820,850,900,1024,1280,1440,1920];
+ for(const [path,sel] of views){
+   await go(path,sel);
+   verify(!!q(sel),'laddad vy '+path);
+   for(const px of widths){
+     frame.width=px;frame.height=px<500?844:980;
+     // Synchronous layout barrier, then let ResizeObserver repaint the chart.
+     void w().innerWidth;
+     await onframe();
+     await onframe();
+     sizing(px,path||'översikt');
+   }
+   note('15 bredder klara för '+(path||'översikt')+'.');
+ }
+ verify(errors.length===0,'JS '+errors.join(' / '));
+ frame.width=390;
+ await load('preview.html');verify(!!q('.aspace'),'fristående styrelserum');
+ for(const [path,sel] of views){
+   await go(path,sel);verify(!!q(sel),'fristående '+path);
+ }
+ verify(!w().performance.getEntriesByType('resource').some(x=>x.name.startsWith('http')),'fristående utan nät');
+ note('Fristående fil kontrollerad.');
+}
+
+
+async function faults(){
+ const markup=await (await fetch('next/')).text(),get=async(path)=>(await fetch('data/'+path+'.json')).json();
+ const manifest=await get('manifest'),board=await get('board');
+ const variants=['version','json','404','hash','blandad','fel-möte','bruten-koppling','tom','pilot','laddar'];
+ for(const mode of variants){
+  note('Kontrollerar '+mode);
+  const m=structuredClone(manifest),b=structuredClone(board);
+  let name='board.json',body;
+  if(mode==='version')m.schema_version='2.0.0';
+  if(mode==='blandad')b.snapshot_id='annat';
+  if(mode==='tom'||mode==='bruten-koppling')b.meetings=[];
+  // With no meetings, there must be no linked decisions. Test both outcomes.
+  const hashOf=async text=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text))),x=>x.toString(16).padStart(2,'0')).join('');
+  let extra='';
+  if(mode==='tom'){
+    const emptyDecisions=JSON.stringify({...await get('decisions'),items:[]});
+    m.files['decisions.json']=await hashOf(emptyDecisions);
+    extra='if(url.split("?")[0].endsWith("/decisions.json"))return new Response('+JSON.stringify(emptyDecisions)+');';
+  }
+  if(mode==='pilot'){
+   name='experiment.json';
+   const e=await get('experiment');
+   e.status='collecting';e.forecasts={n_raw:1,n_effective:0,tillräckligt:false};
+   e.manager={claude:{bss:0},gpt:{bss:0}};
+   body=JSON.stringify(e);
+  }else if(mode==='fel-möte'){
+   name='meetings/2026-12-19.json';body=JSON.stringify(await get('meetings/2026-12-18'));
+  }else body=mode==='json'?'[':JSON.stringify(b);
+  m.files[name]=mode==='hash'?'0'.repeat(64):await hashOf(body);
+  const mock='const orig=window.fetch;window.fetch=async (url,options)=>{'+extra+'if(url.includes("manifest.json"))return new Response('+JSON.stringify(JSON.stringify(m))+');if(url.split("?")[0].endsWith("/"+'+JSON.stringify(name)+')){if('+JSON.stringify(mode)+'==="laddar")return new Promise(()=>{});return new Response('+JSON.stringify(body)+',{status:'+(mode==='404'?404:200)+'})}return orig(url,options)}';
+  await new Promise(resolve=>{frame.onload=resolve;frame.srcdoc=markup.replace('<head>',()=>'<head><base href="'+new URL('next/',location.href)+'"><script>'+mock.replace(/</g,'\\u003c')+'<\/script>')});
+  if(mode==='pilot'){
+    await ready('.aspace');await go('jamforelse','.astudy');
+    verify(many('.astudy>div:nth-child(3) b').every(e=>e.textContent==='För lite data')&&many('.astudy>div:nth-child(3) b').length===2,'för få prognoser');
+  }else if(mode==='tom'){await ready('.axempty');verify(q('.axempty')?.innerText.includes('Inga protokoll')&&!q('.bad'),'inga möten')}
+  else if(mode==='laddar'){await wait(()=>q('main').textContent.includes('Öppnar'));verify(!!q('main [role=status]'),'laddning')}
+  else {await ready('.bad');verify(!!q('.bad button')&&!q('.aspace'),mode+' ska ge fel med nytt försök')}
+ }
+ note(variants.length+' datatillstånd kontrollerade.');
+}
+(async()=>{try{if(!options.has('faults'))await cases();await faults()}catch(e){note('AVBROTT '+e.stack);fails++}note('SLUT '+checks+' kontroller, '+fails+' fel');document.title='Test klart · '+fails+' fel'})()
+</script>

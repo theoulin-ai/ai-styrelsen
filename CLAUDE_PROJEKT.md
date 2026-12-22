@@ -25,11 +25,17 @@ Du arbetar med Theodor på **AI-styrelsen**: ett experiment där en AI-styrelse 
 
 ## Webbsidan (design av GPT, huvudsida sedan 2026-12-20)
 - Huvudsidan theoulin-ai.github.io/ai-styrelsen = GPT:s klient som statiska filer i `docs/` (`index.html`, `app.js`, `chart.js`, `ui.js`, `earth.js`, `style.css`, `assets/`, `manifest.webmanifest`). Inget byggsteg, inga externa anrop. Läser `docs/data/`. Ändras bara genom att Claude granskar och pushar GPT:s leveranser (eller egna rättelser).
-- Gamla sidan byggs fortfarande av `site.render` men till `docs/gammal/index.html` (reserv, länkad i sidfoten). `docs/next/` omdirigerar till huvudsidan. Ångra bytet: låt `render` skriva gamla sidan till `docs/index.html` igen.
+- Gamla sidan byggs fortfarande av `site.render` men till `docs/gammal/index.html` (reserv, länkad i sidfoten). Ångra bytet: låt `render` skriva gamla sidan till `docs/index.html` igen.
 - `src/webdata.py` bygger `docs/data/` (schema 1.0.0): `manifest.json` (skrivs sist, SHA-256 per fil, `snapshot_id`), `overview.json`, `trades.json`, `instruments/T.json`. Anropas från `site.render(..., pf=pf)` i try/except – får aldrig stoppa ett möte. All räkning här, aldrig i webbläsaren: kurva sedan start på oavrundade värden (bas = första historikraden), mot ACWI i procentenheter, avkastning efter AI-kostnad (kontrafaktisk, `cost_log` × USD/SEK), riskmått med n (volatilitet/Sharpe först vid 60 börsdagar), fördelning per typ och handelsvaluta, drift och nästa möte.
 - `webdata.current_holdings` räknar om innehaven ur positionerna när sida.json är inaktuell (vaktdagar) – används även av gamla sidan.
 - Kontroll utan nät: `python -m src.webdata --check`. GPT:s webbläsartester och designdokument: `design/gpt-etapp1/`.
 - Samarbetsregler: samarbetsprotokollet 1.1 avsnitt 14 (i Claude-projektet). GPT får aldrig skrivrätt till repot; GPT levererar filer, Claude granskar, testar och pushar.
+
+## Förhandsvisning: etapp 2 och 3 (GPT, godkända av Theodor 2026-12-22)
+- `docs/next/` = etapp 1–3 i en klient (Styrelserum, Beslut, Minne, Forskning, Claude & GPT, System). Läser samma löpande `docs/data/` som huvudsidan. Huvudsidan byts först när Theodor säger till. `docs/next/` får inte skrivas över av något bygge.
+- `webdata.board_files` (schema 1.1.0) exporterar `board.json`, `meetings/DATUM.json`, `decisions.json`, `memory.json`, `system.json` och `experiment.json` ur state/ och logs/. Besluts-id = mötesdag + löpnummer i den växande beslutsloggen. Utfall gäller `outcome_date` (senaste mötets kursdag), inte vaktdagens kursdag. Facit har högst 40 affärer (`learning.MAX_TRADES_SHOWN`): höj innan affär 41 om äldre utfall ska synas.
+- `experiment.json` är `unavailable` tills fas 1 är byggd och påslagen.
+- GPT:s dokument och tester (för fryst data): `design/gpt-etapp23/`.
 
 ## Lärande
 - `src/learning.py`: `facit()` räknar varje affärs utfall mot ACWI i SEK sedan affären; `apply_book()` städar ordförandens lärdomsbok.
