@@ -118,7 +118,8 @@ def main() -> None:
         log.info("Kostnadssteg ändrat: %s", tier_change)
     regular = costctl.regular_due(pf, cfg, tier, a.date)
     version = (os.getenv("GITHUB_SHA") or "lokal")[:7]   # kodversion – facit kan delas upp per version
-    llm = board.LLM(cfg["prices_usd_per_mtok"], fake=a.fake_llm)
+    llm = board.LLM(cfg["prices_usd_per_mtok"], fake=a.fake_llm,
+                    effort=cfg.get("model_effort"), fallback=cfg.get("model_fallback"))
 
     # ---------- 2d. Omvärldsspanaren (varje körning – på vaktdagar kan den kalla till extramöte) ----------
     scfg = cfg.get("spanaren") or {}

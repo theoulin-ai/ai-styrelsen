@@ -211,9 +211,11 @@ FIRST_MEETING = (
 
 
 class LLM:
-    def __init__(self, prices: dict, fake: bool = False):
+    def __init__(self, prices: dict, fake: bool = False, effort: dict | None = None, fallback: dict | None = None):
         self.fake = fake
         self.prices = prices
+        self.effort = effort or {}       # modell → tankenivå
+        self.fallback = fallback or {}   # modell → reservmodell om API:t nekar
         self.usage: dict[str, dict[str, int]] = {}
         self.calls: list[dict] = []   # per anrop: roll, stoppskäl, längd – för felsökning i loggen
         if not fake:
@@ -224,10 +226,24 @@ class LLM:
     def _send(self, **kw):
         """Långa svar måste strömmas – SDK:t vägrar annars anrop över cirka 21 000 max_tokens
         (omförsöket efter ett avkortat ordförandesvar hamnar där)."""
+        if self.effort.get(kw["model"]):
+            kw["output_config"] = {"effort": self.effort[kw["model"]]}
         if kw["max_tokens"] > 20000:
             with self.client.messages.stream(**kw) as st:
                 return st.get_final_message()
         return self.client.messages.create(**kw)
+
+    def _send_safe(self, model: str, **kw):
+        """Returnerar (svar, modell som svarade). 400/403/404 för en ny modell → reservmodellen."""
+        import anthropic
+        try:
+            return self._send(model=model, **kw), model
+        except (anthropic.BadRequestError, anthropic.PermissionDeniedError, anthropic.NotFoundError) as e:
+            alt = self.fallback.get(model)
+            if not alt or "credit balance" in str(e).lower():
+                raise
+            log.warning("%s nekades av API:t (%s) – kör reservmodellen %s", model, str(e)[:200], alt)
+            return self._send(model=alt, **kw), alt
 
     def ask(self, model: str, role: str, user: str, max_tokens: int = 1500, shared: str | None = None) -> str:
         """shared = underlaget som alla ledamöter läser. Det skickas först och cachas hos
@@ -240,8 +256,8 @@ class LLM:
         content.append({"type": "text", "text": (user + "\n\n" if user else "") + "DIN ROLL OCH UPPGIFT:\n" + ROLES[role]})
         text = ""
         for attempt in range(2):
-            resp = self._send(model=model, max_tokens=max_tokens, system=GROUND_RULE,
-                              messages=[{"role": "user", "content": content}])
+            resp, model = self._send_safe(model, max_tokens=max_tokens, system=GROUND_RULE,
+                                          messages=[{"role": "user", "content": content}])
             u = self.usage.setdefault(model, {"in": 0, "out": 0, "cache_write": 0, "cache_read": 0})
             u["in"] += resp.usage.input_tokens
             u["out"] += resp.usage.output_tokens
@@ -252,6 +268,8 @@ class LLM:
             self.calls.append({"roll": role, "modell": model, "stopp": stop, "max_tokens": max_tokens,
                                "ut_tokens": resp.usage.output_tokens, "tecken": len(text),
                                "block": [getattr(b, "type", "?") for b in resp.content]})
+            if stop == "refusal":
+                log.warning("%s: modellen avböjde att svara", role)
             if stop != "max_tokens":
                 return text
             log.warning("%s avbröts vid max_tokens=%d (%d tecken text) – försöker igen med dubbelt utrymme",
@@ -264,9 +282,9 @@ class LLM:
         total = 0.0
         for m, u in self.usage.items():
             p = self.prices.get(m, {"in": 0, "out": 0})
-            # cache: skrivning kostar 1,25 × vanligt pris, läsning 0,1 ×
-            total += (u["in"] + 1.25 * u.get("cache_write", 0) + 0.1 * u.get("cache_read", 0)) / 1e6 * p["in"] \
-                + u["out"] / 1e6 * p["out"]
+            # cache: skrivning kostar 1,25 × vanligt pris, läsning enligt prislistan
+            total += ((u["in"] + 1.25 * u.get("cache_write", 0)) * p["in"]
+                      + u.get("cache_read", 0) * p.get("cache_read", 0.1 * p["in"]) + u["out"] * p["out"]) / 1e6
         return total
 
 
@@ -315,7 +333,7 @@ def run_board(llm: LLM, models: dict, cand_table: list[dict], holdings: list[dic
 
     # 2) Sentiment
     M = lambda role: models.get(role) or models.get("board")   # noqa: E731 – modell per ledamot (kostnadssteg)
-    s_txt = llm.ask(M("sentiment"), "sentiment", "", 6000, shared=shared)
+    s_txt = llm.ask(M("sentiment"), "sentiment", "", 12000, shared=shared)
     try:
         minutes["sentiment"] = parse_json(s_txt)
     except Exception:  # noqa: BLE001
@@ -327,10 +345,10 @@ def run_board(llm: LLM, models: dict, cand_table: list[dict], holdings: list[dic
     req = scout_request(scout_t)
 
     # 3) Bull, bear, risk
-    minutes["bull"] = llm.ask(M("bull"), "bull", sent + req, 6000, shared=shared)
-    minutes["bear"] = llm.ask(M("bear"), "bear", sent + "\n\nBULL SA:\n" + minutes["bull"] + req, 6000, shared=shared)
+    minutes["bull"] = llm.ask(M("bull"), "bull", sent + req, 12000, shared=shared)
+    minutes["bear"] = llm.ask(M("bear"), "bear", sent + "\n\nBULL SA:\n" + minutes["bull"] + req, 12000, shared=shared)
     debate = "\n\nBULL:\n" + minutes["bull"] + "\n\nBEAR:\n" + minutes["bear"]
-    minutes["risk"] = llm.ask(M("risk"), "risk", sent + debate + req, 5000, shared=shared)
+    minutes["risk"] = llm.ask(M("risk"), "risk", sent + debate + req, 12000, shared=shared)
 
     # 4) Ordförande
     first = FIRST_MEETING if not memory.get("placeringspolicy") else ""
@@ -549,7 +567,7 @@ def run_scout(llm: "LLM", model: str, news: list[dict], themes: list[dict], hold
         payload["testtickers"] = test_tickers or []
     if not news:
         return {"läge": "Inga världsnyheter kunde hämtas idag – spanaren avstår.", "teman": themes, "förslag": []}
-    txt = llm.ask(model, "spanare", json.dumps(payload, ensure_ascii=False), 8000)
+    txt = llm.ask(model, "spanare", json.dumps(payload, ensure_ascii=False), 16000)
     try:
         return parse_json(txt)
     except Exception as e:  # noqa: BLE001
@@ -561,7 +579,7 @@ def review_scout(llm: "LLM", model: str, items: list[dict]) -> dict:
     """Spanarens egen översiktliga analys av kandidaterna, med siffrorna framför sig."""
     if not items:
         return {}
-    txt = llm.ask(model, "spanare_granskning", json.dumps(items, ensure_ascii=False, default=str), 6000)
+    txt = llm.ask(model, "spanare_granskning", json.dumps(items, ensure_ascii=False, default=str), 12000)
     try:
         out = parse_json(txt)
         return out if isinstance(out, dict) else {}

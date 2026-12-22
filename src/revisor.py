@@ -63,7 +63,8 @@ def main() -> None:
         "max_regler": cfg["rules"].get("max_lessons", learning.MAX_RULES),
     }
     model = cfg.get("model_names", {}).get(cfg.get("revisor", {}).get("model", "opus"), cfg["models"].get("revisor"))
-    llm = board.LLM(cfg["prices_usd_per_mtok"], fake=a.fake_llm)
+    llm = board.LLM(cfg["prices_usd_per_mtok"], fake=a.fake_llm,
+                    effort=cfg.get("model_effort"), fallback=cfg.get("model_fallback"))
     txt = llm.ask(model, "revisor", json.dumps(payload, ensure_ascii=False, default=str), 16000)
     try:
         out = board.parse_json(txt)
