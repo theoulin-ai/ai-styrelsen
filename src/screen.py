@@ -41,6 +41,8 @@ def metrics(md: MarketData, tickers: list[str], min_days: int) -> pd.DataFrame:
             "volume_ratio": float(v.iloc[-5:].mean() / v60) if v60 > 0 else np.nan,
             "move_z5": float(ret(5) / (r.iloc[-60:].std() * np.sqrt(5))) if r.iloc[-60:].std() > 0 else 0.0,
         })
+    if not rows:   # t.ex. när spanarens enda förslag saknar kurser – tom tabell, inte krasch
+        return pd.DataFrame(index=pd.Index([], name="ticker"))
     return pd.DataFrame(rows).set_index("ticker")
 
 

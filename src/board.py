@@ -221,6 +221,14 @@ class LLM:
 
             self.client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"].strip())
 
+    def _send(self, **kw):
+        """Långa svar måste strömmas – SDK:t vägrar annars anrop över cirka 21 000 max_tokens
+        (omförsöket efter ett avkortat ordförandesvar hamnar där)."""
+        if kw["max_tokens"] > 20000:
+            with self.client.messages.stream(**kw) as st:
+                return st.get_final_message()
+        return self.client.messages.create(**kw)
+
     def ask(self, model: str, role: str, user: str, max_tokens: int = 1500, shared: str | None = None) -> str:
         """shared = underlaget som alla ledamöter läser. Det skickas först och cachas hos
         Anthropic, så att nästa ledamot läser det för en tiondel av priset. Rollen läggs sist."""
@@ -232,10 +240,8 @@ class LLM:
         content.append({"type": "text", "text": (user + "\n\n" if user else "") + "DIN ROLL OCH UPPGIFT:\n" + ROLES[role]})
         text = ""
         for attempt in range(2):
-            resp = self.client.messages.create(
-                model=model, max_tokens=max_tokens, system=GROUND_RULE,
-                messages=[{"role": "user", "content": content}],
-            )
+            resp = self._send(model=model, max_tokens=max_tokens, system=GROUND_RULE,
+                              messages=[{"role": "user", "content": content}])
             u = self.usage.setdefault(model, {"in": 0, "out": 0, "cache_write": 0, "cache_read": 0})
             u["in"] += resp.usage.input_tokens
             u["out"] += resp.usage.output_tokens
