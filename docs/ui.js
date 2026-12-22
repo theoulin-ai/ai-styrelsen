@@ -1,6 +1,7 @@
 // Shared formatting and small SVG primitives. JSON never contributes raw markup.
 const UI = (() => {
   const glyphs = {
+    council:'M8 7a4 4 0 1 1 8 0 4 4 0 1 1-8 0ZM5 21v-2a7 5 0 0 1 14 0v2M5 5a3 3 0 0 0 0 6M19 5a3 3 0 0 1 0 6M1 19v-2q0-3 3-3M23 19v-2q0-3-3-3',
     grid: 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
     wallet:
       'M20 8V5a1 1 0 0 0-1.3-1L5 6.4a2.5 2.5 0 0 0 .4 5H21M5 8h15a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V9m18 4h-5a2 2 0 0 0 0 4h5',

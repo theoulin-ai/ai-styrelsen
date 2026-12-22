@@ -33,6 +33,7 @@
   const pages = [
     ['', 'Översikt', 'grid'],
     ['portfolj', 'Portfölj', 'pie'],
+    ['styrelsen', 'Styrelsen', 'council'],
     ['affarer', 'Affärer', 'trade'],
     ['marknad', 'Marknad', 'market'],
   ];
@@ -115,7 +116,8 @@
       const controller = new AbortController(),
         timeout = setTimeout(() => controller.abort(), 12000);
       try {
-        const response = await fetch('data/' + path + (hash ? '?v=' + hash : ''), {
+        const root = 'data/';
+        const response = await fetch(root + path + (hash ? '?v=' + hash : ''), {
           signal: controller.signal,
           cache: hash ? 'default' : 'no-cache',
           credentials: 'omit',
@@ -167,7 +169,7 @@
               Array.isArray(o.trades) && o.trades.every((t) => typeof t?.ticker === 'string'),
               'Affärslistan är ogiltig.',
             );
-          else check('instruments/' + o.ticker + '.json' === path, 'Fel instrument i datafilen.');
+          else if(!Atlas.supports(path)) check('instruments/' + o.ticker + '.json' === path, 'Fel instrument i datafilen.');
           return o;
         })
         .catch((e) => {
@@ -256,7 +258,7 @@
     }
     sheet.scrollTop = 0;
     $('.dialog-body', sheet).scrollTop = 0;
-    ($('input[type=search]', sheet) || $('[data-act=close]', sheet)).focus({ preventScroll: true });
+    ((!$('.adoc', sheet) && $('input[type=search]', sheet)) || $('[data-act=close]', sheet)).focus({ preventScroll: true });
   }
   sheet.addEventListener('cancel', (e) => {
     e.preventDefault();
@@ -288,10 +290,19 @@
     '</button>';
   const earth = () =>
     '<div class="planet"><canvas aria-hidden="true"></canvas><button data-market="US">New York</button><button data-market="SE">Stockholm</button></div>';
+  // Some snapshots include a later booking but keep the earlier research series.
+  function bookingDay() {
+    const d = /^(\d{4}-\d\d-\d\d) – affärer bokförda/.exec(D.meta.updated || '')?.[1];
+    return d && Number.isFinite(Date.parse(d)) ? d : null;
+  }
+  function reportEnd() {
+    return D.performance?.unit === 'fraction_since_start' ? D.performance.points?.at(-1) : null;
+  }
   function hero() {
-    const ret = K.ret;
+    const ret = K.ret, booked = bookingDay(), last = reportEnd()?.d;
+    const separate = booked && last && booked > last;
     return (
-      '<section class="hero">' +
+      '<section class="hero' + (separate ? ' two-dates' : '') + '">' +
       earth() +
       '<div class="headline"><div class="capline"><h1>Portföljvärde</h1>' +
       btn('privacy', mask ? 'blind' : 'eye', mask ? 'Visa belopp' : 'Dölj belopp') +
@@ -307,6 +318,9 @@
       '</span><span>sedan start</span><i></i><button data-act="method">MSCI ACWI ' +
       chip(D.bench_since?.[D.bench.findIndex((x) => x.t === 'ACWI')]) +
       '</button></div>' +
+      (separate
+        ? '<div class="booking-note">Bokfört ' + date(booked) + ' · Graf till ' + date(last) + '</div>'
+        : '') +
       disclaimer +
       '</div>' +
       stamp() +
@@ -457,7 +471,7 @@
     const enlarged = !!zoom;
     dialog(
       'Jämförelseindex',
-      '<p>Avkastning sedan start i SEK. Välj en serie att visa tillsammans med portföljen.</p>' +
+      '<p>Avkastning sedan start i SEK till grafens sista kursdag. Välj en serie att visa tillsammans med portföljen.</p>' +
         D.bench
           .map(
             (b, i) =>
@@ -468,7 +482,7 @@
               '<b>' +
               esc(label(b)) +
               '</b>' +
-              chip(D.bench_since?.[i]) +
+              chip(reportEnd()?.v?.[b.t]) +
               '</button>',
           )
           .join('') +
@@ -1004,7 +1018,7 @@
         ['Kurskälla', esc(t.price_source)],
         ['Valutakälla', esc(t.fx_source)],
       ]) +
-        explain('Styrelsens motivering', t.reason || 'Motivering saknas.') +
+        explain('Styrelsens motivering', t.reason || 'Motivering saknas.') + (t.trade_id ? more('Följ beslutet', '#/beslut/' + encodeURIComponent(t.trade_id)) + ' &nbsp; ' : '') +
         (tick(t.ticker) ? more('Öppna ' + t.ticker, link(t.ticker)) : ''),
       { back },
     );
@@ -1379,15 +1393,25 @@
         ['Börsdata till och med', date(D.meta.data_date, true)],
         ['Historikrader', fmt(p?.n, 0)],
         ['Unika börsdatum', fmt(p?.date_count, 0)],
-        ['Avkastning sedan start', chip(K.ret)],
+        ['Senast bokförd avkastning', chip(K.ret)],
+        ['Portfölj vid grafens slut', chip(reportEnd()?.v?.nav)],
+        ['MSCI ACWI vid grafens slut', chip(reportEnd()?.v?.ACWI)],
         [
-          'Mot MSCI ACWI',
+          'Mot MSCI ACWI i grafen',
           valid(m?.excess_acwi_pp)
             ? sign(m.excess_acwi_pp) + fmt(m.excess_acwi_pp) + ' procentenheter'
             : missing,
         ],
         ['Efter AI-kostnad', valid(m?.after_ai_cost_ret) ? chip(m.after_ai_cost_ret) : 'Saknas'],
       ]) +
+        (bookingDay() && reportEnd()?.d && bookingDay() > reportEnd().d
+          ? explain(
+              'Två datum',
+              'Överst visas portföljvärdet och avkastningen för portföljen och index vid bokföringen den ' +
+                date(bookingDay(), true) + '. Grafen och forskningsresultaten slutar den ' +
+                date(reportEnd().d, true) + '. Därför kan procentsatserna skilja sig.',
+            )
+          : '') +
         explain(
           'Jämförelsen',
           'Portföljens andelsvärde tar hänsyn till insättningar. Handelsavgifter ingår. AI-kostnaden redovisas separat. Alla serier avser avkastning i SEK sedan samma startdag. Periodvalet ändrar bara vilka observationer du ser.',
@@ -1409,8 +1433,9 @@
     dialog(
       'Rapport och källor',
       dl([
-        ['Underlag', manifest.fixture ? 'Fryst exempeldata' : 'Publicerad rapport'],
-        ['Börsdata', date(D.meta.data_date, true)],
+        ['Underlag', manifest.fixture ? 'Fryst exempel' : 'Publicerad rapport'],
+        ['Rapportens kursdag', date(D.meta.data_date, true)],
+        ...(bookingDay() ? [['Affärer bokförda', date(bookingDay(), true)]] : []),
         ['Senaste möte', date(D.status?.last_meeting, true)],
         ['Nästa möte', esc(D.status?.next_meeting) || 'Ej angivet'],
         ['Driftstatus', esc(D.status?.run_status) || 'Uppgift saknas'],
@@ -1429,7 +1454,8 @@
           : '<button class="primary" data-act="refresh">Läs in på nytt</button>') +
         '<a class="more" target="_blank" rel="noopener noreferrer" href="' +
         repo +
-        (/^[a-f0-9]{40}$/.test(manifest.snapshot_id) ? '/tree/' + manifest.snapshot_id : '') +
+        (/^[a-f0-9]{40}$/.test(manifest.source_commit || manifest.snapshot_id)
+          ? '/tree/' + (manifest.source_commit || manifest.snapshot_id) : '') +
         '">Källkod och underlag ' +
         icon('up') +
         '</a>',
@@ -1527,7 +1553,7 @@
           ' · Ordförandens sammanfattning</p><p class="prose">' +
           esc(D.latest?.summary) +
           '</p>' +
-          explain('Följs upp', D.latest?.next || 'Ingen uppföljning angiven.'),
+          explain('Följs upp', D.latest?.next || 'Ingen uppföljning angiven.') + more('Öppna styrelserummet', '#/styrelsen'),
       ),
   };
   document.addEventListener('click', (e) => {
@@ -1611,13 +1637,18 @@
     chart?.destroy();
     chart = null;
     const hash = location.hash || '#/';
+    Atlas.leave();
     if (current) positions.set(current, window.scrollY);
     let [page, token] = hash.slice(2).split('/');
-    if (page !== 'i' && !pages.some((x) => x[0] === page)) page = '';
-    top(page === 'i' ? 'portfolj' : page);
+    const section=Atlas.pages.includes(page);
+    if (!section && page !== 'i' && !pages.some((x) => x[0] === page)) page = '';
+    top(section ? 'styrelsen' : page === 'i' ? 'portfolj' : page);
     document.title = (pages.find((a) => a[0] === page)?.[1] || 'Instrument') + ' · AI-styrelsen';
     try {
-      if (page === 'portfolj') portfolio();
+      if (section) {
+        main.innerHTML = disclaimer + state('Öppnar ' + Atlas.titles[page].toLowerCase() + '…');
+        await Atlas.open({page, path: hash.slice(2).split('/').slice(1), main,D,manifest,lazy,dialog,disclaimer,closeDialog,repo,validRoute:()=>id===seq});
+      } else if (page === 'portfolj') portfolio();
       else if (page === 'affarer') await trades(id);
       else if (page === 'marknad') market();
       else if (page === 'i') {
@@ -1628,7 +1659,8 @@
       if (id === seq) main.innerHTML = disclaimer + failure(e);
     }
     if (id !== seq) return;
-    const back = current.startsWith('#/i/') && page !== 'i';
+    const back = (current.startsWith('#/i/') && page !== 'i') ||
+      (current.startsWith('#/beslut/') && hash === '#/beslut');
     current = hash;
     if (reset) {
       window.scrollTo(0, back ? positions.get(hash) || 0 : 0);
@@ -1642,7 +1674,7 @@
     closeDialog();
     chart?.destroy();
     top('');
-    main.innerHTML = state('Hämtar rapporten…');
+    main.innerHTML = disclaimer + state('Hämtar rapporten…');
     try {
       const m = await file('manifest.json');
       check(

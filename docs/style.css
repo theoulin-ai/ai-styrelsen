@@ -339,6 +339,14 @@ kbd {
   position: relative;
   isolation: isolate;
 }
+.hero.two-dates {
+  min-height: 208px;
+}
+.booking-note {
+  font-size: clamp(11.5px, 1.15vw, 13px);
+  line-height: 1.5;
+  color: #b6c8dd;
+}
 .headline {
   position: relative;
   z-index: 1;
@@ -630,6 +638,12 @@ kbd {
 .hit {
   position: absolute;
   inset: 0;
+}
+/* Fit immediately during rotation, even before ResizeObserver can redraw labels. */
+.plot .art > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 .plot text {
   fill: #94a8c0;

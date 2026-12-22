@@ -31,8 +31,8 @@ Du arbetar med Theodor på **AI-styrelsen**: ett experiment där en AI-styrelse 
 - Kontroll utan nät: `python -m src.webdata --check`. GPT:s webbläsartester och designdokument: `design/gpt-etapp1/`.
 - Samarbetsregler: samarbetsprotokollet 1.1 avsnitt 14 (i Claude-projektet). GPT får aldrig skrivrätt till repot; GPT levererar filer, Claude granskar, testar och pushar.
 
-## Förhandsvisning: etapp 2 och 3 (GPT, godkända av Theodor 2026-12-22)
-- `docs/next/` = etapp 1–3 i en klient (Styrelserum, Beslut, Minne, Forskning, Claude & GPT, System). Läser samma löpande `docs/data/` som huvudsidan. Huvudsidan byts först när Theodor säger till. `docs/next/` får inte skrivas över av något bygge.
+## Etapp 2 och 3 (GPT, huvudsida sedan 2026-12-22, Theodors beslut)
+- Styrelserum, Beslut, Minne, Forskning, Claude & GPT och System ligger i samma klient i `docs/` (`atlas.js`, `atlas.css`, `portraits.js`). `docs/next/` skickar vidare till huvudsidan och är fri för nästa förhandsvisning. Ändras js eller css: höj `?v=` i `docs/index.html`. Ångra bytet: återställ `docs/*.js`, `*.css`, `index.html` från commit 15810f4.
 - `webdata.board_files` (schema 1.1.0) exporterar `board.json`, `meetings/DATUM.json`, `decisions.json`, `memory.json`, `system.json` och `experiment.json` ur state/ och logs/. Besluts-id = mötesdag + löpnummer i den växande beslutsloggen. Utfall gäller `outcome_date` (senaste mötets kursdag), inte vaktdagens kursdag. Facit har högst 40 affärer (`learning.MAX_TRADES_SHOWN`): höj innan affär 41 om äldre utfall ska synas.
 - `experiment.json` är `unavailable` tills fas 1 är byggd och påslagen.
 - GPT:s dokument och tester (för fryst data): `design/gpt-etapp23/`.

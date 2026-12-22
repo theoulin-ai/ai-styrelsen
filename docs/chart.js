@@ -63,7 +63,7 @@ function mountPlot(root, cfg) {
     '<div class="plot-title"><h2>' +
     esc(title) +
     '</h2>' +
-    (!instrument && !cfg.record ? btn('method', 'info', 'Om avkastningen', 'quiet') : '') +
+    (!instrument && !cfg.record && !cfg.research ? btn('method', 'info', 'Om avkastningen', 'quiet') : '') +
     '<div class="ranges">' +
     cfg.ranges.map((r) => '<button data-range="' + r.key + '">' + r.name + '</button>').join('') +
     '</div>' +
@@ -74,7 +74,7 @@ function mountPlot(root, cfg) {
     paintKeys() +
     (instrument
       ? '<span class="granularity"></span>'
-      : !expanded && !cfg.record
+      : !expanded && !cfg.record && !cfg.research
         ? '<button data-act="history" class="dayview">' + icon('history', 16) + 'Dag för dag</button>'
         : '') +
     '</div>' +
@@ -259,7 +259,7 @@ function mountPlot(root, cfg) {
       function plotSegment() {
         if (!seg.length) return;
         const d = 'M' + seg.map((pt) => pt.join(' ')).join('L');
-        if (!i)
+        if (!i && !cfg.paired)
           svg +=
             '<path d="' + d + 'L' + seg.at(-1)[0] + ' ' + Y + 'H' + seg[0][0] + 'Z" fill="url(#' + id + ')"/>';
         if (seg.length === 1)
@@ -271,9 +271,9 @@ function mountPlot(root, cfg) {
             '" stroke="' +
             colors[i] +
             '" stroke-width="' +
-            (i ? 1.9 : instrument ? 1.85 : 2.65) +
+            (cfg.paired ? 2.3 : i ? 1.9 : instrument ? 1.85 : 2.65) +
             '" stroke-linecap="round" stroke-linejoin="round" fill="none" ' +
-            (i ? 'stroke-dasharray="5 5"' : '') +
+            (cfg.paired ? (i ? 'stroke-dasharray="8 4"' : 'stroke-dasharray="3 3"') : i ? 'stroke-dasharray="5 5"' : '') +
             '/>';
         seg = [];
       }
@@ -353,8 +353,8 @@ function mountPlot(root, cfg) {
           ? m.trades.length + ' affärer'
           : (buy ? 'Köp ' : 'Sälj ') + date(t.date) + ' ' + fmt(t.price),
       );
-      b.style.left = m.x + 'px';
-      b.style.top = m.y + 'px';
+      b.style.left = (100 * m.x) / W + '%';
+      b.style.top = (100 * m.y) / H + '%';
       b.onclick = () => cfg.onTrade(m.trades);
       plot.appendChild(b);
     }
@@ -383,7 +383,7 @@ function mountPlot(root, cfg) {
     cursor = i;
     const p = a[i],
       px = x(i);
-    marker.style.cssText = 'height:' + (Y - T) + 'px;top:' + T + 'px;left:' + px + 'px';
+    marker.style.cssText = 'height:' + (Y - T) + 'px;top:' + T + 'px;left:' + (100 * px) / W + '%';
     marker.innerHTML = p.values
       .map((val, k) =>
         valid(val) ? '<i style="top:' + (y(val) - T) + 'px;background:' + colors[k] + '"></i>' : '',
@@ -408,7 +408,7 @@ function mountPlot(root, cfg) {
     marker.hidden = false;
     tip.hidden = !!cfg.record;
     const tw = tip.offsetWidth;
-    tip.style.left = Math.max(0, Math.min(W - tw, px > W * 0.52 ? px - tw - 14 : px + 14)) + 'px';
+    tip.style.left = 'min(' + Math.max(0, Math.min(W - tw, px > W * 0.52 ? px - tw - 14 : px + 14)) + 'px, max(0px, 100% - ' + tw + 'px))';
     tip.style.top =
       (W < 410 && p.values.some((v) => valid(v) && y(v) < Y * 0.45) ? Y - tip.offsetHeight - 3 : 1) + 'px';
     setAria(i);
