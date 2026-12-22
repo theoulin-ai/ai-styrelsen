@@ -1,22 +1,22 @@
 # 🏛️ AI-styrelsen – levande dokument
 
-_Uppdaterad efter möte 15 den 2026-12-21 (börsdata t.o.m. 2026-12-21). Startade 2026-12-01 med 60 000 kr i fiktiva pengar. Avkastningen mäts med andelsvärde, som en fond, så insättningar räknas inte som vinst._
+_Uppdaterad efter möte 16 den 2026-12-22 (börsdata t.o.m. 2026-12-21). Startade 2026-12-01 med 60 000 kr i fiktiva pengar. Avkastningen mäts med andelsvärde, som en fond, så insättningar räknas inte som vinst._
 
 ## 📊 Läget just nu
 
 | | |
 |---|---|
-| **Portföljvärde** | **60 380 kr** |
-| Idag | -0,0% |
-| Sedan start | +0,6% |
-| MSCI ACWI (global) sedan start | -0,1% |
+| **Portföljvärde** | **60 567 kr** |
+| Idag | +0,3% |
+| Sedan start | +0,9% |
+| MSCI ACWI (global) sedan start | +0,4% |
 | OMXS30 sedan start | -0,3% |
-| S&P 500 sedan start | +1,0% |
-| **Styrelsen mot MSCI ACWI (global)** | **+0,7%** |
+| S&P 500 sedan start | +1,5% |
+| **Styrelsen mot MSCI ACWI (global)** | **+0,6%** |
 | Kontanter | 14 050 kr (23%) |
 | Antal innehav | 12 |
 | Antal affärer totalt | 22 (avgifter 194 kr) |
-| AI-kostnad totalt | 10.51 USD |
+| AI-kostnad totalt | 12.22 USD |
 
 ![Utveckling](state/utveckling.svg)
 
@@ -32,42 +32,47 @@ _Policyn har ändrats 2 gång(er). Senaste motivering (2026-12-03): Ägaren vill
 
 | Innehav | Vikt | Värde | Resultat | Tes | Säljs om | Status |
 |---|---|---|---|---|---|---|
-| **VT** | 24% | 14 334 kr | -0,9% | Kärninnehav: global exponering mot ca 9 000 bolag till avgift 0,06 %, ingen aktiv risk mot ACWI. Vikt 23,7 %, under taket på 25 %. Kurs 148,24 USD, 8,5 % under årshögsta. Resultat −1,1 % i SEK. Fundamenta saknas för fonder. | Vikten växer över 25 %, en bättre kärnfond finns, vi behöver kapital till en tydligare tes, eller vi vill sänka marknadsrisken efter en tydlig försämring. | 🟢 intakt |
-| **ACWI** | 15% | 9 062 kr | +0,9% | Målindexet självt (avgift 0,3 %), en tillfällig lösning för att hålla kassan nere utan ny aktiv risk. Vikt 15,0 %, kurs 149,01 USD mot köp 150,07–150,53 USD. Resultat +0,7 % i SEK. Breda fonder är totalt ca 39 %. | Vi byter mot VT eller minskar när satelliter med tydlig tes finns, eller om fondvikten bromsar möjligheten att slå index. Vi ökar inte. | 🟢 intakt |
-| **DIS** | 6% | 3 561 kr | -1,1% | Underhållning (film/TV, sport, parker). Omsättning +15,5 %, nettoresultat +98,9 % mot fjol (fältet är ett tillväxttal och stämmer med vinsttillväxten +107 %; den tidigare tolkningen '2,6 gånger' var fel). P/E framåt 15,0, PEG 0,59, fritt kassaflöde 7,45 mdr USD, skuld/EK 0,4, fyra beats i rad (3–11 %). Utdelningen höjd 33 % enligt nyhet. Risker: dåliga recensioner för Marvel-filmen, ROE 9 %, omvänd DCF kräver 9,7 % mot 3,1 % historiskt. Kurs 129,12 USD mot inköp 133,2. | Kursen når ca 113 USD, rapporten 1 feb visar miss, sänkt guidning eller tydligt bromsande omsättning, eller skulden ökar markant. Vi ökar inte. | 🟢 intakt |
-| **HAE** | 6% | 3 330 kr | +8,3% | Medicinteknik (plasma, blodcentraler, sjukhus). Fyra beats i rad (1–6 %), omsättning +9,3 %, nettoresultat +19,7 %, rörelsemarginal 18,8 %, P/E framåt 21,2, Piotroski 7/9. JPMorgan har uppgraderat aktien, men det är en åsikt. Risker: skuld/EK 1,25, P/E bakåt 59,7, och omvänd DCF kräver 14,3 % tillväxt mot 4,5 % historiskt. Kurs 133,04 USD, ca +6,5 % mot inköp 124,93, på årshögsta. | Kursen når ca 106 USD, rapporten 4 feb visar miss eller sänkt guidning, tillväxten i plasma bromsar tydligt, eller skulden ökar. Vi minskar om vikten går över 10 % och ökar inte på toppen. | 🟢 intakt |
-| **XACT-OMXS30.ST** | 5% | 2 936 kr | -1,8% | Billig SEK-exponering som sprider valutarisken, ingen värderingstes. Kurs 488,35 SEK mot inköp 499,5 (−2,3 %), 2,8 % under årshögsta. Underlaget anger fondnamnet XACT OMXS30 ESG. Fundamenta och nyheter saknas. | Vikten växer över 10 %, svenska satelliter med tydligare tes tar över rollen, eller det svenska tiltet skadar resultatet mot ACWI över flera månader. | 🟢 intakt |
-| **GRNG.ST** | 5% | 2 892 kr | -2,1% | Valsat aluminium. Fyra beats på 16–21 % (senast 3,998 mot 3,30 SEK), omsättning +36,8 %, vinst +59,9 %, P/E framåt 13,5, EV/EBITDA 8,4, Piotroski 7/9. Ger SEK-exponering och materialsektor. Svagheter: fritt kassaflöde −1,08 mdr SEK utan förklaring, omvänd DCF kräver 13,7 % tillväxt mot 5,4 % historiskt, rörelsemarginal 5,8 %, gaspriser en risk. Kurs 165,7 SEK mot inköp 168,7. | Kursen når ca 143 SEK, rapporten 28 jan visar miss, fallande marginal eller fortsatt oförklarat negativt kassaflöde, eller energikostnaderna slår mot lönsamheten. Vi ökar inte före rapporten. | 🟢 intakt |
-| **PLTR** | 3% | 2 039 kr | +12,4% | Mjukvaruplattformar för försvar, underrättelse och företag. Omsättning +96 %, nettoresultat +137 % mot fjol (stämmer med vinsttillväxten +144 %, ingen motsägelse), rörelsemarginal 45,6 %, skuld/EK 0,02, fritt kassaflöde 2,65 mdr USD, Piotroski 8/9, fyra beats (8–19 %). Risker: P/E framåt 79,6 och bakåt 134, omvänd DCF kräver 46 % per år mot 33 % historiskt, +30 % på en månad i ett euforiskt läge, beta 1,64. Kurs 204,26 USD, +9,6 % mot inköp 186,38. Ingår i AI-risken tillsammans med MU, STRL och APP (ca 10 %). | Kursen når 175 USD (höjd från 158 för att skydda vinsten efter rallyt), rapporten 1 feb visar miss, bromsande tillväxt eller lägre marginal, eller vikten går över 10 %. Vi bygger på till högst 5 % först efter en stark rapport. | 🟢 intakt |
-| **MU** | 3% | 2 034 kr | +7,0% | Minnestillverkare i AI-cykeln: omsättning +379 %, bruttomarginal 80,7 %, fritt kassaflöde 29,1 mdr USD, skuld/EK 0,04, P/E framåt 3,9. Piotroski 8/9, Altman säker, Greenblatt billigt och lönsamt. Rapporten för kvartalet till 30 nov slog förväntan med +3,9 % (39,93 mot 38,44), men beaten krymper (+33, +21, +5, +4 %). Aktien föll 6,2 % efter rapporten, och nyheterna talar om en 'nasty surprise' som inte specificeras. Kurs 806,37 USD, ca +7 % mot inköp 753,45. Vikt 3,4 %. Lågt P/E kan spegla toppvinster i cykeln. | Kursen når 640 USD utan att tesen stärkts, bruttomarginalen faller tydligt, guidningen visar sig svagare, eller minnespriserna vänder ned (nyheter om NAND-prisfall är en tidig varning). Vi bygger inte på. | 🟡 försvagad |
-| **HALO** | 3% | 1 801 kr | -0,0% | Biotech med enzymplattformen ENHANZE. Omsättning +39 %, nettoresultat +41 % (stämmer med vinsttillväxten +40,6 %), rörelsemarginal 57 %, P/E framåt 9,6, fritt kassaflöde 0,43 mdr USD, kvalitetspercentil 99, och omvänd DCF kräver 13 % mot 28 % historiskt. Nytt licensavtal med AbbVie (belopp okända). Svagheter: beatet senast bara +1,4 %, Q4 2025 en stor miss (−111 %), negativt eget kapital, skuldsättning saknas. Kurs 101,92 USD mot inköp 101,86. | Kursen når ca 86 USD, rapporten 16 feb visar miss eller sänkt guidning, tillväxten eller marginalen bromsar tydligt, eller avtalsvillkor och skulder visar sig sämre än antaget. Vi bygger på först efter en stark rapport. | 🟢 intakt |
-| **RGLD** | 3% | 1 777 kr | -0,6% | Royalty- och streamingbolag inom ädelmetaller. Omsättning +84,8 %, rörelsemarginal 63 %, skuld/EK 0,02, fritt kassaflöde 0,95 mdr USD, beta 0,42, vilket sprider risken bort från AI. Ny royaltyaffär på 265 mn USD. Svagheter: beaten nära noll, Q4 2025 en miss (−27 %), tillväxten delvis förvärvsdriven, och omvänd DCF kräver 35 % mot 19,5 % historiskt. Kurs 256,37 USD mot fyllnadspris 255,44. | Kursen når ca 217 USD, rapporten 17 feb visar miss eller fallande marginal, skulden stiger med nya förvärv, eller guldterminen faller under ca 3 320 USD utan att bolagets siffror stärks. | 🟢 intakt |
-| **APP** | 2% | 1 308 kr | +13,1% | AI-driven annonsteknik. Omsättning +55,5 %, nettoresultat +72 % mot fjol, rörelsemarginal 77,8 %, fritt kassaflöde 3,72 mdr USD, P/E framåt 23,4, Piotroski 9/9, omvänd DCF kräver ungefär historisk takt. Risker: beta 2,21, skuld/EK 1,07, P/B 49, kursen 39 % över SMA50 efter +9 % på en dag utan egen nyhet, och kursen ligger nu över analytikernas snittriktkurs 487 USD. Criteo-budet kan öka skulden. Kurs 491,71 USD, +12,8 % mot inköp 435,75. | Kursen når 420 USD (höjd från 370 efter rallyt), rapporten 10 feb visar miss, bromsande tillväxt eller lägre marginal, eller skulden ökar (t.ex. via Criteo). Vi bygger på till högst 5 % först efter en stark rapport. | 🟢 intakt |
-| **STRL** | 2% | 1 258 kr | +9,6% | Infrastruktur med AI-datacenter som drivkraft. Omsättning +127 %, nettoresultat +133 % (stämmer med vinsttillväxten, ingen motsägelse), P/E framåt 11,4, PEG 0,33, ROE 45 %, skuld/EK 0,11, fyra beats (10–64 %). Höjd prognos för 2026 och en pipeline på nära 8 mdr USD. Omvänd DCF kräver ungefär historisk takt. Risker: −68 % från årshögsta, volatilitet 0,99, beta 2,03, korrelerar med AI-gruppen. Riktkursen 666 USD är en extrem åsikt. Kurs 316,86 USD, +11,9 % mot inköp 283,19. | Kursen når ca 241 USD, rapporten 24 feb visar miss, bromsande omsättning eller sänkt guidning, nyheter visar förseningar i datacenterprojekt, eller vikten går över 10 %. | 🟢 intakt |
+| **VT** | 24% | 14 402 kr | -0,4% | Kärninnehav: bred global indexfond med avgift 0,06 % och ingen avsiktlig aktiv risk mot ACWI. Vikt 23,8 %, nära taket på 25 %. Kurs 149,30 USD, 7,8 % under årshögsta. Resultat −0,4 % i SEK. Analysmodellerna gäller inte fonder. | Vikten växer över 25 %, en bättre kärnfond finns, vi behöver kapital till en tydligare tes, eller vi vill sänka marknadsrisken efter en tydlig försämring. | 🟢 intakt |
+| **ACWI** | 15% | 9 105 kr | +1,4% | Fond som följer målindexet (avgift 0,30 %) och håller kassan nere utan ny aktiv risk. Vi frångår den tidigare linjen att inte öka: vikten går från 15,0 till ca 18,5 % när MU-pengarna flyttas hit. Kurs 150,14 USD mot tidigare köp 150,07–150,53 USD. VT och ACWI blir tillsammans ca 42 %, vilket ger stabilitet men inte i sig någon överavkastning. | Vikten närmar sig 25 %, satelliter med tydlig tes behöver kapitalet, eller VT får plats under taket och kan ta över till lägre avgift. | 🟢 intakt |
+| **DIS** | 6% | 3 578 kr | -0,7% | Underhållning (film/TV, sport, parker). Omsättning +15,5 %, nettoresultat +98,9 %, P/E framåt 15,2, PEG 0,59, fritt kassaflöde 7,45 mdr USD, skuld/EK 0,4, fyra beats i rad (3–11 %), Piotroski 5/7. Parker, kryssningar och produkter stod för 57 % av segmentvinsten enligt en nyhet, så biosuccéer ska inte övertolkas. Risker: ROE 9 %, omvänd DCF kräver 9,8 % mot 3,1 % historiskt, och det är oklart om vinstlyftet innehåller engångsposter. Kurs 130,73 USD mot inköp 133,20 (−1,9 %). | Kursen når 113 USD, rapporten 1 feb visar miss, sänkt guidning eller tydligt bromsande omsättning, eller skulden ökar markant. Vi ökar inte före rapporten. | 🟢 intakt |
+| **HAE** | 6% | 3 346 kr | +8,8% | Medicinteknik för plasma, blodcentraler och sjukhus. Fyra beats i rad (1–6 %), omsättning +9,3 %, nettoresultat +19,7 %, rörelsemarginal 18,8 %, P/E framåt 21,4, Piotroski 7/9, Altman säker. Risker: skuld/EK 1,25 och omvänd DCF kräver 14,4 % tillväxt mot 4,5 % historiskt. P/E bakåt är 60 på redovisad vinst men ca 26 på summan av rapporttabellens kvartalsvinster, och skillnaden är inte förklarad. Kurs 134,36 USD på årshögsta, +7,5 % mot inköp 124,93. | Kursen når 115 USD (höjd från 106 för att begränsa ett bakslag), rapporten 4 feb visar miss eller sänkt guidning, tillväxten i plasma bromsar tydligt, eller skulden ökar. Vi minskar om vikten går över 10 % och ökar inte på toppen. | 🟢 intakt |
+| **XACT-OMXS30.ST** | 5% | 2 936 kr | -1,8% | En liten aktiv SEK-position som sprider valutarisken, alltså ingen neutral indexposition mot ACWI. Kurs 491,00 SEK mot inköp 499,50 (−1,7 %), 2,2 % under årshögsta. Vikt 4,8 %. Fundamenta och nyheter saknas, så någon värderingstes finns inte. | Vikten växer över 10 %, svenska satelliter med tydligare tes tar över rollen, eller det svenska tiltet skadar resultatet mot ACWI över flera månader. | 🟢 intakt |
+| **GRNG.ST** | 5% | 2 886 kr | -2,3% | Valsat aluminium. Fyra beats på 16–21 %, omsättning +36,8 %, vinst +59,9 %, P/E framåt 13,5, EV/EBITDA 8,5, Piotroski 7/9, Altman säker. Ger SEK-exponering och materialsektor. Svagheter: fritt kassaflöde −1,08 mdr SEK utan förklaring, rörelsemarginal 5,8 %, och omvänd DCF kräver 13,6 % tillväxt mot 5,4 % historiskt. Kurs 165,0 SEK mot inköp 168,7 (−2,2 %). | Kursen når 143 SEK, rapporten 28 jan visar miss, fallande marginal eller fortsatt oförklarat negativt kassaflöde, eller energikostnaderna slår mot lönsamheten. Vi ökar inte före rapporten. | 🟢 intakt |
+| **PLTR** | 3% | 2 048 kr | +13,0% | Mjukvaruplattformar för försvar, underrättelse och företag. Omsättning +96 %, nettoresultat +137 %, rörelsemarginal 45,6 %, skuld/EK 0,02, fritt kassaflöde 2,65 mdr USD, Piotroski 8/9, fyra beats (8–18 %). Risker: P/E framåt 80,7, omvänd DCF kräver 46,6 % per år mot 32,9 % historiskt, +35 % på en månad och euforisk stämning. Kurs 207,04 USD, +11,1 % mot inköp 186,38. Ingår i AI-gruppen med STRL och APP (ca 8 %). | Kursen når 175 USD, rapporten 1 feb visar miss, bromsande tillväxt eller lägre marginal, eller vikten går över 10 %. Vi bygger på till högst 5 % först efter en stark rapport. | 🟢 intakt |
+| **MU** | 3% | 2 044 kr | +7,5% | Minnestillverkare i AI-cykeln: omsättning +379 %, bruttomarginal 80,7 %, fritt kassaflöde 29,1 mdr USD, skuld/EK 0,04, P/E framåt 3,9. Piotroski 8/9, Altman säker, Greenblatt billigt och lönsamt. Rapporten för kvartalet till 30 nov slog förväntan med +3,9 % (39,93 mot 38,44), men beaten krymper (+33, +21, +5, +4 %). Aktien föll 6,2 % efter rapporten, och nyheterna talar om en 'nasty surprise' som inte specificeras. Kurs 806,37 USD, ca +7 % mot inköp 753,45. Vikt 3,4 %. Lågt P/E kan spegla toppvinster i cykeln. | Kursen når 640 USD utan att tesen stärkts, bruttomarginalen faller tydligt, guidningen visar sig svagare, eller minnespriserna vänder ned (nyheter om NAND-prisfall är en tidig varning). Vi bygger inte på. | 🟡 försvagad |
+| **HALO** | 3% | 1 810 kr | +0,4% | Biotech med enzymplattformen ENHANZE. Omsättning +39 %, nettoresultat +41 %, rörelsemarginal 57 %, P/E framåt 9,6, fritt kassaflöde 0,43 mdr USD, kvalitetspercentil 99, Piotroski 5/9, Altman säker, och omvänd DCF kräver 13,1 % mot 28,4 % historiskt. Licensavtal med AbbVie, belopp okända. Svagheter: senaste beatet bara +1,4 %, Q4 2025 en stor oförklarad miss, negativt eget kapital, och uppgift om skuldsättning saknas. Kurs 101,73 USD mot inköp 101,86. | Kursen når 86 USD, rapporten 16 feb visar miss eller sänkt guidning, tillväxten eller marginalen bromsar tydligt, eller avtalsvillkor och skulder visar sig sämre än antaget. Vi bygger på först efter en stark rapport. | 🟢 intakt |
+| **RGLD** | 3% | 1 786 kr | -0,1% | Royalty- och streamingbolag inom ädelmetaller som sprider risken bort från AI. Omsättning +84,8 %, rörelsemarginal 63 %, skuld/EK 0,02, fritt kassaflöde 0,95 mdr USD, beta 0,42, Piotroski 4/8, Altman säker. Svagheter: beaten nära noll, Q4 2025 en miss (−27 %), tillväxten delvis förvärvsdriven, och omvänd DCF kräver 35,3 % mot 19,5 % historiskt. Kurs 256,34 USD mot inköp 255,44 (+0,4 %). | Kursen når 217 USD, rapporten 17 feb visar miss eller fallande marginal, skulden stiger med nya förvärv, eller guldterminen (nu 3 636 USD) faller under ca 3 320 USD utan att bolagets siffror stärks. | 🟢 intakt |
+| **APP** | 2% | 1 314 kr | +13,6% | AI-driven annonsteknik. Omsättning +55,5 %, nettoresultat +72 %, rörelsemarginal 77,8 %, fritt kassaflöde 3,72 mdr USD, P/E framåt 23,6, Piotroski 9/9, Altman säker, och omvänd DCF kräver ungefär historisk takt. Risker: beta 2,21, skuld/EK 1,07, kursen 39 % över SMA50 och strax över analytikernas snittriktkurs 490,69 USD. Criteo-affären kan öka skulden, och villkoren saknas i underlaget. Kurs 496,16 USD, +13,9 % mot inköp 435,75. | Kursen når 420 USD, rapporten 10 feb visar miss, bromsande tillväxt eller lägre marginal, eller skulden ökar tydligt genom Criteo. Vi bygger på till högst 5 % först efter en stark rapport. | 🟢 intakt |
+| **STRL** | 2% | 1 264 kr | +10,1% | Infrastruktur med AI-datacenter som drivkraft. Omsättning +127 %, nettoresultat +133 %, P/E framåt 11,3, ROE 45 %, skuld/EK 0,11, fyra beats (10–64 %), Piotroski 6/9, höjd prognos för 2026. Nytt: köp av Birdsong för 405 MUSD med okänd finansiering. Priset är ca 4 % av börsvärdet, och även vid full lånefinansiering skulle skuld/EK enligt vår grova beräkning hamna runt 0,4, så tesen är intakt. Risker: −69 % från årshögsta, volatilitet 0,92, beta 2,03. Nyheterna anger pipelinen till både knappt 7 och knappt 8 mdr USD. Kurs 310,10 USD, +9,5 % mot inköp 283,19. | Kursen når 241 USD, rapporten 24 feb visar miss, bromsande omsättning eller sänkt guidning, Birdsong-köpet höjer skulden klart mer än beräknat, nyheter visar förseningar i datacenterprojekt, eller vikten går över 10 %. | 🟢 intakt |
 
 ## ⏳ Beslutat, väntar på att genomföras
 
-_Inget väntar._
+_Genomförs en timme efter börsens öppning – Stockholm 10:00, USA 16:30 svensk tid – till verklig kurs då. Bokförs samma kväll._
+
+- **SÄLJ MU** → målvikt 0%: Beaten har krympt fyra kvartal i rad (33, 21, 5 och 4 %), mobil/PC-enheten missade med 5 %, kunderna gör motstånd mot minnespriserna och guidningssiffror saknas, så vi säljer i studsen vid ca +6 % i USD (lärdom 6 och 13). Inget formellt säljkriterium är bekräftat nått och siffrorna är fortsatt starka (bruttomarginal 84,6 %, P/E framåt 3,9, Piotroski 8/9), så vi kan sälja för tidigt.
+- **KÖP ACWI** → målvikt 18%: Vi flyttar MU-pengarna (ca 2 100 kr) till målindexet, så att försäljningen inte höjer kassan strax före insättningen på 15 000 kr. VT är billigare, men ett köp över minimibeloppet 1 000 kr skulle ta VT över taket på 25 %.  
+  _Tes:_ Fond som följer målindexet (avgift 0,30 %) och håller kassan nere utan ny aktiv risk. Vi frångår den tidigare linjen att inte öka: vikten går från 15,0 till ca 18,5 % när MU-pengarna flyttas hit. Kurs 150,14 USD mot tidigare köp 150,07–150,53 USD. VT och ACWI blir tillsammans ca 42 %, vilket ger stabilitet men inte i sig någon överavkastning. _Säljs om:_ Vikten närmar sig 25 %, satelliter med tydlig tes behöver kapitalet, eller VT får plats under taket och kan ta över till lägre avgift.
 
 ## 👀 Bevakningslista
 
-- **SPNT** – P/E framåt 9,1, P/B 1,28, ROE 22,6 %, fyra beats (senast +37 %), beta 0,56. Den tidigare uppgiften om −13 % på fem dagar stämmer inte (underlaget visar −2,6 %). Mot: vinsttillväxt +1,4 %, nettoresultat −4,4 %, trailing P/E 6,1 går inte ihop med vinst per aktie (ca 8,4), och skaderisken för återförsäkrare är okänd. Högst 2 %, och bara om ett annat innehav går ut. Rapport 25 feb. _(sedan 2026-12-18)_
-- **LNG** – Energitema (Europas gasunderskott), omsättning +40 %, P/E framåt 13,3, Piotroski 8/9. Mot: tre vinstmissar på fyra kvartal, skuld/EK 2,31, Altman i gråzon, +63 % på ett år och ingen bolagsspecifik nyhet. Omprövas efter rapporten 25 feb. _(sedan 2026-12-19)_
-- **ALAB** – Omsättning +154 %, fyra beats, skuld/EK 0,02. Men +29 % på fem dagar utan egen nyhet, beta 3,93, volatilitet 1,47 och samma AI-risk. Max 3 % och först om vi väljer bort annan AI-risk. Rapport 9 feb. _(sedan 2026-12-18)_
-- **AVGO** – P/E framåt 12,7, fritt kassaflöde 33 mdr USD, kvalitetspercentil 97. Nyhet om en utsikt på 125 mdr USD. Men små beats, +11,5 % på fem dagar och samma AI-risk. Rapport 3 mars. _(sedan 2026-12-04)_
-- **UMBF** – Fyra beats (+10–21 %), P/E framåt 8,1, vinsttillväxt +51 %. Men banksektorn säljs ned av ränteoro. Vänta på rapporten 26 jan. _(sedan 2026-12-12)_
-- **SNDK** – P/E framåt 2,6, men nyheterna säger att NAND-priserna faller snabbt och riktkurserna sänks. Risk för cykeltopp, och det är också en varning för MU. Rapport 10 feb. _(sedan 2026-12-08)_
-- **NVDA** – P/E framåt 8,5 och fyra beats. Men styrelsedrama, exportkontroller, volatilitet 1,34 och samma AI-risk som MU. Rapport 24 feb. _(sedan 2026-12-02)_
-- **PTGX** – P/E framåt 424 mot 31 bakåt och negativt fritt kassaflöde. Nyheterna beskriver J&J:s Icotyde, så intäktskällan och ägarskapet måste förstås först. Rapport 25 feb. _(sedan 2026-12-16)_
-- **LPG** – Rekordvinster och Gulf-temat. Men samma fraktcykelrisk som INSW, utdelningen ligger långt över fritt kassaflöde och fraktprisdata saknas. Rapport 4 feb. _(sedan 2026-12-03)_
-- **FCT.MI** – Marinkontrakt på 1,2 mdr USD och Piotroski 8/9. Men omsättning −2,7 %, rörelsemarginal 4,4 %, momentumpercentil 3, och kvartalssiffror och utfall mot förväntan saknas. Rapport 22 mars. _(sedan 2026-12-19)_
+- **SPNT** – P/E framåt 9,3, P/B 1,31, omsättning +16,5 %, omvänd DCF −1,6 % mot 15 % historiskt, Piotroski 5/7. Kärnkombinerad kostnadskvot 90,1 % och över 200 MUSD i frigjort kapital enligt nyheter. Mot: nettoresultat −4,4 %, vinsttillväxt +1,4 %, och P/E bakåt 6,1 mot ca 8,6 på kvartalsvinsterna. Köp högst 2 %, och först när katastrofrisken och skillnaden i vinst är förklarade. Rapport 25 feb. _(sedan 2026-12-18)_
+- **MU** – Såld i dag. Omprövas om guidning och minnespriser visar att marginalen håller. Bruttomarginal 84,6 % och fritt kassaflöde 47 mdr USD är fortsatt starka. Rapport 24 mars. _(sedan 2026-12-22)_
+- **AVGO** – Omsättning +97 %, P/E framåt 13,0, fritt kassaflöde 33 mdr USD, kvalitetspercentil 97. Mot: +15 % på fem dagar, små beats, guidningssiffror saknas och samma AI-risk. Starkaste AI-kandidaten om guidningen kan bekräftas. Rapport 3 mars. _(sedan 2026-12-04)_
+- **UMBF** – Fyra beats (10–21 %), P/E framåt 8,1, vinsttillväxt +51 %, Piotroski 6/7. Mot: −10,6 % på en månad, ränteoro med 10-årsräntan på 5,01 %, och kreditdata saknas. Avgörande blir rapporten 26 jan. _(sedan 2026-12-12)_
+- **JBL** – Senaste beatet +22 %, omsättning +51 %, P/E framåt 11,2, Piotroski 7/9. Mot: +33 % på fem dagar (över policyns gräns på 20 %), skuld/EK 3,13, rörelsemarginal 5,2 % och AI-koppling. Vänta på en lugnare kurs. Rapport 17 mars. _(sedan 2026-12-22)_
+- **NVDA** – P/E framåt 8,5, omsättning +103 %, fyra beats. Mot: hårdare exportkontroller, volatilitet 1,22, guidningssiffror saknas och samma AI-risk. Rapport 24 feb. _(sedan 2026-12-02)_
+- **ALAB** – Omsättning +154 %, fyra beats, skuld/EK 0,02. Mot: +22 % på fem dagar, beta 3,93, volatilitet 1,37, P/E framåt 31. Max 3 % och bara i stället för annan AI-risk. Rapport 9 feb. _(sedan 2026-12-18)_
+- **LPG** – Omsättning +83 %, Piotroski 8/9, P/E framåt 8,2. Mot: utdelningen (8,1 %) ligger långt över fritt kassaflöde, vinsten väntas sjunka och fraktprisdata saknas. Rapport 4 feb. _(sedan 2026-12-03)_
+- **SNDK** – P/E framåt 2,6 och starkt kassaflöde, men −61 % på tre månader och risk för cykeltopp. Används främst som temperaturmätare på minnesmarknaden. Rapport 10 feb. _(sedan 2026-12-08)_
 
-**Att följa upp nästa möte:** Kontrollera att CBSH-försäljningen fylldes och att kassan blev ca 23 %. Ägarens insättning på 15 000 kr kommer 23 dec, alltså efter mötet 22 dec. Då stiger kassan till ca 38–39 % av ca 75 400 kr, över målet på 30 %. Nästa möte ska därför ha en plan för hur insättningen placeras (VT upp mot taket på 25 %, eventuellt en SEK-fond, och de satelliter på bevakningslistan som klarar granskning, t.ex. SPNT, med högst 12 innehav). Följ MU mot 640 USD och nyheter om minnes- och NAND-priser, APP mot 420 USD, PLTR mot 175 USD och STRL mot 241 USD. Rapporter närmast: GRNG 28 jan, DIS och PLTR 1 feb, HAE 4 feb.
+**Att följa upp nästa möte:** 1) Kontrollera att MU och ACWI fylldes och att kassan blev ca 23 %. 2) Placera insättningen på 15 000 kr. Kassan blir då ca 29 000 kr, eller ca 38 % av ca 75 600 kr. Preliminär plan: VT +3 000 kr (till ca 23 %) och ACWI +5 000 kr (till ca 21 %), vilket ger ca 28 % i kassa. Räkna om på aktuella kurser. 3) Nästa ordinarie möte är juldagen, då börserna normalt är stängda. Kontrollera när affärerna kan genomföras, eftersom det kan dröja till måndag 28 december. 4) Pröva SPNT igen om katastrofrisken kan bedömas. 5) Följ finansieringen av Birdsong (STRL) och Criteo (APP), samt säljnivåerna PLTR 175, APP 420, STRL 241 och HAE 115 USD. 6) Rapporter närmast: GRNG 28 jan, DIS och PLTR 1 feb, HAE 4 feb. Satelliterna är små, så besluta efter varje rapport om de ska byggas på eller säljas.
 
 ## 📝 Beslutslogg (senaste 40)
 
 | Datum | Beslut | Målvikt | Motivering | Status |
 |---|---|---|---|---|
+| 2026-12-22 | KÖP ACWI | 18% | Vi flyttar MU-pengarna (ca 2 100 kr) till målindexet, så att försäljningen inte höjer kassan strax före insättningen på 15 000 kr. VT är billigare, men ett köp över minimibeloppet 1 000 kr skulle ta VT över taket på 25 %. | väntar |
+| 2026-12-22 | SÄLJ MU | 0% | Beaten har krympt fyra kvartal i rad (33, 21, 5 och 4 %), mobil/PC-enheten missade med 5 %, kunderna gör motstånd mot minnespriserna och guidningssiffror saknas, så vi säljer i studsen vid ca +6 % i USD (lärdom 6 och 13). Inget formellt säljkriterium är bekräftat nått och siffrorna är fortsatt starka (bruttomarginal 84,6 %, P/E framåt 3,9, Piotroski 8/9), så vi kan sälja för tidigt. | väntar |
 | 2026-12-19 | SÄLJ CBSH | 0% | Svagaste innehavet och tesen är försvagad. Kursen 45,15 USD är −7,6 % mot inköp 48,86 och −17 % på en månad. Beatet har krympt till +0,5 %, PEG är 4,32 och kvalitetspercentilen 21, och kreditdata saknas. Rollen som lågriskspridning (beta 0,6) håller inte när en räntekänslig sektor säljs ned med 10-årsräntan nära 5 %. Försäljningen (ca 1 700 kr) tar oss från 13 till 12 innehav, inom policyn. | fylld 2026-12-21 16:30 @ 44.775 USD |
 | 2026-12-18 | SÄLJ HRB | 0% | Positionen är svagast i portföljen: −8,0 % mot fyllnadspris i USD (−6,5 % i SEK), −3,3 % idag mot en marknad på +3 % och en förlikningsrubrik. Tesen vilade delvis på höjd guidning och återköp, som underlaget inte bekräftar, och skuld och ROE saknas. Vi har 14 innehav mot policyns 6–12, och försäljningen (ca 1 667 kr) ger 13. | fylld 2026-12-18 16:30 @ 47.86 USD |
 | 2026-12-17 | SÄLJ INSW | 0% | Tesen är försvagad: senaste beatet var bara +0,9 %, P/E framåt 9,6 mot 4,4 bakåt visar att vinsten väntas sjunka, fritt kassaflöde är 0,17 mdr mot börsvärde 4,8 mdr och fraktprisdata saknas. Vi säljer in i dagens studs (+4 %) i stället för att vänta på 88 USD, minskar antalet innehav (15 mot policyns 6–12) och frigör ca 1 600 kr. | fylld 2026-12-17 16:30 @ 98.24 USD |
@@ -114,13 +119,15 @@ _Styrelsens samlade regler. De följer med till varje möte och ordföranden skr
 13. En halv position köpt före rapport ska ha ett uttryckligt beslut senast mötet efter rapporten: bygg på, behåll eller sälj, med utfall och guidning som skäl. _(sedan 2026-12-20, MU köpt 12-03 inför rapport 12-17; inget beslut efter rapporten i loggen)_
 14. Att hålla en position oförändrad inför rapport är rätt när en rapportreaktion ryms inom cirka 1 % av portföljen. _(sedan 2026-12-20, 2026-12-17)_
 15. Notera analysmodellernas poäng (Piotroski, Altman, Greenblatt, omvänd DCF, faktorrank) i varje köpbeslut, så att facit kan pröva dem. _(sedan 2026-12-20, facit: modeller_vid_köp = null för alla 18 köp)_
+16. Besluta vid varje försäljning uttryckligen vart pengarna ska: ny satellit, bred indexfond eller kassa. Räkna då med kända kommande insättningar, så att kassan inte stiger över policyn av misstag. _(sedan 2026-12-22, 2026-12-22 MU till ACWI inför insättningen på 15 000 kr)_
+17. När ett innehav gör ett förvärv: jämför köpesumman med börsvärde, eget kapital, befintlig skuld och fritt kassaflöde innan tesens status ändras. Är finansieringen okänd, räkna på full lånefinansiering. _(sedan 2026-12-22, 2026-12-22 STRL/Birdsong)_
 
 **Utfall – vad som fungerat**
 
-16. Skillnader mot ACWI under cirka 1 procentenhet över några veckor är mätbrus. Även vårt eget ACWI-köp visar −0,5 till −0,8 % mot ACWI i facit. Dra inga slutsatser av sådana skillnader. _(sedan 2026-12-20, ACWI 12-07 −0,48 %, ACWI 12-08 −0,76 %)_
+18. Skillnader mot ACWI under cirka 1 procentenhet över några veckor är mätbrus. Även vårt eget ACWI-köp visar −0,5 till −0,8 % mot ACWI i facit. Dra inga slutsatser av sådana skillnader. _(sedan 2026-12-20, ACWI 12-07 −0,48 %, ACWI 12-08 −0,76 %)_
 
 
-_Senast ändrad 2026-12-20: Jag har slagit ihop sex regler till tre: kassa över och inom glidbanan, siffror som ska verifieras, samt avvikelser som måste förklaras. 20 %-på-5-dagar-regeln är struken eftersom den redan står i policyn. Fem regler är nya. (1) Inga köp när varningsflaggorna väger lika tungt som argumenten, eftersom alla fyra försäljningar var köp med dokumenterade svagheter som såldes inom 7–14 dagar. (2) Ett tak på 12 innehav redan vid köp, för att slippa trimningar i efterhand. (3) Ett tvingande beslut efter rapport för halva positioner. (4) Modellpoäng ska registreras vid köp. (5) En brusgräns för facit._
+_Senast ändrad 2026-12-22: ny: Besluta vid varje försäljning uttryckligen vart pengarna ska: ny satellit, bred ; ny: När ett innehav gör ett förvärv: jämför köpesumman med börsvärde, eget kapital, _
 
 ## 📋 Revisorns senaste rapport (2026-12-20)
 
@@ -141,38 +148,40 @@ Portföljen är värd 60 363 kr mot insatta 60 000 kr, alltså +0,6 % efter 15 m
 
 _Jämförelse: ACWI i SEK, från stängningen affärsdagen till senaste stängning. Mycket kort tid och få affärer: utfallen är nästan bara brus. Lär er av processfel (räknefel, datatolkning, regelbrott), inte av att enskilda aktier gått upp eller ned._
 
-- **Köp av enskilda aktier:** 13 st, 54% har slagit ACWI sedan köpet, median +0,1 % mot ACWI efter 8 börsdagar.
-- **Köp av indexfonder:** 5 st, 0% har slagit ACWI sedan köpet, median −0,8 % mot ACWI efter 9 börsdagar.
-- **Sälj:** 3 st, i 67% av fallen har aktien sedan gått sämre än ACWI (bra sälj), median −0,8 % mot ACWI.
+- **Köp av enskilda aktier:** 13 st, 46% har slagit ACWI sedan köpet, median −0,5 % mot ACWI efter 9 börsdagar.
+- **Köp av indexfonder:** 5 st, 0% har slagit ACWI sedan köpet, median −0,8 % mot ACWI efter 10 börsdagar.
+- **Sälj:** 4 st, i 25% av fallen har aktien sedan gått sämre än ACWI (bra sälj), median +0,3 % mot ACWI.
 
 | Datum | Affär | Börsdagar | Kurs sedan (SEK) | ACWI sedan | Mot ACWI |
 |---|---|---|---|---|---|
-| 2026-12-18 | Sälj HRB | 0 | −0,8 % | +0,0 % | −0,8 % |
-| 2026-12-17 | Sälj INSW | 1 | +4,5 % | −0,0 % | +4,5 % |
-| 2026-12-15 | Sälj LNTH | 3 | +0,1 % | +4,6 % | −4,5 % |
-| 2026-12-15 | Köp RGLD | 3 | +0,4 % | +4,6 % | −4,3 % |
-| 2026-12-14 | Köp APP | 4 | +13,1 % | +4,4 % | +8,7 % |
-| 2026-12-11 | Köp HALO | 5 | +1,1 % | +2,8 % | −1,7 % |
-| 2026-12-10 | Köp STRL | 6 | +13,0 % | +4,6 % | +8,4 % |
-| 2026-12-10 | Köp HRB | 6 | −5,7 % | +4,6 % | −10,3 % |
-| 2026-12-09 | Köp PLTR | 7 | +11,9 % | +1,3 % | +10,7 % |
-| 2026-12-08 | Köp LNTH | 8 | +1,8 % | +1,7 % | +0,1 % |
-| 2026-12-08 | Köp ACWI | 8 | +0,9 % | +1,7 % | −0,8 % |
-| 2026-12-08 | Köp DIS | 8 | −1,5 % | +1,7 % | −3,2 % |
-| 2026-12-07 | Köp CBSH | 9 | −5,6 % | +1,6 % | −7,2 % |
-| 2026-12-07 | Köp ACWI | 9 | +1,2 % | +1,6 % | −0,5 % |
-| 2026-12-07 | Köp XACT-OMXS30.ST | 9 | −2,2 % | +1,6 % | −3,9 % |
-| 2026-12-04 | Köp HAE | 10 | +8,2 % | +0,9 % | +7,4 % |
-| 2026-12-04 | Köp GRNG.ST | 10 | −1,8 % | +0,9 % | −2,6 % |
-| 2026-12-03 | Köp INSW | 11 | +1,5 % | −0,0 % | +1,5 % |
-| 2026-12-03 | Köp MU | 11 | +8,9 % | −0,0 % | +8,9 % |
-| 2026-12-03 | Köp VT | 11 | −1,0 % | −0,0 % | −0,9 % |
-| 2026-12-02 | Köp VT | 12 | −0,5 % | +0,2 % | −0,8 % |
+| 2026-12-21 | Sälj CBSH | 0 | +0,5 % | +0,0 % | +0,5 % |
+| 2026-12-18 | Sälj HRB | 1 | +0,8 % | +0,7 % | +0,1 % |
+| 2026-12-17 | Sälj INSW | 2 | +5,4 % | +0,7 % | +4,7 % |
+| 2026-12-15 | Sälj LNTH | 4 | +0,2 % | +5,3 % | −5,1 % |
+| 2026-12-15 | Köp RGLD | 4 | +0,2 % | +5,3 % | −5,1 % |
+| 2026-12-14 | Köp APP | 5 | +14,0 % | +5,1 % | +8,9 % |
+| 2026-12-11 | Köp HALO | 6 | +0,8 % | +3,5 % | −2,7 % |
+| 2026-12-10 | Köp STRL | 7 | +10,5 % | +5,3 % | +5,2 % |
+| 2026-12-10 | Köp HRB | 7 | −4,2 % | +5,3 % | −9,5 % |
+| 2026-12-09 | Köp PLTR | 8 | +13,4 % | +1,9 % | +11,4 % |
+| 2026-12-08 | Köp LNTH | 9 | +1,9 % | +2,4 % | −0,5 % |
+| 2026-12-08 | Köp ACWI | 9 | +1,6 % | +2,4 % | −0,8 % |
+| 2026-12-08 | Köp DIS | 9 | −0,3 % | +2,4 % | −2,7 % |
+| 2026-12-07 | Köp CBSH | 10 | −6,2 % | +2,3 % | −8,6 % |
+| 2026-12-07 | Köp ACWI | 10 | +1,8 % | +2,3 % | −0,5 % |
+| 2026-12-07 | Köp XACT-OMXS30.ST | 10 | −1,7 % | +2,3 % | −4,0 % |
+| 2026-12-04 | Köp HAE | 11 | +9,2 % | +1,6 % | +7,7 % |
+| 2026-12-04 | Köp GRNG.ST | 11 | −2,2 % | +1,6 % | −3,7 % |
+| 2026-12-03 | Köp INSW | 12 | +2,3 % | +0,6 % | +1,6 % |
+| 2026-12-03 | Köp MU | 12 | +7,9 % | +0,6 % | +7,3 % |
+| 2026-12-03 | Köp VT | 12 | −0,4 % | +0,6 % | −1,0 % |
+| 2026-12-02 | Köp VT | 13 | +0,1 % | +0,9 % | −0,8 % |
 
 _För sälj betyder plus att aktien gått bättre än ACWI efter att vi sålde._
 
 ## 💡 Dagliga lärdomar
 
+- 2026-12-22: En försäljning är två beslut: om innehavet ska bort och vart pengarna ska ta vägen. I dag ersatte vi MU med indexexponering i stället för att låta kassan stiga strax före en stor insättning.
 - 2026-12-19: Fältet nettoresultat_mot_fjol är ett tillväxttal. Teserna för PLTR, STRL och DIS beskrev 'motstridiga' nettoresultat som i själva verket stämmer med vinsttillväxten. Siffror i bevakningslistan (SPNT −13 %) kan också vara inaktuella. Kontrollera alltid tesernas och bevakningslistans siffror mot dagens underlag innan de används som argument.
 - 2026-12-18: Resultatfälten är i SEK medan kurser och säljnivåer är i USD. Jämför därför alltid mot fyllnadspriset i lokal valuta (HRB är −8,0 % i USD men −6,5 % i SEK). När vi har fler innehav än policyn tillåter och en tes delvis vilar på overifierade uppgifter bör den svagaste positionen trimmas i stället för att ytterligare en satellit läggs till.
 - 2026-12-17: En stoppnivå är ett golv, inte ett skäl att behålla en försvagad position: när tesen försvagats, siffrorna pekar nedåt och antalet innehav är över policyn kan vi sälja före stoppet, helst in i en studs. Att inte öka eller minska en position inför rapport är rätt när risken ryms inom ca 1 % av portföljen.
@@ -193,6 +202,7 @@ _För sälj betyder plus att aktien gått bättre än ACWI efter att vi sålde._
 
 Fullständiga rapporter med alla siffror och hela diskussionen:
 
+- [2026-12-22](reports/2026-12-22.md)
 - [2026-12-19](reports/2026-12-19.md)
 - [2026-12-18](reports/2026-12-18.md)
 - [2026-12-17](reports/2026-12-17.md)
@@ -207,7 +217,6 @@ Fullständiga rapporter med alla siffror och hela diskussionen:
 - [2026-12-04](reports/2026-12-04.md)
 - [2026-12-03](reports/2026-12-03.md)
 - [2026-12-02](reports/2026-12-02.md)
-- [2026-12-01](reports/2026-12-01.md)
 
 ---
 _Experiment med pappersportfölj – inga riktiga pengar, inte investeringsråd. Dokumentet skrivs av styrelsen och uppdateras automatiskt._

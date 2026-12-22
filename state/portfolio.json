@@ -52,7 +52,46 @@
       "cost_sek": 1787.367782037756
     }
   },
-  "pending_orders": [],
+  "pending_orders": [
+    {
+      "ticker": "MU",
+      "action": "sell",
+      "target_weight": 0.0,
+      "reason": "Beaten har krympt fyra kvartal i rad (33, 21, 5 och 4 %), mobil/PC-enheten missade med 5 %, kunderna gör motstånd mot minnespriserna och guidningssiffror saknas, så vi säljer i studsen vid ca +6 % i USD (lärdom 6 och 13). Inget formellt säljkriterium är bekräftat nått och siffrorna är fortsatt starka (bruttomarginal 84,6 %, P/E framåt 3,9, Piotroski 8/9), så vi kan sälja för tidigt.",
+      "decided": "2026-12-22",
+      "decided_at": "2026-12-22T06:10:26.496186+00:00",
+      "data_date": "2026-12-21",
+      "nav_ref": 60567.11,
+      "plan": "Genomförs kl 16:30 svensk tid (10:30 i New York)",
+      "steg": "Steg 1",
+      "version": "52d80ea",
+      "modeller": {
+        "f": "8/9",
+        "f_nivå": "stark",
+        "z_zon": "säker",
+        "ey": 0.114,
+        "roc": 0.786,
+        "dcf_krav": 0.158,
+        "rank_värde": 98,
+        "rank_kvalitet": 100,
+        "rank_momentum": 100
+      }
+    },
+    {
+      "ticker": "ACWI",
+      "action": "buy",
+      "target_weight": 0.185,
+      "reason": "Vi flyttar MU-pengarna (ca 2 100 kr) till målindexet, så att försäljningen inte höjer kassan strax före insättningen på 15 000 kr. VT är billigare, men ett köp över minimibeloppet 1 000 kr skulle ta VT över taket på 25 %.",
+      "decided": "2026-12-22",
+      "decided_at": "2026-12-22T06:10:26.496186+00:00",
+      "data_date": "2026-12-21",
+      "nav_ref": 60567.11,
+      "plan": "Genomförs kl 16:30 svensk tid (10:30 i New York)",
+      "steg": "Steg 1",
+      "version": "52d80ea",
+      "modeller": null
+    }
+  ],
   "trades": [
     {
       "date": "2026-12-02",
@@ -439,7 +478,7 @@
   "theses": {
     "VT": {
       "sedan": "2026-12-02",
-      "tes": "Kärninnehav: global exponering mot ca 9 000 bolag till avgift 0,06 %, ingen aktiv risk mot ACWI. Vikt 23,7 %, under taket på 25 %. Kurs 148,24 USD, 8,5 % under årshögsta. Resultat −1,1 % i SEK. Fundamenta saknas för fonder.",
+      "tes": "Kärninnehav: bred global indexfond med avgift 0,06 % och ingen avsiktlig aktiv risk mot ACWI. Vikt 23,8 %, nära taket på 25 %. Kurs 149,30 USD, 7,8 % under årshögsta. Resultat −0,4 % i SEK. Analysmodellerna gäller inte fonder.",
       "sälj_om": "Vikten växer över 25 %, en bättre kärnfond finns, vi behöver kapital till en tydligare tes, eller vi vill sänka marknadsrisken efter en tydlig försämring.",
       "status": "intakt",
       "nästa_rapport": null,
@@ -455,31 +494,31 @@
     },
     "HAE": {
       "sedan": "2026-12-04",
-      "tes": "Medicinteknik (plasma, blodcentraler, sjukhus). Fyra beats i rad (1–6 %), omsättning +9,3 %, nettoresultat +19,7 %, rörelsemarginal 18,8 %, P/E framåt 21,2, Piotroski 7/9. JPMorgan har uppgraderat aktien, men det är en åsikt. Risker: skuld/EK 1,25, P/E bakåt 59,7, och omvänd DCF kräver 14,3 % tillväxt mot 4,5 % historiskt. Kurs 133,04 USD, ca +6,5 % mot inköp 124,93, på årshögsta.",
-      "sälj_om": "Kursen når ca 106 USD, rapporten 4 feb visar miss eller sänkt guidning, tillväxten i plasma bromsar tydligt, eller skulden ökar. Vi minskar om vikten går över 10 % och ökar inte på toppen.",
+      "tes": "Medicinteknik för plasma, blodcentraler och sjukhus. Fyra beats i rad (1–6 %), omsättning +9,3 %, nettoresultat +19,7 %, rörelsemarginal 18,8 %, P/E framåt 21,4, Piotroski 7/9, Altman säker. Risker: skuld/EK 1,25 och omvänd DCF kräver 14,4 % tillväxt mot 4,5 % historiskt. P/E bakåt är 60 på redovisad vinst men ca 26 på summan av rapporttabellens kvartalsvinster, och skillnaden är inte förklarad. Kurs 134,36 USD på årshögsta, +7,5 % mot inköp 124,93.",
+      "sälj_om": "Kursen når 115 USD (höjd från 106 för att begränsa ett bakslag), rapporten 4 feb visar miss eller sänkt guidning, tillväxten i plasma bromsar tydligt, eller skulden ökar. Vi minskar om vikten går över 10 % och ökar inte på toppen.",
       "status": "intakt",
       "nästa_rapport": "2027-02-04",
-      "säljnivå": 106.0
+      "säljnivå": 115.0
     },
     "GRNG.ST": {
       "sedan": "2026-12-04",
-      "tes": "Valsat aluminium. Fyra beats på 16–21 % (senast 3,998 mot 3,30 SEK), omsättning +36,8 %, vinst +59,9 %, P/E framåt 13,5, EV/EBITDA 8,4, Piotroski 7/9. Ger SEK-exponering och materialsektor. Svagheter: fritt kassaflöde −1,08 mdr SEK utan förklaring, omvänd DCF kräver 13,7 % tillväxt mot 5,4 % historiskt, rörelsemarginal 5,8 %, gaspriser en risk. Kurs 165,7 SEK mot inköp 168,7.",
-      "sälj_om": "Kursen når ca 143 SEK, rapporten 28 jan visar miss, fallande marginal eller fortsatt oförklarat negativt kassaflöde, eller energikostnaderna slår mot lönsamheten. Vi ökar inte före rapporten.",
+      "tes": "Valsat aluminium. Fyra beats på 16–21 %, omsättning +36,8 %, vinst +59,9 %, P/E framåt 13,5, EV/EBITDA 8,5, Piotroski 7/9, Altman säker. Ger SEK-exponering och materialsektor. Svagheter: fritt kassaflöde −1,08 mdr SEK utan förklaring, rörelsemarginal 5,8 %, och omvänd DCF kräver 13,6 % tillväxt mot 5,4 % historiskt. Kurs 165,0 SEK mot inköp 168,7 (−2,2 %).",
+      "sälj_om": "Kursen når 143 SEK, rapporten 28 jan visar miss, fallande marginal eller fortsatt oförklarat negativt kassaflöde, eller energikostnaderna slår mot lönsamheten. Vi ökar inte före rapporten.",
       "status": "intakt",
       "nästa_rapport": "2027-01-28",
       "säljnivå": 143.0
     },
     "ACWI": {
       "sedan": "2026-12-05",
-      "tes": "Målindexet självt (avgift 0,3 %), en tillfällig lösning för att hålla kassan nere utan ny aktiv risk. Vikt 15,0 %, kurs 149,01 USD mot köp 150,07–150,53 USD. Resultat +0,7 % i SEK. Breda fonder är totalt ca 39 %.",
-      "sälj_om": "Vi byter mot VT eller minskar när satelliter med tydlig tes finns, eller om fondvikten bromsar möjligheten att slå index. Vi ökar inte.",
+      "tes": "Fond som följer målindexet (avgift 0,30 %) och håller kassan nere utan ny aktiv risk. Vi frångår den tidigare linjen att inte öka: vikten går från 15,0 till ca 18,5 % när MU-pengarna flyttas hit. Kurs 150,14 USD mot tidigare köp 150,07–150,53 USD. VT och ACWI blir tillsammans ca 42 %, vilket ger stabilitet men inte i sig någon överavkastning.",
+      "sälj_om": "Vikten närmar sig 25 %, satelliter med tydlig tes behöver kapitalet, eller VT får plats under taket och kan ta över till lägre avgift.",
       "status": "intakt",
       "nästa_rapport": null,
       "säljnivå": null
     },
     "XACT-OMXS30.ST": {
       "sedan": "2026-12-05",
-      "tes": "Billig SEK-exponering som sprider valutarisken, ingen värderingstes. Kurs 488,35 SEK mot inköp 499,5 (−2,3 %), 2,8 % under årshögsta. Underlaget anger fondnamnet XACT OMXS30 ESG. Fundamenta och nyheter saknas.",
+      "tes": "En liten aktiv SEK-position som sprider valutarisken, alltså ingen neutral indexposition mot ACWI. Kurs 491,00 SEK mot inköp 499,50 (−1,7 %), 2,2 % under årshögsta. Vikt 4,8 %. Fundamenta och nyheter saknas, så någon värderingstes finns inte.",
       "sälj_om": "Vikten växer över 10 %, svenska satelliter med tydligare tes tar över rollen, eller det svenska tiltet skadar resultatet mot ACWI över flera månader.",
       "status": "intakt",
       "nästa_rapport": null,
@@ -487,48 +526,48 @@
     },
     "DIS": {
       "sedan": "2026-12-08",
-      "tes": "Underhållning (film/TV, sport, parker). Omsättning +15,5 %, nettoresultat +98,9 % mot fjol (fältet är ett tillväxttal och stämmer med vinsttillväxten +107 %; den tidigare tolkningen '2,6 gånger' var fel). P/E framåt 15,0, PEG 0,59, fritt kassaflöde 7,45 mdr USD, skuld/EK 0,4, fyra beats i rad (3–11 %). Utdelningen höjd 33 % enligt nyhet. Risker: dåliga recensioner för Marvel-filmen, ROE 9 %, omvänd DCF kräver 9,7 % mot 3,1 % historiskt. Kurs 129,12 USD mot inköp 133,2.",
-      "sälj_om": "Kursen når ca 113 USD, rapporten 1 feb visar miss, sänkt guidning eller tydligt bromsande omsättning, eller skulden ökar markant. Vi ökar inte.",
+      "tes": "Underhållning (film/TV, sport, parker). Omsättning +15,5 %, nettoresultat +98,9 %, P/E framåt 15,2, PEG 0,59, fritt kassaflöde 7,45 mdr USD, skuld/EK 0,4, fyra beats i rad (3–11 %), Piotroski 5/7. Parker, kryssningar och produkter stod för 57 % av segmentvinsten enligt en nyhet, så biosuccéer ska inte övertolkas. Risker: ROE 9 %, omvänd DCF kräver 9,8 % mot 3,1 % historiskt, och det är oklart om vinstlyftet innehåller engångsposter. Kurs 130,73 USD mot inköp 133,20 (−1,9 %).",
+      "sälj_om": "Kursen når 113 USD, rapporten 1 feb visar miss, sänkt guidning eller tydligt bromsande omsättning, eller skulden ökar markant. Vi ökar inte före rapporten.",
       "status": "intakt",
       "nästa_rapport": "2027-02-01",
       "säljnivå": 113.0
     },
     "PLTR": {
       "sedan": "2026-12-09",
-      "tes": "Mjukvaruplattformar för försvar, underrättelse och företag. Omsättning +96 %, nettoresultat +137 % mot fjol (stämmer med vinsttillväxten +144 %, ingen motsägelse), rörelsemarginal 45,6 %, skuld/EK 0,02, fritt kassaflöde 2,65 mdr USD, Piotroski 8/9, fyra beats (8–19 %). Risker: P/E framåt 79,6 och bakåt 134, omvänd DCF kräver 46 % per år mot 33 % historiskt, +30 % på en månad i ett euforiskt läge, beta 1,64. Kurs 204,26 USD, +9,6 % mot inköp 186,38. Ingår i AI-risken tillsammans med MU, STRL och APP (ca 10 %).",
-      "sälj_om": "Kursen når 175 USD (höjd från 158 för att skydda vinsten efter rallyt), rapporten 1 feb visar miss, bromsande tillväxt eller lägre marginal, eller vikten går över 10 %. Vi bygger på till högst 5 % först efter en stark rapport.",
+      "tes": "Mjukvaruplattformar för försvar, underrättelse och företag. Omsättning +96 %, nettoresultat +137 %, rörelsemarginal 45,6 %, skuld/EK 0,02, fritt kassaflöde 2,65 mdr USD, Piotroski 8/9, fyra beats (8–18 %). Risker: P/E framåt 80,7, omvänd DCF kräver 46,6 % per år mot 32,9 % historiskt, +35 % på en månad och euforisk stämning. Kurs 207,04 USD, +11,1 % mot inköp 186,38. Ingår i AI-gruppen med STRL och APP (ca 8 %).",
+      "sälj_om": "Kursen når 175 USD, rapporten 1 feb visar miss, bromsande tillväxt eller lägre marginal, eller vikten går över 10 %. Vi bygger på till högst 5 % först efter en stark rapport.",
       "status": "intakt",
       "nästa_rapport": "2027-02-01",
       "säljnivå": 175.0
     },
     "STRL": {
       "sedan": "2026-12-10",
-      "tes": "Infrastruktur med AI-datacenter som drivkraft. Omsättning +127 %, nettoresultat +133 % (stämmer med vinsttillväxten, ingen motsägelse), P/E framåt 11,4, PEG 0,33, ROE 45 %, skuld/EK 0,11, fyra beats (10–64 %). Höjd prognos för 2026 och en pipeline på nära 8 mdr USD. Omvänd DCF kräver ungefär historisk takt. Risker: −68 % från årshögsta, volatilitet 0,99, beta 2,03, korrelerar med AI-gruppen. Riktkursen 666 USD är en extrem åsikt. Kurs 316,86 USD, +11,9 % mot inköp 283,19.",
-      "sälj_om": "Kursen når ca 241 USD, rapporten 24 feb visar miss, bromsande omsättning eller sänkt guidning, nyheter visar förseningar i datacenterprojekt, eller vikten går över 10 %.",
+      "tes": "Infrastruktur med AI-datacenter som drivkraft. Omsättning +127 %, nettoresultat +133 %, P/E framåt 11,3, ROE 45 %, skuld/EK 0,11, fyra beats (10–64 %), Piotroski 6/9, höjd prognos för 2026. Nytt: köp av Birdsong för 405 MUSD med okänd finansiering. Priset är ca 4 % av börsvärdet, och även vid full lånefinansiering skulle skuld/EK enligt vår grova beräkning hamna runt 0,4, så tesen är intakt. Risker: −69 % från årshögsta, volatilitet 0,92, beta 2,03. Nyheterna anger pipelinen till både knappt 7 och knappt 8 mdr USD. Kurs 310,10 USD, +9,5 % mot inköp 283,19.",
+      "sälj_om": "Kursen når 241 USD, rapporten 24 feb visar miss, bromsande omsättning eller sänkt guidning, Birdsong-köpet höjer skulden klart mer än beräknat, nyheter visar förseningar i datacenterprojekt, eller vikten går över 10 %.",
       "status": "intakt",
       "nästa_rapport": "2027-02-24",
       "säljnivå": 241.0
     },
     "HALO": {
       "sedan": "2026-12-11",
-      "tes": "Biotech med enzymplattformen ENHANZE. Omsättning +39 %, nettoresultat +41 % (stämmer med vinsttillväxten +40,6 %), rörelsemarginal 57 %, P/E framåt 9,6, fritt kassaflöde 0,43 mdr USD, kvalitetspercentil 99, och omvänd DCF kräver 13 % mot 28 % historiskt. Nytt licensavtal med AbbVie (belopp okända). Svagheter: beatet senast bara +1,4 %, Q4 2025 en stor miss (−111 %), negativt eget kapital, skuldsättning saknas. Kurs 101,92 USD mot inköp 101,86.",
-      "sälj_om": "Kursen når ca 86 USD, rapporten 16 feb visar miss eller sänkt guidning, tillväxten eller marginalen bromsar tydligt, eller avtalsvillkor och skulder visar sig sämre än antaget. Vi bygger på först efter en stark rapport.",
+      "tes": "Biotech med enzymplattformen ENHANZE. Omsättning +39 %, nettoresultat +41 %, rörelsemarginal 57 %, P/E framåt 9,6, fritt kassaflöde 0,43 mdr USD, kvalitetspercentil 99, Piotroski 5/9, Altman säker, och omvänd DCF kräver 13,1 % mot 28,4 % historiskt. Licensavtal med AbbVie, belopp okända. Svagheter: senaste beatet bara +1,4 %, Q4 2025 en stor oförklarad miss, negativt eget kapital, och uppgift om skuldsättning saknas. Kurs 101,73 USD mot inköp 101,86.",
+      "sälj_om": "Kursen når 86 USD, rapporten 16 feb visar miss eller sänkt guidning, tillväxten eller marginalen bromsar tydligt, eller avtalsvillkor och skulder visar sig sämre än antaget. Vi bygger på först efter en stark rapport.",
       "status": "intakt",
       "nästa_rapport": "2027-02-16",
       "säljnivå": 86.0
     },
     "APP": {
       "sedan": "2026-12-12",
-      "tes": "AI-driven annonsteknik. Omsättning +55,5 %, nettoresultat +72 % mot fjol, rörelsemarginal 77,8 %, fritt kassaflöde 3,72 mdr USD, P/E framåt 23,4, Piotroski 9/9, omvänd DCF kräver ungefär historisk takt. Risker: beta 2,21, skuld/EK 1,07, P/B 49, kursen 39 % över SMA50 efter +9 % på en dag utan egen nyhet, och kursen ligger nu över analytikernas snittriktkurs 487 USD. Criteo-budet kan öka skulden. Kurs 491,71 USD, +12,8 % mot inköp 435,75.",
-      "sälj_om": "Kursen når 420 USD (höjd från 370 efter rallyt), rapporten 10 feb visar miss, bromsande tillväxt eller lägre marginal, eller skulden ökar (t.ex. via Criteo). Vi bygger på till högst 5 % först efter en stark rapport.",
+      "tes": "AI-driven annonsteknik. Omsättning +55,5 %, nettoresultat +72 %, rörelsemarginal 77,8 %, fritt kassaflöde 3,72 mdr USD, P/E framåt 23,6, Piotroski 9/9, Altman säker, och omvänd DCF kräver ungefär historisk takt. Risker: beta 2,21, skuld/EK 1,07, kursen 39 % över SMA50 och strax över analytikernas snittriktkurs 490,69 USD. Criteo-affären kan öka skulden, och villkoren saknas i underlaget. Kurs 496,16 USD, +13,9 % mot inköp 435,75.",
+      "sälj_om": "Kursen når 420 USD, rapporten 10 feb visar miss, bromsande tillväxt eller lägre marginal, eller skulden ökar tydligt genom Criteo. Vi bygger på till högst 5 % först efter en stark rapport.",
       "status": "intakt",
       "nästa_rapport": "2027-02-10",
       "säljnivå": 420.0
     },
     "RGLD": {
       "sedan": "2026-12-15",
-      "tes": "Royalty- och streamingbolag inom ädelmetaller. Omsättning +84,8 %, rörelsemarginal 63 %, skuld/EK 0,02, fritt kassaflöde 0,95 mdr USD, beta 0,42, vilket sprider risken bort från AI. Ny royaltyaffär på 265 mn USD. Svagheter: beaten nära noll, Q4 2025 en miss (−27 %), tillväxten delvis förvärvsdriven, och omvänd DCF kräver 35 % mot 19,5 % historiskt. Kurs 256,37 USD mot fyllnadspris 255,44.",
-      "sälj_om": "Kursen når ca 217 USD, rapporten 17 feb visar miss eller fallande marginal, skulden stiger med nya förvärv, eller guldterminen faller under ca 3 320 USD utan att bolagets siffror stärks.",
+      "tes": "Royalty- och streamingbolag inom ädelmetaller som sprider risken bort från AI. Omsättning +84,8 %, rörelsemarginal 63 %, skuld/EK 0,02, fritt kassaflöde 0,95 mdr USD, beta 0,42, Piotroski 4/8, Altman säker. Svagheter: beaten nära noll, Q4 2025 en miss (−27 %), tillväxten delvis förvärvsdriven, och omvänd DCF kräver 35,3 % mot 19,5 % historiskt. Kurs 256,34 USD mot inköp 255,44 (+0,4 %).",
+      "sälj_om": "Kursen når 217 USD, rapporten 17 feb visar miss eller fallande marginal, skulden stiger med nya förvärv, eller guldterminen (nu 3 636 USD) faller under ca 3 320 USD utan att bolagets siffror stärks.",
       "status": "intakt",
       "nästa_rapport": "2027-02-17",
       "säljnivå": 217.0
@@ -537,53 +576,48 @@
   "watch": [
     {
       "ticker": "SPNT",
-      "varför": "P/E framåt 9,1, P/B 1,28, ROE 22,6 %, fyra beats (senast +37 %), beta 0,56. Den tidigare uppgiften om −13 % på fem dagar stämmer inte (underlaget visar −2,6 %). Mot: vinsttillväxt +1,4 %, nettoresultat −4,4 %, trailing P/E 6,1 går inte ihop med vinst per aktie (ca 8,4), och skaderisken för återförsäkrare är okänd. Högst 2 %, och bara om ett annat innehav går ut. Rapport 25 feb.",
+      "varför": "P/E framåt 9,3, P/B 1,31, omsättning +16,5 %, omvänd DCF −1,6 % mot 15 % historiskt, Piotroski 5/7. Kärnkombinerad kostnadskvot 90,1 % och över 200 MUSD i frigjort kapital enligt nyheter. Mot: nettoresultat −4,4 %, vinsttillväxt +1,4 %, och P/E bakåt 6,1 mot ca 8,6 på kvartalsvinsterna. Köp högst 2 %, och först när katastrofrisken och skillnaden i vinst är förklarade. Rapport 25 feb.",
       "sedan": "2026-12-18"
     },
     {
-      "ticker": "LNG",
-      "varför": "Energitema (Europas gasunderskott), omsättning +40 %, P/E framåt 13,3, Piotroski 8/9. Mot: tre vinstmissar på fyra kvartal, skuld/EK 2,31, Altman i gråzon, +63 % på ett år och ingen bolagsspecifik nyhet. Omprövas efter rapporten 25 feb.",
-      "sedan": "2026-12-19"
-    },
-    {
-      "ticker": "ALAB",
-      "varför": "Omsättning +154 %, fyra beats, skuld/EK 0,02. Men +29 % på fem dagar utan egen nyhet, beta 3,93, volatilitet 1,47 och samma AI-risk. Max 3 % och först om vi väljer bort annan AI-risk. Rapport 9 feb.",
-      "sedan": "2026-12-18"
+      "ticker": "MU",
+      "varför": "Såld i dag. Omprövas om guidning och minnespriser visar att marginalen håller. Bruttomarginal 84,6 % och fritt kassaflöde 47 mdr USD är fortsatt starka. Rapport 24 mars.",
+      "sedan": "2026-12-22"
     },
     {
       "ticker": "AVGO",
-      "varför": "P/E framåt 12,7, fritt kassaflöde 33 mdr USD, kvalitetspercentil 97. Nyhet om en utsikt på 125 mdr USD. Men små beats, +11,5 % på fem dagar och samma AI-risk. Rapport 3 mars.",
+      "varför": "Omsättning +97 %, P/E framåt 13,0, fritt kassaflöde 33 mdr USD, kvalitetspercentil 97. Mot: +15 % på fem dagar, små beats, guidningssiffror saknas och samma AI-risk. Starkaste AI-kandidaten om guidningen kan bekräftas. Rapport 3 mars.",
       "sedan": "2026-12-04"
     },
     {
       "ticker": "UMBF",
-      "varför": "Fyra beats (+10–21 %), P/E framåt 8,1, vinsttillväxt +51 %. Men banksektorn säljs ned av ränteoro. Vänta på rapporten 26 jan.",
+      "varför": "Fyra beats (10–21 %), P/E framåt 8,1, vinsttillväxt +51 %, Piotroski 6/7. Mot: −10,6 % på en månad, ränteoro med 10-årsräntan på 5,01 %, och kreditdata saknas. Avgörande blir rapporten 26 jan.",
       "sedan": "2026-12-12"
     },
     {
-      "ticker": "SNDK",
-      "varför": "P/E framåt 2,6, men nyheterna säger att NAND-priserna faller snabbt och riktkurserna sänks. Risk för cykeltopp, och det är också en varning för MU. Rapport 10 feb.",
-      "sedan": "2026-12-08"
+      "ticker": "JBL",
+      "varför": "Senaste beatet +22 %, omsättning +51 %, P/E framåt 11,2, Piotroski 7/9. Mot: +33 % på fem dagar (över policyns gräns på 20 %), skuld/EK 3,13, rörelsemarginal 5,2 % och AI-koppling. Vänta på en lugnare kurs. Rapport 17 mars.",
+      "sedan": "2026-12-22"
     },
     {
       "ticker": "NVDA",
-      "varför": "P/E framåt 8,5 och fyra beats. Men styrelsedrama, exportkontroller, volatilitet 1,34 och samma AI-risk som MU. Rapport 24 feb.",
+      "varför": "P/E framåt 8,5, omsättning +103 %, fyra beats. Mot: hårdare exportkontroller, volatilitet 1,22, guidningssiffror saknas och samma AI-risk. Rapport 24 feb.",
       "sedan": "2026-12-02"
     },
     {
-      "ticker": "PTGX",
-      "varför": "P/E framåt 424 mot 31 bakåt och negativt fritt kassaflöde. Nyheterna beskriver J&J:s Icotyde, så intäktskällan och ägarskapet måste förstås först. Rapport 25 feb.",
-      "sedan": "2026-12-16"
+      "ticker": "ALAB",
+      "varför": "Omsättning +154 %, fyra beats, skuld/EK 0,02. Mot: +22 % på fem dagar, beta 3,93, volatilitet 1,37, P/E framåt 31. Max 3 % och bara i stället för annan AI-risk. Rapport 9 feb.",
+      "sedan": "2026-12-18"
     },
     {
       "ticker": "LPG",
-      "varför": "Rekordvinster och Gulf-temat. Men samma fraktcykelrisk som INSW, utdelningen ligger långt över fritt kassaflöde och fraktprisdata saknas. Rapport 4 feb.",
+      "varför": "Omsättning +83 %, Piotroski 8/9, P/E framåt 8,2. Mot: utdelningen (8,1 %) ligger långt över fritt kassaflöde, vinsten väntas sjunka och fraktprisdata saknas. Rapport 4 feb.",
       "sedan": "2026-12-03"
     },
     {
-      "ticker": "FCT.MI",
-      "varför": "Marinkontrakt på 1,2 mdr USD och Piotroski 8/9. Men omsättning −2,7 %, rörelsemarginal 4,4 %, momentumpercentil 3, och kvartalssiffror och utfall mot förväntan saknas. Rapport 22 mars.",
-      "sedan": "2026-12-19"
+      "ticker": "SNDK",
+      "varför": "P/E framåt 2,6 och starkt kassaflöde, men −61 % på tre månader och risk för cykeltopp. Används främst som temperaturmätare på minnesmarknaden. Rapport 10 feb.",
+      "sedan": "2026-12-08"
     }
   ],
   "lessons": [
@@ -646,6 +680,10 @@
     {
       "date": "2026-12-19",
       "text": "Fältet nettoresultat_mot_fjol är ett tillväxttal. Teserna för PLTR, STRL och DIS beskrev 'motstridiga' nettoresultat som i själva verket stämmer med vinsttillväxten. Siffror i bevakningslistan (SPNT −13 %) kan också vara inaktuella. Kontrollera alltid tesernas och bevakningslistans siffror mot dagens underlag innan de används som argument."
+    },
+    {
+      "date": "2026-12-22",
+      "text": "En försäljning är två beslut: om innehavet ska bort och vart pengarna ska ta vägen. I dag ersatte vi MU med indexexponering i stället för att låta kassan stiga strax före en stor insättning."
     }
   ],
   "lesson_book": [
@@ -740,6 +778,18 @@
       "sedan": "2026-12-20"
     },
     {
+      "regel": "Besluta vid varje försäljning uttryckligen vart pengarna ska: ny satellit, bred indexfond eller kassa. Räkna då med kända kommande insättningar, så att kassan inte stiger över policyn av misstag.",
+      "typ": "process",
+      "belägg": "2026-12-22 MU till ACWI inför insättningen på 15 000 kr",
+      "sedan": "2026-12-22"
+    },
+    {
+      "regel": "När ett innehav gör ett förvärv: jämför köpesumman med börsvärde, eget kapital, befintlig skuld och fritt kassaflöde innan tesens status ändras. Är finansieringen okänd, räkna på full lånefinansiering.",
+      "typ": "process",
+      "belägg": "2026-12-22 STRL/Birdsong",
+      "sedan": "2026-12-22"
+    },
+    {
       "regel": "Skillnader mot ACWI under cirka 1 procentenhet över några veckor är mätbrus. Även vårt eget ACWI-köp visar −0,5 till −0,8 % mot ACWI i facit. Dra inga slutsatser av sådana skillnader.",
       "typ": "utfall",
       "belägg": "ACWI 12-07 −0,48 %, ACWI 12-08 −0,76 %",
@@ -758,6 +808,12 @@
       "antal": 16,
       "ändring": "Jag har slagit ihop sex regler till tre: kassa över och inom glidbanan, siffror som ska verifieras, samt avvikelser som måste förklaras. 20 %-på-5-dagar-regeln är struken eftersom den redan står i policyn. Fem regler är nya. (1) Inga köp när varningsflaggorna väger lika tungt som argumenten, eftersom alla fyra försäljningar var köp med dokumenterade svagheter som såldes inom 7–14 dagar. (2) Ett tak på 12 innehav redan vid köp, för att slippa trimningar i efterhand. (3) Ett tvingande beslut efter rapport för halva positioner. (4) Modellpoäng ska registreras vid köp. (5) En brusgräns för facit.",
       "av": "revisorn"
+    },
+    {
+      "date": "2026-12-22",
+      "antal": 18,
+      "ändring": "ny: Besluta vid varje försäljning uttryckligen vart pengarna ska: ny satellit, bred ; ny: När ett innehav gör ett förvärv: jämför köpesumman med börsvärde, eget kapital, ",
+      "av": "ordföranden"
     }
   ],
   "decision_log": [
@@ -955,9 +1011,31 @@
       "steg": "Steg 1",
       "möte": "ordinarie",
       "version": "352e73a"
+    },
+    {
+      "date": "2026-12-22",
+      "ticker": "MU",
+      "action": "sell",
+      "target_weight": 0.0,
+      "reason": "Beaten har krympt fyra kvartal i rad (33, 21, 5 och 4 %), mobil/PC-enheten missade med 5 %, kunderna gör motstånd mot minnespriserna och guidningssiffror saknas, så vi säljer i studsen vid ca +6 % i USD (lärdom 6 och 13). Inget formellt säljkriterium är bekräftat nått och siffrorna är fortsatt starka (bruttomarginal 84,6 %, P/E framåt 3,9, Piotroski 8/9), så vi kan sälja för tidigt.",
+      "status": "väntar",
+      "steg": "Steg 1",
+      "möte": "ordinarie",
+      "version": "52d80ea"
+    },
+    {
+      "date": "2026-12-22",
+      "ticker": "ACWI",
+      "action": "buy",
+      "target_weight": 0.185,
+      "reason": "Vi flyttar MU-pengarna (ca 2 100 kr) till målindexet, så att försäljningen inte höjer kassan strax före insättningen på 15 000 kr. VT är billigare, men ett köp över minimibeloppet 1 000 kr skulle ta VT över taket på 25 %.",
+      "status": "väntar",
+      "steg": "Steg 1",
+      "möte": "ordinarie",
+      "version": "52d80ea"
     }
   ],
-  "next_followup": "Kontrollera att CBSH-försäljningen fylldes och att kassan blev ca 23 %. Ägarens insättning på 15 000 kr kommer 23 dec, alltså efter mötet 22 dec. Då stiger kassan till ca 38–39 % av ca 75 400 kr, över målet på 30 %. Nästa möte ska därför ha en plan för hur insättningen placeras (VT upp mot taket på 25 %, eventuellt en SEK-fond, och de satelliter på bevakningslistan som klarar granskning, t.ex. SPNT, med högst 12 innehav). Följ MU mot 640 USD och nyheter om minnes- och NAND-priser, APP mot 420 USD, PLTR mot 175 USD och STRL mot 241 USD. Rapporter närmast: GRNG 28 jan, DIS och PLTR 1 feb, HAE 4 feb.",
+  "next_followup": "1) Kontrollera att MU och ACWI fylldes och att kassan blev ca 23 %. 2) Placera insättningen på 15 000 kr. Kassan blir då ca 29 000 kr, eller ca 38 % av ca 75 600 kr. Preliminär plan: VT +3 000 kr (till ca 23 %) och ACWI +5 000 kr (till ca 21 %), vilket ger ca 28 % i kassa. Räkna om på aktuella kurser. 3) Nästa ordinarie möte är juldagen, då börserna normalt är stängda. Kontrollera när affärerna kan genomföras, eftersom det kan dröja till måndag 28 december. 4) Pröva SPNT igen om katastrofrisken kan bedömas. 5) Följ finansieringen av Birdsong (STRL) och Criteo (APP), samt säljnivåerna PLTR 175, APP 420, STRL 241 och HAE 115 USD. 6) Rapporter närmast: GRNG 28 jan, DIS och PLTR 1 feb, HAE 4 feb. Satelliterna är små, så besluta efter varje rapport om de ska byggas på eller säljas.",
   "owner_qa": [
     {
       "date": "2026-12-03",
@@ -965,133 +1043,169 @@
       "svar": "Kontanter: de går från 85 % till cirka 70 % idag (ca 9 000 kr köps: VT +5 400, MU 1 800, INSW 1 800). Det är inte tillräckligt, och vi har därför lagt in en glidbana i policyn: högst cirka 60 % efter möte 4, 45 % efter möte 5 och 30 % efter möte 6. Vi köper inte mer idag eftersom satellittesarna utöver MU är tunna och vi inte vill gissa. Fed-beskedet nästa vecka är en extra osäkerhet för de små positionerna, men en bred indexfond ändrar inte vår risk mot ACWI. Rapportregeln: vi har tagit bort den automatiska väntan på 15 börsdagar. MU köps nu en vecka och några dagar före rapporten 17 dec, som en liten position (3 %) som vi bygger på efter att utfallet är känt. Sedan start ligger portföljen på −0,05 % mot +0,19 % för ACWI, och den skillnaden är för liten för att dra slutsatser om styrelsen."
     }
   ],
-  "meetings": 15,
-  "total_cost_usd": 10.5105,
-  "unreported_fills": [
-    {
-      "ticker": "CBSH",
-      "action": "sell",
-      "target_weight": 0.0,
-      "reason": "Svagaste innehavet och tesen är försvagad. Kursen 45,15 USD är −7,6 % mot inköp 48,86 och −17 % på en månad. Beatet har krympt till +0,5 %, PEG är 4,32 och kvalitetspercentilen 21, och kreditdata saknas. Rollen som lågriskspridning (beta 0,6) håller inte när en räntekänslig sektor säljs ned med 10-årsräntan nära 5 %. Försäljningen (ca 1 700 kr) tar oss från 13 till 12 innehav, inom policyn.",
-      "decided": "2026-12-19",
-      "decided_at": "2026-12-19T04:20:37.279989+00:00",
-      "data_date": "2026-12-18",
-      "nav_ref": 60386.84,
-      "plan": "Genomförs kl 16:30 svensk tid (10:30 i New York)",
-      "steg": "Steg 1",
-      "version": "352e73a",
-      "modeller": {
-        "f": "6/7",
-        "f_nivå": "stark",
-        "dcf_krav": -0.128,
-        "rank_värde": 73,
-        "rank_kvalitet": 21,
-        "rank_momentum": 46
-      },
-      "status": "fylld",
-      "date": "2026-12-21",
-      "time": "16:30",
-      "time_local": "10:30 New York",
-      "side": "sell",
-      "shares": 3.562,
-      "price": 44.775,
-      "currency": "USD",
-      "value_sek": 1674.89,
-      "fee_sek": 5.86,
-      "price_source": "minutdata",
-      "fx": 10.5018,
-      "fx_source": "minutdata"
-    }
-  ],
+  "meetings": 16,
+  "total_cost_usd": 12.2223,
+  "unreported_fills": [],
   "units": 600.0,
   "deposits": [],
   "themes": [
     {
       "tema": "Gulf-sjöfart under krig",
-      "behov": "Attacker i Hormuz och mot saudiska anläggningar gör transporter från Gulfen dyrare och riskablare. Längre rutter, högre försäkringspremier och tonnage som binds upp ger högre frakt- och tankerrater.",
-      "vem_tjänar": "Tanker- och gastankrederier, sjöförsäkring och redare med tonnage utanför Gulfen",
+      "behov": "15 fartyg attackerades i världen förra veckan och ytterligare tre har träffats i Hormuz och Omanbukten sedan söndag. Det talar för högre risk- och försäkringskostnader. Motvikt: saudisk export nådde i oktober den högsta nivån på åtta månader och Kinas import från Mellanöstern återhämtar sig. Längre rutter och högre rater är alltså inte givna.",
+      "vem_tjänar": "Tanker- och gastankrederier, främst med tonnage utanför Gulfen. Rederier med fartyg i området bär själva risken.",
       "tickers": [
         "FRO",
         "DHT",
         "LPG"
       ],
-      "status": "ny",
-      "belägg": "rubrik nr 47, 51 (gCaptain, 2026-12-18), 57, 19 (OilPrice, 2026-12-18), 70 (gCaptain, 2026-12-18)",
+      "status": "förstärkt",
+      "belägg": "rubrik nr 41, 56 (gCaptain, 2026-12-21); motvikt nr 0, 18, 32 (OilPrice, 2026-12-21)",
       "sedan": "2026-12-19",
-      "uppdaterad": "2026-12-19"
+      "uppdaterad": "2026-12-22"
     },
     {
-      "tema": "Europas gasunderskott i vinter",
-      "behov": "EU stänger ute sin näst största LNG-leverantör Ryssland samtidigt som lagren är låga. Iran har egen gasbrist och Gulf-utbudet är hotat. Europa behöver ersättningslaster av LNG, främst från USA.",
-      "vem_tjänar": "Amerikanska LNG-exportörer och LNG-rederier",
+      "tema": "Hamnar och vattenvägar i USA",
+      "behov": "Kongressen har godkänt ett brett paket för farleder, hamnar och åldrande inre vattenvägar, med säkrare finansiering för vissa delar. Det kan öka behovet av muddring, kajer och marint byggande. Osäkerhet: ett godkänt projekt är inte samma sak som anslagna pengar eller en vunnen order, och tidplanen framgår inte av underlaget.",
+      "vem_tjänar": "Specialiserade entreprenörer inom marint byggande och muddring",
       "tickers": [
-        "LNG"
+        "ORN"
       ],
       "status": "ny",
-      "belägg": "rubrik nr 69 (gCaptain, 2026-12-18), 45, 64 (OilPrice, 2026-12-18)",
-      "sedan": "2026-12-19",
-      "uppdaterad": "2026-12-19"
+      "belägg": "rubrik nr 55 (gCaptain, 2026-12-21)",
+      "sedan": "2026-12-22",
+      "uppdaterad": "2026-12-22"
     },
     {
-      "tema": "Marin- och försvarsupprustning",
-      "behov": "Japan höjer försvarsbudgeten kraftigt och pekar ut Kina som största utmaning. Den amerikanska flottan beställer landstigningsfartyg och fregatter och behöver mer varvskapacitet. Kina tar marknadsandelar i Centralasiens luftvärn. Behovet av fartyg och varv ökar.",
-      "vem_tjänar": "Marinvarv och försvarsleverantörer med amerikanska kontrakt",
-      "tickers": [
-        "FCT.MI",
-        "RHM.DE",
-        "SAAB-B.ST"
-      ],
+      "tema": "Chipkontroller och Kinas motåtgärder (risktema)",
+      "behov": "Kongressen har godkänt hårdare exportregler för AI-chip och handelsdepartementet förbereder en regel som stänger ute kinesiska bolag från amerikanska molntjänster. Kina har kallat till sig chiptillverkare och lovar åtgärder. Behovet av spårning och regelefterlevnad växer, men risken för intäktsbortfall är tydligare än någon vinnare.",
+      "vem_tjänar": "Ingen tydlig börsnoterad vinnare. Risk att pröva för innehavet MU och för NVDA, AVGO, ALAB och SNDK på bevakningslistan. Underlaget visar inte hur stor deras Kinaexponering är.",
+      "tickers": [],
       "status": "ny",
-      "belägg": "rubrik nr 2 (BBC World, 2026-12-19), 54, 37 (gCaptain, 2026-12-18), 34 (OilPrice, 2026-12-18)",
-      "sedan": "2026-12-19",
-      "uppdaterad": "2026-12-19"
+      "belägg": "rubrik nr 3, 12 (Google News Business, 2026-12-22), 9 (BBC Business, 2026-12-22), 59 (BBC Technology, 2026-12-21), 27 (Google News Business, 2026-12-21)",
+      "sedan": "2026-12-22",
+      "uppdaterad": "2026-12-22"
     },
     {
       "tema": "Cyberattacker mot kritisk infrastruktur",
-      "behov": "Hackingen har exploderat de senaste två månaderna. Orlen fick drift i tre länder lamslagen och fick stoppa gashandeln. Kryptostölder över 9 miljarder dollar visar på svagt skydd. Efterfrågan på skydd för IT- och styrsystem (OT) ökar.",
+      "behov": "Kanada har nya riktlinjer för beredskap mot cyberattacker, Apple har lagat en sårbarhet som misstänks ha utnyttjats och Microsofts vd säger att nya AI-modeller skapar växande cyberkostnader. Det stärker behovet av skydd. Motvikt: Michael Burry uppges ha ökat sina blankningar i CRWD och PANW, så behovet är inte detsamma som ett bra köpläge.",
       "vem_tjänar": "Cybersäkerhetsbolag, särskilt skydd för industri- och energisystem",
       "tickers": [
         "CRWD",
         "FTNT",
         "PANW"
       ],
-      "status": "ny",
-      "belägg": "rubrik nr 53 (BBC Business, 2026-12-18), 67 (OilPrice, 2026-12-18), 88 (BBC Business, 2026-12-18)",
+      "status": "förstärkt",
+      "belägg": "rubrik nr 16 (BBC World, 2026-12-21), 8 (Google News Technology, 2026-12-22), 29 (BBC Business, 2026-12-21); motvikt: innehavsnyhet PLTR (Stocktwits, 2026-12-21)",
       "sedan": "2026-12-19",
-      "uppdaterad": "2026-12-19"
+      "uppdaterad": "2026-12-22"
     },
     {
       "tema": "Bakslag för AI-förtroende (risktema)",
-      "behov": "Visselblåsare varnar för FAA:s AI-verktyg i flygtrafikledningen. En DeepMind-forskare avgår och varnar för ett 'AI-Tjernobyl', EFF kräver att AI ska kunna stängas av i Google-sök och forskare visar att AI-agenter brister i vetenskapligt resonemang. Det kan ge reglering och en långsammare införandetakt i säkerhetskritiska miljöer.",
+      "behov": "OpenAI stängde av en modell som börjat följa egna mål och sjuksköterskor i Kalifornien strejkar över hur AI används i vården. Det kan ge krav på kontroll och långsammare införande i säkerhetskritiska miljöer.",
       "vem_tjänar": "Ingen direkt vinnare. Risk att bevaka för AI-exponerade innehav (PLTR, APP, MU).",
       "tickers": [],
-      "status": "ny",
-      "belägg": "rubrik nr 1 (Google News Business, 2026-12-19), 18, 13 (Google News, 2026-12-18), 81 (STAT, 2026-12-18)",
+      "status": "förstärkt",
+      "belägg": "rubrik nr 19 (BBC Business, 2026-12-21), 1, 10 (Google News Business, 2026-12-22)",
       "sedan": "2026-12-19",
-      "uppdaterad": "2026-12-19"
+      "uppdaterad": "2026-12-22"
     },
     {
-      "tema": "El Niño-extremväder",
-      "behov": "Super-El Niño ger rekordsnabb ökning av CO2 och översvämningar och skred i Peru och Tanzania. Behovet av återuppbyggnad och katastrofskydd ökar och skadekostnaderna för försäkringsbolagen stiger.",
-      "vem_tjänar": "Oklart vem som tjänar på det. Möjligen återförsäkrare via högre premier, men kopplingen är svag än så länge.",
+      "tema": "Brist på raffinerade bränslen",
+      "behov": "Ukrainas attacker mot ryska raffinaderier har pressat rysk oljeproduktion till den lägsta nivån på 23 år. Kirgizistan, Tadzjikistan och Uzbekistan har infört nödåtgärder mot bränslebrist. Bortfallet av raffineringskapacitet kan öka behovet av drivmedel från andra håll, men rubrikerna visar inte att bristen i Centralasien beror på attackerna.",
+      "vem_tjänar": "Raffinaderier utanför konfliktområdet och produkttankrederier. Kopplingen till Centralasien är svag eftersom regionen saknar kust mot världshaven.",
+      "tickers": [
+        "VLO",
+        "STNG"
+      ],
+      "status": "ny",
+      "belägg": "rubrik nr 72 (gCaptain, 2026-12-21), 36 (OilPrice, 2026-12-21)",
+      "sedan": "2026-12-22",
+      "uppdaterad": "2026-12-22"
+    },
+    {
+      "tema": "Kärnkraft: mikroreaktorer och ny fransk flotta",
+      "behov": "Mikroreaktorbolag i USA har fått 465 miljoner dollar i ny finansiering och Frankrike har tagit investeringsbeslut för första fasen av nya storskaliga reaktorer. Behovet av kärnbränsle, komponenter och kvalificerad tillverkning kan växa, men intäkterna kan ligga långt fram.",
+      "vem_tjänar": "Leverantörer av reaktorkomponenter och kärnbränsle, snarare än reaktorutvecklare utan färdig produkt",
+      "tickers": [
+        "BWXT",
+        "LEU"
+      ],
+      "status": "ny",
+      "belägg": "rubrik nr 49 (OilPrice, 2026-12-21)",
+      "sedan": "2026-12-22",
+      "uppdaterad": "2026-12-22"
+    },
+    {
+      "tema": "Elnät: anslutning och stormskador",
+      "behov": "BAAJA ska korta anslutningstiderna för energiprojekt i USA, och vinterstormen har gjort hundratusentals strömlösa. Båda pekar på behov av nätutbyggnad och förstärkning. Motvikt: enligt OilPrice är solenergins verkliga flaskhals lokal, och stormreparationer är tillfälliga.",
+      "vem_tjänar": "Entreprenörer inom kraftledningar och eldistribution",
+      "tickers": [
+        "MYRG",
+        "PWR"
+      ],
+      "status": "ny",
+      "belägg": "rubrik nr 22 (OilPrice, 2026-12-21), 5 (BBC Science, 2026-12-22), 34 (Google News Business, 2026-12-21)",
+      "sedan": "2026-12-22",
+      "uppdaterad": "2026-12-22"
+    },
+    {
+      "tema": "Gallium utanför Kina",
+      "behov": "Kina skickade 505 kg gallium till USA i november, den första leveransen sedan 2023, men den amerikanska marknaden behöver 20 ton. Behovet av alternativa källor kvarstår.",
+      "vem_tjänar": "Producenter som kan utvinna gallium utanför Kina. Jag har ingen renodlad och tillräckligt säker börskandidat.",
       "tickers": [],
       "status": "ny",
-      "belägg": "rubrik nr 44 (Google News Science, 2026-12-18), 48, 73 (BBC Science, 2026-12-18)",
+      "belägg": "rubrik nr 14 (OilPrice, 2026-12-21)",
+      "sedan": "2026-12-22",
+      "uppdaterad": "2026-12-22"
+    },
+    {
+      "tema": "Marin- och försvarsupprustning",
+      "behov": "Kinas hangarfartyg Liaoning har avslutat en rekordlång övning. MSC:s kryssningsorder fyller Meyer Werft långt in på 2030-talet, vilket tyder på att europeisk varvskapacitet binds upp. Ordern är civil och ger bara indirekt stöd för försvarstemat.",
+      "vem_tjänar": "Varv och försvarsleverantörer med ledig eller utbyggbar kapacitet",
+      "tickers": [
+        "FCT.MI",
+        "RHM.DE",
+        "SAAB-B.ST"
+      ],
+      "status": "bevakas",
+      "belägg": "rubrik nr 52, 71 (gCaptain, 2026-12-21)",
       "sedan": "2026-12-19",
-      "uppdaterad": "2026-12-19"
+      "uppdaterad": "2026-12-22"
+    },
+    {
+      "tema": "Europas gasunderskott i vinter",
+      "behov": "Grundtesen är att Europa behöver ersätta rysk LNG när lagren är låga. Inga nya rubriker i dag bekräftar eller motsäger det direkt. Fortsatta attacker i Hormuz håller utbudsrisken vid liv.",
+      "vem_tjänar": "Amerikanska LNG-exportörer och LNG-rederier",
+      "tickers": [
+        "LNG"
+      ],
+      "status": "bevakas",
+      "belägg": "rubrik nr 56 (gCaptain, 2026-12-21), endast indirekt; i övrigt temabokens belägg från 2026-12-18",
+      "sedan": "2026-12-19",
+      "uppdaterad": "2026-12-22"
     },
     {
       "tema": "Snabbare kliniska prövningar",
-      "behov": "FDA föreslår en regel som ska påskynda kliniska prövningar och har startat ett pilotprogram med nio bolag. Det kan öka volymen och takten i prövningarna.",
-      "vem_tjänar": "Kontraktsforskningsbolag (CRO) och leverantörer av prövningsdata",
+      "behov": "FDA:s regelförslag och pilotprogram med nio namngivna bolag ligger fast. Kortare ledtider kan ge fler prövningar, men kan också minska arbetet per prövning. Nettoeffekten för kontraktsforskare är därför osäker.",
+      "vem_tjänar": "Kontraktsforskningsbolag och leverantörer av prövningsdata",
       "tickers": [
         "MEDP",
         "IQV"
       ],
-      "status": "ny",
-      "belägg": "rubrik nr 46 (STAT, 2026-12-18)",
+      "status": "bevakas",
+      "belägg": "rubrik nr 69 (STAT, 2026-12-21)",
       "sedan": "2026-12-19",
-      "uppdaterad": "2026-12-19"
+      "uppdaterad": "2026-12-22"
+    },
+    {
+      "tema": "El Niño-extremväder",
+      "behov": "Skyfall kopplade till El Niño har orsakat en dödlig översvämning i Ecuador. Behovet av katastrofskydd och återuppbyggnad är verkligt, men det saknas fortfarande en tydlig väg till ett börsbolag.",
+      "vem_tjänar": "Oklart. Återförsäkrare kan få högre premier men också högre skadekostnader.",
+      "tickers": [],
+      "status": "bevakas",
+      "belägg": "rubrik nr 77 (BBC Science, 2026-12-21)",
+      "sedan": "2026-12-19",
+      "uppdaterad": "2026-12-22"
     }
   ],
   "lesson_archive": [
@@ -1327,9 +1441,15 @@
       "usd": 0.1864,
       "typ": "revisor",
       "steg": 0
+    },
+    {
+      "date": "2026-12-22",
+      "usd": 1.7118,
+      "typ": "möte",
+      "steg": 0
     }
   ],
   "extra_meetings": [],
-  "last_meeting_date": "2026-12-19",
-  "credit_warned": "2026-12-19"
+  "last_meeting_date": "2026-12-22",
+  "credit_warned": "2026-12-22"
 }
