@@ -45,6 +45,7 @@ def main() -> None:
     md = data.synthetic(tickers, end=a.date) if a.offline else data.download(tickers, period="14mo")
     facit = learning.facit(pf.trades, md, bench, set(cfg["screening"].get("core_funds", [])), max_rows=300)
     nav = pf.nav(md)
+    pf.lesson_book = learning.annotate(pf.lesson_book, pf.trades, a.date, cfg.get("lessons"))
     sida_p = base / "state/sida.json"
     sd = json.loads(sida_p.read_text()) if sida_p.exists() else None
     payload = {
@@ -76,6 +77,8 @@ def main() -> None:
     lb = out.get("lärdomsbok")
     if lb:
         book = learning.apply_book(pf.lesson_book, lb, a.date, cfg["rules"].get("max_lessons", learning.MAX_RULES))
+        if book is not None:
+            book = learning.annotate(book, pf.trades, a.date, cfg.get("lessons"))
         if book is not None and book != pf.lesson_book:
             changed = (lb.get("ändring") if isinstance(lb, dict) else None) or "–"
             learning.set_book(pf, book, a.date, "revisorn", changed)

@@ -26,6 +26,11 @@ rules:
   min_trade_sek: 1000             # ignorera pyttesmå justeringar
   max_lessons: 150                # så många regler får den aktiva lärdomsboken ha (arkivet har inget tak)
 
+lessons:                          # när en placeringsregel räknas som belagd i stället för hypotes (räknas i kod)
+  min_tickers: 5                  # olika instrument med genomförda affärer som stöder regeln
+  min_days: 20                    # börsdagar sedan affären innan den räknas
+  min_ratio: 2.0                  # minst så många gånger fler för än emot
+
 execution:                        # när besluten genomförs (verklig kurs, Yahoos minutdata)
   delay_minutes: 60               # minuter efter börsens öppning: Stockholm 09:00 → 10:00, New York 09:30 → 10:30 (16:30 svensk tid)
   window_minutes: 30              # finns ingen handel inom så här lång tid efter utsatt tid märks affären

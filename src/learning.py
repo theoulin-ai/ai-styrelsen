@@ -18,6 +18,59 @@ from .universe import FX_TICKER, currency_of
 
 MAX_RULES = 60   # standard om config saknar rules.max_lessons
 MAX_TRADES_SHOWN = 40
+# När en regel räknas som belagd (kan ändras i config: lessons)
+EVIDENCE = {"min_tickers": 5, "min_days": 20, "min_ratio": 2.0}
+
+
+# ---------- hur säker är en regel? Räknas i kod, aldrig av modellen ----------
+def _cases(x) -> list[str]:
+    """Modellens lista med affärer -> ["TICKER ÅÅÅÅ-MM-DD", ...] utan dubbletter."""
+    out = []
+    for c in x if isinstance(x, list) else []:
+        if isinstance(c, dict):
+            c = f"{c.get('ticker')} {c.get('datum') or c.get('date')}"
+        w = str(c).split()
+        if len(w) == 2 and w not in out:
+            out.append(w)
+    return [" ".join(w) for w in out][:60]
+
+
+def annotate(book: list[dict], trades: list[dict], date: str, ev: dict | None = None) -> list[dict]:
+    """Sätter status på varje regel:
+    rutin   – räkning, datatolkning och arbetssätt. Gäller direkt och kan inte prövas med affärer.
+    hypotes – en placeringsregel med för få affärer bakom sig.
+    belagd  – minst min_tickers olika instrument med genomförda affärer som är minst min_days börsdagar
+              gamla, och minst min_ratio gånger fler för än emot.
+    Bara affärer som finns i portföljens bok räknas. Flera affärer i samma instrument räknas som en."""
+    ev = {**EVIDENCE, **(ev or {})}
+    real = {(t["ticker"], t["date"]) for t in trades}
+
+    def check(cases):
+        ok = [c for c in _cases(cases) if tuple(c.split()) in real]
+        ripe = {c.split()[0] for c in ok if int(np.busday_count(c.split()[1], date)) >= ev["min_days"]}
+        return ok, ripe
+
+    out = []
+    for r in book:
+        pro, pro_t = check(r.get("affärer"))
+        con, con_t = check(r.get("affärer_emot"))
+        grund = "rutin" if r.get("grund") == "rutin" and r.get("typ") == "process" else "affärer"
+        if grund == "rutin":
+            status = "rutin"
+        else:
+            status = "belagd" if (len(pro_t) >= ev["min_tickers"]
+                                  and len(pro_t) >= ev["min_ratio"] * len(con_t)) else "hypotes"
+        out.append({**r, "grund": grund, "affärer": pro, "affärer_emot": con, "status": status,
+                    "mogna_för": len(pro_t), "mogna_emot": len(con_t)})
+    return out
+
+
+def status_text(r: dict) -> str:
+    if r.get("status") in (None, "rutin"):
+        return r.get("status") or ""
+    n = len({c.split()[0] for c in r.get("affärer") or []})
+    return (f"{r['status']}, {n} instrument varav {r.get('mogna_för', 0)} mogna"
+            + (f", {r['mogna_emot']} emot" if r.get("mogna_emot") else ""))
 
 
 def _close_on(md, ticker: str, date: str) -> float | None:
@@ -128,6 +181,7 @@ def apply_book(old: list[dict], new, date: str, max_rules: int = MAX_RULES) -> l
     if not isinstance(rules, list):
         return None
     since = {r["regel"]: r.get("sedan", date) for r in old}
+    prev = {r["regel"]: r for r in old}
     out = []
     for r in rules:
         if isinstance(r, str):
@@ -137,7 +191,10 @@ def apply_book(old: list[dict], new, date: str, max_rules: int = MAX_RULES) -> l
         txt = str(r["regel"]).strip()
         typ = r.get("typ") if r.get("typ") in ("process", "utfall", "marknad") else "process"
         out.append({"regel": txt, "typ": typ, "belägg": str(r.get("belägg") or "")[:200],
-                    "sedan": since.get(txt, date)})
+                    "sedan": since.get(txt, date),
+                    # utelämnade fält ärvs från samma regel i den gamla boken
+                    **{k: r[k] if r.get(k) is not None else prev.get(txt, {}).get(k)
+                       for k in ("grund", "affärer", "affärer_emot")}})
     order = {"process": 0, "marknad": 1, "utfall": 2}
     out = sorted(out[:max_rules], key=lambda r: order[r["typ"]])   # stabil: behåller ordningen inom typ
     return out or None
@@ -160,7 +217,8 @@ def book_md(book: list[dict], history: list[dict]) -> list[str]:
         L += [f"**{name}**", ""]
         for r in rs:
             i += 1
-            L.append(f"{i}. {r['regel']} _(sedan {r['sedan']}{', ' + r['belägg'] if r.get('belägg') else ''})_")
+            tag = f"**[{status_text(r)}]** " if r.get("status") else ""
+            L.append(f"{i}. {tag}{r['regel']} _(sedan {r['sedan']}{', ' + r['belägg'] if r.get('belägg') else ''})_")
         L.append("")
     if history:
         h = history[-1]
@@ -218,11 +276,17 @@ def apply_changes(book: list[dict], changes, date: str, max_rules: int = MAX_RUL
         txt = str(c.get("regel") or "").strip()
         if op.startswith("lägg") and txt:
             if txt not in {r["regel"] for r in new}:
-                new.append({"regel": txt, "typ": typ or "process", "belägg": str(c.get("belägg") or "")[:200], "sedan": date})
+                new.append({"regel": txt, "typ": typ or "process", "belägg": str(c.get("belägg") or "")[:200], "sedan": date,
+                            "grund": c.get("grund"), "affärer": _cases(c.get("affärer")),
+                            "affärer_emot": _cases(c.get("affärer_emot"))})
                 done.append(f"ny: {txt[:80]}")
-        elif op.startswith("ändra") and nr and 1 <= nr <= len(book) and txt:
+        elif op.startswith("ändra") and nr and 1 <= nr <= len(book) and (
+                txt or c.get("affärer") or c.get("affärer_emot") or c.get("grund")):
             old = new[nr - 1]
-            new[nr - 1] = {**old, "regel": txt, "typ": typ or old["typ"],
+            new[nr - 1] = {**old, "regel": txt or old["regel"], "grund": c.get("grund") or old.get("grund"),
+                           # nya affärer läggs till de gamla – belägg försvinner aldrig i tysthet
+                           "affärer": _cases((old.get("affärer") or []) + _cases(c.get("affärer"))),
+                           "affärer_emot": _cases((old.get("affärer_emot") or []) + _cases(c.get("affärer_emot"))), "typ": typ or old["typ"],
                            "belägg": str(c.get("belägg") or old.get("belägg") or "")[:200]}
             done.append(f"ändrad nr {nr}")
         elif op.startswith("stryk") and nr and 1 <= nr <= len(book):

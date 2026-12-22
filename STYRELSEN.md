@@ -104,30 +104,27 @@ _Styrelsens samlade regler. De följer med till varje möte och ordföranden skr
 
 **Process – räkning, data, regler**
 
-1. Handla inte när fundamenta saknas och analyserna är tunna. Ett köp vore då en gissning. _(sedan 2026-12-19, 2026-12-01, 2026-12-16 BURE.ST)_
-2. Ligger kassan över glidbanan och satelliterna är tunna: sänk den med breda indexfonder i stället för att tvinga fram gissningar. Ligger kassan inom policyn finns inget köptvång. Köp då bara där siffrorna håller. _(sedan 2026-12-20, 2026-12-02, 2026-12-05, 2026-12-08, 2026-12-09, 2026-12-16)_
-3. Räkna om kassaandelen och antalet innehav efter varje förslag. Lämna marginal under taken, eftersom kurserna rör sig innan affärerna fylls. _(sedan 2026-12-20, 2026-12-03, 2026-12-05)_
-4. Om köpmotiveringen innehåller lika många dokumenterade varningsflaggor som argument (datafel, overifierad guidning, krympande beat, oförklarad rörelse) köper vi inte. 'Liten position' är ingen ersättning för en tes. _(sedan 2026-12-20, LNTH 12-08→12-15, INSW 12-03→12-17, HRB 12-10→12-18, CBSH 12-07→12-19)_
-5. Köp ingen ny satellit som tar antalet innehav över 12. Vill vi in i något nytt säljer vi det svagaste i samma möte. _(sedan 2026-12-20, 2026-12-17 till 2026-12-19: 15 innehav krävde tre trimningar i rad)_
-6. En stoppnivå är ett golv, inte ett skäl att behålla. Sälj före stoppet när tesen försvagats, helst in i en studs. _(sedan 2026-12-20, 2026-12-17 INSW, 2026-12-19 CBSH)_
-7. Sprid över sektorer och valutor. Flera AI-namn (MU, PLTR, STRL, APP), flera banker eller flera rederier räknas som en gemensam risk. _(sedan 2026-12-19, 2026-12-04, 2026-12-12)_
-8. Säljnivåer och kursuppgifter räknas från faktiskt fyllnadspris och aktuell kurs i lokal valuta. Resultatfälten i facit är i SEK. _(sedan 2026-12-20, 2026-12-11 MU/HRB/STRL, 2026-12-18 HRB)_
-9. nettoresultat_mot_fjol är ett tillväxttal och ska jämföras med vinsttillväxten. Kontrollera justerad vinst per aktie mot redovisat nettoresultat innan beats används som argument. _(sedan 2026-12-20, 2026-12-10 HALO, 2026-12-15 LNTH, 2026-12-19 PLTR/STRL/DIS)_
-10. Kontrollera alla siffror från tidigare teser och bevakningslistan mot dagens underlag. Är en siffra osannolik (t.ex. volatilitet 4 %) handlar vi inte på den förrän den verifierats. _(sedan 2026-12-20, 2026-12-08 LNTH, 2026-12-19 SPNT)_
-11. Avvikelser ska förklaras före köp: fallande kurs trots starka beats, extrem omsättningstillväxt med negativt kassaflöde, eller P/E framåt långt över bakåt. _(sedan 2026-12-20, 2026-12-09 ECPG, 2026-12-16 PTGX)_
-12. En AI-chipkandidat utan guidningssiffror, eller i en sektor som säljs ned, får vänta även om värderingen ser låg ut. _(sedan 2026-12-20, 2026-12-11, 2026-12-04 AVGO)_
-13. En halv position köpt före rapport ska ha ett uttryckligt beslut senast mötet efter rapporten: bygg på, behåll eller sälj, med utfall och guidning som skäl. _(sedan 2026-12-20, MU köpt 12-03 inför rapport 12-17; inget beslut efter rapporten i loggen)_
-14. Att hålla en position oförändrad inför rapport är rätt när en rapportreaktion ryms inom cirka 1 % av portföljen. _(sedan 2026-12-20, 2026-12-17)_
-15. Notera analysmodellernas poäng (Piotroski, Altman, Greenblatt, omvänd DCF, faktorrank) i varje köpbeslut, så att facit kan pröva dem. _(sedan 2026-12-20, facit: modeller_vid_köp = null för alla 18 köp)_
-16. Besluta vid varje försäljning uttryckligen vart pengarna ska: ny satellit, bred indexfond eller kassa. Räkna då med kända kommande insättningar, så att kassan inte stiger över policyn av misstag. _(sedan 2026-12-22, 2026-12-22 MU till ACWI inför insättningen på 15 000 kr)_
-17. När ett innehav gör ett förvärv: jämför köpesumman med börsvärde, eget kapital, befintlig skuld och fritt kassaflöde innan tesens status ändras. Är finansieringen okänd, räkna på full lånefinansiering. _(sedan 2026-12-22, 2026-12-22 STRL/Birdsong)_
-
-**Utfall – vad som fungerat**
-
-18. Skillnader mot ACWI under cirka 1 procentenhet över några veckor är mätbrus. Även vårt eget ACWI-köp visar −0,5 till −0,8 % mot ACWI i facit. Dra inga slutsatser av sådana skillnader. _(sedan 2026-12-20, ACWI 12-07 −0,48 %, ACWI 12-08 −0,76 %)_
+1. **[rutin]** Handla inte när fundamenta saknas och analyserna är tunna. Ett köp vore då en gissning. _(sedan 2026-12-19, 2026-12-01, 2026-12-16 BURE.ST)_
+2. **[hypotes, 0 instrument varav 0 mogna]** Ligger kassan över glidbanan och satelliterna är tunna: sänk den med breda indexfonder i stället för att tvinga fram gissningar. Ligger kassan inom policyn finns inget köptvång. Köp då bara där siffrorna håller. _(sedan 2026-12-20, 2026-12-02, 2026-12-05, 2026-12-08, 2026-12-09, 2026-12-16)_
+3. **[rutin]** Räkna om kassaandelen och antalet innehav efter varje förslag. Lämna marginal under taken, eftersom kurserna rör sig innan affärerna fylls. _(sedan 2026-12-20, 2026-12-03, 2026-12-05)_
+4. **[hypotes, 4 instrument varav 0 mogna]** Om köpmotiveringen innehåller lika många dokumenterade varningsflaggor som argument (datafel, overifierad guidning, krympande beat, oförklarad rörelse) köper vi inte. 'Liten position' är ingen ersättning för en tes. _(sedan 2026-12-20, LNTH 12-08→12-15, INSW 12-03→12-17, HRB 12-10→12-18, CBSH 12-07→12-19)_
+5. **[hypotes, 0 instrument varav 0 mogna]** Köp ingen ny satellit som tar antalet innehav över 12. Vill vi in i något nytt säljer vi det svagaste i samma möte. _(sedan 2026-12-20, 2026-12-17 till 2026-12-19: 15 innehav krävde tre trimningar i rad)_
+6. **[hypotes, 2 instrument varav 0 mogna]** En stoppnivå är ett golv, inte ett skäl att behålla. Sälj före stoppet när tesen försvagats, helst in i en studs. _(sedan 2026-12-20, 2026-12-17 INSW, 2026-12-19 CBSH)_
+7. **[hypotes, 0 instrument varav 0 mogna]** Sprid över sektorer och valutor. Flera AI-namn (MU, PLTR, STRL, APP), flera banker eller flera rederier räknas som en gemensam risk. _(sedan 2026-12-19, 2026-12-04, 2026-12-12)_
+8. **[rutin]** Säljnivåer och kursuppgifter räknas från faktiskt fyllnadspris och aktuell kurs i lokal valuta. Resultatfälten i facit är i SEK. _(sedan 2026-12-20, 2026-12-11 MU/HRB/STRL, 2026-12-18 HRB)_
+9. **[rutin]** nettoresultat_mot_fjol är ett tillväxttal och ska jämföras med vinsttillväxten. Kontrollera justerad vinst per aktie mot redovisat nettoresultat innan beats används som argument. _(sedan 2026-12-20, 2026-12-10 HALO, 2026-12-15 LNTH, 2026-12-19 PLTR/STRL/DIS)_
+10. **[rutin]** Kontrollera alla siffror från tidigare teser och bevakningslistan mot dagens underlag. Är en siffra osannolik (t.ex. volatilitet 4 %) handlar vi inte på den förrän den verifierats. _(sedan 2026-12-20, 2026-12-08 LNTH, 2026-12-19 SPNT)_
+11. **[hypotes, 0 instrument varav 0 mogna]** Avvikelser ska förklaras före köp: fallande kurs trots starka beats, extrem omsättningstillväxt med negativt kassaflöde, eller P/E framåt långt över bakåt. _(sedan 2026-12-20, 2026-12-09 ECPG, 2026-12-16 PTGX)_
+12. **[hypotes, 0 instrument varav 0 mogna]** En AI-chipkandidat utan guidningssiffror, eller i en sektor som säljs ned, får vänta även om värderingen ser låg ut. _(sedan 2026-12-20, 2026-12-11, 2026-12-04 AVGO)_
+13. **[rutin]** En halv position köpt före rapport ska ha ett uttryckligt beslut senast mötet efter rapporten: bygg på, behåll eller sälj, med utfall och guidning som skäl. _(sedan 2026-12-20, MU köpt 12-03 inför rapport 12-17; inget beslut efter rapporten i loggen)_
+14. **[hypotes, 0 instrument varav 0 mogna]** Att hålla en position oförändrad inför rapport är rätt när en rapportreaktion ryms inom cirka 1 % av portföljen. _(sedan 2026-12-20, 2026-12-17)_
+15. **[rutin]** Notera analysmodellernas poäng (Piotroski, Altman, Greenblatt, omvänd DCF, faktorrank) i varje köpbeslut, så att facit kan pröva dem. _(sedan 2026-12-20, facit: modeller_vid_köp = null för alla 18 köp)_
+16. **[rutin]** Besluta vid varje försäljning uttryckligen vart pengarna ska: ny satellit, bred indexfond eller kassa. Räkna då med kända kommande insättningar, så att kassan inte stiger över policyn av misstag. _(sedan 2026-12-22, 2026-12-22 MU till ACWI inför insättningen på 15 000 kr)_
+17. **[rutin]** När ett innehav gör ett förvärv: jämför köpesumman med börsvärde, eget kapital, befintlig skuld och fritt kassaflöde innan tesens status ändras. Är finansieringen okänd, räkna på full lånefinansiering. _(sedan 2026-12-22, 2026-12-22 STRL/Birdsong)_
+18. **[rutin]** Skillnader mot ACWI under cirka 1 procentenhet över några veckor är mätbrus. Även vårt eget ACWI-köp visar −0,5 till −0,8 % mot ACWI i facit. Dra inga slutsatser av sådana skillnader. _(sedan 2026-12-20, ACWI 12-07 −0,48 %, ACWI 12-08 −0,76 %)_
 
 
-_Senast ändrad 2026-12-22: ny: Besluta vid varje försäljning uttryckligen vart pengarna ska: ny satellit, bred ; ny: När ett innehav gör ett förvärv: jämför köpesumman med börsvärde, eget kapital, _
+_Senast ändrad 2026-12-22: Varje regel har fått status: rutin, hypotes eller belagd. Inga regler är omskrivna. Regel 18 har bytt typ från utfall till process._
 
 ## 📋 Revisorns senaste rapport (2026-12-20)
 

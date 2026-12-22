@@ -318,6 +318,7 @@ def main() -> None:
         vs_index[b["name"]] = r(p_now / p0 - 1) if p_now and p0 else None
 
     facit = learning.facit(pf.trades, md, cfg["benchmarks"][0]["ticker"], set(sc.get("core_funds", [])))
+    pf.lesson_book = learning.annotate(pf.lesson_book, pf.trades, a.date, cfg.get("lessons"))
     memory = {
         "ägarens_mål": cfg.get("goal"),
         "mötet_idag": {"typ": meeting_kind, "kostnadssteg": tier_name,
@@ -354,7 +355,7 @@ def main() -> None:
                     "kandidater": proposals, "spärrade_kandidater": scout_notes or None,
                     "obs": "Bara kandidater med status 'presenteras' har klarat spanarens egen granskning "
                            "och finns bland kandidaterna. Pröva dem som vanligt."},
-        "lärdomsbok": [{"nr": i, **x} for i, x in enumerate(pf.lesson_book, 1)],
+        "lärdomsbok": [{"nr": i, **{k: v for k, v in x.items() if k != "grund"}} for i, x in enumerate(pf.lesson_book, 1)],
         "revisorns_senaste": ({k: pf.audits[-1].get(k) for k in ("date", "till_styrelsen", "mönster")}
                               if pf.audits else None),
         "dagliga_lärdomar": [{"datum": x["date"], "text": x["text"]}
@@ -425,6 +426,7 @@ def main() -> None:
         book, done_ch = learning.apply_changes(pf.lesson_book, chair.get("lärdomsbok_ändringar"), a.date, max_l)
         if book is not None:
             learning.set_book(pf, book, a.date, "ordföranden", "; ".join(done_ch))
+    pf.lesson_book = learning.annotate(pf.lesson_book, pf.trades, a.date, cfg.get("lessons"))
     pf.next_followup = chair.get("next") or ""
     if scfg.get("enabled"):
         pf.themes = world.merge_themes(pf.themes, scout.get("teman"), a.date)
