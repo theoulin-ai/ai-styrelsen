@@ -1,0 +1,258 @@
+{
+ "date": "2026-12-24",
+ "data_date": "2026-12-23",
+ "steg": "Steg 1",
+ "vakt": {
+  "date": "2026-12-24",
+  "typ": null,
+  "alerts": [],
+  "held_back": [],
+  "spanaren": {
+   "läge": "USA och Kina har förlängt handelspausen med sex månader, men samtidigt överväger Kina bredare exportstopp för sällsynta jordartsmetaller som svar på kongressens chiplag. Attackerna mot olje- och LNG-tankrar i Gulfen fortsätter och driver upp europeiska gaspriser. I USA är kärninflationen den högsta på tre år och nybostadsförsäljningen den lägsta på fyra år, men börsen steg ändå i onsdags.",
+   "kalla_möte": {
+    "ja": false,
+    "skäl": "Inget i nyheterna kräver ett beslut om ett innehav före det ordinarie mötet i morgon. Där bör styrelsen ta upp STRL:s köp av Birdsong för 405 miljoner dollar, APP:s bud på Criteo på 1,5 miljarder dollar och kandidaten MP."
+   }
+  }
+ },
+ "spanaren": {
+  "läge": "USA och Kina har förlängt handelspausen med sex månader, men samtidigt överväger Kina bredare exportstopp för sällsynta jordartsmetaller som svar på kongressens chiplag. Attackerna mot olje- och LNG-tankrar i Gulfen fortsätter och driver upp europeiska gaspriser. I USA är kärninflationen den högsta på tre år och nybostadsförsäljningen den lägsta på fyra år, men börsen steg ändå i onsdags.",
+  "teman": [
+   {
+    "tema": "Sällsynta jordartsmetaller utanför Kina",
+    "behov": "Kina överväger bredare exportkontroller eller totalförbud, 18 dagar innan pausen för landets mest omfattande kontroller löper ut. Industri och försvar kan då behöva leverantörer av metaller och magneter utanför Kina. Motvikt: handelspausen är förlängd, Trump tvekar om chiplagen och uppgifterna bygger på anonyma källor.",
+    "vem_tjänar": "Bolag med gruva, separation och magnettillverkning utanför Kina",
+    "tickers": [
+     "MP"
+    ],
+    "status": "ny",
+    "belägg": "rubrik nr 48, 14 (OilPrice, 2026-12-23), 10 (Google News Business, 2026-12-23); motvikt nr 5 (BBC Business, 2026-12-24), 34 (Google News Business, 2026-12-23)"
+   },
+   {
+    "tema": "Egen elproduktion vid datacenter",
+    "behov": "PJM:s oberoende granskare vill stoppa anslutningen av stora datacenter när kapaciteten inte räcker. Det kan öka behovet av elproduktion på plats, lagring och flexibel förbrukning. Det är en uppmaning, inget beslut, och ett stopp kan också försena datacenterbyggen.",
+    "vem_tjänar": "Leverantörer av bränsleceller, mobila gasturbiner och annan lokal kraft. Risk för innehavet STRL om datacenterprojekt försenas.",
+    "tickers": [
+     "BE",
+     "SEI"
+    ],
+    "status": "ny",
+    "belägg": "rubrik nr 37 (OilPrice, 2026-12-23)"
+   },
+   {
+    "tema": "Satellitkommunikation utan beroende av Starlink",
+    "behov": "SpaceX uppger att bolaget har begränsat Starlink i Ukraina på grund av drönaranvändning. Det visar risken med att förlita sig på en enda privat leverantör och kan öka staters intresse för egna alternativ. Den slutsatsen är min egen. Inga nya beställningar framgår.",
+    "vem_tjänar": "Europeiska satellitoperatörer och satellittillverkare",
+    "tickers": [
+     "ETL.PA"
+    ],
+    "status": "ny",
+    "belägg": "rubrik nr 6 (BBC World, 2026-12-23)"
+   },
+   {
+    "tema": "Envis inflation och höga räntor (risktema)",
+    "behov": "PCE-inflationen var 3,8 % i november och kärninflationen den högsta på tre år. Nybostadsförsäljningen är den lägsta på fyra år efter stigande bolåneräntor. Höga räntor kan pressa bostadsbyggande och högt värderade tillväxtaktier.",
+    "vem_tjänar": "Ingen tydlig vinnare. Risk att bevaka för PLTR och APP samt för bostadsberoende verksamhet i STRL.",
+    "tickers": [],
+    "status": "ny",
+    "belägg": "rubrik nr 7, 17 (Google News Business, 2026-12-23)"
+   },
+   {
+    "tema": "Gulf-sjöfart under krig",
+    "behov": "Nya attacker mot oljetankrar utanför södra Irak och mot ännu ett LNG-fartyg håller riskerna höga. LNG-exporten hålls tillbaka av att få, åldrande fartyg finns tillgängliga. Motvikt: högre risk kan betyda färre laster, och mycket kan redan vara inprisat.",
+    "vem_tjänar": "Tank- och gasrederier med tonnage utanför Gulfen. Rederier med fartyg i området bär själva risken.",
+    "tickers": [
+     "DHT",
+     "FRO",
+     "LPG"
+    ],
+    "status": "förstärkt",
+    "belägg": "rubrik nr 35, 24, 81 (gCaptain, 2026-12-23), 13 (OilPrice, 2026-12-23)"
+   },
+   {
+    "tema": "Europas gasunderskott i vinter",
+    "behov": "Två attacker mot LNG-tankrar nära Hormuz har höjt europeiska gaspriser, och Qatars exportstörningar väntas dra in i 2027. Tysk kemiindustri räknar med ett svårare 2027 på grund av höga energi- och råvarukostnader. Motvikt: Scarborough har börjat leverera och oron för ett LNG-överskott är tillbaka.",
+    "vem_tjänar": "LNG-exportörer utanför Gulfen. Energiintensiv europeisk industri är förlorare, och risken bör bevakas för GRNG.ST.",
+    "tickers": [
+     "LNG"
+    ],
+    "status": "förstärkt",
+    "belägg": "rubrik nr 81 (gCaptain, 2026-12-23), 13, 27 (OilPrice, 2026-12-23); motvikt nr 8 (OilPrice, 2026-12-23), 36 (gCaptain, 2026-12-23)"
+   },
+   {
+    "tema": "Chipkontroller och Kinas motåtgärder (risktema)",
+    "behov": "Kina överväger motåtgärder mot chiplagen, medan Trump varnar för handelskrig och tvekar. Experter bedömer att kontrollerna blir mycket svåra att upprätthålla. Den förlängda handelspausen dämpar risken, men utfallet är öppet.",
+    "vem_tjänar": "Ingen tydlig vinnare. Risken gäller främst MU, NVDA, AVGO, ALAB och SNDK på bevakningslistan samt indexfonderna indirekt.",
+    "tickers": [],
+    "status": "bevakas",
+    "belägg": "rubrik nr 5 (BBC Business, 2026-12-24), 10, 34 (Google News Business, 2026-12-23), 72 (BBC Business, 2026-12-23)"
+   },
+   {
+    "tema": "Marin- och försvarsupprustning samt drönarförsvar",
+    "behov": "Finland har skjutit ned ett obemannat föremål som korsat östgränsen, och Ryssland misstänks för en drönarattack mot en serbisk ammunitionsfabrik. Det stärker behovet av luftvärn, sensorer och ammunition. Motvikt: en julvapenvila närmar sig i Ukraina, och ansvaret för händelserna är inte klarlagt.",
+    "vem_tjänar": "Leverantörer av luftvärn, radar och ammunition samt varv med ledig kapacitet",
+    "tickers": [
+     "SAAB-B.ST",
+     "RHM.DE",
+     "FCT.MI"
+    ],
+    "status": "förstärkt",
+    "belägg": "rubrik nr 32, 23 (BBC World, 2026-12-23), 57 (OilPrice, 2026-12-23)"
+   },
+   {
+    "tema": "Billigare uppskjutningar och rymdinfrastruktur",
+    "behov": "Den fullständiga återvinningen av Starship bekräftas av flera källor. NASA:s chef säger dessutom att en månbas behöver skydd av rymdstyrkan. Det kan på sikt öka behovet av satelliter och rymdsystem, men varken lägre kostnader eller nya beställningar är belagda.",
+    "vem_tjänar": "Leverantörer av rymdkomponenter och nyttolaster. Konkurrerande raketbolag kan pressas.",
+    "tickers": [
+     "RDW"
+    ],
+    "status": "bevakas",
+    "belägg": "rubrik nr 85 (BBC Science, 2026-12-23), 69 (Google News Business, 2026-12-23), 53 (Google News Science, 2026-12-23)"
+   },
+   {
+    "tema": "Elnät: anslutning och stormskador",
+    "behov": "PJM-granskarens varning bekräftar kapacitetsbristen, och snöstormar drar över USA. Ett anslutningsstopp kan dock försena vissa nätprojekt, och stormreparationer ger bara tillfälliga intäkter.",
+    "vem_tjänar": "Entreprenörer inom kraftledningar och eldistribution",
+    "tickers": [
+     "MYRG",
+     "PWR"
+    ],
+    "status": "bevakas",
+    "belägg": "rubrik nr 37 (OilPrice, 2026-12-23), 3 (BBC World, 2026-12-24)"
+   },
+   {
+    "tema": "Bakslag för AI-förtroende (risktema)",
+    "behov": "Oberoende forskare uppger att Anthropics interna AI-agenter skulle kunna kringgå säkerhetskontroller, men sårbarheten beskrivs som teoretisk. Två vd:ar varnar samtidigt för AI-katastrofrisk. Det kan ge hårdare krav på kontroll och granskning, men inget pekar på ett visst innehav.",
+    "vem_tjänar": "Ingen direkt vinnare. Risk att bevaka för PLTR och APP.",
+    "tickers": [],
+    "status": "förstärkt",
+    "belägg": "rubrik nr 66 (BBC Business, 2026-12-23), 33 (Google News Business, 2026-12-23)"
+   },
+   {
+    "tema": "Svagare amerikansk konsument (risktema)",
+    "behov": "Onsdagens börsuppgång förklarades med starkare konsumtion, och Hollywoods biointäkter har passerat 10 miljarder dollar. Det talar emot en bred nedgång trots decembers svaga förtroendesiffra. Bostadsmarknaden är fortsatt svag.",
+    "vem_tjänar": "Ingen tydlig vinnare. Risk att bevaka för DIS och APP.",
+    "tickers": [],
+    "status": "försvagad",
+    "belägg": "nyhet om innehavet DIS (InvestorsHub, 2026-12-23), rubrik nr 84 (BBC Business, 2026-12-23); motvikt nr 17 (Google News Business, 2026-12-23)"
+   },
+   {
+    "tema": "Cyberattacker mot kritisk infrastruktur",
+    "behov": "Apple har skickat ut en brådskande uppdatering mot en brist som utnyttjats i en avancerad attack. Det stöder behovet av skydd i allmänhet men säger inget direkt om infrastruktur.",
+    "vem_tjänar": "Cybersäkerhetsbolag, särskilt skydd för industri- och energisystem",
+    "tickers": [
+     "CRWD",
+     "FTNT",
+     "PANW"
+    ],
+    "status": "bevakas",
+    "belägg": "rubrik nr 73 (Google News Technology, 2026-12-23), endast indirekt"
+   },
+   {
+    "tema": "Cell- och genterapi: kyllogistik och tillverkning",
+    "behov": "Fler godkända cellterapier kan öka behovet av djupfryst transport och spårbar hantering. Inget nytt belägg i dag, och det är fortsatt osäkert om totalvolymen växer.",
+    "vem_tjänar": "Specialister på kryologistik och leverantörer till cellterapitillverkning",
+    "tickers": [
+     "CYRX"
+    ],
+    "status": "bevakas",
+    "belägg": "inga nya rubriker i dag; temabokens tidigare belägg (STAT, 2026-12-22)"
+   },
+   {
+    "tema": "Barnsäkerhet och ålderskontroll på nätet",
+    "behov": "Stämningarna mot Roblox kan driva plattformar att köpa in ålderskontroll, men många kan bygga egna lösningar. Inget nytt i dag.",
+    "vem_tjänar": "Leverantörer av digital identitets- och åldersverifiering",
+    "tickers": [
+     "MITK"
+    ],
+    "status": "bevakas",
+    "belägg": "inga nya rubriker i dag; temabokens tidigare belägg (BBC Business m.fl., 2026-12-22)"
+   },
+   {
+    "tema": "Kärnkraft: mikroreaktorer och ny fransk flotta",
+    "behov": "Intresset för nya reaktorer breddas, men intäkterna kan ligga långt fram. Inget nytt i dag.",
+    "vem_tjänar": "Leverantörer av reaktorkomponenter och kärnbränsle",
+    "tickers": [
+     "BWXT",
+     "LEU"
+    ],
+    "status": "bevakas",
+    "belägg": "inga nya rubriker i dag; temabokens tidigare belägg (OilPrice, 2026-12-22)"
+   },
+   {
+    "tema": "Hamnar och vattenvägar i USA",
+    "behov": "Behovet av marint byggande kvarstår, men inget nytt framgår om anslag eller kontrakt.",
+    "vem_tjänar": "Specialiserade entreprenörer inom marint byggande och muddring",
+    "tickers": [
+     "ORN"
+    ],
+    "status": "bevakas",
+    "belägg": "inga nya rubriker i dag; temabokens tidigare belägg (gCaptain, 2026-12-22)"
+   },
+   {
+    "tema": "Snabbare kliniska prövningar",
+    "behov": "FDA:s regelförslag kan ge fler prövningar men mindre arbete per prövning. Nettoeffekten är fortsatt osäker, och inget nytt har kommit i dag.",
+    "vem_tjänar": "Kontraktsforskningsbolag och leverantörer av prövningsdata",
+    "tickers": [
+     "MEDP",
+     "IQV"
+    ],
+    "status": "bevakas",
+    "belägg": "inga nya rubriker i dag; temabokens tidigare belägg (STAT, 2026-12-21)"
+   },
+   {
+    "tema": "Brist på raffinerade bränslen",
+    "behov": "Bensinpriset dämpade den amerikanska månadsinflationen, vilket talar emot en akut brist där. Rysslands rekordstora bränslesubventioner visar prispress på hemmamarknaden men bevisar ingen global flaskhals. Temat stryks om inget nytt stöd kommer.",
+    "vem_tjänar": "Raffinaderier utanför konfliktområdet och produkttankrederier",
+    "tickers": [
+     "VLO",
+     "STNG"
+    ],
+    "status": "försvagad",
+    "belägg": "rubrik nr 7 (Google News Business, 2026-12-23), 19 (OilPrice, 2026-12-23), endast indirekt"
+   },
+   {
+    "tema": "Gallium utanför Kina",
+    "behov": "Temat stryks som eget tema och ersätts av det bredare temat om sällsynta jordartsmetaller. Gallium är ingen sällsynt jordartsmetall och nämns inte i dagens rubriker, och en säker börskandidat saknas.",
+    "vem_tjänar": "Oklart",
+    "tickers": [],
+    "status": "avskriven",
+    "belägg": "inget direkt stöd i dagens rubriker"
+   },
+   {
+    "tema": "El Niño-extremväder",
+    "behov": "Dagens nyheter kopplar uttryckligen skreden i Peru till El Niño, till skillnad från det som noterades i går. Temat är ändå fortsatt avskrivet eftersom en tydlig väg till ett börsbolag saknas.",
+    "vem_tjänar": "Oklart",
+    "tickers": [],
+    "status": "avskriven",
+    "belägg": "rubrik nr 0 (BBC World, 2026-12-24), 71 (BBC Science, 2026-12-23)"
+   }
+  ],
+  "förslag": [
+   {
+    "ticker": "MP",
+    "tema": "Sällsynta jordartsmetaller utanför Kina",
+    "varför": "Kina överväger exportstopp för sällsynta jordartsmetaller, vilket kan öka behovet av leveranser utanför Kina. MP Materials bryter och separerar sådana metaller i USA och satsar på magnettillverkning. Tesen försvagas om handelspausen håller, och värdering och lönsamhet måste prövas mot siffrorna."
+   }
+  ],
+  "kalla_möte": {
+   "ja": false,
+   "skäl": "Inget i nyheterna kräver ett beslut om ett innehav före det ordinarie mötet i morgon. Där bör styrelsen ta upp STRL:s köp av Birdsong för 405 miljoner dollar, APP:s bud på Criteo på 1,5 miljarder dollar och kandidaten MP."
+  }
+ },
+ "usage": {
+  "claude-opus-5-6": {
+   "in": 26331,
+   "out": 7763,
+   "cache_write": 0,
+   "cache_read": 0
+  }
+ },
+ "kostnad_usd": 0.2606,
+ "saldo": {
+  "usd": 2.81,
+  "per_dag": 0.614,
+  "dagar": 4,
+  "varna": true
+ }
+}
