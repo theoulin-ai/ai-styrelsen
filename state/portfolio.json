@@ -1,11 +1,11 @@
 {
   "start_date": "2026-12-01",
   "start_capital_sek": 60000,
-  "cash_sek": 28912.944672993544,
+  "cash_sek": 19456.08470541626,
   "positions": {
     "VT": {
-      "shares": 9.157758482561889,
-      "cost_sek": 14464.074668297766
+      "shares": 11.346881874965469,
+      "cost_sek": 17932.47103574004
     },
     "GRNG.ST": {
       "shares": 17.492453948456628,
@@ -20,8 +20,8 @@
       "cost_sek": 2989.3273499910183
     },
     "ACWI": {
-      "shares": 7.0851889328638205,
-      "cost_sek": 11076.374368142671
+      "shares": 10.841993193143477,
+      "cost_sek": 17064.837968277683
     },
     "DIS": {
       "shares": 2.598093187832558,
@@ -48,36 +48,7 @@
       "cost_sek": 1787.367782037756
     }
   },
-  "pending_orders": [
-    {
-      "ticker": "ACWI",
-      "action": "buy",
-      "target_weight": 0.228,
-      "reason": "Insättningen på 15 000 kr har lyft kassan till 38,1 %, över policyns 10–30 %. Vi köper för ca 6 000 kr i målindexet, vilket sänker kassan utan ny aktiv risk. Bull, Bear och Risk är överens. Analysmodellerna gäller inte fonder.",
-      "decided": "2026-12-25",
-      "decided_at": "2026-12-25T04:35:30.971841+00:00",
-      "data_date": "2026-12-24",
-      "nav_ref": 75940.52,
-      "plan": "Genomförs kl 16:30 svensk tid (10:30 i New York)",
-      "steg": "Steg 1",
-      "version": "38b6253",
-      "modeller": null
-    },
-    {
-      "ticker": "VT",
-      "action": "buy",
-      "target_weight": 0.237,
-      "reason": "Kärnfonden har lägst avgift (0,06 % mot ACWI:s 0,30 %) och har sjunkit till 19,1 % av portföljen efter insättningen. Vi köper för ca 3 500 kr och lämnar 1,3 procentenheter till taket på 25 %, eftersom kurserna kan röra sig före fyllnad. Analysmodellerna gäller inte fonder.",
-      "decided": "2026-12-25",
-      "decided_at": "2026-12-25T04:35:30.971841+00:00",
-      "data_date": "2026-12-24",
-      "nav_ref": 75940.52,
-      "plan": "Genomförs kl 16:30 svensk tid (10:30 i New York)",
-      "steg": "Steg 1",
-      "version": "38b6253",
-      "modeller": null
-    }
-  ],
+  "pending_orders": [],
   "trades": [
     {
       "date": "2026-12-02",
@@ -490,6 +461,46 @@
       "version": "52d80ea",
       "modeller": null,
       "fx": 10.5059,
+      "fx_source": "minutdata"
+    },
+    {
+      "date": "2026-12-28",
+      "time": "16:30",
+      "time_local": "10:30 New York",
+      "ticker": "ACWI",
+      "side": "buy",
+      "shares": 3.7568,
+      "price": 151.055,
+      "currency": "USD",
+      "value_sek": 5967.58,
+      "fee_sek": 20.89,
+      "price_source": "minutdata",
+      "reason": "Insättningen på 15 000 kr har lyft kassan till 38,1 %, över policyns 10–30 %. Vi köper för ca 6 000 kr i målindexet, vilket sänker kassan utan ny aktiv risk. Bull, Bear och Risk är överens. Analysmodellerna gäller inte fonder.",
+      "decided": "2026-12-25",
+      "steg": "Steg 1",
+      "version": "38b6253",
+      "modeller": null,
+      "fx": 10.5159,
+      "fx_source": "minutdata"
+    },
+    {
+      "date": "2026-12-28",
+      "time": "16:30",
+      "time_local": "10:30 New York",
+      "ticker": "VT",
+      "side": "buy",
+      "shares": 2.1891,
+      "price": 150.1401,
+      "currency": "USD",
+      "value_sek": 3456.3,
+      "fee_sek": 12.1,
+      "price_source": "minutdata",
+      "reason": "Kärnfonden har lägst avgift (0,06 % mot ACWI:s 0,30 %) och har sjunkit till 19,1 % av portföljen efter insättningen. Vi köper för ca 3 500 kr och lämnar 1,3 procentenheter till taket på 25 %, eftersom kurserna kan röra sig före fyllnad. Analysmodellerna gäller inte fonder.",
+      "decided": "2026-12-25",
+      "steg": "Steg 1",
+      "version": "38b6253",
+      "modeller": null,
+      "fx": 10.5159,
       "fx_source": "minutdata"
     }
   ],
@@ -1222,7 +1233,7 @@
       "action": "buy",
       "target_weight": 0.228,
       "reason": "Insättningen på 15 000 kr har lyft kassan till 38,1 %, över policyns 10–30 %. Vi köper för ca 6 000 kr i målindexet, vilket sänker kassan utan ny aktiv risk. Bull, Bear och Risk är överens. Analysmodellerna gäller inte fonder.",
-      "status": "väntar",
+      "status": "fylld 2026-12-28 16:30 @ 151.055 USD",
       "steg": "Steg 1",
       "möte": "ordinarie",
       "version": "38b6253"
@@ -1233,7 +1244,7 @@
       "action": "buy",
       "target_weight": 0.237,
       "reason": "Kärnfonden har lägst avgift (0,06 % mot ACWI:s 0,30 %) och har sjunkit till 19,1 % av portföljen efter insättningen. Vi köper för ca 3 500 kr och lämnar 1,3 procentenheter till taket på 25 %, eftersom kurserna kan röra sig före fyllnad. Analysmodellerna gäller inte fonder.",
-      "status": "väntar",
+      "status": "fylld 2026-12-28 16:30 @ 150.1401 USD",
       "steg": "Steg 1",
       "möte": "ordinarie",
       "version": "38b6253"
@@ -1249,7 +1260,62 @@
   ],
   "meetings": 17,
   "total_cost_usd": 14.5629,
-  "unreported_fills": [],
+  "unreported_fills": [
+    {
+      "ticker": "ACWI",
+      "action": "buy",
+      "target_weight": 0.228,
+      "reason": "Insättningen på 15 000 kr har lyft kassan till 38,1 %, över policyns 10–30 %. Vi köper för ca 6 000 kr i målindexet, vilket sänker kassan utan ny aktiv risk. Bull, Bear och Risk är överens. Analysmodellerna gäller inte fonder.",
+      "decided": "2026-12-25",
+      "decided_at": "2026-12-25T04:35:30.971841+00:00",
+      "data_date": "2026-12-24",
+      "nav_ref": 75940.52,
+      "plan": "Genomförs kl 16:30 svensk tid (10:30 i New York)",
+      "steg": "Steg 1",
+      "version": "38b6253",
+      "modeller": null,
+      "status": "fylld",
+      "date": "2026-12-28",
+      "time": "16:30",
+      "time_local": "10:30 New York",
+      "side": "buy",
+      "shares": 3.7568,
+      "price": 151.055,
+      "currency": "USD",
+      "value_sek": 5967.58,
+      "fee_sek": 20.89,
+      "price_source": "minutdata",
+      "fx": 10.5159,
+      "fx_source": "minutdata"
+    },
+    {
+      "ticker": "VT",
+      "action": "buy",
+      "target_weight": 0.237,
+      "reason": "Kärnfonden har lägst avgift (0,06 % mot ACWI:s 0,30 %) och har sjunkit till 19,1 % av portföljen efter insättningen. Vi köper för ca 3 500 kr och lämnar 1,3 procentenheter till taket på 25 %, eftersom kurserna kan röra sig före fyllnad. Analysmodellerna gäller inte fonder.",
+      "decided": "2026-12-25",
+      "decided_at": "2026-12-25T04:35:30.971841+00:00",
+      "data_date": "2026-12-24",
+      "nav_ref": 75940.52,
+      "plan": "Genomförs kl 16:30 svensk tid (10:30 i New York)",
+      "steg": "Steg 1",
+      "version": "38b6253",
+      "modeller": null,
+      "status": "fylld",
+      "date": "2026-12-28",
+      "time": "16:30",
+      "time_local": "10:30 New York",
+      "side": "buy",
+      "shares": 2.1891,
+      "price": 150.1401,
+      "currency": "USD",
+      "value_sek": 3456.3,
+      "fee_sek": 12.1,
+      "price_source": "minutdata",
+      "fx": 10.5159,
+      "fx_source": "minutdata"
+    }
+  ],
   "units": 749.0757793788082,
   "deposits": [
     {
