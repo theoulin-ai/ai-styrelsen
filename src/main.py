@@ -317,6 +317,7 @@ def main() -> None:
         p0 = float(first_row[b["ticker"]]) if first_row and first_row.get(b["ticker"]) not in (None, "") else None
         vs_index[b["name"]] = r(p_now / p0 - 1) if p_now and p0 else None
 
+    learning.measure(pf.trades, md, cfg["benchmarks"][0]["ticker"], cfg.get("lessons"))
     facit = learning.facit(pf.trades, md, cfg["benchmarks"][0]["ticker"], set(sc.get("core_funds", [])))
     pf.lesson_book = learning.annotate(pf.lesson_book, pf.trades, a.date, cfg.get("lessons"))
     memory = {
@@ -355,7 +356,7 @@ def main() -> None:
                     "kandidater": proposals, "spärrade_kandidater": scout_notes or None,
                     "obs": "Bara kandidater med status 'presenteras' har klarat spanarens egen granskning "
                            "och finns bland kandidaterna. Pröva dem som vanligt."},
-        "lärdomsbok": [{"nr": i, **{k: v for k, v in x.items() if k != "grund"}} for i, x in enumerate(pf.lesson_book, 1)],
+        "lärdomsbok": learning.for_board(pf.lesson_book),
         "revisorns_senaste": ({k: pf.audits[-1].get(k) for k in ("date", "till_styrelsen", "mönster")}
                               if pf.audits else None),
         "dagliga_lärdomar": [{"datum": x["date"], "text": x["text"]}
@@ -384,7 +385,9 @@ def main() -> None:
     pf.pending_orders = ([o for o in pf.pending_orders if o["ticker"] not in new_t]
                          + [{**d, "decided": a.date, "decided_at": now.isoformat(), "data_date": data_date, "nav_ref": round(nav, 2),
                              "plan": execution.plan_text(d["ticker"], ex.get("delay_minutes", 60)), "steg": tier_name,
-                             "version": version, "modeller": analysis.snapshot(amodels.get(d["ticker"]))}
+                             "version": version, "modeller": analysis.snapshot(amodels.get(d["ticker"])),
+                             # knyts till reglerna här, innan utfallet är känt (numren gäller boken mötet såg)
+                             "regler": learning.tag_rules(pf.lesson_book, d.get("regler"))}
                             for d in approved])
 
     # ---------- 5. Styrelsens dokumentation ----------

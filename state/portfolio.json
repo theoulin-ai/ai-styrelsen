@@ -745,11 +745,12 @@
       "belägg": "2026-12-01, 2026-12-16 BURE.ST",
       "sedan": "2026-12-19",
       "grund": "rutin",
-      "affärer": [],
-      "affärer_emot": [],
       "status": "rutin",
-      "mogna_för": 0,
-      "mogna_emot": 0
+      "id": "R1",
+      "prövas_från": "2026-12-19",
+      "följde": [],
+      "bröt": [],
+      "prövning": null
     },
     {
       "regel": "Ligger kassan över glidbanan och satelliterna är tunna: sänk den med breda indexfonder i stället för att tvinga fram gissningar. Ligger kassan inom policyn finns inget köptvång. Köp då bara där siffrorna håller.",
@@ -757,11 +758,20 @@
       "belägg": "2026-12-02, 2026-12-05, 2026-12-08, 2026-12-09, 2026-12-16",
       "sedan": "2026-12-20",
       "grund": "affärer",
-      "affärer": [],
-      "affärer_emot": [],
       "status": "hypotes",
-      "mogna_för": 0,
-      "mogna_emot": 0
+      "id": "R2",
+      "prövas_från": "2026-12-20",
+      "följde": [],
+      "bröt": [],
+      "prövning": {
+        "för": 0,
+        "emot": 0,
+        "brus": 0,
+        "väntar": 0,
+        "nya_för": 0,
+        "nya_emot": 0,
+        "affärer": []
+      }
     },
     {
       "regel": "Räkna om kassaandelen och antalet innehav efter varje förslag, på portföljens aktuella värde inklusive insättningar. Lämna marginal under taken, eftersom kurserna rör sig innan affärerna fylls, särskilt när helgstängda börser fördröjer dem.",
@@ -769,11 +779,12 @@
       "belägg": "2026-12-03, 2026-12-05",
       "sedan": "2026-12-20",
       "grund": "rutin",
-      "affärer": [],
-      "affärer_emot": [],
       "status": "rutin",
-      "mogna_för": 0,
-      "mogna_emot": 0
+      "id": "R3",
+      "prövas_från": "2026-12-20",
+      "följde": [],
+      "bröt": [],
+      "prövning": null
     },
     {
       "regel": "Om köpmotiveringen innehåller lika många dokumenterade varningsflaggor som argument (datafel, overifierad guidning, krympande beat, oförklarad rörelse) köper vi inte. 'Liten position' är ingen ersättning för en tes.",
@@ -781,18 +792,58 @@
       "belägg": "LNTH 12-08→12-15, INSW 12-03→12-17, HRB 12-10→12-18, CBSH 12-07→12-19",
       "sedan": "2026-12-20",
       "grund": "affärer",
-      "affärer": [
-        "LNTH 2026-12-08",
-        "INSW 2026-12-03",
-        "HRB 2026-12-10",
-        "CBSH 2026-12-07"
-      ],
-      "affärer_emot": [
-        "INSW 2026-12-03"
-      ],
       "status": "hypotes",
-      "mogna_för": 1,
-      "mogna_emot": 1
+      "bröt": [
+        "INSW 2026-12-03",
+        "CBSH 2026-12-07",
+        "LNTH 2026-12-08",
+        "HRB 2026-12-10"
+      ],
+      "id": "R4",
+      "prövas_från": "2026-12-20",
+      "följde": [],
+      "prövning": {
+        "för": 0,
+        "emot": 0,
+        "brus": 0,
+        "väntar": 4,
+        "nya_för": 0,
+        "nya_emot": 0,
+        "affärer": [
+          {
+            "affär": "INSW 2026-12-03",
+            "sida": "köp",
+            "följde": false,
+            "ny": false,
+            "mot_acwi": null,
+            "utslag": "väntar"
+          },
+          {
+            "affär": "CBSH 2026-12-07",
+            "sida": "köp",
+            "följde": false,
+            "ny": false,
+            "mot_acwi": null,
+            "utslag": "väntar"
+          },
+          {
+            "affär": "LNTH 2026-12-08",
+            "sida": "köp",
+            "följde": false,
+            "ny": false,
+            "mot_acwi": null,
+            "utslag": "väntar"
+          },
+          {
+            "affär": "HRB 2026-12-10",
+            "sida": "köp",
+            "följde": false,
+            "ny": false,
+            "mot_acwi": null,
+            "utslag": "väntar"
+          }
+        ]
+      }
     },
     {
       "regel": "Köp ingen ny satellit som tar antalet innehav över 12. Vill vi in i något nytt säljer vi det svagaste i samma möte.",
@@ -800,11 +851,20 @@
       "belägg": "2026-12-17 till 2026-12-19: 15 innehav krävde tre trimningar i rad",
       "sedan": "2026-12-20",
       "grund": "affärer",
-      "affärer": [],
-      "affärer_emot": [],
       "status": "hypotes",
-      "mogna_för": 0,
-      "mogna_emot": 0
+      "id": "R5",
+      "prövas_från": "2026-12-20",
+      "följde": [],
+      "bröt": [],
+      "prövning": {
+        "för": 0,
+        "emot": 0,
+        "brus": 0,
+        "väntar": 0,
+        "nya_för": 0,
+        "nya_emot": 0,
+        "affärer": []
+      }
     },
     {
       "regel": "En stoppnivå är ett golv, inte ett skäl att behålla. Sälj före stoppet när tesen försvagats, helst in i en studs.",
@@ -812,17 +872,49 @@
       "belägg": "2026-12-17 INSW, 2026-12-19 CBSH",
       "sedan": "2026-12-20",
       "grund": "affärer",
-      "affärer": [
+      "status": "hypotes",
+      "följde": [
         "INSW 2026-12-17",
         "CBSH 2026-12-21",
         "MU 2026-12-22"
       ],
-      "affärer_emot": [
-        "INSW 2026-12-17"
-      ],
-      "status": "hypotes",
-      "mogna_för": 0,
-      "mogna_emot": 0
+      "id": "R6",
+      "prövas_från": "2026-12-20",
+      "bröt": [],
+      "prövning": {
+        "för": 0,
+        "emot": 0,
+        "brus": 0,
+        "väntar": 3,
+        "nya_för": 0,
+        "nya_emot": 0,
+        "affärer": [
+          {
+            "affär": "INSW 2026-12-17",
+            "sida": "sälj",
+            "följde": true,
+            "ny": false,
+            "mot_acwi": null,
+            "utslag": "väntar"
+          },
+          {
+            "affär": "CBSH 2026-12-21",
+            "sida": "sälj",
+            "följde": true,
+            "ny": false,
+            "mot_acwi": null,
+            "utslag": "väntar"
+          },
+          {
+            "affär": "MU 2026-12-22",
+            "sida": "sälj",
+            "följde": true,
+            "ny": false,
+            "mot_acwi": null,
+            "utslag": "väntar"
+          }
+        ]
+      }
     },
     {
       "regel": "Sprid över sektorer och valutor. Flera AI-namn (MU, PLTR, STRL, APP), flera banker eller flera rederier räknas som en gemensam risk.",
@@ -830,11 +922,20 @@
       "belägg": "2026-12-04, 2026-12-12",
       "sedan": "2026-12-19",
       "grund": "affärer",
-      "affärer": [],
-      "affärer_emot": [],
       "status": "hypotes",
-      "mogna_för": 0,
-      "mogna_emot": 0
+      "id": "R7",
+      "prövas_från": "2026-12-19",
+      "följde": [],
+      "bröt": [],
+      "prövning": {
+        "för": 0,
+        "emot": 0,
+        "brus": 0,
+        "väntar": 0,
+        "nya_för": 0,
+        "nya_emot": 0,
+        "affärer": []
+      }
     },
     {
       "regel": "Säljnivåer och kursuppgifter räknas från faktiskt fyllnadspris och aktuell kurs i lokal valuta. Resultatfälten i facit är i SEK.",
@@ -842,11 +943,12 @@
       "belägg": "2026-12-11 MU/HRB/STRL, 2026-12-18 HRB",
       "sedan": "2026-12-20",
       "grund": "rutin",
-      "affärer": [],
-      "affärer_emot": [],
       "status": "rutin",
-      "mogna_för": 0,
-      "mogna_emot": 0
+      "id": "R8",
+      "prövas_från": "2026-12-20",
+      "följde": [],
+      "bröt": [],
+      "prövning": null
     },
     {
       "regel": "nettoresultat_mot_fjol är ett tillväxttal och ska jämföras med vinsttillväxten. Kontrollera justerad vinst per aktie mot redovisat nettoresultat innan beats används som argument.",
@@ -854,11 +956,12 @@
       "belägg": "2026-12-10 HALO, 2026-12-15 LNTH, 2026-12-19 PLTR/STRL/DIS",
       "sedan": "2026-12-20",
       "grund": "rutin",
-      "affärer": [],
-      "affärer_emot": [],
       "status": "rutin",
-      "mogna_för": 0,
-      "mogna_emot": 0
+      "id": "R9",
+      "prövas_från": "2026-12-20",
+      "följde": [],
+      "bröt": [],
+      "prövning": null
     },
     {
       "regel": "Kontrollera alla siffror från tidigare teser och bevakningslistan mot dagens underlag. Är en siffra osannolik (t.ex. volatilitet 4 %) handlar vi inte på den förrän den verifierats.",
@@ -866,11 +969,12 @@
       "belägg": "2026-12-08 LNTH, 2026-12-19 SPNT",
       "sedan": "2026-12-20",
       "grund": "rutin",
-      "affärer": [],
-      "affärer_emot": [],
       "status": "rutin",
-      "mogna_för": 0,
-      "mogna_emot": 0
+      "id": "R10",
+      "prövas_från": "2026-12-20",
+      "följde": [],
+      "bröt": [],
+      "prövning": null
     },
     {
       "regel": "Avvikelser ska förklaras före köp: fallande kurs trots starka beats, extrem omsättningstillväxt med negativt kassaflöde, eller P/E framåt långt över bakåt.",
@@ -878,13 +982,31 @@
       "belägg": "2026-12-09 ECPG, 2026-12-16 PTGX",
       "sedan": "2026-12-20",
       "grund": "affärer",
-      "affärer": [
+      "status": "hypotes",
+      "bröt": [
         "STRL 2026-12-10"
       ],
-      "affärer_emot": [],
-      "status": "hypotes",
-      "mogna_för": 0,
-      "mogna_emot": 0
+      "id": "R11",
+      "prövas_från": "2026-12-20",
+      "följde": [],
+      "prövning": {
+        "för": 0,
+        "emot": 0,
+        "brus": 0,
+        "väntar": 1,
+        "nya_för": 0,
+        "nya_emot": 0,
+        "affärer": [
+          {
+            "affär": "STRL 2026-12-10",
+            "sida": "köp",
+            "följde": false,
+            "ny": false,
+            "mot_acwi": null,
+            "utslag": "väntar"
+          }
+        ]
+      }
     },
     {
       "regel": "En AI-chipkandidat utan guidningssiffror, eller i en sektor som säljs ned, får vänta även om värderingen ser låg ut.",
@@ -892,11 +1014,20 @@
       "belägg": "2026-12-11, 2026-12-04 AVGO",
       "sedan": "2026-12-20",
       "grund": "affärer",
-      "affärer": [],
-      "affärer_emot": [],
       "status": "hypotes",
-      "mogna_för": 0,
-      "mogna_emot": 0
+      "id": "R12",
+      "prövas_från": "2026-12-20",
+      "följde": [],
+      "bröt": [],
+      "prövning": {
+        "för": 0,
+        "emot": 0,
+        "brus": 0,
+        "väntar": 0,
+        "nya_för": 0,
+        "nya_emot": 0,
+        "affärer": []
+      }
     },
     {
       "regel": "En halv position köpt före rapport ska ha ett uttryckligt beslut senast mötet efter rapporten: bygg på, behåll eller sälj, med utfall och guidning som skäl.",
@@ -904,11 +1035,12 @@
       "belägg": "MU köpt 12-03 inför rapport 12-17; inget beslut efter rapporten i loggen",
       "sedan": "2026-12-20",
       "grund": "rutin",
-      "affärer": [],
-      "affärer_emot": [],
       "status": "rutin",
-      "mogna_för": 0,
-      "mogna_emot": 0
+      "id": "R13",
+      "prövas_från": "2026-12-20",
+      "följde": [],
+      "bröt": [],
+      "prövning": null
     },
     {
       "regel": "Att hålla en position oförändrad inför rapport är rätt när en rapportreaktion ryms inom cirka 1 % av portföljen.",
@@ -916,11 +1048,20 @@
       "belägg": "2026-12-17",
       "sedan": "2026-12-20",
       "grund": "affärer",
-      "affärer": [],
-      "affärer_emot": [],
       "status": "hypotes",
-      "mogna_för": 0,
-      "mogna_emot": 0
+      "id": "R14",
+      "prövas_från": "2026-12-20",
+      "följde": [],
+      "bröt": [],
+      "prövning": {
+        "för": 0,
+        "emot": 0,
+        "brus": 0,
+        "väntar": 0,
+        "nya_för": 0,
+        "nya_emot": 0,
+        "affärer": []
+      }
     },
     {
       "regel": "Notera analysmodellernas poäng (Piotroski, Altman, Greenblatt, omvänd DCF, faktorrank) i varje köpbeslut, så att facit kan pröva dem.",
@@ -928,11 +1069,12 @@
       "belägg": "facit: modeller_vid_köp = null för alla 18 köp",
       "sedan": "2026-12-20",
       "grund": "rutin",
-      "affärer": [],
-      "affärer_emot": [],
       "status": "rutin",
-      "mogna_för": 0,
-      "mogna_emot": 0
+      "id": "R15",
+      "prövas_från": "2026-12-20",
+      "följde": [],
+      "bröt": [],
+      "prövning": null
     },
     {
       "regel": "Besluta vid varje försäljning uttryckligen vart pengarna ska: ny satellit, bred indexfond eller kassa. Räkna då med kända kommande insättningar, så att kassan inte stiger över policyn av misstag.",
@@ -940,11 +1082,12 @@
       "belägg": "2026-12-22 MU till ACWI inför insättningen på 15 000 kr",
       "sedan": "2026-12-22",
       "grund": "rutin",
-      "affärer": [],
-      "affärer_emot": [],
       "status": "rutin",
-      "mogna_för": 0,
-      "mogna_emot": 0
+      "id": "R16",
+      "prövas_från": "2026-12-22",
+      "följde": [],
+      "bröt": [],
+      "prövning": null
     },
     {
       "regel": "När ett innehav gör ett förvärv: jämför köpesumman med börsvärde, eget kapital, befintlig skuld och fritt kassaflöde innan tesens status ändras. Är finansieringen okänd, räkna på full lånefinansiering.",
@@ -952,11 +1095,12 @@
       "belägg": "2026-12-22 STRL/Birdsong",
       "sedan": "2026-12-22",
       "grund": "rutin",
-      "affärer": [],
-      "affärer_emot": [],
       "status": "rutin",
-      "mogna_för": 0,
-      "mogna_emot": 0
+      "id": "R17",
+      "prövas_från": "2026-12-22",
+      "följde": [],
+      "bröt": [],
+      "prövning": null
     },
     {
       "regel": "Skillnader mot ACWI under cirka 1 procentenhet över några veckor är mätbrus. Även vårt eget ACWI-köp visar −0,5 till −0,8 % mot ACWI i facit. Dra inga slutsatser av sådana skillnader.",
@@ -964,11 +1108,12 @@
       "belägg": "ACWI 12-07 −0,48 %, ACWI 12-08 −0,76 %",
       "sedan": "2026-12-20",
       "grund": "rutin",
-      "affärer": [],
-      "affärer_emot": [],
       "status": "rutin",
-      "mogna_för": 0,
-      "mogna_emot": 0
+      "id": "R18",
+      "prövas_från": "2026-12-20",
+      "följde": [],
+      "bröt": [],
+      "prövning": null
     },
     {
       "regel": "Kontrollera om ett kvartal innehåller en extra vecka eller annan kalendereffekt innan tillväxten används som argument. Går effekten inte att räkna bort, skriv in osäkerheten i tesen.",
@@ -976,11 +1121,12 @@
       "belägg": "2026-12-25 DIS",
       "sedan": "2026-12-25",
       "grund": "rutin",
-      "affärer": [],
-      "affärer_emot": [],
       "status": "rutin",
-      "mogna_för": 0,
-      "mogna_emot": 0
+      "id": "R19",
+      "prövas_från": "2026-12-25",
+      "följde": [],
+      "bröt": [],
+      "prövning": null
     },
     {
       "regel": "Räkna fram väntad vinst per aktie (kurs delat med P/E framåt) och jämför med summan av de fyra senaste kvartalen innan lågt P/E eller PEG används som köpargument. Är den väntade vinsten lägre ska nedgången förklaras.",
@@ -988,11 +1134,12 @@
       "belägg": "2027-01-01 ECPG",
       "sedan": "2027-01-01",
       "grund": "rutin",
-      "affärer": [],
-      "affärer_emot": [],
       "status": "rutin",
-      "mogna_för": 0,
-      "mogna_emot": 0
+      "id": "R20",
+      "prövas_från": "2027-01-01",
+      "följde": [],
+      "bröt": [],
+      "prövning": null
     },
     {
       "regel": "När flera innehav rapporterar inom cirka en vecka: räkna ut den samlade effekten om alla faller 15 %, utöver gränsen på cirka 1 % per innehav, och skriv in den i mötets underlag.",
@@ -1000,11 +1147,12 @@
       "belägg": "2027-01-01: GRNG, DIS, PLTR och HAE, ca 16 % av portföljen, ca 2,4 % vid −15 %",
       "sedan": "2027-01-01",
       "grund": "rutin",
-      "affärer": [],
-      "affärer_emot": [],
       "status": "rutin",
-      "mogna_för": 0,
-      "mogna_emot": 0
+      "id": "R21",
+      "prövas_från": "2027-01-01",
+      "följde": [],
+      "bröt": [],
+      "prövning": null
     }
   ],
   "lesson_book_history": [
@@ -1043,6 +1191,12 @@
       "antal": 21,
       "ändring": "ny: Räkna fram väntad vinst per aktie (kurs delat med P/E framåt) och jämför med sum; ny: När flera innehav rapporterar inom cirka en vecka: räkna ut den samlade effekten; ändrad nr 11",
       "av": "ordföranden"
+    },
+    {
+      "date": "2027-01-01",
+      "antal": 21,
+      "ändring": "Placeringsreglerna prövas nu mot affärernas verkliga utfall, räknat i kod. Inga regler är omskrivna.",
+      "av": "ägaren (via Claude)"
     }
   ],
   "decision_log": [

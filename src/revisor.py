@@ -43,6 +43,7 @@ def main() -> None:
     bench = cfg["benchmarks"][0]["ticker"]
     tickers = sorted({t["ticker"] for t in pf.trades} | set(pf.positions) | {bench, "USDSEK=X", "EURSEK=X"})
     md = data.synthetic(tickers, end=a.date) if a.offline else data.download(tickers, period="14mo")
+    learning.measure(pf.trades, md, bench, cfg.get("lessons"))
     facit = learning.facit(pf.trades, md, bench, set(cfg["screening"].get("core_funds", [])), max_rows=300)
     nav = pf.nav(md)
     pf.lesson_book = learning.annotate(pf.lesson_book, pf.trades, a.date, cfg.get("lessons"))

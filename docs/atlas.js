@@ -851,16 +851,38 @@ const Atlas = (() => {
   // Status is computed by the backend. The client only explains it.
   function statusText(r) {
     if (r.status === 'rutin') return 'Räkning, datatolkning eller arbetssätt. Gäller alltid och prövas inte mot affärer.';
-    const n = new Set(arr(r.affärer).map((x) => String(x).split(' ')[0])).size,
-      ev = mem.evidence || {};
-    return (
-      n + ' instrument med affärer stöder regeln, ' + (r.mogna_för ?? 0) + ' är gamla nog att räknas. ' +
-      (r.mogna_emot ?? 0) + ' talar emot.' +
-      (r.status === 'hypotes'
-        ? ' En hypotes är ett argument bland andra, aldrig ensamt skäl för ett beslut.' +
-          (valid(ev.min_tickers) ? ' Belagd kräver minst ' + ev.min_tickers + ' instrument med affärer äldre än ' + ev.min_days + ' börsdagar.' : '')
-        : '')
-    );
+    const ev = mem.evidence || {};
+    return r.status === 'hypotes'
+      ? 'En hypotes är ett argument bland andra, aldrig ensamt skäl för ett beslut.' +
+          (valid(ev.min_tickers)
+            ? ' Belagd kräver att utfallet stöder regeln i minst ' + ev.min_tickers + ' instrument' +
+              (valid(ev.min_new) ? ', varav minst ' + ev.min_new + ' i affärer som knöts till regeln redan vid beslutet' : '') + '.'
+            : '')
+      : 'Utfallen stöder regeln, även i affärer som gjordes efter att den skrevs.';
+  }
+  // The rule's track record: each trade against ACWI, measured and frozen by the backend.
+  function trial(r) {
+    const p = r.prövning;
+    if (!p) return '';
+    const days = mem.evidence?.min_days ?? 20,
+      cases = arr(p.affärer),
+      cell = (n, t, c) => `<div class="${c}"><b>${E(n ?? 0)}</b><span>${t}</span></div>`,
+      word = { för: 'Talar för', emot: 'Talar emot', brus: 'Brus', väntar: 'Väntar på utfall' };
+    return `${mini('Prövning mot utfall')}
+ ${r.varning ? `<p class="atrialwarn">${I('info', 15)}<span>${E(r.varning)}</span></p>` : ''}
+ <div class="atrial">${cell(p.för, 'för', 'pro')}${cell(p.emot, 'emot', 'con')}${cell(p.brus, 'brus', '')}${cell(p.väntar, 'väntar', '')}</div>
+ ${
+   cases.length
+     ? `<ul class="atrials">${[...cases]
+         .reverse()
+         .map((c) => {
+           const [t, d] = String(c.affär).split(' ');
+           return `<li class="t-${{ för: 'pro', emot: 'con' }[c.utslag] || 'mute'}"><span><b>${E(t)}</b> ${E(c.sida)} ${date(d)}<small>${c.följde ? 'Följde regeln' : 'Bröt mot regeln'}${c.ny ? ' · knuten vid beslutet' : ''}</small></span><span>${E(word[c.utslag] || c.utslag)}${valid(c.mot_acwi) ? `<small>${pp(c.mot_acwi)} mot ACWI</small>` : ''}</span></li>`;
+         })
+         .join('')}</ul>`
+     : para('Ingen genomförd affär är knuten till regeln än.')
+ }
+ <small class="atrialnote">Antal instrument. Utfallet mäts mot ACWI i kronor ${E(days)} börsdagar efter affären. För en försäljning är det bra om aktien sedan går sämre än index.</small>`;
   }
   function memRows() {
     const k = memoryPane,
@@ -870,7 +892,7 @@ const Atlas = (() => {
       .filter(
         ({ r }) =>
           (!mdSel || refs(r).some((x) => x.date === mdSel)) &&
-          nsearch(Object.values(r).join(' ')).includes(nsearch(mq)),
+          nsearch(Object.values(r).filter((v) => typeof v === 'string' || Array.isArray(v)).join(' ')).includes(nsearch(mq)),
       );
     place('#mcount', entries.length + ' av ' + source.length);
     place(
@@ -888,9 +910,9 @@ const Atlas = (() => {
                   link('minne/dagbok/' + m.date, 'Möte ' + m.number + ' · ' + date(m.date), 'atag', ''),
                 )
                 .join(' ');
-          return `<details class="arule"><summary><span class="aruleid">${num(i + 1)}</span><div><div class="arow">${mini(E(theme ? r.status : arc ? 'Struken' : r.status || r.typ), theme || arc ? '' : 'as-' + ({ rutin: 'rutin', hypotes: 'hypotes', belagd: 'belagd' }[r.status] || 'typ'))}<small>${date(r.struken || r.uppdaterad || r.sedan, true)}</small></div><b>${E(theme ? r.tema : r.regel)}</b></div>${I('down', 18)}</summary>
+          return `<details class="arule"><summary><span class="aruleid">${num(i + 1)}</span><div><div class="arow">${mini(E(theme ? r.status : arc ? 'Struken' : r.status || r.typ), theme || arc ? '' : 'as-' + ({ rutin: 'rutin', hypotes: 'hypotes', belagd: 'belagd' }[r.status] || 'typ'))}${!theme && !arc && r.varning ? mini('Motsägs', 'as-warn') : ''}<small>${date(r.struken || r.uppdaterad || r.sedan, true)}</small></div><b>${E(theme ? r.tema : r.regel)}</b></div>${I('down', 18)}</summary>
  <div class="arulebody">${theme ? mini('Behov') + para(r.behov) + mini('Vem kan gynnas?') + para(r.vem_tjänar) : ''}
- ${theme || arc || !r.status ? '' : mini('Status · ' + E(r.status)) + para(statusText(r))}
+ ${theme || arc || !r.status ? '' : mini('Status · ' + E(r.status)) + para(statusText(r)) + trial(r)}
  ${mini('Belägg i underlaget')}${para(r.belägg)}<div class="achips">${badges}</div>
  <small>${arc ? 'Struken av ' + E(r.av || 'okänd') + ' · ' : ''} Registrerad ${yr(r.sedan)}</small></div></details>`;
         })

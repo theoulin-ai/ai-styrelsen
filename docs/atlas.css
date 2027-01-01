@@ -2421,3 +2421,33 @@
 .axmini.as-rutin, .axmini.as-typ { color: var(--ice); }
 .axmini.as-hypotes { color: var(--amber); }
 .axmini.as-belagd { color: var(--up); }
+.axmini.as-warn { color: var(--down); }
+
+/* Prövning mot utfall, per regel */
+.atrial {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  margin: 8px 0 12px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgb(150 190 230 / 0.12);
+}
+.atrial > div { padding: 9px 4px; text-align: center; background: #0d1520; }
+.atrial b { display: block; font-size: 19px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.atrial span { font-size: 12px; opacity: 0.72; }
+.atrial .pro b, .atrials .t-pro > span:last-child { color: var(--up); }
+.atrial .con b, .atrials .t-con > span:last-child { color: var(--down); }
+.atrials { list-style: none; margin: 0 0 10px; padding: 0; }
+.atrials li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  font-size: 13px;
+  border-bottom: 1px solid rgb(150 190 230 / 0.1);
+}
+.atrials li > span:last-child { text-align: right; white-space: nowrap; }
+.atrials small { display: block; margin-top: 2px; }
+.arulebody .atrialwarn { display: flex; gap: 8px; align-items: flex-start; color: var(--down); margin: 8px 0; }
+.arulebody .atrialnote { display: block; margin-bottom: 16px; }

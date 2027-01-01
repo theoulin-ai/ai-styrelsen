@@ -27,9 +27,12 @@ rules:
   max_lessons: 150                # så många regler får den aktiva lärdomsboken ha (arkivet har inget tak)
 
 lessons:                          # när en placeringsregel räknas som belagd i stället för hypotes (räknas i kod)
-  min_tickers: 5                  # olika instrument med genomförda affärer som stöder regeln
-  min_days: 20                    # börsdagar sedan affären innan den räknas
+  min_tickers: 5                  # olika instrument där utfallet stöder regeln
+  min_new: 3                      # varav så många i affärer som knöts till regeln vid beslutet, före utfallet
+  min_days: 20                    # utfallet mäts och fryses så här många börsdagar efter affären
+  min_effect: 0.01                # mindre skillnad mot ACWI än så (1 procentenhet) är brus
   min_ratio: 2.0                  # minst så många gånger fler för än emot
+  warn_tickers: 3                 # varning när minst så många instrument talar emot och de är fler än de som talar för
 
 execution:                        # när besluten genomförs (verklig kurs, Yahoos minutdata)
   delay_minutes: 60               # minuter efter börsens öppning: Stockholm 09:00 → 10:00, New York 09:30 → 10:30 (16:30 svensk tid)

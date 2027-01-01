@@ -41,7 +41,13 @@ Du arbetar med Theodor på **AI-styrelsen**: ett experiment där en AI-styrelse 
 - `src/learning.py`: `facit()` räknar varje affärs utfall mot ACWI i SEK sedan affären; `apply_book()` städar ordförandens lärdomsbok.
 - `Portfolio.lesson_book` (tak: `rules.max_lessons`) och `lesson_book_history` sparas i `state/portfolio.json`. Är boken tom byggs den av alla dagliga lärdomar sedan start.
 - Lärdomsbok och facit visas i STYRELSEN.md och på webbsidan. Modellen tränas inte om; lärandet sker i underlaget.
-- Varje regel har en status som räknas i kod (`learning.annotate`, gränser i config `lessons`), beslut av Theodor 2026-12-22: `rutin` (räkning, data, arbetssätt – gäller alltid), `hypotes` (för få affärer – väger lätt) eller `belagd` (minst 5 instrument med affärer äldre än 20 börsdagar, minst dubbelt så många för som emot). Modellen anger `grund`, `affärer` och `affärer_emot`; bara affärer som finns i portföljens bok räknas.
+- Varje regel har en status som räknas i kod (`learning.annotate`, gränser i config `lessons`): `rutin` (räkning, data, arbetssätt – gäller alltid), `hypotes` (inte bevisad – väger lätt) eller `belagd`.
+- **Prövning mot utfall** (Theodors beslut 2027-01-01): modellen anger bara om en affär `följde` eller `bröt` en regel. `learning.measure` fryser affärens utfall mot ACWI i SEK 20 börsdagar efter affären (`trade["utfall"]`). Köp är bra om aktien slog ACWI, sälj om den gick sämre; skillnader under 1 procentenhet är brus. Följd regel + bra affär, eller bruten regel + dålig affär, talar för regeln; annars emot.
+- `belagd` kräver stöd i minst 5 instrument, varav minst 3 i **nya** affärer, och minst dubbelt så många för som emot. Ny = ordföranden knöt affären till regeln redan i beslutet (`decisions[].regler` → `trade["regler"]` med fasta regel-id) och regeln hade redan sin lydelse (`prövas_från`). Ny lydelse nollställer prövningen på nya affärer.
+- `varning` sätts när minst 3 instrument talar emot och de är fler än de som talar för. Styrelsen ska då skärpa eller stryka regeln.
+- Spärrar i kod: en koppling kan inte byta sida eller försvinna i efterhand, och en placeringsregel kan inte göras om till rutin.
+- Begränsning: regler som stoppar köp prövas bara när styrelsen bryter mot dem, eftersom ett köp som aldrig gjordes saknar utfall. `belagd` är inte detsamma som statistiskt säkerställd.
+- Tester utan nät: `python -m tests.test_learning`.
 
 ## Insättningar och andelsvärde
 - `deposits` i config.yaml: 15 000 kr vid första mötet den 23:e eller senare varje månad (missade månader tas igen).

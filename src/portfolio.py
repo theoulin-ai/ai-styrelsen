@@ -307,7 +307,7 @@ class Portfolio:
                    "price": round(q.price, 4), "currency": cur, "value_sek": round(value, 2),
                    "fee_sek": round(fee, 2), "price_source": q.source, "reason": o.get("reason", ""),
                    "decided": o.get("decided"), "steg": o.get("steg"), "version": o.get("version"),
-                   "modeller": o.get("modeller")}
+                   "modeller": o.get("modeller"), "regler": o.get("regler")}
             if cur != "SEK":
                 rec["fx"] = round(q.fx, 4)
                 rec["fx_source"] = q.fx_source

@@ -9,6 +9,7 @@ Modellen själv tränas aldrig om. Det som utvecklas är styrelsens eget underla
 from __future__ import annotations
 
 import math
+import re
 import statistics as st
 
 import numpy as np
@@ -19,10 +20,17 @@ from .universe import FX_TICKER, currency_of
 MAX_RULES = 60   # standard om config saknar rules.max_lessons
 MAX_TRADES_SHOWN = 40
 # När en regel räknas som belagd (kan ändras i config: lessons)
-EVIDENCE = {"min_tickers": 5, "min_days": 20, "min_ratio": 2.0}
+EVIDENCE = {"min_tickers": 5, "min_new": 3, "min_days": 20, "min_ratio": 2.0, "min_effect": 0.01, "warn_tickers": 3}
 
 
-# ---------- hur säker är en regel? Räknas i kod, aldrig av modellen ----------
+# ---------- prövning av reglerna: räknas i kod, aldrig av modellen ----------
+# Modellen säger bara om en affär FÖLJDE eller BRÖT en regel. Koden mäter utfallet:
+#   bra affär  = köpt aktie slog ACWI, eller såld aktie gick sämre än ACWI, min_days börsdagar senare
+#   för        = följde regeln och blev bra, eller bröt den och blev dålig
+#   emot       = följde regeln och blev dålig, eller bröt den och blev bra
+#   brus       = skillnaden är mindre än min_effect
+# En affär är "ny" om styrelsen knöt den till regeln vid beslutet, innan utfallet var känt, och
+# regeln då redan hade sin nuvarande lydelse. Allt annat är efterhandsbelägg.
 def _cases(x) -> list[str]:
     """Modellens lista med affärer -> ["TICKER ÅÅÅÅ-MM-DD", ...] utan dubbletter."""
     out = []
@@ -32,45 +40,146 @@ def _cases(x) -> list[str]:
         w = str(c).split()
         if len(w) == 2 and w not in out:
             out.append(w)
-    return [" ".join(w) for w in out][:60]
+    return [" ".join(w) for w in out][:200]
+
+
+def _merge_cases(old: dict, new: dict) -> dict:
+    """Lägger till nya kopplingar. Den första bedömningen av en affär står fast: när utfallet är känt
+    går det inte att byta sida på den, och den försvinner aldrig i tysthet."""
+    f, b = _cases(old.get("följde")), _cases(old.get("bröt"))
+    nf, nb = _cases(new.get("följde")), _cases(new.get("bröt"))
+    f2 = f + [c for c in nf if c not in f + b + nb]
+    b2 = b + [c for c in nb if c not in f + b + nf]
+    return {"följde": f2, "bröt": b2}
+
+
+def _same_text(a: str, b: str) -> bool:
+    """Samma lydelse bortsett från skiljetecken, mellanslag och versaler."""
+    return re.findall(r"\w+", str(a).lower()) == re.findall(r"\w+", str(b).lower())
+
+
+def _grund(new, old) -> str:
+    """En placeringsregel kan inte göras om till rutin för att slippa prövas."""
+    return "affärer" if old == "affärer" or new != "rutin" else "rutin"
+
+
+def assign_ids(book: list[dict], archive: list[dict]) -> None:
+    """Varje regel får ett fast id (R1, R2 …) som aldrig återanvänds, så att affärer kan knytas till den."""
+    n = max([int(r["id"][1:]) for r in book + archive if re.fullmatch(r"R\d+", str(r.get("id")))] or [0])
+    for r in book:
+        if not r.get("id"):
+            n += 1
+            r["id"] = f"R{n}"
+
+
+def tag_rules(book: list[dict], x) -> dict | None:
+    """Ordförandens {"följer": [nr], "bryter": [nr]} i ett beslut -> regel-id. Bara placeringsregler."""
+    if not isinstance(x, dict):
+        return None
+
+    def ids(v):
+        out = []
+        for n in v if isinstance(v, list) else []:
+            try:
+                n = int(n)
+            except (TypeError, ValueError):
+                continue
+            if 1 <= n <= len(book) and book[n - 1].get("status") != "rutin" and book[n - 1].get("id"):
+                out.append(book[n - 1]["id"])
+        return list(dict.fromkeys(out))
+    f, b = ids(x.get("följer")), ids(x.get("bryter"))
+    res = {"följer": [i for i in f if i not in b], "bryter": [i for i in b if i not in f]}
+    return res if res["följer"] or res["bryter"] else None
+
+
+def measure(trades: list[dict], md, bench: str = "ACWI", ev: dict | None = None) -> int:
+    """Fryser utfallet för affärer som blivit min_days börsdagar gamla: mot ACWI i SEK, från stängningen
+    på affärsdagen. Samma kursserie i båda ändar, så splittar och utdelningar stör inte."""
+    horizon = {**EVIDENCE, **(ev or {})}["min_days"]
+    n = 0
+    for t in trades:
+        if t.get("utfall") or t["ticker"] not in md.close:
+            continue
+        d0 = pd.Timestamp(t["date"])
+        s = md.close[t["ticker"]].dropna()
+        before, after = s[s.index <= d0], s[s.index > d0]
+        if not len(before) or len(after) < horizon or (d0 - before.index[-1]).days > 7:
+            continue
+        d1 = str(after.index[horizon - 1].date())
+        p0, p1 = (_sek(md, t["ticker"], float(p), d) for p, d in
+                  ((before.iloc[-1], t["date"]), (after.iloc[horizon - 1], d1)))
+        b0, b1 = (_sek(md, bench, _close_on(md, bench, d), d) for d in (t["date"], d1))
+        if not (p0 and p1 and b0 and b1):
+            continue
+        t["utfall"] = {"börsdagar": horizon, "till": d1, "mot_acwi": _r((p1 / p0) - (b1 / b0))}
+        n += 1
+    return n
 
 
 def annotate(book: list[dict], trades: list[dict], date: str, ev: dict | None = None) -> list[dict]:
-    """Sätter status på varje regel:
+    """Prövar varje regel mot affärernas utfall (se measure) och sätter status:
     rutin   – räkning, datatolkning och arbetssätt. Gäller direkt och kan inte prövas med affärer.
-    hypotes – en placeringsregel med för få affärer bakom sig.
-    belagd  – minst min_tickers olika instrument med genomförda affärer som är minst min_days börsdagar
-              gamla, och minst min_ratio gånger fler för än emot.
-    Bara affärer som finns i portföljens bok räknas. Flera affärer i samma instrument räknas som en."""
+    hypotes – en placeringsregel som inte är bevisad. Får en varning om utfallen talar emot den.
+    belagd  – utfallen stöder regeln i minst min_tickers instrument, varav minst min_new nya, och
+              minst min_ratio gånger fler för än emot (totalt och bland de nya).
+    Flera affärer i samma instrument räknas som ett instrument."""
     ev = {**EVIDENCE, **(ev or {})}
-    real = {(t["ticker"], t["date"]) for t in trades}
-
-    def check(cases):
-        ok = [c for c in _cases(cases) if tuple(c.split()) in real]
-        ripe = {c.split()[0] for c in ok if int(np.busday_count(c.split()[1], date)) >= ev["min_days"]}
-        return ok, ripe
-
+    real = {f"{t['ticker']} {t['date']}": t for t in trades}
     out = []
     for r in book:
-        pro, pro_t = check(r.get("affärer"))
-        con, con_t = check(r.get("affärer_emot"))
-        grund = "rutin" if r.get("grund") == "rutin" and r.get("typ") == "process" else "affärer"
-        if grund == "rutin":
-            status = "rutin"
-        else:
-            status = "belagd" if (len(pro_t) >= ev["min_tickers"]
-                                  and len(pro_t) >= ev["min_ratio"] * len(con_t)) else "hypotes"
-        out.append({**r, "grund": grund, "affärer": pro, "affärer_emot": con, "status": status,
-                    "mogna_för": len(pro_t), "mogna_emot": len(con_t)})
+        r = {k: v for k, v in r.items() if k not in ("affärer", "affärer_emot", "mogna_för", "mogna_emot", "varning")}
+        r["grund"] = "rutin" if r.get("grund") == "rutin" and r.get("typ") == "process" else "affärer"
+        r.setdefault("prövas_från", r.get("sedan") or date)
+        if r["grund"] == "rutin":
+            out.append({**r, "följde": [], "bröt": [], "status": "rutin", "prövning": None})
+            continue
+        r["följde"] = [c for c in _cases(r.get("följde")) if c in real]
+        r["bröt"] = [c for c in _cases(r.get("bröt")) if c in real]
+        rel = {c: (True, False) for c in r["följde"]} | {c: (False, False) for c in r["bröt"]}
+        for c, t in real.items():                     # kopplingar från beslutet går före efterhandsbelägg
+            tag, rid = t.get("regler") or {}, r.get("id")
+            if rid and rid in (tag.get("följer") or []) + (tag.get("bryter") or []):
+                rel[c] = (rid in (tag.get("följer") or []), str(t.get("decided") or "") > r["prövas_från"])
+        cases, seen = [], {k: set() for k in ("för", "emot", "brus", "väntar", "nya_för", "nya_emot")}
+        for c, (followed, new) in sorted(rel.items(), key=lambda x: x[0].split()[1]):
+            t, x = real[c], (real[c].get("utfall") or {}).get("mot_acwi")
+            if x is None:
+                hit = "väntar"
+            else:
+                v = x * (1 if t["side"] == "buy" else -1) * (1 if followed else -1)
+                hit = "för" if v >= ev["min_effect"] else "emot" if v <= -ev["min_effect"] else "brus"
+            seen[hit].add(t["ticker"])
+            if new and hit in ("för", "emot"):
+                seen["nya_" + hit].add(t["ticker"])
+            cases.append({"affär": c, "sida": "köp" if t["side"] == "buy" else "sälj", "följde": followed,
+                          "ny": new, "mot_acwi": x, "utslag": hit})
+        n = {k: len(v) for k, v in seen.items()}
+        ok = (n["för"] >= ev["min_tickers"] and n["nya_för"] >= ev["min_new"]
+              and n["för"] >= ev["min_ratio"] * n["emot"] and n["nya_för"] >= ev["min_ratio"] * n["nya_emot"])
+        r.update(status="belagd" if ok else "hypotes", prövning={**n, "affärer": cases})
+        if n["emot"] >= ev["warn_tickers"] and n["emot"] > n["för"]:
+            r["varning"] = f"Utfallen talar emot regeln: {n['emot']} instrument emot, {n['för']} för."
+        out.append(r)
+    return out
+
+
+def for_board(book: list[dict]) -> list[dict]:
+    """Boken som styrelsen ser den: numrerad, med prövningen i siffror men utan varje enskild affär."""
+    out = []
+    for i, r in enumerate(book, 1):
+        x = {"nr": i, **{k: r[k] for k in ("regel", "typ", "belägg", "sedan", "status", "varning") if r.get(k)}}
+        if r.get("prövning"):
+            x["prövning"] = {k: v for k, v in r["prövning"].items() if k != "affärer"}
+        out.append(x)
     return out
 
 
 def status_text(r: dict) -> str:
     if r.get("status") in (None, "rutin"):
         return r.get("status") or ""
-    n = len({c.split()[0] for c in r.get("affärer") or []})
-    return (f"{r['status']}, {n} instrument varav {r.get('mogna_för', 0)} mogna"
-            + (f", {r['mogna_emot']} emot" if r.get("mogna_emot") else ""))
+    p = r.get("prövning") or {}
+    return (f"{r['status']}, utfall {p.get('för', 0)} för / {p.get('emot', 0)} emot"
+            + (f", {p['väntar']} väntar" if p.get("väntar") else "") + (" ⚠️ utfallen talar emot" if r.get("varning") else ""))
 
 
 def _close_on(md, ticker: str, date: str) -> float | None:
@@ -119,6 +228,7 @@ def facit(trades: list[dict], md, bench: str = "ACWI", index_funds: set | None =
             "kurs_sedan_sek": _r(ret), "acwi_sedan_sek": _r(b_ret),
             # köp: >0 = slog index sedan köpet. sälj: >0 = aktien gick BÄTTRE än index efter att vi sålde.
             "mot_acwi": _r(ret - b_ret),
+            "efter_20_dagar_mot_acwi": (t.get("utfall") or {}).get("mot_acwi"),   # fryst, prövar reglerna
             "skäl": (t.get("reason") or "")[:220],
             "steg": t.get("steg"), "version": t.get("version"), "modeller_vid_köp": t.get("modeller"),
         })
@@ -180,8 +290,9 @@ def apply_book(old: list[dict], new, date: str, max_rules: int = MAX_RULES) -> l
     rules = new.get("regler") if isinstance(new, dict) else new
     if not isinstance(rules, list):
         return None
-    since = {r["regel"]: r.get("sedan", date) for r in old}
-    prev = {r["regel"]: r for r in old}
+    by_text = {r["regel"]: r for r in old}
+    by_id = {r["id"]: r for r in old if r.get("id")}
+    used = set()
     out = []
     for r in rules:
         if isinstance(r, str):
@@ -190,11 +301,15 @@ def apply_book(old: list[dict], new, date: str, max_rules: int = MAX_RULES) -> l
             continue
         txt = str(r["regel"]).strip()
         typ = r.get("typ") if r.get("typ") in ("process", "utfall", "marknad") else "process"
-        out.append({"regel": txt, "typ": typ, "belägg": str(r.get("belägg") or "")[:200],
-                    "sedan": since.get(txt, date),
-                    # utelämnade fält ärvs från samma regel i den gamla boken
-                    **{k: r[k] if r.get(k) is not None else prev.get(txt, {}).get(k)
-                       for k in ("grund", "affärer", "affärer_emot")}})
+        p = by_id.get(r.get("id")) or by_text.get(txt) or {}
+        if p and id(p) in used:          # samma id två gånger: den andra är en ny regel
+            p = {}
+        used.add(id(p))
+        out.append({"id": p.get("id"), "regel": txt, "typ": typ,
+                    "belägg": str(r.get("belägg") or p.get("belägg") or "")[:200], "sedan": p.get("sedan", date),
+                    # ny lydelse = prövningen på nya affärer börjar om
+                    "prövas_från": p.get("prövas_från", p.get("sedan", date)) if p and _same_text(txt, p["regel"]) else date,
+                    "grund": _grund(r.get("grund") or p.get("grund"), p.get("grund")), **_merge_cases(p, r)})
     order = {"process": 0, "marknad": 1, "utfall": 2}
     out = sorted(out[:max_rules], key=lambda r: order[r["typ"]])   # stabil: behåller ordningen inom typ
     return out or None
@@ -252,6 +367,7 @@ def set_book(pf, new_book: list[dict], date: str, by: str, change: str) -> None:
     for r in pf.lesson_book:
         if r["regel"] not in keep:
             pf.lesson_archive.append({**r, "struken": date, "av": by})
+    assign_ids(new_book, pf.lesson_archive + pf.lesson_book)
     pf.lesson_book = new_book
     pf.lesson_book_history.append({"date": date, "antal": len(new_book), "ändring": change or "–", "av": by})
 
@@ -277,16 +393,16 @@ def apply_changes(book: list[dict], changes, date: str, max_rules: int = MAX_RUL
         if op.startswith("lägg") and txt:
             if txt not in {r["regel"] for r in new}:
                 new.append({"regel": txt, "typ": typ or "process", "belägg": str(c.get("belägg") or "")[:200], "sedan": date,
-                            "grund": c.get("grund"), "affärer": _cases(c.get("affärer")),
-                            "affärer_emot": _cases(c.get("affärer_emot"))})
+                            "prövas_från": date, "grund": _grund(c.get("grund"), None), **_merge_cases({}, c)})
                 done.append(f"ny: {txt[:80]}")
         elif op.startswith("ändra") and nr and 1 <= nr <= len(book) and (
-                txt or c.get("affärer") or c.get("affärer_emot") or c.get("grund")):
+                txt or c.get("följde") or c.get("bröt") or c.get("grund")):
             old = new[nr - 1]
-            new[nr - 1] = {**old, "regel": txt or old["regel"], "grund": c.get("grund") or old.get("grund"),
-                           # nya affärer läggs till de gamla – belägg försvinner aldrig i tysthet
-                           "affärer": _cases((old.get("affärer") or []) + _cases(c.get("affärer"))),
-                           "affärer_emot": _cases((old.get("affärer_emot") or []) + _cases(c.get("affärer_emot"))), "typ": typ or old["typ"],
+            same = not txt or _same_text(txt, old["regel"])
+            new[nr - 1] = {**old, "regel": txt or old["regel"], "typ": typ or old["typ"],
+                           # ny lydelse = prövningen på nya affärer börjar om
+                           "prövas_från": old.get("prövas_från", old.get("sedan", date)) if same else date,
+                           "grund": _grund(c.get("grund") or old.get("grund"), old.get("grund")), **_merge_cases(old, c),
                            "belägg": str(c.get("belägg") or old.get("belägg") or "")[:200]}
             done.append(f"ändrad nr {nr}")
         elif op.startswith("stryk") and nr and 1 <= nr <= len(book):
